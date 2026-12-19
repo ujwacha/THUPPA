@@ -12,6 +12,7 @@ class my_graph : public graph {
 public:
   // -----------------------------------------------------------------------
   // 3 x 2048-point range FFTs (UP / CW / DOWN), one 128-bit PLIO per FFT.
+  // Window API (TP_API=0) uses ping-pong sample buffers in AIE memory.
   // -----------------------------------------------------------------------
   output_plio tempout0;
   input_plio tempin0;
@@ -24,6 +25,7 @@ public:
 
   // -----------------------------------------------------------------------
   // 8 x 128-point angle FFTs, each with its own 128-bit input and output.
+  // Streaming API (TP_API=1) is used for the sparse angle-FFT traffic.
   // -----------------------------------------------------------------------
   output_plio tempout3;
   input_plio tempin3;
@@ -84,8 +86,9 @@ public:
     tempout10 = output_plio::create(plio_128_bits, "data/temp_output10.txt");
     tempin10 = input_plio::create(plio_128_bits, "data/temp_input10.txt");
 
-    // 2. 2048-point range FFT graphs.  On AIE-ML / VEK280 each FFT has a
-    //    single in[0] / out[0] stream per direction.
+    // 2. 2048-point range FFT graphs, configured for window API (TP_API=0)
+    //    so the FFT graph uses ping-pong buffers.  On AIE-ML / VEK280 each
+    //    FFT still exposes a single in[0] / out[0] port per direction.
     dsp::fft_ifft_dit_1ch_graph<cint16, // TT_DATA
                                 cint16, // TT_TWIDDLE
                                 2048,   // TP_POINT_SIZE
@@ -94,7 +97,7 @@ public:
                                 4,      // TP_CASC_LEN
                                 0,      // TP_DYN_PT_SIZE
                                 2048,   // TP_WINDOW_VSIZE
-                                1,      // TP_API: 1 = streaming
+                                0,      // TP_API: 0 = window (ping-pong buffer)
                                 0       // TP_PARALLEL_POWER: 0 = single FFT
                                 >
         fft_inst_range0;
@@ -107,7 +110,7 @@ public:
                                 4,      // TP_CASC_LEN
                                 0,      // TP_DYN_PT_SIZE
                                 2048,   // TP_WINDOW_VSIZE
-                                1,      // TP_API: 1 = streaming
+                                0,      // TP_API: 0 = window (ping-pong buffer)
                                 0       // TP_PARALLEL_POWER: 0 = single FFT
                                 >
         fft_inst_range1;
@@ -120,12 +123,13 @@ public:
                                 4,      // TP_CASC_LEN
                                 0,      // TP_DYN_PT_SIZE
                                 2048,   // TP_WINDOW_VSIZE
-                                1,      // TP_API: 1 = streaming
+                                0,      // TP_API: 0 = window (ping-pong buffer)
                                 0       // TP_PARALLEL_POWER: 0 = single FFT
                                 >
         fft_inst_range2;
 
-    // 3. Eight 128-point angle FFTs (one AIE tile each, TP_SHIFT = 7).
+    // 3. Eight 128-point angle FFTs (one AIE tile each, TP_SHIFT = 7),
+    //    using the streaming API (TP_API=1): angle traffic is sparse/bursty.
     dsp::fft_ifft_dit_1ch_graph<cint16,
                                 cint16,
                                 128,    // TP_POINT_SIZE
@@ -134,7 +138,7 @@ public:
                                 1,      // TP_CASC_LEN
                                 0,      // TP_DYN_PT_SIZE
                                 128,    // TP_WINDOW_VSIZE
-                                1,      // TP_API: 1 = streaming
+                                1,      // TP_API: 1 = streaming (single-buffered)
                                 0       // TP_PARALLEL_POWER: 0 = single FFT
                                 >
         fft_inst_angle0;
@@ -147,7 +151,7 @@ public:
                                 1,      // TP_CASC_LEN
                                 0,      // TP_DYN_PT_SIZE
                                 128,    // TP_WINDOW_VSIZE
-                                1,      // TP_API: 1 = streaming
+                                1,      // TP_API: 1 = streaming (single-buffered)
                                 0       // TP_PARALLEL_POWER: 0 = single FFT
                                 >
         fft_inst_angle1;
@@ -160,7 +164,7 @@ public:
                                 1,      // TP_CASC_LEN
                                 0,      // TP_DYN_PT_SIZE
                                 128,    // TP_WINDOW_VSIZE
-                                1,      // TP_API: 1 = streaming
+                                1,      // TP_API: 1 = streaming (single-buffered)
                                 0       // TP_PARALLEL_POWER: 0 = single FFT
                                 >
         fft_inst_angle2;
@@ -173,7 +177,7 @@ public:
                                 1,      // TP_CASC_LEN
                                 0,      // TP_DYN_PT_SIZE
                                 128,    // TP_WINDOW_VSIZE
-                                1,      // TP_API: 1 = streaming
+                                1,      // TP_API: 1 = streaming (single-buffered)
                                 0       // TP_PARALLEL_POWER: 0 = single FFT
                                 >
         fft_inst_angle3;
@@ -186,7 +190,7 @@ public:
                                 1,      // TP_CASC_LEN
                                 0,      // TP_DYN_PT_SIZE
                                 128,    // TP_WINDOW_VSIZE
-                                1,      // TP_API: 1 = streaming
+                                1,      // TP_API: 1 = streaming (single-buffered)
                                 0       // TP_PARALLEL_POWER: 0 = single FFT
                                 >
         fft_inst_angle4;
@@ -199,7 +203,7 @@ public:
                                 1,      // TP_CASC_LEN
                                 0,      // TP_DYN_PT_SIZE
                                 128,    // TP_WINDOW_VSIZE
-                                1,      // TP_API: 1 = streaming
+                                1,      // TP_API: 1 = streaming (single-buffered)
                                 0       // TP_PARALLEL_POWER: 0 = single FFT
                                 >
         fft_inst_angle5;
@@ -212,7 +216,7 @@ public:
                                 1,      // TP_CASC_LEN
                                 0,      // TP_DYN_PT_SIZE
                                 128,    // TP_WINDOW_VSIZE
-                                1,      // TP_API: 1 = streaming
+                                1,      // TP_API: 1 = streaming (single-buffered)
                                 0       // TP_PARALLEL_POWER: 0 = single FFT
                                 >
         fft_inst_angle6;
@@ -225,7 +229,7 @@ public:
                                 1,      // TP_CASC_LEN
                                 0,      // TP_DYN_PT_SIZE
                                 128,    // TP_WINDOW_VSIZE
-                                1,      // TP_API: 1 = streaming
+                                1,      // TP_API: 1 = streaming (single-buffered)
                                 0       // TP_PARALLEL_POWER: 0 = single FFT
                                 >
         fft_inst_angle7;
