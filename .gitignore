@@ -1,0 +1,34 @@
+# Ignore build output directory
+/build
+/export
+
+# Ignore object files and dependent files
+.o
+.d
+
+#Ignore logs folder and log files
+/logs
+.log
+
+#Ignore lock files
+.lock
+
+.bin
+.pdi
+.vitisWorkspace.json
+
+_ide/logs
+_ide/.wsdata
+
+# Ignore tool-generated local metadata, caches, and backup files
+.cache/
+_ide/
+.Xil/
+compile_commands.json
+*~
+*/build/
+/export/
+
+# Ignore Vitis HLS work directories
+RangeFFTComponent/RangeFFTComponent/
+AngleFFTComponent/AngleFFTComponent/
