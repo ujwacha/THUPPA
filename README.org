@@ -1,0 +1,65 @@
+#+TITLE: THUPPA
+#+SUBTITLE: Trapezoidal-wave High-speed Unified Peak Pairing Architecture
+
+* Overview
+
+THUPPA is a heterogeneous processing architecture for a 1550 nm FMCW LiDAR
+using a single trapezoidal waveform cycle: an UP chirp, a CW plateau, and a
+DOWN chirp. The three segments are processed together to recover range,
+signed Doppler velocity, and bearing without building a full range-Doppler
+cube.
+
+The architecture combines dense FFT acceleration on AMD Versal AI Engine
+tiles with programmable-logic data movement, thresholding, and host-query
+handling. Matching and point reconstruction remain software-level stages
+defined by the reference algorithm.
+
+* Processing principle
+
+** Range compression
+Each of the 128 receive channels is range-compressed with a 2048-point FFT
+for the UP and DOWN chirps. Channel magnitudes are summed for detection.
+
+** Peak detection and pairing
+A histogram-based global noise-floor estimator thresholds spectral peaks.
+CW-segment peaks provide Doppler keys that gate plausible UP/DOWN pairs.
+Surviving pairs are scored by local spectral shape, intensity, width, and
+bearing consistency, then matched to produce candidate points.
+
+** Angle estimation
+For selected range bins, a 128-point angle FFT across the 128 receive
+channels resolves bearing. Each range bin receives a per-sample keep mask
+from a local histogram threshold. The host can retrieve either the whole
+128-bit mask or a five-sample complex window around a detected angle for
+peak interpolation.
+
+* Hardware architecture
+
+- *AIE array* --- three 2048-point range FFTs (UP, CW, DOWN) using the
+  window API with ping-pong buffers, and eight 128-point angle FFTs using the
+  streaming API for bursty angle traffic. All FFT links are 128-bit PLIO
+  carrying four =cint16= samples per beat.
+- *Programmable logic* --- the AngleFFT HLS kernel accumulates range-FFT
+  rows, schedules up to four angle-FFT frames per batch across the eight
+  AIE lanes, computes the per-range-bin threshold masks, serves host
+  requests, and writes the resulting angle buffers and masks back to
+  AXI-MM memory.
+- *Host / software* --- issues angle work and data queries, runs matching
+  and point reconstruction, and consumes the final =(range, velocity,
+  angle)= detections.
+
+* Repository layout
+
+- =aie_component/= --- AIE graph integrating the three range FFTs and eight
+  angle FFTs with PLIO interfaces.
+- =RangeFFTComponent/= --- HLS wrapper and AXIS framing for the range-FFT
+  AIE datapath.
+- =AngleFFTComponent/= --- HLS kernel for angle-FFT collection, dispatch,
+  threshold masking, host communication, and AXI-MM writeback.
+- =docs/= --- Algorithm specification, mathematical model, implementation
+  notes, and MATLAB simulation reference.
+
+* Documentation
+
+- [[file:docs/TECHNIQUE.md][Technique and signal model]]
+- [[file:docs/AGENTS.md][Implementation reference and algorithm details]]
