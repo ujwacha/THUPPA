@@ -133,25 +133,61 @@ void anglefft_chooser(ap_uint<2048> up_mask,
   out_u16.write((ap_uint<16>)0xFFFF);
 }
 
-/* -------------------------------------------------------------------------
- * TEMPORARY PLACEHOLDER
+/* Pair picker: for every CW peak, walk its Doppler diagonal and emit every
+ * UP/DOWN pair whose raw range bins are both set in the peak masks.
  *
- * pair_picker is not implemented yet.  This definition only keeps the kernel
- * linkable and makes the pair stream terminate immediately.
- * ---------------------------------------------------------------------- */
-
+ * Masks are in raw, unshifted FFT bin order:
+ *   0                 = DC / zero frequency
+ *   1 .. 1023         = positive beat frequencies
+ *   1024              = Nyquist
+ *   1025 .. 2047      = negative beat frequencies
+ *
+ * The CW peak at raw bin b selects diagonal d = kDopplerDiagonal[b].  The
+ * first (i, j) cell on that diagonal is stored in kDopplerDiagonalFirstCell
+ * in the positive beat-bin grid 0..1023, where:
+ *   i = UP positive beat bin   -> raw UP bin   = i
+ *   j = DOWN positive beat bin -> raw DOWN bin = (j == 0 ? 0 : 2048 - j)
+ *
+ * Cells on a diagonal are visited by adding 1 to both i and j, stopping at
+ * the Nyquist bin (i == 1024 or j == 1024).  Each valid pair is sent to all
+ * three cost paths in the same order, followed by the end sentinel.
+ */
 void pair_picker(ap_uint<2048> up_mask,
                  ap_uint<2048> down_mask,
                  ap_uint<2048> cw_mask,
                  hls::stream<Pair> &pair_out0,
                  hls::stream<Pair> &pair_out1,
                  hls::stream<Pair> &pair_out2) {
-  (void)up_mask;
-  (void)down_mask;
-  (void)cw_mask;
+  constexpr int kPositiveBins = kRangeBins / 2; // 0..1023, below Nyquist
+
+  for (int cw_bin = 0; cw_bin < kRangeBins; ++cw_bin) {
+    if (!cw_mask[cw_bin])
+      continue;
+
+    int i = kDopplerDiagonalFirstCell[cw_bin][0];
+    int j = kDopplerDiagonalFirstCell[cw_bin][1];
+
+    // Empty diagonal (d = -1024, raw CW bin 1024 / Nyquist): nothing to walk.
+    if (i < 0 || j < 0)
+      continue;
+
+    for (; i < kPositiveBins && j < kPositiveBins; ++i, ++j) {
+      int up_raw   = i;
+      int down_raw = (j == 0) ? 0 : (kRangeBins - j);
+
+      if (up_mask[up_raw] && down_mask[down_raw]) {
+        Pair p;
+        p.up   = (ap_uint<16>)up_raw;
+        p.down = (ap_uint<16>)down_raw;
+        pair_out0.write(p);
+        pair_out1.write(p);
+        pair_out2.write(p);
+      }
+    }
+  }
 
   Pair end;
-  end.up = kPairEnd;
+  end.up   = kPairEnd;
   end.down = kPairEnd;
   pair_out0.write(end);
   pair_out1.write(end);

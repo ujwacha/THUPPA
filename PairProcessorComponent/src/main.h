@@ -5,6 +5,8 @@
 #include <hls_stream.h>
 #include <hls_math.h>
 
+#include "doppler_diagonals.h"
+
 /* -------------------------------------------------------------------------
  * PairProcessorComponent -- top-level HLS kernel.
  *
