@@ -7,6 +7,15 @@
 using namespace adf;
 namespace dsp = xf::dsp::aie::fft::dit_1ch;
 
+// Temporary switch for the angle FFTs.  All angle FFT code stays below, but
+// it is excluded from the active graph while the range FFT path is being
+// verified (the angle input PLIOs only carry one frame, which deadlocks when
+// graph.cpp calls run(2)).  Set to 1 (or pass -DTHUPPA_ENABLE_ANGLE_FFT=1)
+// to include the angle FFTs again.
+#ifndef THUPPA_ENABLE_ANGLE_FFT
+#define THUPPA_ENABLE_ANGLE_FFT 0
+#endif
+
 
 class my_graph : public graph {
 public:
@@ -27,6 +36,7 @@ public:
   // 8 x 128-point angle FFTs, each with its own 128-bit input and output.
   // Streaming API (TP_API=1) is used for the sparse angle-FFT traffic.
   // -----------------------------------------------------------------------
+#if THUPPA_ENABLE_ANGLE_FFT
   output_plio tempout3;
   input_plio tempin3;
 
@@ -50,6 +60,7 @@ public:
 
   output_plio tempout10;
   input_plio tempin10;
+#endif
 
   my_graph() {
     // 1. Create PLIOs
@@ -62,6 +73,7 @@ public:
     tempout2 = output_plio::create(plio_128_bits, "data/temp_output2.txt");
     tempin2 = input_plio::create(plio_128_bits, "data/temp_input2.txt");
 
+#if THUPPA_ENABLE_ANGLE_FFT
     tempout3 = output_plio::create(plio_128_bits, "data/temp_output3.txt");
     tempin3 = input_plio::create(plio_128_bits, "data/temp_input3.txt");
 
@@ -85,6 +97,7 @@ public:
 
     tempout10 = output_plio::create(plio_128_bits, "data/temp_output10.txt");
     tempin10 = input_plio::create(plio_128_bits, "data/temp_input10.txt");
+#endif
 
     // 2. 2048-point range FFT graphs, configured for window API (TP_API=0)
     //    so the FFT graph uses ping-pong buffers.  On AIE-ML / VEK280 each
@@ -130,6 +143,7 @@ public:
 
     // 3. Eight 128-point angle FFTs (one AIE tile each, TP_SHIFT = 7),
     //    using the streaming API (TP_API=1): angle traffic is sparse/bursty.
+#if THUPPA_ENABLE_ANGLE_FFT
     dsp::fft_ifft_dit_1ch_graph<cint16,
                                 cint16,
                                 128,    // TP_POINT_SIZE
@@ -233,6 +247,7 @@ public:
                                 0       // TP_PARALLEL_POWER: 0 = single FFT
                                 >
         fft_inst_angle7;
+#endif
 
     // 4. Connections
     connect<>(tempin0.out[0], fft_inst_range0.in[0]);
@@ -244,6 +259,7 @@ public:
     connect<>(tempin2.out[0], fft_inst_range2.in[0]);
     connect<>(fft_inst_range2.out[0], tempout2.in[0]);
 
+#if THUPPA_ENABLE_ANGLE_FFT
     connect<>(tempin3.out[0], fft_inst_angle0.in[0]);
     connect<>(fft_inst_angle0.out[0], tempout3.in[0]);
 
@@ -267,5 +283,6 @@ public:
 
     connect<>(tempin10.out[0], fft_inst_angle7.in[0]);
     connect<>(fft_inst_angle7.out[0], tempout10.in[0]);
+#endif
   }
 };

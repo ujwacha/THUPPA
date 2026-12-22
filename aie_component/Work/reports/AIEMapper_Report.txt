@@ -1,5 +1,5 @@
 ------------------------------------------
-| Date         : Sun Dec 20 10:36:55 2026
+| Date         : Tue Dec 22 13:12:52 2026
 | Host         : swift
 | Device       : xcve2802-vsvh1760-2MP-E-S
 ------------------------------------------
@@ -9,26 +9,18 @@
 Clusters Information 
 *************************************
 
-Cluster PT0 reservedMem sysmem68 kernels: mygraph.fft_inst_range0.FFTwinproc.m_fftKernels[3] 
-Cluster PT1 reservedMem sysmem69 kernels: mygraph.fft_inst_range0.FFTwinproc.m_fftKernels[2] 
-Cluster PT2 reservedMem sysmem70 kernels: mygraph.fft_inst_range0.FFTwinproc.m_fftKernels[1] 
-Cluster PT3 reservedMem sysmem71 kernels: mygraph.fft_inst_range0.FFTwinproc.m_fftKernels[0] 
-Cluster PT4 reservedMem sysmem72 kernels: mygraph.fft_inst_range1.FFTwinproc.m_fftKernels[3] 
-Cluster PT5 reservedMem sysmem73 kernels: mygraph.fft_inst_range1.FFTwinproc.m_fftKernels[2] 
-Cluster PT6 reservedMem sysmem74 kernels: mygraph.fft_inst_range1.FFTwinproc.m_fftKernels[1] 
-Cluster PT7 reservedMem sysmem75 kernels: mygraph.fft_inst_range1.FFTwinproc.m_fftKernels[0] 
-Cluster PT8 reservedMem sysmem76 kernels: mygraph.fft_inst_range2.FFTwinproc.m_fftKernels[3] 
-Cluster PT9 reservedMem sysmem77 kernels: mygraph.fft_inst_range2.FFTwinproc.m_fftKernels[2] 
-Cluster PT10 reservedMem sysmem78 kernels: mygraph.fft_inst_range2.FFTwinproc.m_fftKernels[1] 
-Cluster PT11 reservedMem sysmem79 kernels: mygraph.fft_inst_range2.FFTwinproc.m_fftKernels[0] 
-Cluster PT12 reservedMem sysmem80 kernels: mygraph.fft_inst_angle0.FFTstrproc.m_fftKernels[0] 
-Cluster PT13 reservedMem sysmem81 kernels: mygraph.fft_inst_angle1.FFTstrproc.m_fftKernels[0] 
-Cluster PT14 reservedMem sysmem82 kernels: mygraph.fft_inst_angle2.FFTstrproc.m_fftKernels[0] 
-Cluster PT15 reservedMem sysmem83 kernels: mygraph.fft_inst_angle3.FFTstrproc.m_fftKernels[0] 
-Cluster PT16 reservedMem sysmem84 kernels: mygraph.fft_inst_angle4.FFTstrproc.m_fftKernels[0] 
-Cluster PT17 reservedMem sysmem85 kernels: mygraph.fft_inst_angle5.FFTstrproc.m_fftKernels[0] 
-Cluster PT18 reservedMem sysmem86 kernels: mygraph.fft_inst_angle6.FFTstrproc.m_fftKernels[0] 
-Cluster PT19 reservedMem sysmem87 kernels: mygraph.fft_inst_angle7.FFTstrproc.m_fftKernels[0] 
+Cluster PT0 reservedMem sysmem36 kernels: mygraph.fft_inst_range1.FFTwinproc.m_fftKernels[3] 
+Cluster PT1 reservedMem sysmem37 kernels: mygraph.fft_inst_range1.FFTwinproc.m_fftKernels[2] 
+Cluster PT2 reservedMem sysmem38 kernels: mygraph.fft_inst_range1.FFTwinproc.m_fftKernels[1] 
+Cluster PT3 reservedMem sysmem39 kernels: mygraph.fft_inst_range1.FFTwinproc.m_fftKernels[0] 
+Cluster PT4 reservedMem sysmem40 kernels: mygraph.fft_inst_range2.FFTwinproc.m_fftKernels[3] 
+Cluster PT5 reservedMem sysmem41 kernels: mygraph.fft_inst_range2.FFTwinproc.m_fftKernels[2] 
+Cluster PT6 reservedMem sysmem42 kernels: mygraph.fft_inst_range2.FFTwinproc.m_fftKernels[1] 
+Cluster PT7 reservedMem sysmem43 kernels: mygraph.fft_inst_range2.FFTwinproc.m_fftKernels[0] 
+Cluster PT8 reservedMem sysmem44 kernels: mygraph.fft_inst_range0.FFTwinproc.m_fftKernels[3] 
+Cluster PT9 reservedMem sysmem45 kernels: mygraph.fft_inst_range0.FFTwinproc.m_fftKernels[2] 
+Cluster PT10 reservedMem sysmem46 kernels: mygraph.fft_inst_range0.FFTwinproc.m_fftKernels[1] 
+Cluster PT11 reservedMem sysmem47 kernels: mygraph.fft_inst_range0.FFTwinproc.m_fftKernels[0] 
 
 *************************************
 Buffers Information 
@@ -70,38 +62,6 @@ Buffer fft_lut_tw256_cint16 ports: mygraph.fft_inst_range2.FFTwinproc.m_fftKerne
 Buffer fft_2048_tmp1 ports: mygraph.fft_inst_range2.FFTwinproc.m_fftKernels[1]_fft_2048_tmp1 -> mygraph.fft_inst_range2.FFTwinproc.m_fftKernels[1]_fft_2048_tmp1
 Buffer fft_2048_tmp1 ports: mygraph.fft_inst_range2.FFTwinproc.m_fftKernels[0]_fft_2048_tmp1 -> mygraph.fft_inst_range2.FFTwinproc.m_fftKernels[0]_fft_2048_tmp1
 Buffer fft_2048_tmp2 ports: mygraph.fft_inst_range2.FFTwinproc.m_fftKernels[0]_fft_2048_tmp2 -> mygraph.fft_inst_range2.FFTwinproc.m_fftKernels[0]_fft_2048_tmp2
-Buffer fft_128_tmp1 ports: mygraph.fft_inst_angle0.FFTstrproc.m_fftKernels[0]_fft_128_tmp1 -> mygraph.fft_inst_angle0.FFTstrproc.m_fftKernels[0]_fft_128_tmp1
-Buffer fft_128_tmp2 ports: mygraph.fft_inst_angle0.FFTstrproc.m_fftKernels[0]_fft_128_tmp2 -> mygraph.fft_inst_angle0.FFTstrproc.m_fftKernels[0]_fft_128_tmp2
-Buffer inBuff ports: mygraph.fft_inst_angle0.FFTstrproc.m_fftKernels[0]_inBuff -> mygraph.fft_inst_angle0.FFTstrproc.m_fftKernels[0]_inBuff
-Buffer outBuff ports: mygraph.fft_inst_angle0.FFTstrproc.m_fftKernels[0]_outBuff -> mygraph.fft_inst_angle0.FFTstrproc.m_fftKernels[0]_outBuff
-Buffer fft_128_tmp1 ports: mygraph.fft_inst_angle1.FFTstrproc.m_fftKernels[0]_fft_128_tmp1 -> mygraph.fft_inst_angle1.FFTstrproc.m_fftKernels[0]_fft_128_tmp1
-Buffer fft_128_tmp2 ports: mygraph.fft_inst_angle1.FFTstrproc.m_fftKernels[0]_fft_128_tmp2 -> mygraph.fft_inst_angle1.FFTstrproc.m_fftKernels[0]_fft_128_tmp2
-Buffer inBuff ports: mygraph.fft_inst_angle1.FFTstrproc.m_fftKernels[0]_inBuff -> mygraph.fft_inst_angle1.FFTstrproc.m_fftKernels[0]_inBuff
-Buffer outBuff ports: mygraph.fft_inst_angle1.FFTstrproc.m_fftKernels[0]_outBuff -> mygraph.fft_inst_angle1.FFTstrproc.m_fftKernels[0]_outBuff
-Buffer fft_128_tmp1 ports: mygraph.fft_inst_angle2.FFTstrproc.m_fftKernels[0]_fft_128_tmp1 -> mygraph.fft_inst_angle2.FFTstrproc.m_fftKernels[0]_fft_128_tmp1
-Buffer fft_128_tmp2 ports: mygraph.fft_inst_angle2.FFTstrproc.m_fftKernels[0]_fft_128_tmp2 -> mygraph.fft_inst_angle2.FFTstrproc.m_fftKernels[0]_fft_128_tmp2
-Buffer inBuff ports: mygraph.fft_inst_angle2.FFTstrproc.m_fftKernels[0]_inBuff -> mygraph.fft_inst_angle2.FFTstrproc.m_fftKernels[0]_inBuff
-Buffer outBuff ports: mygraph.fft_inst_angle2.FFTstrproc.m_fftKernels[0]_outBuff -> mygraph.fft_inst_angle2.FFTstrproc.m_fftKernels[0]_outBuff
-Buffer fft_128_tmp1 ports: mygraph.fft_inst_angle3.FFTstrproc.m_fftKernels[0]_fft_128_tmp1 -> mygraph.fft_inst_angle3.FFTstrproc.m_fftKernels[0]_fft_128_tmp1
-Buffer fft_128_tmp2 ports: mygraph.fft_inst_angle3.FFTstrproc.m_fftKernels[0]_fft_128_tmp2 -> mygraph.fft_inst_angle3.FFTstrproc.m_fftKernels[0]_fft_128_tmp2
-Buffer inBuff ports: mygraph.fft_inst_angle3.FFTstrproc.m_fftKernels[0]_inBuff -> mygraph.fft_inst_angle3.FFTstrproc.m_fftKernels[0]_inBuff
-Buffer outBuff ports: mygraph.fft_inst_angle3.FFTstrproc.m_fftKernels[0]_outBuff -> mygraph.fft_inst_angle3.FFTstrproc.m_fftKernels[0]_outBuff
-Buffer fft_128_tmp1 ports: mygraph.fft_inst_angle4.FFTstrproc.m_fftKernels[0]_fft_128_tmp1 -> mygraph.fft_inst_angle4.FFTstrproc.m_fftKernels[0]_fft_128_tmp1
-Buffer fft_128_tmp2 ports: mygraph.fft_inst_angle4.FFTstrproc.m_fftKernels[0]_fft_128_tmp2 -> mygraph.fft_inst_angle4.FFTstrproc.m_fftKernels[0]_fft_128_tmp2
-Buffer inBuff ports: mygraph.fft_inst_angle4.FFTstrproc.m_fftKernels[0]_inBuff -> mygraph.fft_inst_angle4.FFTstrproc.m_fftKernels[0]_inBuff
-Buffer outBuff ports: mygraph.fft_inst_angle4.FFTstrproc.m_fftKernels[0]_outBuff -> mygraph.fft_inst_angle4.FFTstrproc.m_fftKernels[0]_outBuff
-Buffer fft_128_tmp1 ports: mygraph.fft_inst_angle5.FFTstrproc.m_fftKernels[0]_fft_128_tmp1 -> mygraph.fft_inst_angle5.FFTstrproc.m_fftKernels[0]_fft_128_tmp1
-Buffer fft_128_tmp2 ports: mygraph.fft_inst_angle5.FFTstrproc.m_fftKernels[0]_fft_128_tmp2 -> mygraph.fft_inst_angle5.FFTstrproc.m_fftKernels[0]_fft_128_tmp2
-Buffer inBuff ports: mygraph.fft_inst_angle5.FFTstrproc.m_fftKernels[0]_inBuff -> mygraph.fft_inst_angle5.FFTstrproc.m_fftKernels[0]_inBuff
-Buffer outBuff ports: mygraph.fft_inst_angle5.FFTstrproc.m_fftKernels[0]_outBuff -> mygraph.fft_inst_angle5.FFTstrproc.m_fftKernels[0]_outBuff
-Buffer fft_128_tmp1 ports: mygraph.fft_inst_angle6.FFTstrproc.m_fftKernels[0]_fft_128_tmp1 -> mygraph.fft_inst_angle6.FFTstrproc.m_fftKernels[0]_fft_128_tmp1
-Buffer fft_128_tmp2 ports: mygraph.fft_inst_angle6.FFTstrproc.m_fftKernels[0]_fft_128_tmp2 -> mygraph.fft_inst_angle6.FFTstrproc.m_fftKernels[0]_fft_128_tmp2
-Buffer inBuff ports: mygraph.fft_inst_angle6.FFTstrproc.m_fftKernels[0]_inBuff -> mygraph.fft_inst_angle6.FFTstrproc.m_fftKernels[0]_inBuff
-Buffer outBuff ports: mygraph.fft_inst_angle6.FFTstrproc.m_fftKernels[0]_outBuff -> mygraph.fft_inst_angle6.FFTstrproc.m_fftKernels[0]_outBuff
-Buffer fft_128_tmp1 ports: mygraph.fft_inst_angle7.FFTstrproc.m_fftKernels[0]_fft_128_tmp1 -> mygraph.fft_inst_angle7.FFTstrproc.m_fftKernels[0]_fft_128_tmp1
-Buffer fft_128_tmp2 ports: mygraph.fft_inst_angle7.FFTstrproc.m_fftKernels[0]_fft_128_tmp2 -> mygraph.fft_inst_angle7.FFTstrproc.m_fftKernels[0]_fft_128_tmp2
-Buffer inBuff ports: mygraph.fft_inst_angle7.FFTstrproc.m_fftKernels[0]_inBuff -> mygraph.fft_inst_angle7.FFTstrproc.m_fftKernels[0]_inBuff
-Buffer outBuff ports: mygraph.fft_inst_angle7.FFTstrproc.m_fftKernels[0]_outBuff -> mygraph.fft_inst_angle7.FFTstrproc.m_fftKernels[0]_outBuff
 Buffer buf0d ports: mygraph.fft_inst_range0.FFTwinproc.m_fftKernels[0]_po0 -> mygraph.fft_inst_range0.FFTwinproc.m_fftKernels[1]_pi0
 Buffer buf1d ports: mygraph.fft_inst_range0.FFTwinproc.m_fftKernels[1]_po0 -> mygraph.fft_inst_range0.FFTwinproc.m_fftKernels[2]_pi0
 Buffer buf2d ports: mygraph.fft_inst_range0.FFTwinproc.m_fftKernels[2]_po0 -> mygraph.fft_inst_range0.FFTwinproc.m_fftKernels[3]_pi0
@@ -118,154 +78,33 @@ Buffer buf12d ports: mygraph.fft_inst_range2.FFTwinproc.m_fftKernels[2]_po0 -> m
 Buffer buf13d ports: mygraph_tempin2_po0 -> mygraph.fft_inst_range2.FFTwinproc.m_fftKernels[0]_pi0
 Buffer buf14d ports: mygraph.fft_inst_range2.FFTwinproc.m_fftKernels[3]_po0 -> mygraph_tempout2_pi0
 
-*************************************
-AIE Mapper generated constraints
-*************************************
+5. Area Constraints / PBlocks
 
-2. Co-location Constraints
-
-Buffer - Cluster Co-location
-+==============+=========+
-|    Buffer    | Cluster |
-+==============+=========+
-| fft_128_tmp1 |         |
-+--------------+         |
-| fft_128_tmp2 |         |
-+--------------+         |
-|    inBuff    |  PT12   |
-+--------------+         |
-|   outBuff    |         |
-+--------------+         |
-|   sysmem80   |         |
-+--------------+---------+
-| fft_128_tmp1 |         |
-+--------------+         |
-| fft_128_tmp2 |         |
-+--------------+         |
-|    inBuff    |  PT13   |
-+--------------+         |
-|   outBuff    |         |
-+--------------+         |
-|   sysmem81   |         |
-+--------------+---------+
-| fft_128_tmp1 |         |
-+--------------+         |
-| fft_128_tmp2 |         |
-+--------------+         |
-|    inBuff    |  PT14   |
-+--------------+         |
-|   outBuff    |         |
-+--------------+         |
-|   sysmem82   |         |
-+--------------+---------+
-| fft_128_tmp1 |         |
-+--------------+         |
-| fft_128_tmp2 |         |
-+--------------+         |
-|    inBuff    |  PT15   |
-+--------------+         |
-|   outBuff    |         |
-+--------------+         |
-|   sysmem83   |         |
-+--------------+---------+
-| fft_128_tmp1 |         |
-+--------------+         |
-| fft_128_tmp2 |         |
-+--------------+         |
-|    inBuff    |  PT16   |
-+--------------+         |
-|   outBuff    |         |
-+--------------+         |
-|   sysmem84   |         |
-+--------------+---------+
-| fft_128_tmp1 |         |
-+--------------+         |
-| fft_128_tmp2 |         |
-+--------------+         |
-|    inBuff    |  PT17   |
-+--------------+         |
-|   outBuff    |         |
-+--------------+         |
-|   sysmem85   |         |
-+--------------+---------+
-| fft_128_tmp1 |         |
-+--------------+         |
-| fft_128_tmp2 |         |
-+--------------+         |
-|    inBuff    |  PT18   |
-+--------------+         |
-|   outBuff    |         |
-+--------------+         |
-|   sysmem86   |         |
-+--------------+---------+
-| fft_128_tmp1 |         |
-+--------------+         |
-| fft_128_tmp2 |         |
-+--------------+         |
-|    inBuff    |  PT19   |
-+--------------+         |
-|   outBuff    |         |
-+--------------+         |
-|   sysmem87   |         |
-+--------------+---------+
-
-3. Soft Co-location Constraints
-
-Buffer - Buffer Soft Co-location
-+============================+======================+
-|           Buffer           |        Buffer        |
-+============================+======================+
-| fft_lut_tw1024_cint16_half | fft_lut_tw512_cint16 |
-+----------------------------+----------------------+
-| fft_lut_tw1024_cint16_half | fft_lut_tw512_cint16 |
-+----------------------------+----------------------+
-| fft_lut_tw1024_cint16_half | fft_lut_tw512_cint16 |
-+----------------------------+----------------------+
-|                            |     fft_128_tmp2     |
-|                            +----------------------+
-|        fft_128_tmp1        |        inBuff        |
-|                            +----------------------+
-|                            |       outBuff        |
-+----------------------------+----------------------+
-|                            |     fft_128_tmp2     |
-|                            +----------------------+
-|        fft_128_tmp1        |        inBuff        |
-|                            +----------------------+
-|                            |       outBuff        |
-+----------------------------+----------------------+
-|                            |     fft_128_tmp2     |
-|                            +----------------------+
-|        fft_128_tmp1        |        inBuff        |
-|                            +----------------------+
-|                            |       outBuff        |
-+----------------------------+----------------------+
-|                            |     fft_128_tmp2     |
-|                            +----------------------+
-|        fft_128_tmp1        |        inBuff        |
-|                            +----------------------+
-|                            |       outBuff        |
-+----------------------------+----------------------+
-|                            |     fft_128_tmp2     |
-|                            +----------------------+
-|        fft_128_tmp1        |        inBuff        |
-|                            +----------------------+
-|                            |       outBuff        |
-+----------------------------+----------------------+
-|                            |     fft_128_tmp2     |
-|                            +----------------------+
-|        fft_128_tmp1        |        inBuff        |
-|                            +----------------------+
-|                            |       outBuff        |
-+----------------------------+----------------------+
-|                            |     fft_128_tmp2     |
-|                            +----------------------+
-|        fft_128_tmp1        |        inBuff        |
-|                            +----------------------+
-|                            |       outBuff        |
-+----------------------------+----------------------+
-|                            |     fft_128_tmp2     |
-|                            +----------------------+
-|        fft_128_tmp1        |        inBuff        |
-|                            +----------------------+
-|                            |       outBuff        |
-+----------------------------+----------------------+
+PBlocks
++====================+====================================================+
+|       PBlock       |                      Instance                      |
++====================+====================================================+
+|                    | mygraph.fft_inst_range1.FFTwinproc.m_fftKernels[3] |
+|                    +----------------------------------------------------+
+|                    | mygraph.fft_inst_range1.FFTwinproc.m_fftKernels[2] |
+| ((18, 0), (18, 6)) +----------------------------------------------------+
+|                    | mygraph.fft_inst_range1.FFTwinproc.m_fftKernels[1] |
+|                    +----------------------------------------------------+
+|                    | mygraph.fft_inst_range1.FFTwinproc.m_fftKernels[0] |
++--------------------+----------------------------------------------------+
+|                    | mygraph.fft_inst_range0.FFTwinproc.m_fftKernels[1] |
+|                    +----------------------------------------------------+
+|                    | mygraph.fft_inst_range0.FFTwinproc.m_fftKernels[2] |
+| ((19, 0), (19, 6)) +----------------------------------------------------+
+|                    | mygraph.fft_inst_range0.FFTwinproc.m_fftKernels[3] |
+|                    +----------------------------------------------------+
+|                    | mygraph.fft_inst_range0.FFTwinproc.m_fftKernels[0] |
++--------------------+----------------------------------------------------+
+|                    | mygraph.fft_inst_range2.FFTwinproc.m_fftKernels[3] |
+|                    +----------------------------------------------------+
+|                    | mygraph.fft_inst_range2.FFTwinproc.m_fftKernels[2] |
+| ((20, 0), (20, 6)) +----------------------------------------------------+
+|                    | mygraph.fft_inst_range2.FFTwinproc.m_fftKernels[1] |
+|                    +----------------------------------------------------+
+|                    | mygraph.fft_inst_range2.FFTwinproc.m_fftKernels[0] |
++--------------------+----------------------------------------------------+

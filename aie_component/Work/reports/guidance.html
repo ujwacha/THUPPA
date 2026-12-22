@@ -3407,7 +3407,7 @@ window.onload = function () { addSorting(); }
 <center><h1>Design Guidance Report</h1></center><center><table class="header" border="0">
 <tr><td><b>Copyright</b></td><td>Copyright 1986-2022 Xilinx, Inc. All Rights Reserved. Copyright 2022-2026 Advanced Micro Devices, Inc. All Rights Reserved.</td></tr>
 <tr><td><b>Tool Version</b></td><td>xcd v.2026.1 (lin64) Build 0 </td></tr>
-<tr><td><b>Date</b></td><td>Sun Dec 20 11:03:14 2026</td></tr>
+<tr><td><b>Date</b></td><td>Tue Dec 22 13:23:01 2026</td></tr>
 <tr><td><b>Host</b></td><td>swift running 64-bit Ubuntu 24.04.5 LTS</td></tr>
 <tr><td><b>Command</b></td><td>AIE Compilation</td></tr>
 </table></center><br>
@@ -3416,9 +3416,9 @@ window.onload = function () { addSorting(); }
 <tr><td><a href="#VIOLATION DETAILS">2 VIOLATION DETAILS</a></tr></td>
 </table>
 <a name="REPORT SUMMARY"></a><h1>1 REPORT SUMMARY</h1>
-<pre>Violations found: 139
+<pre>Violations found: 58
 </pre>
-<pre>Rule Specs Violated: 3
+<pre>Rule Specs Violated: 2
 </pre>
 <a name="VIOLATION DETAILS"></a><h1>2 VIOLATION DETAILS</h1>
 <table border="1">
@@ -3434,323 +3434,13 @@ window.onload = function () { addSorting(); }
 <th align="left" width="380">Resolution</th>
 </tr>
 <tr>
-<td align="left">26</td>
-<td align="left">AIE-MEM-02</td>
-<td align="left">ADVISORY</td>
-<td align="left"><undefined></td>
-<td align="left">Memory Management</td>
-<td align="left">Memory.16_0</td>
-<td align="left">Global array fft_lut_cint16_r4_512_1024 is 2048 bytes. Consider making it mapper-managed LUT or memory buffer.</td>
-<td align="left">Make larger global arrays mapper-visible. For more information, refer to <a href="https://www.xilinx.com/cgi-bin/docs/rdoc?v=2026.1;d=ug1076-ai-engine-environment.pdf">UG1076</a>.</td>
-</tr>
-<tr>
-<td align="left">121</td>
-<td align="left">AIE-MEM-02</td>
-<td align="left">ADVISORY</td>
-<td align="left"><undefined></td>
-<td align="left">Memory Management</td>
-<td align="left">Memory.24_0</td>
-<td align="left">Global array fft_512_tmp2 is 4096 bytes. Consider making it mapper-managed LUT or memory buffer.</td>
-<td align="left">Make larger global arrays mapper-visible. For more information, refer to <a href="https://www.xilinx.com/cgi-bin/docs/rdoc?v=2026.1;d=ug1076-ai-engine-environment.pdf">UG1076</a>.</td>
-</tr>
-<tr>
-<td align="left">50</td>
-<td align="left">AIE-MEM-02</td>
-<td align="left">ADVISORY</td>
-<td align="left"><undefined></td>
-<td align="left">Memory Management</td>
-<td align="left">Memory.18_0</td>
-<td align="left">Global array fft_512_tmp2 is 4096 bytes. Consider making it mapper-managed LUT or memory buffer.</td>
-<td align="left">Make larger global arrays mapper-visible. For more information, refer to <a href="https://www.xilinx.com/cgi-bin/docs/rdoc?v=2026.1;d=ug1076-ai-engine-environment.pdf">UG1076</a>.</td>
-</tr>
-<tr>
-<td align="left">84</td>
-<td align="left">AIE-MEM-02</td>
-<td align="left">ADVISORY</td>
-<td align="left"><undefined></td>
-<td align="left">Memory Management</td>
-<td align="left">Memory.22_0</td>
-<td align="left">Global array fft_4096_tmp1 is 32768 bytes. Consider making it mapper-managed LUT or memory buffer.</td>
-<td align="left">Make larger global arrays mapper-visible. For more information, refer to <a href="https://www.xilinx.com/cgi-bin/docs/rdoc?v=2026.1;d=ug1076-ai-engine-environment.pdf">UG1076</a>.</td>
-</tr>
-<tr>
-<td align="left">17</td>
-<td align="left">AIE-MEM-02</td>
-<td align="left">ADVISORY</td>
-<td align="left"><undefined></td>
-<td align="left">Memory Management</td>
-<td align="left">Memory.16_0</td>
-<td align="left">Global array fft_64_tmp2 is 512 bytes. Consider making it mapper-managed LUT or memory buffer.</td>
-<td align="left">Make larger global arrays mapper-visible. For more information, refer to <a href="https://www.xilinx.com/cgi-bin/docs/rdoc?v=2026.1;d=ug1076-ai-engine-environment.pdf">UG1076</a>.</td>
-</tr>
-<tr>
-<td align="left">135</td>
-<td align="left">AIE-MEM-02</td>
-<td align="left">ADVISORY</td>
-<td align="left"><undefined></td>
-<td align="left">Memory Management</td>
-<td align="left">Memory.25_0</td>
-<td align="left">Global array fft_4096_tmp2 is 32768 bytes. Consider making it mapper-managed LUT or memory buffer.</td>
-<td align="left">Make larger global arrays mapper-visible. For more information, refer to <a href="https://www.xilinx.com/cgi-bin/docs/rdoc?v=2026.1;d=ug1076-ai-engine-environment.pdf">UG1076</a>.</td>
-</tr>
-<tr>
-<td align="left">108</td>
-<td align="left">AIE-MEM-02</td>
-<td align="left">ADVISORY</td>
-<td align="left"><undefined></td>
-<td align="left">Memory Management</td>
-<td align="left">Memory.22_2</td>
-<td align="left">Global array fft_1024_tmp2 is 8192 bytes. Consider making it mapper-managed LUT or memory buffer.</td>
-<td align="left">Make larger global arrays mapper-visible. For more information, refer to <a href="https://www.xilinx.com/cgi-bin/docs/rdoc?v=2026.1;d=ug1076-ai-engine-environment.pdf">UG1076</a>.</td>
-</tr>
-<tr>
-<td align="left">41</td>
-<td align="left">AIE-MEM-02</td>
-<td align="left">ADVISORY</td>
-<td align="left"><undefined></td>
-<td align="left">Memory Management</td>
-<td align="left">Memory.17_1</td>
-<td align="left">Global array fft_lut_cint16_r4_128_256 is 512 bytes. Consider making it mapper-managed LUT or memory buffer.</td>
-<td align="left">Make larger global arrays mapper-visible. For more information, refer to <a href="https://www.xilinx.com/cgi-bin/docs/rdoc?v=2026.1;d=ug1076-ai-engine-environment.pdf">UG1076</a>.</td>
-</tr>
-<tr>
-<td align="left">75</td>
-<td align="left">AIE-MEM-02</td>
-<td align="left">ADVISORY</td>
-<td align="left"><undefined></td>
-<td align="left">Memory Management</td>
-<td align="left">Memory.21_0</td>
-<td align="left">Global array fft_4096_tmp2 is 32768 bytes. Consider making it mapper-managed LUT or memory buffer.</td>
-<td align="left">Make larger global arrays mapper-visible. For more information, refer to <a href="https://www.xilinx.com/cgi-bin/docs/rdoc?v=2026.1;d=ug1076-ai-engine-environment.pdf">UG1076</a>.</td>
-</tr>
-<tr>
-<td align="left">4</td>
-<td align="left">AIE-MEM-02</td>
-<td align="left">ADVISORY</td>
-<td align="left"><undefined></td>
-<td align="left">Memory Management</td>
-<td align="left">Memory.10_0</td>
-<td align="left">Global array fft_64_tmp2 is 512 bytes. Consider making it mapper-managed LUT or memory buffer.</td>
-<td align="left">Make larger global arrays mapper-visible. For more information, refer to <a href="https://www.xilinx.com/cgi-bin/docs/rdoc?v=2026.1;d=ug1076-ai-engine-environment.pdf">UG1076</a>.</td>
-</tr>
-<tr>
-<td align="left">99</td>
-<td align="left">AIE-MEM-02</td>
-<td align="left">ADVISORY</td>
-<td align="left"><undefined></td>
-<td align="left">Memory Management</td>
-<td align="left">Memory.22_1</td>
-<td align="left">Global array fft_4096_tmp2 is 32768 bytes. Consider making it mapper-managed LUT or memory buffer.</td>
-<td align="left">Make larger global arrays mapper-visible. For more information, refer to <a href="https://www.xilinx.com/cgi-bin/docs/rdoc?v=2026.1;d=ug1076-ai-engine-environment.pdf">UG1076</a>.</td>
-</tr>
-<tr>
-<td align="left">126</td>
-<td align="left">AIE-MEM-02</td>
-<td align="left">ADVISORY</td>
-<td align="left"><undefined></td>
-<td align="left">Memory Management</td>
-<td align="left">Memory.25_0</td>
-<td align="left">Global array fft_64_tmp1 is 512 bytes. Consider making it mapper-managed LUT or memory buffer.</td>
-<td align="left">Make larger global arrays mapper-visible. For more information, refer to <a href="https://www.xilinx.com/cgi-bin/docs/rdoc?v=2026.1;d=ug1076-ai-engine-environment.pdf">UG1076</a>.</td>
-</tr>
-<tr>
-<td align="left">59</td>
-<td align="left">AIE-MEM-02</td>
-<td align="left">ADVISORY</td>
-<td align="left"><undefined></td>
-<td align="left">Memory Management</td>
-<td align="left">Memory.18_1</td>
-<td align="left">Global array fft_512_tmp1 is 4096 bytes. Consider making it mapper-managed LUT or memory buffer.</td>
-<td align="left">Make larger global arrays mapper-visible. For more information, refer to <a href="https://www.xilinx.com/cgi-bin/docs/rdoc?v=2026.1;d=ug1076-ai-engine-environment.pdf">UG1076</a>.</td>
-</tr>
-<tr>
-<td align="left">93</td>
-<td align="left">AIE-MEM-02</td>
-<td align="left">ADVISORY</td>
-<td align="left"><undefined></td>
-<td align="left">Memory Management</td>
-<td align="left">Memory.22_1</td>
-<td align="left">Global array fft_256_tmp2 is 2048 bytes. Consider making it mapper-managed LUT or memory buffer.</td>
-<td align="left">Make larger global arrays mapper-visible. For more information, refer to <a href="https://www.xilinx.com/cgi-bin/docs/rdoc?v=2026.1;d=ug1076-ai-engine-environment.pdf">UG1076</a>.</td>
-</tr>
-<tr>
-<td align="left">22</td>
-<td align="left">AIE-MEM-02</td>
-<td align="left">ADVISORY</td>
-<td align="left"><undefined></td>
-<td align="left">Memory Management</td>
-<td align="left">Memory.16_0</td>
-<td align="left">Global array fft_1024_tmp1 is 8192 bytes. Consider making it mapper-managed LUT or memory buffer.</td>
-<td align="left">Make larger global arrays mapper-visible. For more information, refer to <a href="https://www.xilinx.com/cgi-bin/docs/rdoc?v=2026.1;d=ug1076-ai-engine-environment.pdf">UG1076</a>.</td>
-</tr>
-<tr>
-<td align="left">117</td>
-<td align="left">AIE-MEM-02</td>
-<td align="left">ADVISORY</td>
-<td align="left"><undefined></td>
-<td align="left">Memory Management</td>
-<td align="left">Memory.24_0</td>
-<td align="left">Global array fft_64_tmp2 is 512 bytes. Consider making it mapper-managed LUT or memory buffer.</td>
-<td align="left">Make larger global arrays mapper-visible. For more information, refer to <a href="https://www.xilinx.com/cgi-bin/docs/rdoc?v=2026.1;d=ug1076-ai-engine-environment.pdf">UG1076</a>.</td>
-</tr>
-<tr>
-<td align="left">46</td>
-<td align="left">AIE-MEM-02</td>
-<td align="left">ADVISORY</td>
-<td align="left"><undefined></td>
-<td align="left">Memory Management</td>
-<td align="left">Memory.18_0</td>
-<td align="left">Global array fft_64_tmp2 is 512 bytes. Consider making it mapper-managed LUT or memory buffer.</td>
-<td align="left">Make larger global arrays mapper-visible. For more information, refer to <a href="https://www.xilinx.com/cgi-bin/docs/rdoc?v=2026.1;d=ug1076-ai-engine-environment.pdf">UG1076</a>.</td>
-</tr>
-<tr>
-<td align="left">80</td>
-<td align="left">AIE-MEM-02</td>
-<td align="left">ADVISORY</td>
-<td align="left"><undefined></td>
-<td align="left">Memory Management</td>
-<td align="left">Memory.22_0</td>
-<td align="left">Global array fft_512_tmp1 is 4096 bytes. Consider making it mapper-managed LUT or memory buffer.</td>
-<td align="left">Make larger global arrays mapper-visible. For more information, refer to <a href="https://www.xilinx.com/cgi-bin/docs/rdoc?v=2026.1;d=ug1076-ai-engine-environment.pdf">UG1076</a>.</td>
-</tr>
-<tr>
-<td align="left">13</td>
-<td align="left">AIE-MEM-02</td>
-<td align="left">ADVISORY</td>
-<td align="left"><undefined></td>
-<td align="left">Memory Management</td>
-<td align="left">Memory.10_0</td>
-<td align="left">Global array i39_inBuff is 512 bytes. Consider making it mapper-managed LUT or memory buffer.</td>
-<td align="left">Make larger global arrays mapper-visible. For more information, refer to <a href="https://www.xilinx.com/cgi-bin/docs/rdoc?v=2026.1;d=ug1076-ai-engine-environment.pdf">UG1076</a>.</td>
-</tr>
-<tr>
-<td align="left">131</td>
-<td align="left">AIE-MEM-02</td>
-<td align="left">ADVISORY</td>
-<td align="left"><undefined></td>
-<td align="left">Memory Management</td>
-<td align="left">Memory.25_0</td>
-<td align="left">Global array fft_512_tmp2 is 4096 bytes. Consider making it mapper-managed LUT or memory buffer.</td>
-<td align="left">Make larger global arrays mapper-visible. For more information, refer to <a href="https://www.xilinx.com/cgi-bin/docs/rdoc?v=2026.1;d=ug1076-ai-engine-environment.pdf">UG1076</a>.</td>
-</tr>
-<tr>
-<td align="left">104</td>
-<td align="left">AIE-MEM-02</td>
-<td align="left">ADVISORY</td>
-<td align="left"><undefined></td>
-<td align="left">Memory Management</td>
-<td align="left">Memory.22_2</td>
-<td align="left">Global array fft_256_tmp2 is 2048 bytes. Consider making it mapper-managed LUT or memory buffer.</td>
-<td align="left">Make larger global arrays mapper-visible. For more information, refer to <a href="https://www.xilinx.com/cgi-bin/docs/rdoc?v=2026.1;d=ug1076-ai-engine-environment.pdf">UG1076</a>.</td>
-</tr>
-<tr>
-<td align="left">37</td>
-<td align="left">AIE-MEM-02</td>
-<td align="left">ADVISORY</td>
-<td align="left"><undefined></td>
-<td align="left">Memory Management</td>
-<td align="left">Memory.17_1</td>
-<td align="left">Global array fft_1024_tmp2 is 8192 bytes. Consider making it mapper-managed LUT or memory buffer.</td>
-<td align="left">Make larger global arrays mapper-visible. For more information, refer to <a href="https://www.xilinx.com/cgi-bin/docs/rdoc?v=2026.1;d=ug1076-ai-engine-environment.pdf">UG1076</a>.</td>
-</tr>
-<tr>
-<td align="left">71</td>
-<td align="left">AIE-MEM-02</td>
-<td align="left">ADVISORY</td>
-<td align="left"><undefined></td>
-<td align="left">Memory Management</td>
-<td align="left">Memory.21_0</td>
-<td align="left">Global array fft_512_tmp2 is 4096 bytes. Consider making it mapper-managed LUT or memory buffer.</td>
-<td align="left">Make larger global arrays mapper-visible. For more information, refer to <a href="https://www.xilinx.com/cgi-bin/docs/rdoc?v=2026.1;d=ug1076-ai-engine-environment.pdf">UG1076</a>.</td>
-</tr>
-<tr>
-<td align="left">31</td>
-<td align="left">AIE-MEM-02</td>
-<td align="left">ADVISORY</td>
-<td align="left"><undefined></td>
-<td align="left">Memory Management</td>
-<td align="left">Memory.17_1</td>
-<td align="left">Global array fft_64_tmp2 is 512 bytes. Consider making it mapper-managed LUT or memory buffer.</td>
-<td align="left">Make larger global arrays mapper-visible. For more information, refer to <a href="https://www.xilinx.com/cgi-bin/docs/rdoc?v=2026.1;d=ug1076-ai-engine-environment.pdf">UG1076</a>.</td>
-</tr>
-<tr>
-<td align="left">122</td>
-<td align="left">AIE-MEM-02</td>
-<td align="left">ADVISORY</td>
-<td align="left"><undefined></td>
-<td align="left">Memory Management</td>
-<td align="left">Memory.24_0</td>
-<td align="left">Global array fft_1024_tmp1 is 8192 bytes. Consider making it mapper-managed LUT or memory buffer.</td>
-<td align="left">Make larger global arrays mapper-visible. For more information, refer to <a href="https://www.xilinx.com/cgi-bin/docs/rdoc?v=2026.1;d=ug1076-ai-engine-environment.pdf">UG1076</a>.</td>
-</tr>
-<tr>
-<td align="left">55</td>
-<td align="left">AIE-MEM-02</td>
-<td align="left">ADVISORY</td>
-<td align="left"><undefined></td>
-<td align="left">Memory Management</td>
-<td align="left">Memory.18_1</td>
-<td align="left">Global array fft_64_tmp1 is 512 bytes. Consider making it mapper-managed LUT or memory buffer.</td>
-<td align="left">Make larger global arrays mapper-visible. For more information, refer to <a href="https://www.xilinx.com/cgi-bin/docs/rdoc?v=2026.1;d=ug1076-ai-engine-environment.pdf">UG1076</a>.</td>
-</tr>
-<tr>
-<td align="left">89</td>
-<td align="left">AIE-MEM-03</td>
-<td align="left">ADVISORY</td>
-<td align="left"><undefined></td>
-<td align="left">Memory Management</td>
-<td align="left">Memory.22_0</td>
-<td align="left">The name of mapper-managed buffer fft_lut_tw1024_cint16_half is mangled to _ZL26fft_lut_tw1024_cint16_half. Synopsys linker might not honor the memory reserved for it in the configuration (.bcf) file for xlopt=0.</td>
-<td align="left">Do not make mapper-managed memory static. For more information, refer to <a href="https://www.xilinx.com/cgi-bin/docs/rdoc?v=2026.1;d=ug1076-ai-engine-environment.pdf">UG1076</a>.</td>
-</tr>
-<tr>
-<td align="left">18</td>
-<td align="left">AIE-MEM-02</td>
-<td align="left">ADVISORY</td>
-<td align="left"><undefined></td>
-<td align="left">Memory Management</td>
-<td align="left">Memory.16_0</td>
-<td align="left">Global array fft_256_tmp1 is 2048 bytes. Consider making it mapper-managed LUT or memory buffer.</td>
-<td align="left">Make larger global arrays mapper-visible. For more information, refer to <a href="https://www.xilinx.com/cgi-bin/docs/rdoc?v=2026.1;d=ug1076-ai-engine-environment.pdf">UG1076</a>.</td>
-</tr>
-<tr>
-<td align="left">136</td>
-<td align="left">AIE-MEM-02</td>
-<td align="left">ADVISORY</td>
-<td align="left"><undefined></td>
-<td align="left">Memory Management</td>
-<td align="left">Memory.25_0</td>
-<td align="left">Global array fft_lut_cint16_r4_512_1024 is 2048 bytes. Consider making it mapper-managed LUT or memory buffer.</td>
-<td align="left">Make larger global arrays mapper-visible. For more information, refer to <a href="https://www.xilinx.com/cgi-bin/docs/rdoc?v=2026.1;d=ug1076-ai-engine-environment.pdf">UG1076</a>.</td>
-</tr>
-<tr>
-<td align="left">113</td>
-<td align="left">AIE-MEM-02</td>
-<td align="left">ADVISORY</td>
-<td align="left"><undefined></td>
-<td align="left">Memory Management</td>
-<td align="left">Memory.22_2</td>
-<td align="left">Global array fft_lut_cint16_r4_256_512 is 1024 bytes. Consider making it mapper-managed LUT or memory buffer.</td>
-<td align="left">Make larger global arrays mapper-visible. For more information, refer to <a href="https://www.xilinx.com/cgi-bin/docs/rdoc?v=2026.1;d=ug1076-ai-engine-environment.pdf">UG1076</a>.</td>
-</tr>
-<tr>
 <td align="left">42</td>
 <td align="left">AIE-MEM-02</td>
 <td align="left">ADVISORY</td>
 <td align="left"><undefined></td>
 <td align="left">Memory Management</td>
-<td align="left">Memory.17_1</td>
-<td align="left">Global array fft_lut_cint16_r4_256_512 is 1024 bytes. Consider making it mapper-managed LUT or memory buffer.</td>
-<td align="left">Make larger global arrays mapper-visible. For more information, refer to <a href="https://www.xilinx.com/cgi-bin/docs/rdoc?v=2026.1;d=ug1076-ai-engine-environment.pdf">UG1076</a>.</td>
-</tr>
-<tr>
-<td align="left">76</td>
-<td align="left">AIE-MEM-02</td>
-<td align="left">ADVISORY</td>
-<td align="left"><undefined></td>
-<td align="left">Memory Management</td>
-<td align="left">Memory.22_0</td>
-<td align="left">Global array fft_64_tmp1 is 512 bytes. Consider making it mapper-managed LUT or memory buffer.</td>
+<td align="left">Memory.18_2</td>
+<td align="left">Global array fft_lut_cint16_r4_128_256 is 512 bytes. Consider making it mapper-managed LUT or memory buffer.</td>
 <td align="left">Make larger global arrays mapper-visible. For more information, refer to <a href="https://www.xilinx.com/cgi-bin/docs/rdoc?v=2026.1;d=ug1076-ai-engine-environment.pdf">UG1076</a>.</td>
 </tr>
 <tr>
@@ -3759,18 +3449,18 @@ window.onload = function () { addSorting(); }
 <td align="left">ADVISORY</td>
 <td align="left"><undefined></td>
 <td align="left">Memory Management</td>
-<td align="left">Memory.10_0</td>
+<td align="left">Memory.18_0</td>
 <td align="left">Global array fft_1024_tmp1 is 8192 bytes. Consider making it mapper-managed LUT or memory buffer.</td>
 <td align="left">Make larger global arrays mapper-visible. For more information, refer to <a href="https://www.xilinx.com/cgi-bin/docs/rdoc?v=2026.1;d=ug1076-ai-engine-environment.pdf">UG1076</a>.</td>
 </tr>
 <tr>
-<td align="left">100</td>
+<td align="left">29</td>
 <td align="left">AIE-MEM-02</td>
 <td align="left">ADVISORY</td>
 <td align="left"><undefined></td>
 <td align="left">Memory Management</td>
-<td align="left">Memory.22_1</td>
-<td align="left">Global array fft_lut_cint16_r4_128_256 is 512 bytes. Consider making it mapper-managed LUT or memory buffer.</td>
+<td align="left">Memory.18_2</td>
+<td align="left">Global array fft_64_tmp1 is 512 bytes. Consider making it mapper-managed LUT or memory buffer.</td>
 <td align="left">Make larger global arrays mapper-visible. For more information, refer to <a href="https://www.xilinx.com/cgi-bin/docs/rdoc?v=2026.1;d=ug1076-ai-engine-environment.pdf">UG1076</a>.</td>
 </tr>
 <tr>
@@ -3779,688 +3469,8 @@ window.onload = function () { addSorting(); }
 <td align="left">ADVISORY</td>
 <td align="left"><undefined></td>
 <td align="left">Memory Management</td>
-<td align="left">Memory.17_1</td>
-<td align="left">Global array fft_256_tmp2 is 2048 bytes. Consider making it mapper-managed LUT or memory buffer.</td>
-<td align="left">Make larger global arrays mapper-visible. For more information, refer to <a href="https://www.xilinx.com/cgi-bin/docs/rdoc?v=2026.1;d=ug1076-ai-engine-environment.pdf">UG1076</a>.</td>
-</tr>
-<tr>
-<td align="left">67</td>
-<td align="left">AIE-MEM-02</td>
-<td align="left">ADVISORY</td>
-<td align="left"><undefined></td>
-<td align="left">Memory Management</td>
-<td align="left">Memory.21_0</td>
-<td align="left">Global array fft_64_tmp2 is 512 bytes. Consider making it mapper-managed LUT or memory buffer.</td>
-<td align="left">Make larger global arrays mapper-visible. For more information, refer to <a href="https://www.xilinx.com/cgi-bin/docs/rdoc?v=2026.1;d=ug1076-ai-engine-environment.pdf">UG1076</a>.</td>
-</tr>
-<tr>
-<td align="left">60</td>
-<td align="left">AIE-MEM-02</td>
-<td align="left">ADVISORY</td>
-<td align="left"><undefined></td>
-<td align="left">Memory Management</td>
-<td align="left">Memory.18_1</td>
-<td align="left">Global array fft_512_tmp2 is 4096 bytes. Consider making it mapper-managed LUT or memory buffer.</td>
-<td align="left">Make larger global arrays mapper-visible. For more information, refer to <a href="https://www.xilinx.com/cgi-bin/docs/rdoc?v=2026.1;d=ug1076-ai-engine-environment.pdf">UG1076</a>.</td>
-</tr>
-<tr>
-<td align="left">94</td>
-<td align="left">AIE-MEM-02</td>
-<td align="left">ADVISORY</td>
-<td align="left"><undefined></td>
-<td align="left">Memory Management</td>
-<td align="left">Memory.22_1</td>
-<td align="left">Global array fft_512_tmp1 is 4096 bytes. Consider making it mapper-managed LUT or memory buffer.</td>
-<td align="left">Make larger global arrays mapper-visible. For more information, refer to <a href="https://www.xilinx.com/cgi-bin/docs/rdoc?v=2026.1;d=ug1076-ai-engine-environment.pdf">UG1076</a>.</td>
-</tr>
-<tr>
-<td align="left">27</td>
-<td align="left">AIE-MEM-02</td>
-<td align="left">ADVISORY</td>
-<td align="left"><undefined></td>
-<td align="left">Memory Management</td>
-<td align="left">Memory.16_0</td>
-<td align="left">Global array fft_lut_cint16_r4_1024_2048 is 4096 bytes. Consider making it mapper-managed LUT or memory buffer.</td>
-<td align="left">Make larger global arrays mapper-visible. For more information, refer to <a href="https://www.xilinx.com/cgi-bin/docs/rdoc?v=2026.1;d=ug1076-ai-engine-environment.pdf">UG1076</a>.</td>
-</tr>
-<tr>
-<td align="left">118</td>
-<td align="left">AIE-MEM-02</td>
-<td align="left">ADVISORY</td>
-<td align="left"><undefined></td>
-<td align="left">Memory Management</td>
-<td align="left">Memory.24_0</td>
+<td align="left">Memory.18_2</td>
 <td align="left">Global array fft_256_tmp1 is 2048 bytes. Consider making it mapper-managed LUT or memory buffer.</td>
-<td align="left">Make larger global arrays mapper-visible. For more information, refer to <a href="https://www.xilinx.com/cgi-bin/docs/rdoc?v=2026.1;d=ug1076-ai-engine-environment.pdf">UG1076</a>.</td>
-</tr>
-<tr>
-<td align="left">51</td>
-<td align="left">AIE-MEM-02</td>
-<td align="left">ADVISORY</td>
-<td align="left"><undefined></td>
-<td align="left">Memory Management</td>
-<td align="left">Memory.18_0</td>
-<td align="left">Global array fft_1024_tmp1 is 8192 bytes. Consider making it mapper-managed LUT or memory buffer.</td>
-<td align="left">Make larger global arrays mapper-visible. For more information, refer to <a href="https://www.xilinx.com/cgi-bin/docs/rdoc?v=2026.1;d=ug1076-ai-engine-environment.pdf">UG1076</a>.</td>
-</tr>
-<tr>
-<td align="left">85</td>
-<td align="left">AIE-MEM-02</td>
-<td align="left">ADVISORY</td>
-<td align="left"><undefined></td>
-<td align="left">Memory Management</td>
-<td align="left">Memory.22_0</td>
-<td align="left">Global array fft_4096_tmp2 is 32768 bytes. Consider making it mapper-managed LUT or memory buffer.</td>
-<td align="left">Make larger global arrays mapper-visible. For more information, refer to <a href="https://www.xilinx.com/cgi-bin/docs/rdoc?v=2026.1;d=ug1076-ai-engine-environment.pdf">UG1076</a>.</td>
-</tr>
-<tr>
-<td align="left">14</td>
-<td align="left">AIE-MEM-02</td>
-<td align="left">ADVISORY</td>
-<td align="left"><undefined></td>
-<td align="left">Memory Management</td>
-<td align="left">Memory.10_0</td>
-<td align="left">Global array i39_outBuff is 512 bytes. Consider making it mapper-managed LUT or memory buffer.</td>
-<td align="left">Make larger global arrays mapper-visible. For more information, refer to <a href="https://www.xilinx.com/cgi-bin/docs/rdoc?v=2026.1;d=ug1076-ai-engine-environment.pdf">UG1076</a>.</td>
-</tr>
-<tr>
-<td align="left">132</td>
-<td align="left">AIE-MEM-02</td>
-<td align="left">ADVISORY</td>
-<td align="left"><undefined></td>
-<td align="left">Memory Management</td>
-<td align="left">Memory.25_0</td>
-<td align="left">Global array fft_1024_tmp1 is 8192 bytes. Consider making it mapper-managed LUT or memory buffer.</td>
-<td align="left">Make larger global arrays mapper-visible. For more information, refer to <a href="https://www.xilinx.com/cgi-bin/docs/rdoc?v=2026.1;d=ug1076-ai-engine-environment.pdf">UG1076</a>.</td>
-</tr>
-<tr>
-<td align="left">109</td>
-<td align="left">AIE-MEM-02</td>
-<td align="left">ADVISORY</td>
-<td align="left"><undefined></td>
-<td align="left">Memory Management</td>
-<td align="left">Memory.22_2</td>
-<td align="left">Global array fft_4096_tmp1 is 32768 bytes. Consider making it mapper-managed LUT or memory buffer.</td>
-<td align="left">Make larger global arrays mapper-visible. For more information, refer to <a href="https://www.xilinx.com/cgi-bin/docs/rdoc?v=2026.1;d=ug1076-ai-engine-environment.pdf">UG1076</a>.</td>
-</tr>
-<tr>
-<td align="left">38</td>
-<td align="left">AIE-MEM-02</td>
-<td align="left">ADVISORY</td>
-<td align="left"><undefined></td>
-<td align="left">Memory Management</td>
-<td align="left">Memory.17_1</td>
-<td align="left">Global array fft_4096_tmp1 is 32768 bytes. Consider making it mapper-managed LUT or memory buffer.</td>
-<td align="left">Make larger global arrays mapper-visible. For more information, refer to <a href="https://www.xilinx.com/cgi-bin/docs/rdoc?v=2026.1;d=ug1076-ai-engine-environment.pdf">UG1076</a>.</td>
-</tr>
-<tr>
-<td align="left">72</td>
-<td align="left">AIE-MEM-02</td>
-<td align="left">ADVISORY</td>
-<td align="left"><undefined></td>
-<td align="left">Memory Management</td>
-<td align="left">Memory.21_0</td>
-<td align="left">Global array fft_1024_tmp1 is 8192 bytes. Consider making it mapper-managed LUT or memory buffer.</td>
-<td align="left">Make larger global arrays mapper-visible. For more information, refer to <a href="https://www.xilinx.com/cgi-bin/docs/rdoc?v=2026.1;d=ug1076-ai-engine-environment.pdf">UG1076</a>.</td>
-</tr>
-<tr>
-<td align="left">5</td>
-<td align="left">AIE-MEM-02</td>
-<td align="left">ADVISORY</td>
-<td align="left"><undefined></td>
-<td align="left">Memory Management</td>
-<td align="left">Memory.10_0</td>
-<td align="left">Global array fft_256_tmp1 is 2048 bytes. Consider making it mapper-managed LUT or memory buffer.</td>
-<td align="left">Make larger global arrays mapper-visible. For more information, refer to <a href="https://www.xilinx.com/cgi-bin/docs/rdoc?v=2026.1;d=ug1076-ai-engine-environment.pdf">UG1076</a>.</td>
-</tr>
-<tr>
-<td align="left">96</td>
-<td align="left">AIE-MEM-02</td>
-<td align="left">ADVISORY</td>
-<td align="left"><undefined></td>
-<td align="left">Memory Management</td>
-<td align="left">Memory.22_1</td>
-<td align="left">Global array fft_1024_tmp1 is 8192 bytes. Consider making it mapper-managed LUT or memory buffer.</td>
-<td align="left">Make larger global arrays mapper-visible. For more information, refer to <a href="https://www.xilinx.com/cgi-bin/docs/rdoc?v=2026.1;d=ug1076-ai-engine-environment.pdf">UG1076</a>.</td>
-</tr>
-<tr>
-<td align="left">127</td>
-<td align="left">AIE-MEM-02</td>
-<td align="left">ADVISORY</td>
-<td align="left"><undefined></td>
-<td align="left">Memory Management</td>
-<td align="left">Memory.25_0</td>
-<td align="left">Global array fft_64_tmp2 is 512 bytes. Consider making it mapper-managed LUT or memory buffer.</td>
-<td align="left">Make larger global arrays mapper-visible. For more information, refer to <a href="https://www.xilinx.com/cgi-bin/docs/rdoc?v=2026.1;d=ug1076-ai-engine-environment.pdf">UG1076</a>.</td>
-</tr>
-<tr>
-<td align="left">56</td>
-<td align="left">AIE-MEM-02</td>
-<td align="left">ADVISORY</td>
-<td align="left"><undefined></td>
-<td align="left">Memory Management</td>
-<td align="left">Memory.18_1</td>
-<td align="left">Global array fft_64_tmp2 is 512 bytes. Consider making it mapper-managed LUT or memory buffer.</td>
-<td align="left">Make larger global arrays mapper-visible. For more information, refer to <a href="https://www.xilinx.com/cgi-bin/docs/rdoc?v=2026.1;d=ug1076-ai-engine-environment.pdf">UG1076</a>.</td>
-</tr>
-<tr>
-<td align="left">90</td>
-<td align="left">AIE-MEM-02</td>
-<td align="left">ADVISORY</td>
-<td align="left"><undefined></td>
-<td align="left">Memory Management</td>
-<td align="left">Memory.22_1</td>
-<td align="left">Global array fft_64_tmp1 is 512 bytes. Consider making it mapper-managed LUT or memory buffer.</td>
-<td align="left">Make larger global arrays mapper-visible. For more information, refer to <a href="https://www.xilinx.com/cgi-bin/docs/rdoc?v=2026.1;d=ug1076-ai-engine-environment.pdf">UG1076</a>.</td>
-</tr>
-<tr>
-<td align="left">23</td>
-<td align="left">AIE-MEM-02</td>
-<td align="left">ADVISORY</td>
-<td align="left"><undefined></td>
-<td align="left">Memory Management</td>
-<td align="left">Memory.16_0</td>
-<td align="left">Global array fft_1024_tmp2 is 8192 bytes. Consider making it mapper-managed LUT or memory buffer.</td>
-<td align="left">Make larger global arrays mapper-visible. For more information, refer to <a href="https://www.xilinx.com/cgi-bin/docs/rdoc?v=2026.1;d=ug1076-ai-engine-environment.pdf">UG1076</a>.</td>
-</tr>
-<tr>
-<td align="left">114</td>
-<td align="left">AIE-MEM-02</td>
-<td align="left">ADVISORY</td>
-<td align="left"><undefined></td>
-<td align="left">Memory Management</td>
-<td align="left">Memory.22_2</td>
-<td align="left">Global array fft_lut_cint16_r4_512_1024 is 2048 bytes. Consider making it mapper-managed LUT or memory buffer.</td>
-<td align="left">Make larger global arrays mapper-visible. For more information, refer to <a href="https://www.xilinx.com/cgi-bin/docs/rdoc?v=2026.1;d=ug1076-ai-engine-environment.pdf">UG1076</a>.</td>
-</tr>
-<tr>
-<td align="left">47</td>
-<td align="left">AIE-MEM-02</td>
-<td align="left">ADVISORY</td>
-<td align="left"><undefined></td>
-<td align="left">Memory Management</td>
-<td align="left">Memory.18_0</td>
-<td align="left">Global array fft_256_tmp1 is 2048 bytes. Consider making it mapper-managed LUT or memory buffer.</td>
-<td align="left">Make larger global arrays mapper-visible. For more information, refer to <a href="https://www.xilinx.com/cgi-bin/docs/rdoc?v=2026.1;d=ug1076-ai-engine-environment.pdf">UG1076</a>.</td>
-</tr>
-<tr>
-<td align="left">81</td>
-<td align="left">AIE-MEM-02</td>
-<td align="left">ADVISORY</td>
-<td align="left"><undefined></td>
-<td align="left">Memory Management</td>
-<td align="left">Memory.22_0</td>
-<td align="left">Global array fft_512_tmp2 is 4096 bytes. Consider making it mapper-managed LUT or memory buffer.</td>
-<td align="left">Make larger global arrays mapper-visible. For more information, refer to <a href="https://www.xilinx.com/cgi-bin/docs/rdoc?v=2026.1;d=ug1076-ai-engine-environment.pdf">UG1076</a>.</td>
-</tr>
-<tr>
-<td align="left">10</td>
-<td align="left">AIE-MEM-02</td>
-<td align="left">ADVISORY</td>
-<td align="left"><undefined></td>
-<td align="left">Memory Management</td>
-<td align="left">Memory.10_0</td>
-<td align="left">Global array fft_1024_tmp2 is 8192 bytes. Consider making it mapper-managed LUT or memory buffer.</td>
-<td align="left">Make larger global arrays mapper-visible. For more information, refer to <a href="https://www.xilinx.com/cgi-bin/docs/rdoc?v=2026.1;d=ug1076-ai-engine-environment.pdf">UG1076</a>.</td>
-</tr>
-<tr>
-<td align="left">128</td>
-<td align="left">AIE-MEM-02</td>
-<td align="left">ADVISORY</td>
-<td align="left"><undefined></td>
-<td align="left">Memory Management</td>
-<td align="left">Memory.25_0</td>
-<td align="left">Global array fft_256_tmp1 is 2048 bytes. Consider making it mapper-managed LUT or memory buffer.</td>
-<td align="left">Make larger global arrays mapper-visible. For more information, refer to <a href="https://www.xilinx.com/cgi-bin/docs/rdoc?v=2026.1;d=ug1076-ai-engine-environment.pdf">UG1076</a>.</td>
-</tr>
-<tr>
-<td align="left">105</td>
-<td align="left">AIE-MEM-02</td>
-<td align="left">ADVISORY</td>
-<td align="left"><undefined></td>
-<td align="left">Memory Management</td>
-<td align="left">Memory.22_2</td>
-<td align="left">Global array fft_512_tmp1 is 4096 bytes. Consider making it mapper-managed LUT or memory buffer.</td>
-<td align="left">Make larger global arrays mapper-visible. For more information, refer to <a href="https://www.xilinx.com/cgi-bin/docs/rdoc?v=2026.1;d=ug1076-ai-engine-environment.pdf">UG1076</a>.</td>
-</tr>
-<tr>
-<td align="left">34</td>
-<td align="left">AIE-MEM-02</td>
-<td align="left">ADVISORY</td>
-<td align="left"><undefined></td>
-<td align="left">Memory Management</td>
-<td align="left">Memory.17_1</td>
-<td align="left">Global array fft_512_tmp1 is 4096 bytes. Consider making it mapper-managed LUT or memory buffer.</td>
-<td align="left">Make larger global arrays mapper-visible. For more information, refer to <a href="https://www.xilinx.com/cgi-bin/docs/rdoc?v=2026.1;d=ug1076-ai-engine-environment.pdf">UG1076</a>.</td>
-</tr>
-<tr>
-<td align="left">68</td>
-<td align="left">AIE-MEM-02</td>
-<td align="left">ADVISORY</td>
-<td align="left"><undefined></td>
-<td align="left">Memory Management</td>
-<td align="left">Memory.21_0</td>
-<td align="left">Global array fft_256_tmp1 is 2048 bytes. Consider making it mapper-managed LUT or memory buffer.</td>
-<td align="left">Make larger global arrays mapper-visible. For more information, refer to <a href="https://www.xilinx.com/cgi-bin/docs/rdoc?v=2026.1;d=ug1076-ai-engine-environment.pdf">UG1076</a>.</td>
-</tr>
-<tr>
-<td align="left">1</td>
-<td align="left">AIE-MEM-01</td>
-<td align="left">ADVISORY</td>
-<td align="left"><undefined></td>
-<td align="left">Memory Management</td>
-<td align="left">Memory.10_0</td>
-<td align="left">Alignment of global array i39_inBuff is 4 bytes; automatically aligning it to 32 bytes.</td>
-<td align="left">Align global arrays to 16 byte boundary. Refer to the chess user manual for details on specifying the alignment constraints.</td>
-</tr>
-<tr>
-<td align="left">28</td>
-<td align="left">AIE-MEM-03</td>
-<td align="left">ADVISORY</td>
-<td align="left"><undefined></td>
-<td align="left">Memory Management</td>
-<td align="left">Memory.16_0</td>
-<td align="left">The name of mapper-managed buffer fft_lut_tw512_cint16 is mangled to _ZL20fft_lut_tw512_cint16. Synopsys linker might not honor the memory reserved for it in the configuration (.bcf) file for xlopt=0.</td>
-<td align="left">Do not make mapper-managed memory static. For more information, refer to <a href="https://www.xilinx.com/cgi-bin/docs/rdoc?v=2026.1;d=ug1076-ai-engine-environment.pdf">UG1076</a>.</td>
-</tr>
-<tr>
-<td align="left">123</td>
-<td align="left">AIE-MEM-02</td>
-<td align="left">ADVISORY</td>
-<td align="left"><undefined></td>
-<td align="left">Memory Management</td>
-<td align="left">Memory.24_0</td>
-<td align="left">Global array fft_1024_tmp2 is 8192 bytes. Consider making it mapper-managed LUT or memory buffer.</td>
-<td align="left">Make larger global arrays mapper-visible. For more information, refer to <a href="https://www.xilinx.com/cgi-bin/docs/rdoc?v=2026.1;d=ug1076-ai-engine-environment.pdf">UG1076</a>.</td>
-</tr>
-<tr>
-<td align="left">52</td>
-<td align="left">AIE-MEM-02</td>
-<td align="left">ADVISORY</td>
-<td align="left"><undefined></td>
-<td align="left">Memory Management</td>
-<td align="left">Memory.18_0</td>
-<td align="left">Global array fft_1024_tmp2 is 8192 bytes. Consider making it mapper-managed LUT or memory buffer.</td>
-<td align="left">Make larger global arrays mapper-visible. For more information, refer to <a href="https://www.xilinx.com/cgi-bin/docs/rdoc?v=2026.1;d=ug1076-ai-engine-environment.pdf">UG1076</a>.</td>
-</tr>
-<tr>
-<td align="left">86</td>
-<td align="left">AIE-MEM-02</td>
-<td align="left">ADVISORY</td>
-<td align="left"><undefined></td>
-<td align="left">Memory Management</td>
-<td align="left">Memory.22_0</td>
-<td align="left">Global array fft_lut_cint16_r4_512_1024 is 2048 bytes. Consider making it mapper-managed LUT or memory buffer.</td>
-<td align="left">Make larger global arrays mapper-visible. For more information, refer to <a href="https://www.xilinx.com/cgi-bin/docs/rdoc?v=2026.1;d=ug1076-ai-engine-environment.pdf">UG1076</a>.</td>
-</tr>
-<tr>
-<td align="left">19</td>
-<td align="left">AIE-MEM-02</td>
-<td align="left">ADVISORY</td>
-<td align="left"><undefined></td>
-<td align="left">Memory Management</td>
-<td align="left">Memory.16_0</td>
-<td align="left">Global array fft_256_tmp2 is 2048 bytes. Consider making it mapper-managed LUT or memory buffer.</td>
-<td align="left">Make larger global arrays mapper-visible. For more information, refer to <a href="https://www.xilinx.com/cgi-bin/docs/rdoc?v=2026.1;d=ug1076-ai-engine-environment.pdf">UG1076</a>.</td>
-</tr>
-<tr>
-<td align="left">137</td>
-<td align="left">AIE-MEM-02</td>
-<td align="left">ADVISORY</td>
-<td align="left"><undefined></td>
-<td align="left">Memory Management</td>
-<td align="left">Memory.25_0</td>
-<td align="left">Global array fft_lut_cint16_r4_1024_2048 is 4096 bytes. Consider making it mapper-managed LUT or memory buffer.</td>
-<td align="left">Make larger global arrays mapper-visible. For more information, refer to <a href="https://www.xilinx.com/cgi-bin/docs/rdoc?v=2026.1;d=ug1076-ai-engine-environment.pdf">UG1076</a>.</td>
-</tr>
-<tr>
-<td align="left">110</td>
-<td align="left">AIE-MEM-02</td>
-<td align="left">ADVISORY</td>
-<td align="left"><undefined></td>
-<td align="left">Memory Management</td>
-<td align="left">Memory.22_2</td>
-<td align="left">Global array fft_4096_tmp2 is 32768 bytes. Consider making it mapper-managed LUT or memory buffer.</td>
-<td align="left">Make larger global arrays mapper-visible. For more information, refer to <a href="https://www.xilinx.com/cgi-bin/docs/rdoc?v=2026.1;d=ug1076-ai-engine-environment.pdf">UG1076</a>.</td>
-</tr>
-<tr>
-<td align="left">43</td>
-<td align="left">AIE-MEM-02</td>
-<td align="left">ADVISORY</td>
-<td align="left"><undefined></td>
-<td align="left">Memory Management</td>
-<td align="left">Memory.17_1</td>
-<td align="left">Global array fft_lut_cint16_r4_512_1024 is 2048 bytes. Consider making it mapper-managed LUT or memory buffer.</td>
-<td align="left">Make larger global arrays mapper-visible. For more information, refer to <a href="https://www.xilinx.com/cgi-bin/docs/rdoc?v=2026.1;d=ug1076-ai-engine-environment.pdf">UG1076</a>.</td>
-</tr>
-<tr>
-<td align="left">77</td>
-<td align="left">AIE-MEM-02</td>
-<td align="left">ADVISORY</td>
-<td align="left"><undefined></td>
-<td align="left">Memory Management</td>
-<td align="left">Memory.22_0</td>
-<td align="left">Global array fft_64_tmp2 is 512 bytes. Consider making it mapper-managed LUT or memory buffer.</td>
-<td align="left">Make larger global arrays mapper-visible. For more information, refer to <a href="https://www.xilinx.com/cgi-bin/docs/rdoc?v=2026.1;d=ug1076-ai-engine-environment.pdf">UG1076</a>.</td>
-</tr>
-<tr>
-<td align="left">6</td>
-<td align="left">AIE-MEM-02</td>
-<td align="left">ADVISORY</td>
-<td align="left"><undefined></td>
-<td align="left">Memory Management</td>
-<td align="left">Memory.10_0</td>
-<td align="left">Global array fft_256_tmp2 is 2048 bytes. Consider making it mapper-managed LUT or memory buffer.</td>
-<td align="left">Make larger global arrays mapper-visible. For more information, refer to <a href="https://www.xilinx.com/cgi-bin/docs/rdoc?v=2026.1;d=ug1076-ai-engine-environment.pdf">UG1076</a>.</td>
-</tr>
-<tr>
-<td align="left">101</td>
-<td align="left">AIE-MEM-02</td>
-<td align="left">ADVISORY</td>
-<td align="left"><undefined></td>
-<td align="left">Memory Management</td>
-<td align="left">Memory.22_2</td>
-<td align="left">Global array fft_64_tmp1 is 512 bytes. Consider making it mapper-managed LUT or memory buffer.</td>
-<td align="left">Make larger global arrays mapper-visible. For more information, refer to <a href="https://www.xilinx.com/cgi-bin/docs/rdoc?v=2026.1;d=ug1076-ai-engine-environment.pdf">UG1076</a>.</td>
-</tr>
-<tr>
-<td align="left">64</td>
-<td align="left">AIE-MEM-02</td>
-<td align="left">ADVISORY</td>
-<td align="left"><undefined></td>
-<td align="left">Memory Management</td>
-<td align="left">Memory.18_1</td>
-<td align="left">Global array fft_4096_tmp2 is 32768 bytes. Consider making it mapper-managed LUT or memory buffer.</td>
-<td align="left">Make larger global arrays mapper-visible. For more information, refer to <a href="https://www.xilinx.com/cgi-bin/docs/rdoc?v=2026.1;d=ug1076-ai-engine-environment.pdf">UG1076</a>.</td>
-</tr>
-<tr>
-<td align="left">61</td>
-<td align="left">AIE-MEM-02</td>
-<td align="left">ADVISORY</td>
-<td align="left"><undefined></td>
-<td align="left">Memory Management</td>
-<td align="left">Memory.18_1</td>
-<td align="left">Global array fft_1024_tmp1 is 8192 bytes. Consider making it mapper-managed LUT or memory buffer.</td>
-<td align="left">Make larger global arrays mapper-visible. For more information, refer to <a href="https://www.xilinx.com/cgi-bin/docs/rdoc?v=2026.1;d=ug1076-ai-engine-environment.pdf">UG1076</a>.</td>
-</tr>
-<tr>
-<td align="left">95</td>
-<td align="left">AIE-MEM-02</td>
-<td align="left">ADVISORY</td>
-<td align="left"><undefined></td>
-<td align="left">Memory Management</td>
-<td align="left">Memory.22_1</td>
-<td align="left">Global array fft_512_tmp2 is 4096 bytes. Consider making it mapper-managed LUT or memory buffer.</td>
-<td align="left">Make larger global arrays mapper-visible. For more information, refer to <a href="https://www.xilinx.com/cgi-bin/docs/rdoc?v=2026.1;d=ug1076-ai-engine-environment.pdf">UG1076</a>.</td>
-</tr>
-<tr>
-<td align="left">24</td>
-<td align="left">AIE-MEM-02</td>
-<td align="left">ADVISORY</td>
-<td align="left"><undefined></td>
-<td align="left">Memory Management</td>
-<td align="left">Memory.16_0</td>
-<td align="left">Global array fft_4096_tmp1 is 32768 bytes. Consider making it mapper-managed LUT or memory buffer.</td>
-<td align="left">Make larger global arrays mapper-visible. For more information, refer to <a href="https://www.xilinx.com/cgi-bin/docs/rdoc?v=2026.1;d=ug1076-ai-engine-environment.pdf">UG1076</a>.</td>
-</tr>
-<tr>
-<td align="left">119</td>
-<td align="left">AIE-MEM-02</td>
-<td align="left">ADVISORY</td>
-<td align="left"><undefined></td>
-<td align="left">Memory Management</td>
-<td align="left">Memory.24_0</td>
-<td align="left">Global array fft_256_tmp2 is 2048 bytes. Consider making it mapper-managed LUT or memory buffer.</td>
-<td align="left">Make larger global arrays mapper-visible. For more information, refer to <a href="https://www.xilinx.com/cgi-bin/docs/rdoc?v=2026.1;d=ug1076-ai-engine-environment.pdf">UG1076</a>.</td>
-</tr>
-<tr>
-<td align="left">48</td>
-<td align="left">AIE-MEM-02</td>
-<td align="left">ADVISORY</td>
-<td align="left"><undefined></td>
-<td align="left">Memory Management</td>
-<td align="left">Memory.18_0</td>
-<td align="left">Global array fft_256_tmp2 is 2048 bytes. Consider making it mapper-managed LUT or memory buffer.</td>
-<td align="left">Make larger global arrays mapper-visible. For more information, refer to <a href="https://www.xilinx.com/cgi-bin/docs/rdoc?v=2026.1;d=ug1076-ai-engine-environment.pdf">UG1076</a>.</td>
-</tr>
-<tr>
-<td align="left">82</td>
-<td align="left">AIE-MEM-02</td>
-<td align="left">ADVISORY</td>
-<td align="left"><undefined></td>
-<td align="left">Memory Management</td>
-<td align="left">Memory.22_0</td>
-<td align="left">Global array fft_1024_tmp1 is 8192 bytes. Consider making it mapper-managed LUT or memory buffer.</td>
-<td align="left">Make larger global arrays mapper-visible. For more information, refer to <a href="https://www.xilinx.com/cgi-bin/docs/rdoc?v=2026.1;d=ug1076-ai-engine-environment.pdf">UG1076</a>.</td>
-</tr>
-<tr>
-<td align="left">15</td>
-<td align="left">AIE-MEM-02</td>
-<td align="left">ADVISORY</td>
-<td align="left"><undefined></td>
-<td align="left">Memory Management</td>
-<td align="left">Memory.10_0</td>
-<td align="left">Global array fft_lut_cint16_r4_128_256 is 512 bytes. Consider making it mapper-managed LUT or memory buffer.</td>
-<td align="left">Make larger global arrays mapper-visible. For more information, refer to <a href="https://www.xilinx.com/cgi-bin/docs/rdoc?v=2026.1;d=ug1076-ai-engine-environment.pdf">UG1076</a>.</td>
-</tr>
-<tr>
-<td align="left">133</td>
-<td align="left">AIE-MEM-02</td>
-<td align="left">ADVISORY</td>
-<td align="left"><undefined></td>
-<td align="left">Memory Management</td>
-<td align="left">Memory.25_0</td>
-<td align="left">Global array fft_1024_tmp2 is 8192 bytes. Consider making it mapper-managed LUT or memory buffer.</td>
-<td align="left">Make larger global arrays mapper-visible. For more information, refer to <a href="https://www.xilinx.com/cgi-bin/docs/rdoc?v=2026.1;d=ug1076-ai-engine-environment.pdf">UG1076</a>.</td>
-</tr>
-<tr>
-<td align="left">106</td>
-<td align="left">AIE-MEM-02</td>
-<td align="left">ADVISORY</td>
-<td align="left"><undefined></td>
-<td align="left">Memory Management</td>
-<td align="left">Memory.22_2</td>
-<td align="left">Global array fft_512_tmp2 is 4096 bytes. Consider making it mapper-managed LUT or memory buffer.</td>
-<td align="left">Make larger global arrays mapper-visible. For more information, refer to <a href="https://www.xilinx.com/cgi-bin/docs/rdoc?v=2026.1;d=ug1076-ai-engine-environment.pdf">UG1076</a>.</td>
-</tr>
-<tr>
-<td align="left">39</td>
-<td align="left">AIE-MEM-02</td>
-<td align="left">ADVISORY</td>
-<td align="left"><undefined></td>
-<td align="left">Memory Management</td>
-<td align="left">Memory.17_1</td>
-<td align="left">Global array fft_4096_tmp2 is 32768 bytes. Consider making it mapper-managed LUT or memory buffer.</td>
-<td align="left">Make larger global arrays mapper-visible. For more information, refer to <a href="https://www.xilinx.com/cgi-bin/docs/rdoc?v=2026.1;d=ug1076-ai-engine-environment.pdf">UG1076</a>.</td>
-</tr>
-<tr>
-<td align="left">73</td>
-<td align="left">AIE-MEM-02</td>
-<td align="left">ADVISORY</td>
-<td align="left"><undefined></td>
-<td align="left">Memory Management</td>
-<td align="left">Memory.21_0</td>
-<td align="left">Global array fft_1024_tmp2 is 8192 bytes. Consider making it mapper-managed LUT or memory buffer.</td>
-<td align="left">Make larger global arrays mapper-visible. For more information, refer to <a href="https://www.xilinx.com/cgi-bin/docs/rdoc?v=2026.1;d=ug1076-ai-engine-environment.pdf">UG1076</a>.</td>
-</tr>
-<tr>
-<td align="left">2</td>
-<td align="left">AIE-MEM-01</td>
-<td align="left">ADVISORY</td>
-<td align="left"><undefined></td>
-<td align="left">Memory Management</td>
-<td align="left">Memory.10_0</td>
-<td align="left">Alignment of global array i39_outBuff is 4 bytes; automatically aligning it to 32 bytes.</td>
-<td align="left">Align global arrays to 16 byte boundary. Refer to the chess user manual for details on specifying the alignment constraints.</td>
-</tr>
-<tr>
-<td align="left">97</td>
-<td align="left">AIE-MEM-02</td>
-<td align="left">ADVISORY</td>
-<td align="left"><undefined></td>
-<td align="left">Memory Management</td>
-<td align="left">Memory.22_1</td>
-<td align="left">Global array fft_1024_tmp2 is 8192 bytes. Consider making it mapper-managed LUT or memory buffer.</td>
-<td align="left">Make larger global arrays mapper-visible. For more information, refer to <a href="https://www.xilinx.com/cgi-bin/docs/rdoc?v=2026.1;d=ug1076-ai-engine-environment.pdf">UG1076</a>.</td>
-</tr>
-<tr>
-<td align="left">124</td>
-<td align="left">AIE-MEM-02</td>
-<td align="left">ADVISORY</td>
-<td align="left"><undefined></td>
-<td align="left">Memory Management</td>
-<td align="left">Memory.24_0</td>
-<td align="left">Global array fft_4096_tmp1 is 32768 bytes. Consider making it mapper-managed LUT or memory buffer.</td>
-<td align="left">Make larger global arrays mapper-visible. For more information, refer to <a href="https://www.xilinx.com/cgi-bin/docs/rdoc?v=2026.1;d=ug1076-ai-engine-environment.pdf">UG1076</a>.</td>
-</tr>
-<tr>
-<td align="left">57</td>
-<td align="left">AIE-MEM-02</td>
-<td align="left">ADVISORY</td>
-<td align="left"><undefined></td>
-<td align="left">Memory Management</td>
-<td align="left">Memory.18_1</td>
-<td align="left">Global array fft_256_tmp1 is 2048 bytes. Consider making it mapper-managed LUT or memory buffer.</td>
-<td align="left">Make larger global arrays mapper-visible. For more information, refer to <a href="https://www.xilinx.com/cgi-bin/docs/rdoc?v=2026.1;d=ug1076-ai-engine-environment.pdf">UG1076</a>.</td>
-</tr>
-<tr>
-<td align="left">91</td>
-<td align="left">AIE-MEM-02</td>
-<td align="left">ADVISORY</td>
-<td align="left"><undefined></td>
-<td align="left">Memory Management</td>
-<td align="left">Memory.22_1</td>
-<td align="left">Global array fft_64_tmp2 is 512 bytes. Consider making it mapper-managed LUT or memory buffer.</td>
-<td align="left">Make larger global arrays mapper-visible. For more information, refer to <a href="https://www.xilinx.com/cgi-bin/docs/rdoc?v=2026.1;d=ug1076-ai-engine-environment.pdf">UG1076</a>.</td>
-</tr>
-<tr>
-<td align="left">20</td>
-<td align="left">AIE-MEM-02</td>
-<td align="left">ADVISORY</td>
-<td align="left"><undefined></td>
-<td align="left">Memory Management</td>
-<td align="left">Memory.16_0</td>
-<td align="left">Global array fft_512_tmp1 is 4096 bytes. Consider making it mapper-managed LUT or memory buffer.</td>
-<td align="left">Make larger global arrays mapper-visible. For more information, refer to <a href="https://www.xilinx.com/cgi-bin/docs/rdoc?v=2026.1;d=ug1076-ai-engine-environment.pdf">UG1076</a>.</td>
-</tr>
-<tr>
-<td align="left">138</td>
-<td align="left">AIE-MEM-03</td>
-<td align="left">ADVISORY</td>
-<td align="left"><undefined></td>
-<td align="left">Memory Management</td>
-<td align="left">Memory.25_0</td>
-<td align="left">The name of mapper-managed buffer fft_lut_tw512_cint16 is mangled to _ZL20fft_lut_tw512_cint16. Synopsys linker might not honor the memory reserved for it in the configuration (.bcf) file for xlopt=0.</td>
-<td align="left">Do not make mapper-managed memory static. For more information, refer to <a href="https://www.xilinx.com/cgi-bin/docs/rdoc?v=2026.1;d=ug1076-ai-engine-environment.pdf">UG1076</a>.</td>
-</tr>
-<tr>
-<td align="left">115</td>
-<td align="left">AIE-MEM-03</td>
-<td align="left">ADVISORY</td>
-<td align="left"><undefined></td>
-<td align="left">Memory Management</td>
-<td align="left">Memory.22_2</td>
-<td align="left">The name of mapper-managed buffer fft_lut_tw256_cint16 is mangled to _ZL20fft_lut_tw256_cint16. Synopsys linker might not honor the memory reserved for it in the configuration (.bcf) file for xlopt=0.</td>
-<td align="left">Do not make mapper-managed memory static. For more information, refer to <a href="https://www.xilinx.com/cgi-bin/docs/rdoc?v=2026.1;d=ug1076-ai-engine-environment.pdf">UG1076</a>.</td>
-</tr>
-<tr>
-<td align="left">44</td>
-<td align="left">AIE-MEM-03</td>
-<td align="left">ADVISORY</td>
-<td align="left"><undefined></td>
-<td align="left">Memory Management</td>
-<td align="left">Memory.17_1</td>
-<td align="left">The name of mapper-managed buffer fft_lut_tw256_cint16 is mangled to _ZL20fft_lut_tw256_cint16. Synopsys linker might not honor the memory reserved for it in the configuration (.bcf) file for xlopt=0.</td>
-<td align="left">Do not make mapper-managed memory static. For more information, refer to <a href="https://www.xilinx.com/cgi-bin/docs/rdoc?v=2026.1;d=ug1076-ai-engine-environment.pdf">UG1076</a>.</td>
-</tr>
-<tr>
-<td align="left">78</td>
-<td align="left">AIE-MEM-02</td>
-<td align="left">ADVISORY</td>
-<td align="left"><undefined></td>
-<td align="left">Memory Management</td>
-<td align="left">Memory.22_0</td>
-<td align="left">Global array fft_256_tmp1 is 2048 bytes. Consider making it mapper-managed LUT or memory buffer.</td>
-<td align="left">Make larger global arrays mapper-visible. For more information, refer to <a href="https://www.xilinx.com/cgi-bin/docs/rdoc?v=2026.1;d=ug1076-ai-engine-environment.pdf">UG1076</a>.</td>
-</tr>
-<tr>
-<td align="left">11</td>
-<td align="left">AIE-MEM-02</td>
-<td align="left">ADVISORY</td>
-<td align="left"><undefined></td>
-<td align="left">Memory Management</td>
-<td align="left">Memory.10_0</td>
-<td align="left">Global array fft_4096_tmp1 is 32768 bytes. Consider making it mapper-managed LUT or memory buffer.</td>
-<td align="left">Make larger global arrays mapper-visible. For more information, refer to <a href="https://www.xilinx.com/cgi-bin/docs/rdoc?v=2026.1;d=ug1076-ai-engine-environment.pdf">UG1076</a>.</td>
-</tr>
-<tr>
-<td align="left">129</td>
-<td align="left">AIE-MEM-02</td>
-<td align="left">ADVISORY</td>
-<td align="left"><undefined></td>
-<td align="left">Memory Management</td>
-<td align="left">Memory.25_0</td>
-<td align="left">Global array fft_256_tmp2 is 2048 bytes. Consider making it mapper-managed LUT or memory buffer.</td>
-<td align="left">Make larger global arrays mapper-visible. For more information, refer to <a href="https://www.xilinx.com/cgi-bin/docs/rdoc?v=2026.1;d=ug1076-ai-engine-environment.pdf">UG1076</a>.</td>
-</tr>
-<tr>
-<td align="left">102</td>
-<td align="left">AIE-MEM-02</td>
-<td align="left">ADVISORY</td>
-<td align="left"><undefined></td>
-<td align="left">Memory Management</td>
-<td align="left">Memory.22_2</td>
-<td align="left">Global array fft_64_tmp2 is 512 bytes. Consider making it mapper-managed LUT or memory buffer.</td>
-<td align="left">Make larger global arrays mapper-visible. For more information, refer to <a href="https://www.xilinx.com/cgi-bin/docs/rdoc?v=2026.1;d=ug1076-ai-engine-environment.pdf">UG1076</a>.</td>
-</tr>
-<tr>
-<td align="left">35</td>
-<td align="left">AIE-MEM-02</td>
-<td align="left">ADVISORY</td>
-<td align="left"><undefined></td>
-<td align="left">Memory Management</td>
-<td align="left">Memory.17_1</td>
-<td align="left">Global array fft_512_tmp2 is 4096 bytes. Consider making it mapper-managed LUT or memory buffer.</td>
-<td align="left">Make larger global arrays mapper-visible. For more information, refer to <a href="https://www.xilinx.com/cgi-bin/docs/rdoc?v=2026.1;d=ug1076-ai-engine-environment.pdf">UG1076</a>.</td>
-</tr>
-<tr>
-<td align="left">69</td>
-<td align="left">AIE-MEM-02</td>
-<td align="left">ADVISORY</td>
-<td align="left"><undefined></td>
-<td align="left">Memory Management</td>
-<td align="left">Memory.21_0</td>
-<td align="left">Global array fft_256_tmp2 is 2048 bytes. Consider making it mapper-managed LUT or memory buffer.</td>
-<td align="left">Make larger global arrays mapper-visible. For more information, refer to <a href="https://www.xilinx.com/cgi-bin/docs/rdoc?v=2026.1;d=ug1076-ai-engine-environment.pdf">UG1076</a>.</td>
-</tr>
-<tr>
-<td align="left">62</td>
-<td align="left">AIE-MEM-02</td>
-<td align="left">ADVISORY</td>
-<td align="left"><undefined></td>
-<td align="left">Memory Management</td>
-<td align="left">Memory.18_1</td>
-<td align="left">Global array fft_1024_tmp2 is 8192 bytes. Consider making it mapper-managed LUT or memory buffer.</td>
-<td align="left">Make larger global arrays mapper-visible. For more information, refer to <a href="https://www.xilinx.com/cgi-bin/docs/rdoc?v=2026.1;d=ug1076-ai-engine-environment.pdf">UG1076</a>.</td>
-</tr>
-<tr>
-<td align="left">29</td>
-<td align="left">AIE-MEM-03</td>
-<td align="left">ADVISORY</td>
-<td align="left"><undefined></td>
-<td align="left">Memory Management</td>
-<td align="left">Memory.16_0</td>
-<td align="left">The name of mapper-managed buffer fft_lut_tw1024_cint16_half is mangled to _ZL26fft_lut_tw1024_cint16_half. Synopsys linker might not honor the memory reserved for it in the configuration (.bcf) file for xlopt=0.</td>
-<td align="left">Do not make mapper-managed memory static. For more information, refer to <a href="https://www.xilinx.com/cgi-bin/docs/rdoc?v=2026.1;d=ug1076-ai-engine-environment.pdf">UG1076</a>.</td>
-</tr>
-<tr>
-<td align="left">120</td>
-<td align="left">AIE-MEM-02</td>
-<td align="left">ADVISORY</td>
-<td align="left"><undefined></td>
-<td align="left">Memory Management</td>
-<td align="left">Memory.24_0</td>
-<td align="left">Global array fft_512_tmp1 is 4096 bytes. Consider making it mapper-managed LUT or memory buffer.</td>
 <td align="left">Make larger global arrays mapper-visible. For more information, refer to <a href="https://www.xilinx.com/cgi-bin/docs/rdoc?v=2026.1;d=ug1076-ai-engine-environment.pdf">UG1076</a>.</td>
 </tr>
 <tr>
@@ -4469,48 +3479,18 @@ window.onload = function () { addSorting(); }
 <td align="left">ADVISORY</td>
 <td align="left"><undefined></td>
 <td align="left">Memory Management</td>
+<td align="left">Memory.18_3</td>
+<td align="left">Global array fft_512_tmp2 is 4096 bytes. Consider making it mapper-managed LUT or memory buffer.</td>
+<td align="left">Make larger global arrays mapper-visible. For more information, refer to <a href="https://www.xilinx.com/cgi-bin/docs/rdoc?v=2026.1;d=ug1076-ai-engine-environment.pdf">UG1076</a>.</td>
+</tr>
+<tr>
+<td align="left">4</td>
+<td align="left">AIE-MEM-02</td>
+<td align="left">ADVISORY</td>
+<td align="left"><undefined></td>
+<td align="left">Memory Management</td>
 <td align="left">Memory.18_0</td>
-<td align="left">Global array fft_4096_tmp1 is 32768 bytes. Consider making it mapper-managed LUT or memory buffer.</td>
-<td align="left">Make larger global arrays mapper-visible. For more information, refer to <a href="https://www.xilinx.com/cgi-bin/docs/rdoc?v=2026.1;d=ug1076-ai-engine-environment.pdf">UG1076</a>.</td>
-</tr>
-<tr>
-<td align="left">87</td>
-<td align="left">AIE-MEM-02</td>
-<td align="left">ADVISORY</td>
-<td align="left"><undefined></td>
-<td align="left">Memory Management</td>
-<td align="left">Memory.22_0</td>
-<td align="left">Global array fft_lut_cint16_r4_1024_2048 is 4096 bytes. Consider making it mapper-managed LUT or memory buffer.</td>
-<td align="left">Make larger global arrays mapper-visible. For more information, refer to <a href="https://www.xilinx.com/cgi-bin/docs/rdoc?v=2026.1;d=ug1076-ai-engine-environment.pdf">UG1076</a>.</td>
-</tr>
-<tr>
-<td align="left">16</td>
-<td align="left">AIE-MEM-02</td>
-<td align="left">ADVISORY</td>
-<td align="left"><undefined></td>
-<td align="left">Memory Management</td>
-<td align="left">Memory.16_0</td>
-<td align="left">Global array fft_64_tmp1 is 512 bytes. Consider making it mapper-managed LUT or memory buffer.</td>
-<td align="left">Make larger global arrays mapper-visible. For more information, refer to <a href="https://www.xilinx.com/cgi-bin/docs/rdoc?v=2026.1;d=ug1076-ai-engine-environment.pdf">UG1076</a>.</td>
-</tr>
-<tr>
-<td align="left">134</td>
-<td align="left">AIE-MEM-02</td>
-<td align="left">ADVISORY</td>
-<td align="left"><undefined></td>
-<td align="left">Memory Management</td>
-<td align="left">Memory.25_0</td>
-<td align="left">Global array fft_4096_tmp1 is 32768 bytes. Consider making it mapper-managed LUT or memory buffer.</td>
-<td align="left">Make larger global arrays mapper-visible. For more information, refer to <a href="https://www.xilinx.com/cgi-bin/docs/rdoc?v=2026.1;d=ug1076-ai-engine-environment.pdf">UG1076</a>.</td>
-</tr>
-<tr>
-<td align="left">111</td>
-<td align="left">AIE-MEM-02</td>
-<td align="left">ADVISORY</td>
-<td align="left"><undefined></td>
-<td align="left">Memory Management</td>
-<td align="left">Memory.22_2</td>
-<td align="left">Global array fft_lut_tw128_cint16 is 512 bytes. Consider making it mapper-managed LUT or memory buffer.</td>
+<td align="left">Global array fft_128_tmp2 is 1024 bytes. Consider making it mapper-managed LUT or memory buffer.</td>
 <td align="left">Make larger global arrays mapper-visible. For more information, refer to <a href="https://www.xilinx.com/cgi-bin/docs/rdoc?v=2026.1;d=ug1076-ai-engine-environment.pdf">UG1076</a>.</td>
 </tr>
 <tr>
@@ -4519,158 +3499,128 @@ window.onload = function () { addSorting(); }
 <td align="left">ADVISORY</td>
 <td align="left"><undefined></td>
 <td align="left">Memory Management</td>
-<td align="left">Memory.17_1</td>
-<td align="left">Global array fft_lut_tw128_cint16 is 512 bytes. Consider making it mapper-managed LUT or memory buffer.</td>
-<td align="left">Make larger global arrays mapper-visible. For more information, refer to <a href="https://www.xilinx.com/cgi-bin/docs/rdoc?v=2026.1;d=ug1076-ai-engine-environment.pdf">UG1076</a>.</td>
-</tr>
-<tr>
-<td align="left">74</td>
-<td align="left">AIE-MEM-02</td>
-<td align="left">ADVISORY</td>
-<td align="left"><undefined></td>
-<td align="left">Memory Management</td>
-<td align="left">Memory.21_0</td>
-<td align="left">Global array fft_4096_tmp1 is 32768 bytes. Consider making it mapper-managed LUT or memory buffer.</td>
-<td align="left">Make larger global arrays mapper-visible. For more information, refer to <a href="https://www.xilinx.com/cgi-bin/docs/rdoc?v=2026.1;d=ug1076-ai-engine-environment.pdf">UG1076</a>.</td>
-</tr>
-<tr>
-<td align="left">7</td>
-<td align="left">AIE-MEM-02</td>
-<td align="left">ADVISORY</td>
-<td align="left"><undefined></td>
-<td align="left">Memory Management</td>
-<td align="left">Memory.10_0</td>
-<td align="left">Global array fft_512_tmp1 is 4096 bytes. Consider making it mapper-managed LUT or memory buffer.</td>
-<td align="left">Make larger global arrays mapper-visible. For more information, refer to <a href="https://www.xilinx.com/cgi-bin/docs/rdoc?v=2026.1;d=ug1076-ai-engine-environment.pdf">UG1076</a>.</td>
-</tr>
-<tr>
-<td align="left">98</td>
-<td align="left">AIE-MEM-02</td>
-<td align="left">ADVISORY</td>
-<td align="left"><undefined></td>
-<td align="left">Memory Management</td>
-<td align="left">Memory.22_1</td>
-<td align="left">Global array fft_4096_tmp1 is 32768 bytes. Consider making it mapper-managed LUT or memory buffer.</td>
-<td align="left">Make larger global arrays mapper-visible. For more information, refer to <a href="https://www.xilinx.com/cgi-bin/docs/rdoc?v=2026.1;d=ug1076-ai-engine-environment.pdf">UG1076</a>.</td>
-</tr>
-<tr>
-<td align="left">65</td>
-<td align="left">AIE-MEM-02</td>
-<td align="left">ADVISORY</td>
-<td align="left"><undefined></td>
-<td align="left">Memory Management</td>
-<td align="left">Memory.18_1</td>
-<td align="left">Global array fft_lut_cint16_r4_128_256 is 512 bytes. Consider making it mapper-managed LUT or memory buffer.</td>
-<td align="left">Make larger global arrays mapper-visible. For more information, refer to <a href="https://www.xilinx.com/cgi-bin/docs/rdoc?v=2026.1;d=ug1076-ai-engine-environment.pdf">UG1076</a>.</td>
-</tr>
-<tr>
-<td align="left">58</td>
-<td align="left">AIE-MEM-02</td>
-<td align="left">ADVISORY</td>
-<td align="left"><undefined></td>
-<td align="left">Memory Management</td>
-<td align="left">Memory.18_1</td>
-<td align="left">Global array fft_256_tmp2 is 2048 bytes. Consider making it mapper-managed LUT or memory buffer.</td>
-<td align="left">Make larger global arrays mapper-visible. For more information, refer to <a href="https://www.xilinx.com/cgi-bin/docs/rdoc?v=2026.1;d=ug1076-ai-engine-environment.pdf">UG1076</a>.</td>
-</tr>
-<tr>
-<td align="left">92</td>
-<td align="left">AIE-MEM-02</td>
-<td align="left">ADVISORY</td>
-<td align="left"><undefined></td>
-<td align="left">Memory Management</td>
-<td align="left">Memory.22_1</td>
-<td align="left">Global array fft_256_tmp1 is 2048 bytes. Consider making it mapper-managed LUT or memory buffer.</td>
-<td align="left">Make larger global arrays mapper-visible. For more information, refer to <a href="https://www.xilinx.com/cgi-bin/docs/rdoc?v=2026.1;d=ug1076-ai-engine-environment.pdf">UG1076</a>.</td>
-</tr>
-<tr>
-<td align="left">25</td>
-<td align="left">AIE-MEM-02</td>
-<td align="left">ADVISORY</td>
-<td align="left"><undefined></td>
-<td align="left">Memory Management</td>
-<td align="left">Memory.16_0</td>
+<td align="left">Memory.18_2</td>
 <td align="left">Global array fft_4096_tmp2 is 32768 bytes. Consider making it mapper-managed LUT or memory buffer.</td>
 <td align="left">Make larger global arrays mapper-visible. For more information, refer to <a href="https://www.xilinx.com/cgi-bin/docs/rdoc?v=2026.1;d=ug1076-ai-engine-environment.pdf">UG1076</a>.</td>
 </tr>
 <tr>
-<td align="left">116</td>
+<td align="left">15</td>
+<td align="left">AIE-MEM-03</td>
+<td align="left">ADVISORY</td>
+<td align="left"><undefined></td>
+<td align="left">Memory Management</td>
+<td align="left">Memory.18_0</td>
+<td align="left">The name of mapper-managed buffer fft_lut_tw512_cint16 is mangled to _ZL20fft_lut_tw512_cint16. Synopsys linker might not honor the memory reserved for it in the configuration (.bcf) file for xlopt=0.</td>
+<td align="left">Do not make mapper-managed memory static. For more information, refer to <a href="https://www.xilinx.com/cgi-bin/docs/rdoc?v=2026.1;d=ug1076-ai-engine-environment.pdf">UG1076</a>.</td>
+</tr>
+<tr>
+<td align="left">19</td>
 <td align="left">AIE-MEM-02</td>
 <td align="left">ADVISORY</td>
 <td align="left"><undefined></td>
 <td align="left">Memory Management</td>
-<td align="left">Memory.24_0</td>
+<td align="left">Memory.18_1</td>
+<td align="left">Global array fft_128_tmp1 is 1024 bytes. Consider making it mapper-managed LUT or memory buffer.</td>
+<td align="left">Make larger global arrays mapper-visible. For more information, refer to <a href="https://www.xilinx.com/cgi-bin/docs/rdoc?v=2026.1;d=ug1076-ai-engine-environment.pdf">UG1076</a>.</td>
+</tr>
+<tr>
+<td align="left">39</td>
+<td align="left">AIE-MEM-02</td>
+<td align="left">ADVISORY</td>
+<td align="left"><undefined></td>
+<td align="left">Memory Management</td>
+<td align="left">Memory.18_2</td>
+<td align="left">Global array fft_4096_tmp1 is 32768 bytes. Consider making it mapper-managed LUT or memory buffer.</td>
+<td align="left">Make larger global arrays mapper-visible. For more information, refer to <a href="https://www.xilinx.com/cgi-bin/docs/rdoc?v=2026.1;d=ug1076-ai-engine-environment.pdf">UG1076</a>.</td>
+</tr>
+<tr>
+<td align="left">26</td>
+<td align="left">AIE-MEM-02</td>
+<td align="left">ADVISORY</td>
+<td align="left"><undefined></td>
+<td align="left">Memory Management</td>
+<td align="left">Memory.18_1</td>
+<td align="left">Global array fft_1024_tmp2 is 8192 bytes. Consider making it mapper-managed LUT or memory buffer.</td>
+<td align="left">Make larger global arrays mapper-visible. For more information, refer to <a href="https://www.xilinx.com/cgi-bin/docs/rdoc?v=2026.1;d=ug1076-ai-engine-environment.pdf">UG1076</a>.</td>
+</tr>
+<tr>
+<td align="left">46</td>
+<td align="left">AIE-MEM-02</td>
+<td align="left">ADVISORY</td>
+<td align="left"><undefined></td>
+<td align="left">Memory Management</td>
+<td align="left">Memory.18_3</td>
 <td align="left">Global array fft_64_tmp1 is 512 bytes. Consider making it mapper-managed LUT or memory buffer.</td>
 <td align="left">Make larger global arrays mapper-visible. For more information, refer to <a href="https://www.xilinx.com/cgi-bin/docs/rdoc?v=2026.1;d=ug1076-ai-engine-environment.pdf">UG1076</a>.</td>
 </tr>
 <tr>
-<td align="left">49</td>
+<td align="left">50</td>
+<td align="left">AIE-MEM-02</td>
+<td align="left">ADVISORY</td>
+<td align="left"><undefined></td>
+<td align="left">Memory Management</td>
+<td align="left">Memory.18_3</td>
+<td align="left">Global array fft_256_tmp1 is 2048 bytes. Consider making it mapper-managed LUT or memory buffer.</td>
+<td align="left">Make larger global arrays mapper-visible. For more information, refer to <a href="https://www.xilinx.com/cgi-bin/docs/rdoc?v=2026.1;d=ug1076-ai-engine-environment.pdf">UG1076</a>.</td>
+</tr>
+<tr>
+<td align="left">13</td>
 <td align="left">AIE-MEM-02</td>
 <td align="left">ADVISORY</td>
 <td align="left"><undefined></td>
 <td align="left">Memory Management</td>
 <td align="left">Memory.18_0</td>
-<td align="left">Global array fft_512_tmp1 is 4096 bytes. Consider making it mapper-managed LUT or memory buffer.</td>
+<td align="left">Global array fft_lut_cint16_r4_512_1024 is 2048 bytes. Consider making it mapper-managed LUT or memory buffer.</td>
 <td align="left">Make larger global arrays mapper-visible. For more information, refer to <a href="https://www.xilinx.com/cgi-bin/docs/rdoc?v=2026.1;d=ug1076-ai-engine-environment.pdf">UG1076</a>.</td>
 </tr>
 <tr>
-<td align="left">83</td>
+<td align="left">17</td>
 <td align="left">AIE-MEM-02</td>
 <td align="left">ADVISORY</td>
 <td align="left"><undefined></td>
 <td align="left">Memory Management</td>
-<td align="left">Memory.22_0</td>
-<td align="left">Global array fft_1024_tmp2 is 8192 bytes. Consider making it mapper-managed LUT or memory buffer.</td>
+<td align="left">Memory.18_1</td>
+<td align="left">Global array fft_64_tmp1 is 512 bytes. Consider making it mapper-managed LUT or memory buffer.</td>
 <td align="left">Make larger global arrays mapper-visible. For more information, refer to <a href="https://www.xilinx.com/cgi-bin/docs/rdoc?v=2026.1;d=ug1076-ai-engine-environment.pdf">UG1076</a>.</td>
 </tr>
 <tr>
-<td align="left">12</td>
+<td align="left">37</td>
 <td align="left">AIE-MEM-02</td>
 <td align="left">ADVISORY</td>
 <td align="left"><undefined></td>
 <td align="left">Memory Management</td>
-<td align="left">Memory.10_0</td>
-<td align="left">Global array fft_4096_tmp2 is 32768 bytes. Consider making it mapper-managed LUT or memory buffer.</td>
-<td align="left">Make larger global arrays mapper-visible. For more information, refer to <a href="https://www.xilinx.com/cgi-bin/docs/rdoc?v=2026.1;d=ug1076-ai-engine-environment.pdf">UG1076</a>.</td>
-</tr>
-<tr>
-<td align="left">130</td>
-<td align="left">AIE-MEM-02</td>
-<td align="left">ADVISORY</td>
-<td align="left"><undefined></td>
-<td align="left">Memory Management</td>
-<td align="left">Memory.25_0</td>
-<td align="left">Global array fft_512_tmp1 is 4096 bytes. Consider making it mapper-managed LUT or memory buffer.</td>
-<td align="left">Make larger global arrays mapper-visible. For more information, refer to <a href="https://www.xilinx.com/cgi-bin/docs/rdoc?v=2026.1;d=ug1076-ai-engine-environment.pdf">UG1076</a>.</td>
-</tr>
-<tr>
-<td align="left">107</td>
-<td align="left">AIE-MEM-02</td>
-<td align="left">ADVISORY</td>
-<td align="left"><undefined></td>
-<td align="left">Memory Management</td>
-<td align="left">Memory.22_2</td>
+<td align="left">Memory.18_2</td>
 <td align="left">Global array fft_1024_tmp1 is 8192 bytes. Consider making it mapper-managed LUT or memory buffer.</td>
 <td align="left">Make larger global arrays mapper-visible. For more information, refer to <a href="https://www.xilinx.com/cgi-bin/docs/rdoc?v=2026.1;d=ug1076-ai-engine-environment.pdf">UG1076</a>.</td>
 </tr>
 <tr>
-<td align="left">36</td>
+<td align="left">24</td>
 <td align="left">AIE-MEM-02</td>
 <td align="left">ADVISORY</td>
 <td align="left"><undefined></td>
 <td align="left">Memory Management</td>
-<td align="left">Memory.17_1</td>
-<td align="left">Global array fft_1024_tmp1 is 8192 bytes. Consider making it mapper-managed LUT or memory buffer.</td>
+<td align="left">Memory.18_1</td>
+<td align="left">Global array fft_512_tmp2 is 4096 bytes. Consider making it mapper-managed LUT or memory buffer.</td>
 <td align="left">Make larger global arrays mapper-visible. For more information, refer to <a href="https://www.xilinx.com/cgi-bin/docs/rdoc?v=2026.1;d=ug1076-ai-engine-environment.pdf">UG1076</a>.</td>
 </tr>
 <tr>
-<td align="left">70</td>
+<td align="left">44</td>
 <td align="left">AIE-MEM-02</td>
 <td align="left">ADVISORY</td>
 <td align="left"><undefined></td>
 <td align="left">Memory Management</td>
-<td align="left">Memory.21_0</td>
-<td align="left">Global array fft_512_tmp1 is 4096 bytes. Consider making it mapper-managed LUT or memory buffer.</td>
+<td align="left">Memory.18_2</td>
+<td align="left">Global array fft_lut_cint16_r4_512_1024 is 2048 bytes. Consider making it mapper-managed LUT or memory buffer.</td>
+<td align="left">Make larger global arrays mapper-visible. For more information, refer to <a href="https://www.xilinx.com/cgi-bin/docs/rdoc?v=2026.1;d=ug1076-ai-engine-environment.pdf">UG1076</a>.</td>
+</tr>
+<tr>
+<td align="left">48</td>
+<td align="left">AIE-MEM-02</td>
+<td align="left">ADVISORY</td>
+<td align="left"><undefined></td>
+<td align="left">Memory Management</td>
+<td align="left">Memory.18_3</td>
+<td align="left">Global array fft_128_tmp1 is 1024 bytes. Consider making it mapper-managed LUT or memory buffer.</td>
 <td align="left">Make larger global arrays mapper-visible. For more information, refer to <a href="https://www.xilinx.com/cgi-bin/docs/rdoc?v=2026.1;d=ug1076-ai-engine-environment.pdf">UG1076</a>.</td>
 </tr>
 <tr>
@@ -4679,8 +3629,28 @@ window.onload = function () { addSorting(); }
 <td align="left">ADVISORY</td>
 <td align="left"><undefined></td>
 <td align="left">Memory Management</td>
-<td align="left">Memory.10_0</td>
-<td align="left">Global array fft_64_tmp1 is 512 bytes. Consider making it mapper-managed LUT or memory buffer.</td>
+<td align="left">Memory.18_0</td>
+<td align="left">Global array fft_128_tmp1 is 1024 bytes. Consider making it mapper-managed LUT or memory buffer.</td>
+<td align="left">Make larger global arrays mapper-visible. For more information, refer to <a href="https://www.xilinx.com/cgi-bin/docs/rdoc?v=2026.1;d=ug1076-ai-engine-environment.pdf">UG1076</a>.</td>
+</tr>
+<tr>
+<td align="left">23</td>
+<td align="left">AIE-MEM-02</td>
+<td align="left">ADVISORY</td>
+<td align="left"><undefined></td>
+<td align="left">Memory Management</td>
+<td align="left">Memory.18_1</td>
+<td align="left">Global array fft_512_tmp1 is 4096 bytes. Consider making it mapper-managed LUT or memory buffer.</td>
+<td align="left">Make larger global arrays mapper-visible. For more information, refer to <a href="https://www.xilinx.com/cgi-bin/docs/rdoc?v=2026.1;d=ug1076-ai-engine-environment.pdf">UG1076</a>.</td>
+</tr>
+<tr>
+<td align="left">10</td>
+<td align="left">AIE-MEM-02</td>
+<td align="left">ADVISORY</td>
+<td align="left"><undefined></td>
+<td align="left">Memory Management</td>
+<td align="left">Memory.18_0</td>
+<td align="left">Global array fft_1024_tmp2 is 8192 bytes. Consider making it mapper-managed LUT or memory buffer.</td>
 <td align="left">Make larger global arrays mapper-visible. For more information, refer to <a href="https://www.xilinx.com/cgi-bin/docs/rdoc?v=2026.1;d=ug1076-ai-engine-environment.pdf">UG1076</a>.</td>
 </tr>
 <tr>
@@ -4689,18 +3659,18 @@ window.onload = function () { addSorting(); }
 <td align="left">ADVISORY</td>
 <td align="left"><undefined></td>
 <td align="left">Memory Management</td>
-<td align="left">Memory.17_1</td>
-<td align="left">Global array fft_64_tmp1 is 512 bytes. Consider making it mapper-managed LUT or memory buffer.</td>
+<td align="left">Memory.18_2</td>
+<td align="left">Global array fft_64_tmp2 is 512 bytes. Consider making it mapper-managed LUT or memory buffer.</td>
 <td align="left">Make larger global arrays mapper-visible. For more information, refer to <a href="https://www.xilinx.com/cgi-bin/docs/rdoc?v=2026.1;d=ug1076-ai-engine-environment.pdf">UG1076</a>.</td>
 </tr>
 <tr>
-<td align="left">125</td>
+<td align="left">34</td>
 <td align="left">AIE-MEM-02</td>
 <td align="left">ADVISORY</td>
 <td align="left"><undefined></td>
 <td align="left">Memory Management</td>
-<td align="left">Memory.24_0</td>
-<td align="left">Global array fft_4096_tmp2 is 32768 bytes. Consider making it mapper-managed LUT or memory buffer.</td>
+<td align="left">Memory.18_2</td>
+<td align="left">Global array fft_256_tmp2 is 2048 bytes. Consider making it mapper-managed LUT or memory buffer.</td>
 <td align="left">Make larger global arrays mapper-visible. For more information, refer to <a href="https://www.xilinx.com/cgi-bin/docs/rdoc?v=2026.1;d=ug1076-ai-engine-environment.pdf">UG1076</a>.</td>
 </tr>
 <tr>
@@ -4709,52 +3679,12 @@ window.onload = function () { addSorting(); }
 <td align="left">ADVISORY</td>
 <td align="left"><undefined></td>
 <td align="left">Memory Management</td>
-<td align="left">Memory.18_0</td>
-<td align="left">Global array fft_4096_tmp2 is 32768 bytes. Consider making it mapper-managed LUT or memory buffer.</td>
+<td align="left">Memory.18_3</td>
+<td align="left">Global array fft_1024_tmp1 is 8192 bytes. Consider making it mapper-managed LUT or memory buffer.</td>
 <td align="left">Make larger global arrays mapper-visible. For more information, refer to <a href="https://www.xilinx.com/cgi-bin/docs/rdoc?v=2026.1;d=ug1076-ai-engine-environment.pdf">UG1076</a>.</td>
 </tr>
 <tr>
-<td align="left">88</td>
-<td align="left">AIE-MEM-03</td>
-<td align="left">ADVISORY</td>
-<td align="left"><undefined></td>
-<td align="left">Memory Management</td>
-<td align="left">Memory.22_0</td>
-<td align="left">The name of mapper-managed buffer fft_lut_tw512_cint16 is mangled to _ZL20fft_lut_tw512_cint16. Synopsys linker might not honor the memory reserved for it in the configuration (.bcf) file for xlopt=0.</td>
-<td align="left">Do not make mapper-managed memory static. For more information, refer to <a href="https://www.xilinx.com/cgi-bin/docs/rdoc?v=2026.1;d=ug1076-ai-engine-environment.pdf">UG1076</a>.</td>
-</tr>
-<tr>
-<td align="left">21</td>
-<td align="left">AIE-MEM-02</td>
-<td align="left">ADVISORY</td>
-<td align="left"><undefined></td>
-<td align="left">Memory Management</td>
-<td align="left">Memory.16_0</td>
-<td align="left">Global array fft_512_tmp2 is 4096 bytes. Consider making it mapper-managed LUT or memory buffer.</td>
-<td align="left">Make larger global arrays mapper-visible. For more information, refer to <a href="https://www.xilinx.com/cgi-bin/docs/rdoc?v=2026.1;d=ug1076-ai-engine-environment.pdf">UG1076</a>.</td>
-</tr>
-<tr>
-<td align="left">139</td>
-<td align="left">AIE-MEM-03</td>
-<td align="left">ADVISORY</td>
-<td align="left"><undefined></td>
-<td align="left">Memory Management</td>
-<td align="left">Memory.25_0</td>
-<td align="left">The name of mapper-managed buffer fft_lut_tw1024_cint16_half is mangled to _ZL26fft_lut_tw1024_cint16_half. Synopsys linker might not honor the memory reserved for it in the configuration (.bcf) file for xlopt=0.</td>
-<td align="left">Do not make mapper-managed memory static. For more information, refer to <a href="https://www.xilinx.com/cgi-bin/docs/rdoc?v=2026.1;d=ug1076-ai-engine-environment.pdf">UG1076</a>.</td>
-</tr>
-<tr>
-<td align="left">112</td>
-<td align="left">AIE-MEM-02</td>
-<td align="left">ADVISORY</td>
-<td align="left"><undefined></td>
-<td align="left">Memory Management</td>
-<td align="left">Memory.22_2</td>
-<td align="left">Global array fft_lut_cint16_r4_128_256 is 512 bytes. Consider making it mapper-managed LUT or memory buffer.</td>
-<td align="left">Make larger global arrays mapper-visible. For more information, refer to <a href="https://www.xilinx.com/cgi-bin/docs/rdoc?v=2026.1;d=ug1076-ai-engine-environment.pdf">UG1076</a>.</td>
-</tr>
-<tr>
-<td align="left">45</td>
+<td align="left">1</td>
 <td align="left">AIE-MEM-02</td>
 <td align="left">ADVISORY</td>
 <td align="left"><undefined></td>
@@ -4764,13 +3694,23 @@ window.onload = function () { addSorting(); }
 <td align="left">Make larger global arrays mapper-visible. For more information, refer to <a href="https://www.xilinx.com/cgi-bin/docs/rdoc?v=2026.1;d=ug1076-ai-engine-environment.pdf">UG1076</a>.</td>
 </tr>
 <tr>
-<td align="left">79</td>
+<td align="left">21</td>
 <td align="left">AIE-MEM-02</td>
 <td align="left">ADVISORY</td>
 <td align="left"><undefined></td>
 <td align="left">Memory Management</td>
-<td align="left">Memory.22_0</td>
-<td align="left">Global array fft_256_tmp2 is 2048 bytes. Consider making it mapper-managed LUT or memory buffer.</td>
+<td align="left">Memory.18_1</td>
+<td align="left">Global array fft_256_tmp1 is 2048 bytes. Consider making it mapper-managed LUT or memory buffer.</td>
+<td align="left">Make larger global arrays mapper-visible. For more information, refer to <a href="https://www.xilinx.com/cgi-bin/docs/rdoc?v=2026.1;d=ug1076-ai-engine-environment.pdf">UG1076</a>.</td>
+</tr>
+<tr>
+<td align="left">57</td>
+<td align="left">AIE-MEM-02</td>
+<td align="left">ADVISORY</td>
+<td align="left"><undefined></td>
+<td align="left">Memory Management</td>
+<td align="left">Memory.18_3</td>
+<td align="left">Global array fft_4096_tmp2 is 32768 bytes. Consider making it mapper-managed LUT or memory buffer.</td>
 <td align="left">Make larger global arrays mapper-visible. For more information, refer to <a href="https://www.xilinx.com/cgi-bin/docs/rdoc?v=2026.1;d=ug1076-ai-engine-environment.pdf">UG1076</a>.</td>
 </tr>
 <tr>
@@ -4779,18 +3719,18 @@ window.onload = function () { addSorting(); }
 <td align="left">ADVISORY</td>
 <td align="left"><undefined></td>
 <td align="left">Memory Management</td>
-<td align="left">Memory.10_0</td>
+<td align="left">Memory.18_0</td>
 <td align="left">Global array fft_512_tmp2 is 4096 bytes. Consider making it mapper-managed LUT or memory buffer.</td>
 <td align="left">Make larger global arrays mapper-visible. For more information, refer to <a href="https://www.xilinx.com/cgi-bin/docs/rdoc?v=2026.1;d=ug1076-ai-engine-environment.pdf">UG1076</a>.</td>
 </tr>
 <tr>
-<td align="left">103</td>
+<td align="left">28</td>
 <td align="left">AIE-MEM-02</td>
 <td align="left">ADVISORY</td>
 <td align="left"><undefined></td>
 <td align="left">Memory Management</td>
-<td align="left">Memory.22_2</td>
-<td align="left">Global array fft_256_tmp1 is 2048 bytes. Consider making it mapper-managed LUT or memory buffer.</td>
+<td align="left">Memory.18_1</td>
+<td align="left">Global array fft_4096_tmp2 is 32768 bytes. Consider making it mapper-managed LUT or memory buffer.</td>
 <td align="left">Make larger global arrays mapper-visible. For more information, refer to <a href="https://www.xilinx.com/cgi-bin/docs/rdoc?v=2026.1;d=ug1076-ai-engine-environment.pdf">UG1076</a>.</td>
 </tr>
 <tr>
@@ -4799,28 +3739,278 @@ window.onload = function () { addSorting(); }
 <td align="left">ADVISORY</td>
 <td align="left"><undefined></td>
 <td align="left">Memory Management</td>
-<td align="left">Memory.17_1</td>
-<td align="left">Global array fft_256_tmp1 is 2048 bytes. Consider making it mapper-managed LUT or memory buffer.</td>
+<td align="left">Memory.18_2</td>
+<td align="left">Global array fft_128_tmp2 is 1024 bytes. Consider making it mapper-managed LUT or memory buffer.</td>
 <td align="left">Make larger global arrays mapper-visible. For more information, refer to <a href="https://www.xilinx.com/cgi-bin/docs/rdoc?v=2026.1;d=ug1076-ai-engine-environment.pdf">UG1076</a>.</td>
 </tr>
 <tr>
-<td align="left">66</td>
+<td align="left">52</td>
 <td align="left">AIE-MEM-02</td>
 <td align="left">ADVISORY</td>
 <td align="left"><undefined></td>
 <td align="left">Memory Management</td>
-<td align="left">Memory.21_0</td>
-<td align="left">Global array fft_64_tmp1 is 512 bytes. Consider making it mapper-managed LUT or memory buffer.</td>
+<td align="left">Memory.18_3</td>
+<td align="left">Global array fft_512_tmp1 is 4096 bytes. Consider making it mapper-managed LUT or memory buffer.</td>
 <td align="left">Make larger global arrays mapper-visible. For more information, refer to <a href="https://www.xilinx.com/cgi-bin/docs/rdoc?v=2026.1;d=ug1076-ai-engine-environment.pdf">UG1076</a>.</td>
 </tr>
 <tr>
-<td align="left">63</td>
+<td align="left">7</td>
+<td align="left">AIE-MEM-02</td>
+<td align="left">ADVISORY</td>
+<td align="left"><undefined></td>
+<td align="left">Memory Management</td>
+<td align="left">Memory.18_0</td>
+<td align="left">Global array fft_512_tmp1 is 4096 bytes. Consider making it mapper-managed LUT or memory buffer.</td>
+<td align="left">Make larger global arrays mapper-visible. For more information, refer to <a href="https://www.xilinx.com/cgi-bin/docs/rdoc?v=2026.1;d=ug1076-ai-engine-environment.pdf">UG1076</a>.</td>
+</tr>
+<tr>
+<td align="left">43</td>
+<td align="left">AIE-MEM-02</td>
+<td align="left">ADVISORY</td>
+<td align="left"><undefined></td>
+<td align="left">Memory Management</td>
+<td align="left">Memory.18_2</td>
+<td align="left">Global array fft_lut_cint16_r4_256_512 is 1024 bytes. Consider making it mapper-managed LUT or memory buffer.</td>
+<td align="left">Make larger global arrays mapper-visible. For more information, refer to <a href="https://www.xilinx.com/cgi-bin/docs/rdoc?v=2026.1;d=ug1076-ai-engine-environment.pdf">UG1076</a>.</td>
+</tr>
+<tr>
+<td align="left">14</td>
+<td align="left">AIE-MEM-02</td>
+<td align="left">ADVISORY</td>
+<td align="left"><undefined></td>
+<td align="left">Memory Management</td>
+<td align="left">Memory.18_0</td>
+<td align="left">Global array fft_lut_cint16_r4_1024_2048 is 4096 bytes. Consider making it mapper-managed LUT or memory buffer.</td>
+<td align="left">Make larger global arrays mapper-visible. For more information, refer to <a href="https://www.xilinx.com/cgi-bin/docs/rdoc?v=2026.1;d=ug1076-ai-engine-environment.pdf">UG1076</a>.</td>
+</tr>
+<tr>
+<td align="left">18</td>
+<td align="left">AIE-MEM-02</td>
+<td align="left">ADVISORY</td>
+<td align="left"><undefined></td>
+<td align="left">Memory Management</td>
+<td align="left">Memory.18_1</td>
+<td align="left">Global array fft_64_tmp2 is 512 bytes. Consider making it mapper-managed LUT or memory buffer.</td>
+<td align="left">Make larger global arrays mapper-visible. For more information, refer to <a href="https://www.xilinx.com/cgi-bin/docs/rdoc?v=2026.1;d=ug1076-ai-engine-environment.pdf">UG1076</a>.</td>
+</tr>
+<tr>
+<td align="left">38</td>
+<td align="left">AIE-MEM-02</td>
+<td align="left">ADVISORY</td>
+<td align="left"><undefined></td>
+<td align="left">Memory Management</td>
+<td align="left">Memory.18_2</td>
+<td align="left">Global array fft_1024_tmp2 is 8192 bytes. Consider making it mapper-managed LUT or memory buffer.</td>
+<td align="left">Make larger global arrays mapper-visible. For more information, refer to <a href="https://www.xilinx.com/cgi-bin/docs/rdoc?v=2026.1;d=ug1076-ai-engine-environment.pdf">UG1076</a>.</td>
+</tr>
+<tr>
+<td align="left">5</td>
+<td align="left">AIE-MEM-02</td>
+<td align="left">ADVISORY</td>
+<td align="left"><undefined></td>
+<td align="left">Memory Management</td>
+<td align="left">Memory.18_0</td>
+<td align="left">Global array fft_256_tmp1 is 2048 bytes. Consider making it mapper-managed LUT or memory buffer.</td>
+<td align="left">Make larger global arrays mapper-visible. For more information, refer to <a href="https://www.xilinx.com/cgi-bin/docs/rdoc?v=2026.1;d=ug1076-ai-engine-environment.pdf">UG1076</a>.</td>
+</tr>
+<tr>
+<td align="left">41</td>
+<td align="left">AIE-MEM-02</td>
+<td align="left">ADVISORY</td>
+<td align="left"><undefined></td>
+<td align="left">Memory Management</td>
+<td align="left">Memory.18_2</td>
+<td align="left">Global array fft_lut_tw128_cint16 is 512 bytes. Consider making it mapper-managed LUT or memory buffer.</td>
+<td align="left">Make larger global arrays mapper-visible. For more information, refer to <a href="https://www.xilinx.com/cgi-bin/docs/rdoc?v=2026.1;d=ug1076-ai-engine-environment.pdf">UG1076</a>.</td>
+</tr>
+<tr>
+<td align="left">12</td>
+<td align="left">AIE-MEM-02</td>
+<td align="left">ADVISORY</td>
+<td align="left"><undefined></td>
+<td align="left">Memory Management</td>
+<td align="left">Memory.18_0</td>
+<td align="left">Global array fft_4096_tmp2 is 32768 bytes. Consider making it mapper-managed LUT or memory buffer.</td>
+<td align="left">Make larger global arrays mapper-visible. For more information, refer to <a href="https://www.xilinx.com/cgi-bin/docs/rdoc?v=2026.1;d=ug1076-ai-engine-environment.pdf">UG1076</a>.</td>
+</tr>
+<tr>
+<td align="left">16</td>
+<td align="left">AIE-MEM-03</td>
+<td align="left">ADVISORY</td>
+<td align="left"><undefined></td>
+<td align="left">Memory Management</td>
+<td align="left">Memory.18_0</td>
+<td align="left">The name of mapper-managed buffer fft_lut_tw1024_cint16_half is mangled to _ZL26fft_lut_tw1024_cint16_half. Synopsys linker might not honor the memory reserved for it in the configuration (.bcf) file for xlopt=0.</td>
+<td align="left">Do not make mapper-managed memory static. For more information, refer to <a href="https://www.xilinx.com/cgi-bin/docs/rdoc?v=2026.1;d=ug1076-ai-engine-environment.pdf">UG1076</a>.</td>
+</tr>
+<tr>
+<td align="left">36</td>
+<td align="left">AIE-MEM-02</td>
+<td align="left">ADVISORY</td>
+<td align="left"><undefined></td>
+<td align="left">Memory Management</td>
+<td align="left">Memory.18_2</td>
+<td align="left">Global array fft_512_tmp2 is 4096 bytes. Consider making it mapper-managed LUT or memory buffer.</td>
+<td align="left">Make larger global arrays mapper-visible. For more information, refer to <a href="https://www.xilinx.com/cgi-bin/docs/rdoc?v=2026.1;d=ug1076-ai-engine-environment.pdf">UG1076</a>.</td>
+</tr>
+<tr>
+<td align="left">27</td>
 <td align="left">AIE-MEM-02</td>
 <td align="left">ADVISORY</td>
 <td align="left"><undefined></td>
 <td align="left">Memory Management</td>
 <td align="left">Memory.18_1</td>
 <td align="left">Global array fft_4096_tmp1 is 32768 bytes. Consider making it mapper-managed LUT or memory buffer.</td>
+<td align="left">Make larger global arrays mapper-visible. For more information, refer to <a href="https://www.xilinx.com/cgi-bin/docs/rdoc?v=2026.1;d=ug1076-ai-engine-environment.pdf">UG1076</a>.</td>
+</tr>
+<tr>
+<td align="left">47</td>
+<td align="left">AIE-MEM-02</td>
+<td align="left">ADVISORY</td>
+<td align="left"><undefined></td>
+<td align="left">Memory Management</td>
+<td align="left">Memory.18_3</td>
+<td align="left">Global array fft_64_tmp2 is 512 bytes. Consider making it mapper-managed LUT or memory buffer.</td>
+<td align="left">Make larger global arrays mapper-visible. For more information, refer to <a href="https://www.xilinx.com/cgi-bin/docs/rdoc?v=2026.1;d=ug1076-ai-engine-environment.pdf">UG1076</a>.</td>
+</tr>
+<tr>
+<td align="left">51</td>
+<td align="left">AIE-MEM-02</td>
+<td align="left">ADVISORY</td>
+<td align="left"><undefined></td>
+<td align="left">Memory Management</td>
+<td align="left">Memory.18_3</td>
+<td align="left">Global array fft_256_tmp2 is 2048 bytes. Consider making it mapper-managed LUT or memory buffer.</td>
+<td align="left">Make larger global arrays mapper-visible. For more information, refer to <a href="https://www.xilinx.com/cgi-bin/docs/rdoc?v=2026.1;d=ug1076-ai-engine-environment.pdf">UG1076</a>.</td>
+</tr>
+<tr>
+<td align="left">2</td>
+<td align="left">AIE-MEM-02</td>
+<td align="left">ADVISORY</td>
+<td align="left"><undefined></td>
+<td align="left">Memory Management</td>
+<td align="left">Memory.18_0</td>
+<td align="left">Global array fft_64_tmp2 is 512 bytes. Consider making it mapper-managed LUT or memory buffer.</td>
+<td align="left">Make larger global arrays mapper-visible. For more information, refer to <a href="https://www.xilinx.com/cgi-bin/docs/rdoc?v=2026.1;d=ug1076-ai-engine-environment.pdf">UG1076</a>.</td>
+</tr>
+<tr>
+<td align="left">22</td>
+<td align="left">AIE-MEM-02</td>
+<td align="left">ADVISORY</td>
+<td align="left"><undefined></td>
+<td align="left">Memory Management</td>
+<td align="left">Memory.18_1</td>
+<td align="left">Global array fft_256_tmp2 is 2048 bytes. Consider making it mapper-managed LUT or memory buffer.</td>
+<td align="left">Make larger global arrays mapper-visible. For more information, refer to <a href="https://www.xilinx.com/cgi-bin/docs/rdoc?v=2026.1;d=ug1076-ai-engine-environment.pdf">UG1076</a>.</td>
+</tr>
+<tr>
+<td align="left">58</td>
+<td align="left">AIE-MEM-02</td>
+<td align="left">ADVISORY</td>
+<td align="left"><undefined></td>
+<td align="left">Memory Management</td>
+<td align="left">Memory.18_3</td>
+<td align="left">Global array fft_lut_cint16_r4_128_256 is 512 bytes. Consider making it mapper-managed LUT or memory buffer.</td>
+<td align="left">Make larger global arrays mapper-visible. For more information, refer to <a href="https://www.xilinx.com/cgi-bin/docs/rdoc?v=2026.1;d=ug1076-ai-engine-environment.pdf">UG1076</a>.</td>
+</tr>
+<tr>
+<td align="left">25</td>
+<td align="left">AIE-MEM-02</td>
+<td align="left">ADVISORY</td>
+<td align="left"><undefined></td>
+<td align="left">Memory Management</td>
+<td align="left">Memory.18_1</td>
+<td align="left">Global array fft_1024_tmp1 is 8192 bytes. Consider making it mapper-managed LUT or memory buffer.</td>
+<td align="left">Make larger global arrays mapper-visible. For more information, refer to <a href="https://www.xilinx.com/cgi-bin/docs/rdoc?v=2026.1;d=ug1076-ai-engine-environment.pdf">UG1076</a>.</td>
+</tr>
+<tr>
+<td align="left">45</td>
+<td align="left">AIE-MEM-03</td>
+<td align="left">ADVISORY</td>
+<td align="left"><undefined></td>
+<td align="left">Memory Management</td>
+<td align="left">Memory.18_2</td>
+<td align="left">The name of mapper-managed buffer fft_lut_tw256_cint16 is mangled to _ZL20fft_lut_tw256_cint16. Synopsys linker might not honor the memory reserved for it in the configuration (.bcf) file for xlopt=0.</td>
+<td align="left">Do not make mapper-managed memory static. For more information, refer to <a href="https://www.xilinx.com/cgi-bin/docs/rdoc?v=2026.1;d=ug1076-ai-engine-environment.pdf">UG1076</a>.</td>
+</tr>
+<tr>
+<td align="left">49</td>
+<td align="left">AIE-MEM-02</td>
+<td align="left">ADVISORY</td>
+<td align="left"><undefined></td>
+<td align="left">Memory Management</td>
+<td align="left">Memory.18_3</td>
+<td align="left">Global array fft_128_tmp2 is 1024 bytes. Consider making it mapper-managed LUT or memory buffer.</td>
+<td align="left">Make larger global arrays mapper-visible. For more information, refer to <a href="https://www.xilinx.com/cgi-bin/docs/rdoc?v=2026.1;d=ug1076-ai-engine-environment.pdf">UG1076</a>.</td>
+</tr>
+<tr>
+<td align="left">20</td>
+<td align="left">AIE-MEM-02</td>
+<td align="left">ADVISORY</td>
+<td align="left"><undefined></td>
+<td align="left">Memory Management</td>
+<td align="left">Memory.18_1</td>
+<td align="left">Global array fft_128_tmp2 is 1024 bytes. Consider making it mapper-managed LUT or memory buffer.</td>
+<td align="left">Make larger global arrays mapper-visible. For more information, refer to <a href="https://www.xilinx.com/cgi-bin/docs/rdoc?v=2026.1;d=ug1076-ai-engine-environment.pdf">UG1076</a>.</td>
+</tr>
+<tr>
+<td align="left">56</td>
+<td align="left">AIE-MEM-02</td>
+<td align="left">ADVISORY</td>
+<td align="left"><undefined></td>
+<td align="left">Memory Management</td>
+<td align="left">Memory.18_3</td>
+<td align="left">Global array fft_4096_tmp1 is 32768 bytes. Consider making it mapper-managed LUT or memory buffer.</td>
+<td align="left">Make larger global arrays mapper-visible. For more information, refer to <a href="https://www.xilinx.com/cgi-bin/docs/rdoc?v=2026.1;d=ug1076-ai-engine-environment.pdf">UG1076</a>.</td>
+</tr>
+<tr>
+<td align="left">11</td>
+<td align="left">AIE-MEM-02</td>
+<td align="left">ADVISORY</td>
+<td align="left"><undefined></td>
+<td align="left">Memory Management</td>
+<td align="left">Memory.18_0</td>
+<td align="left">Global array fft_4096_tmp1 is 32768 bytes. Consider making it mapper-managed LUT or memory buffer.</td>
+<td align="left">Make larger global arrays mapper-visible. For more information, refer to <a href="https://www.xilinx.com/cgi-bin/docs/rdoc?v=2026.1;d=ug1076-ai-engine-environment.pdf">UG1076</a>.</td>
+</tr>
+<tr>
+<td align="left">31</td>
+<td align="left">AIE-MEM-02</td>
+<td align="left">ADVISORY</td>
+<td align="left"><undefined></td>
+<td align="left">Memory Management</td>
+<td align="left">Memory.18_2</td>
+<td align="left">Global array fft_128_tmp1 is 1024 bytes. Consider making it mapper-managed LUT or memory buffer.</td>
+<td align="left">Make larger global arrays mapper-visible. For more information, refer to <a href="https://www.xilinx.com/cgi-bin/docs/rdoc?v=2026.1;d=ug1076-ai-engine-environment.pdf">UG1076</a>.</td>
+</tr>
+<tr>
+<td align="left">35</td>
+<td align="left">AIE-MEM-02</td>
+<td align="left">ADVISORY</td>
+<td align="left"><undefined></td>
+<td align="left">Memory Management</td>
+<td align="left">Memory.18_2</td>
+<td align="left">Global array fft_512_tmp1 is 4096 bytes. Consider making it mapper-managed LUT or memory buffer.</td>
+<td align="left">Make larger global arrays mapper-visible. For more information, refer to <a href="https://www.xilinx.com/cgi-bin/docs/rdoc?v=2026.1;d=ug1076-ai-engine-environment.pdf">UG1076</a>.</td>
+</tr>
+<tr>
+<td align="left">55</td>
+<td align="left">AIE-MEM-02</td>
+<td align="left">ADVISORY</td>
+<td align="left"><undefined></td>
+<td align="left">Memory Management</td>
+<td align="left">Memory.18_3</td>
+<td align="left">Global array fft_1024_tmp2 is 8192 bytes. Consider making it mapper-managed LUT or memory buffer.</td>
+<td align="left">Make larger global arrays mapper-visible. For more information, refer to <a href="https://www.xilinx.com/cgi-bin/docs/rdoc?v=2026.1;d=ug1076-ai-engine-environment.pdf">UG1076</a>.</td>
+</tr>
+<tr>
+<td align="left">6</td>
+<td align="left">AIE-MEM-02</td>
+<td align="left">ADVISORY</td>
+<td align="left"><undefined></td>
+<td align="left">Memory Management</td>
+<td align="left">Memory.18_0</td>
+<td align="left">Global array fft_256_tmp2 is 2048 bytes. Consider making it mapper-managed LUT or memory buffer.</td>
 <td align="left">Make larger global arrays mapper-visible. For more information, refer to <a href="https://www.xilinx.com/cgi-bin/docs/rdoc?v=2026.1;d=ug1076-ai-engine-environment.pdf">UG1076</a>.</td>
 </tr>
 </table>

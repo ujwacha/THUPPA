@@ -1,0 +1,27 @@
+{
+  "files" : [
+  {
+    "name": "temp/graph.json",
+    "type": "AIE_GRAPH",
+    "format": "JSON"
+  },
+  {
+    "name": "data/temp_output0.txt",
+    "type": "SIMULATOR_OUTPUT",
+    "format": "TEXT",
+    "node_name": "i0_pi0"
+  },
+  {
+    "name": "data/temp_output1.txt",
+    "type": "SIMULATOR_OUTPUT",
+    "format": "TEXT",
+    "node_name": "i2_pi0"
+  },
+  {
+    "name": "data/temp_output2.txt",
+    "type": "SIMULATOR_OUTPUT",
+    "format": "TEXT",
+    "node_name": "i4_pi0"
+  }
+]
+}

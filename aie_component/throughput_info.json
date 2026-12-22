@@ -3,112 +3,32 @@
         "port0": {
             "port name": "mygraph_tempin0",
             "Type": "IN",
-            "Throughput": "5009.784736 MBps"
+            "Throughput": "5004.887586 MBps"
         },
         "port1": {
             "port name": "mygraph_tempin1",
             "Type": "IN",
-            "Throughput": "5009.784736 MBps"
+            "Throughput": "5004.887586 MBps"
         },
         "port2": {
             "port name": "mygraph_tempin2",
             "Type": "IN",
-            "Throughput": "5009.784736 MBps"
+            "Throughput": "5004.887586 MBps"
         },
         "port3": {
-            "port name": "mygraph_tempin3",
-            "Type": "IN",
-            "Throughput": "5161.290323 MBps"
-        },
-        "port4": {
-            "port name": "mygraph_tempin4",
-            "Type": "IN",
-            "Throughput": "5161.290323 MBps"
-        },
-        "port5": {
-            "port name": "mygraph_tempin5",
-            "Type": "IN",
-            "Throughput": "5161.290323 MBps"
-        },
-        "port6": {
-            "port name": "mygraph_tempin6",
-            "Type": "IN",
-            "Throughput": "5161.290323 MBps"
-        },
-        "port7": {
-            "port name": "mygraph_tempin7",
-            "Type": "IN",
-            "Throughput": "5161.290323 MBps"
-        },
-        "port8": {
-            "port name": "mygraph_tempin8",
-            "Type": "IN",
-            "Throughput": "5161.290323 MBps"
-        },
-        "port9": {
-            "port name": "mygraph_tempin9",
-            "Type": "IN",
-            "Throughput": "5161.290323 MBps"
-        },
-        "port10": {
-            "port name": "mygraph_tempin10",
-            "Type": "IN",
-            "Throughput": "5161.290323 MBps"
-        },
-        "port11": {
             "port name": "mygraph_tempout0",
             "Type": "OUT",
-            "Throughput": "5009.784736 MBps"
+            "Throughput": "4995.121951 MBps"
         },
-        "port12": {
+        "port4": {
             "port name": "mygraph_tempout1",
             "Type": "OUT",
-            "Throughput": "5009.784736 MBps"
+            "Throughput": "4995.121951 MBps"
         },
-        "port13": {
+        "port5": {
             "port name": "mygraph_tempout2",
             "Type": "OUT",
-            "Throughput": "5009.784736 MBps"
-        },
-        "port14": {
-            "port name": "mygraph_tempout3",
-            "Type": "OUT",
-            "Throughput": "5120.000000 MBps"
-        },
-        "port15": {
-            "port name": "mygraph_tempout4",
-            "Type": "OUT",
-            "Throughput": "5120.000000 MBps"
-        },
-        "port16": {
-            "port name": "mygraph_tempout5",
-            "Type": "OUT",
-            "Throughput": "5120.000000 MBps"
-        },
-        "port17": {
-            "port name": "mygraph_tempout6",
-            "Type": "OUT",
-            "Throughput": "5120.000000 MBps"
-        },
-        "port18": {
-            "port name": "mygraph_tempout7",
-            "Type": "OUT",
-            "Throughput": "5120.000000 MBps"
-        },
-        "port19": {
-            "port name": "mygraph_tempout8",
-            "Type": "OUT",
-            "Throughput": "5120.000000 MBps"
-        },
-        "port20": {
-            "port name": "mygraph_tempout9",
-            "Type": "OUT",
-            "Throughput": "5120.000000 MBps"
-        },
-        "port21": {
-            "port name": "mygraph_tempout10",
-            "Type": "OUT",
-            "Throughput": "5120.000000 MBps"
+            "Throughput": "4995.121951 MBps"
         }
     }
 }

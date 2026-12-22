@@ -1,0 +1,14 @@
+<project name="Project" processor="me">
+  <issinit/>
+  <option id="cpp.define" value="__AIENGINE__ __AIE_ARCH__=20" inherit = "1"/>
+  <option id="darts.xargs" value="-nb" inherit = "1"/>
+ <option id="llvm.xargs" value="-fno-jump-tables -fno-discard-value-names" inherit = "1"/>
+ <option id="llvm.lang" value="Follow file extension"/>
+  <option id="bridge.cfg" value="20_3.bcf"/>
+  <option id="bridge.alibs" value=" ../Release/20_3.o" inherit="1" cfg="Release_LLVM"/>
+  <option id="cpp.include" value="&lt;XILINX_VITIS_AIETOOLS&gt;/include /home/utsav/major_project/repos/THUPPA/aie_component/../.. /home/utsav/major_project/repos/THUPPA/aie_component/../../src /home/utsav/amd/2026.1/tps/xf_dsp/L1/include/aie /home/utsav/amd/2026.1/tps/xf_dsp/L1/src/aie /home/utsav/amd/2026.1/tps/xf_dsp/L2/include/aie /home/utsav/major_project/repos/THUPPA/aie_component/&lt;AIE_SRC_DIR&gt;/ /home/utsav/major_project/repos/THUPPA/aie_component/&lt;AIE_SRC_DIR&gt; " inherit="1"/>
+  <option id="project.dir" value="&lt;CONFIG&gt;/20_3"/>
+  <option id="project.name" value="20_3"/>
+  <option id="project.type" value="exe"/>
+  <option id="simrun.issca" value="&lt;XILINX_VITIS_AIETOOLS&gt;/bin/unwrapped/lnx64.o/aie_ml/ca_udm_dbg" inherit="0"/>
+</project>

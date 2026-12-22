@@ -11,27 +11,27 @@ volatile static int sync_buffer[8] = {0, -1};
 #include "fft_ifft_dit_1ch.hpp"
 #include "/home/utsav/amd/2026.1/tps/xf_dsp/L1/include/aie/fft_ifft_dit_1ch.hpp"
 // Define Locks
-#define LOCK_18_0_2_PRD 50
-#define LOCK_18_0_3_CNS 51
-#define LOCK_18_0_0_PRD 48
-#define LOCK_18_0_1_CNS 49
+#define LOCK_18_1_0_PRD 32
+#define LOCK_18_1_1_CNS 33
+#define LOCK_18_1_2_PRD 34
+#define LOCK_18_1_3_CNS 35
 
 // Declare shared memory buffers
-v4cint16 buf13[512];
-v4cint16 buf13d[512];
-v2cint32 buf10[1024];
-v2cint32 buf10d[1024];
+v2cint32 buf7[1024];
+v2cint32 buf7d[1024];
+v4cint16 buf9[512];
+v4cint16 buf9d[512];
 
 // Declare Kernel functions and initializers
 
 // Declare Kernel objects and external arrays
 #include "fft_ifft_dit_1ch.cpp"
-xf::dsp::aie::fft::dit_1ch::fft_ifft_dit_1ch<cint16, cint32, cint16, 2048, 1, 11, 0, 4, 0, 2048, 0, 0, 0, 4, 1, 0> i33;
+xf::dsp::aie::fft::dit_1ch::fft_ifft_dit_1ch<cint32, cint16, cint16, 2048, 1, 11, 10, 12, 0, 2048, 0, 0, 0, 4, 1, 0> i10;
 
 int main(void) {
   sync_buffer[0] = 0; //reset end signal
-  adf::_io_buffer< cint16, adf::direction::in, adf::io_buffer_config< adf::extents<4294967295u>, adf::locking::sync, adf::addressing::linear, adf::margin<0>>> window_buf13_buf13d_i[1] = {{(cint16*)buf13, 2048, 0, 2048u}};
-  adf::_io_buffer< cint32, adf::direction::out, adf::io_buffer_config< adf::extents<4294967295u>, adf::locking::sync, adf::addressing::linear, adf::margin<0>>> window_buf10_buf10d_o[1] = {{(cint32*)buf10, 2048, 0, 2048u}};
+  adf::_io_buffer< cint32, adf::direction::in, adf::io_buffer_config< adf::extents<4294967295u>, adf::locking::sync, adf::addressing::linear, adf::margin<0>>> window_buf7_buf7d_i[1] = {{(cint32*)buf7, 2048, 0, 2048u}};
+  adf::_io_buffer< cint16, adf::direction::out, adf::io_buffer_config< adf::extents<4294967295u>, adf::locking::sync, adf::addressing::linear, adf::margin<0>>> window_buf9_buf9d_o[1] = {{(cint16*)buf9, 2048, 0, 2048u}};
   int32 index = 1;
   while(true)
   {
@@ -41,14 +41,14 @@ int main(void) {
   while (proc_18_0_bounds)
   {
 
-    // Kernel call : i33:fftMain
-    window_buf13_buf13d_i->setData(*window_buf13_buf13d_i, (cint16*)buf13, (cint16*)buf13d, 1-index, 0);
-    window_buf13_buf13d_i->acquire(*window_buf13_buf13d_i, LOCK_18_0_2_PRD, LOCK_18_0_3_CNS, 1-index);
-    window_buf10_buf10d_o->setData(*window_buf10_buf10d_o, (cint32*)buf10, (cint32*)buf10d, 1-index, 0);
-    window_buf10_buf10d_o->acquire(*window_buf10_buf10d_o, LOCK_18_0_0_PRD, LOCK_18_0_1_CNS, 1-index);
-    i33.fftMain(window_buf13_buf13d_i[0],window_buf10_buf10d_o[0]);
-    window_buf13_buf13d_i->release(*window_buf13_buf13d_i, LOCK_18_0_2_PRD, LOCK_18_0_3_CNS, 1-index);
-    window_buf10_buf10d_o->release(*window_buf10_buf10d_o, LOCK_18_0_0_PRD, LOCK_18_0_1_CNS, 1-index);
+    // Kernel call : i10:fftMain
+    window_buf7_buf7d_i->setData(*window_buf7_buf7d_i, (cint32*)buf7, (cint32*)buf7d, 1-index, 0);
+    window_buf7_buf7d_i->acquire(*window_buf7_buf7d_i, LOCK_18_1_0_PRD, LOCK_18_1_1_CNS, 1-index);
+    window_buf9_buf9d_o->setData(*window_buf9_buf9d_o, (cint16*)buf9, (cint16*)buf9d, 1-index, 0);
+    window_buf9_buf9d_o->acquire(*window_buf9_buf9d_o, LOCK_18_1_2_PRD, LOCK_18_1_3_CNS, 1-index);
+    i10.fftMain(window_buf7_buf7d_i[0],window_buf9_buf9d_o[0]);
+    window_buf7_buf7d_i->release(*window_buf7_buf7d_i, LOCK_18_1_0_PRD, LOCK_18_1_1_CNS, 1-index);
+    window_buf9_buf9d_o->release(*window_buf9_buf9d_o, LOCK_18_1_2_PRD, LOCK_18_1_3_CNS, 1-index);
     index = 1 - index;
 
     chess_memory_fence();

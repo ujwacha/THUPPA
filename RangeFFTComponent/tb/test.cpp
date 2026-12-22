@@ -27,10 +27,11 @@
 //   holding real in [15:0] and imaginary in [31:16] (real low, imag high).
 //   Segment order is UP, CW, DOWN and samples are channel-major.
 //
-// As a side effect, the test writes the windowed channel-0 frame of each
-// segment as AIE PLIO input files into aie_component/data/temp_input{0,1,2}.txt
-// (512 lines x 8 signed decimals: r0 i0 r1 i1 r2 i2 r3 i3, lowest lane first).
-// This is the exact 128-bit stream that HLS tx() feeds to the AIE range FFTs.
+// As a side effect, the test writes the full windowed stream of each segment
+// (all kTotalRxElements elements, one 2048-point frame per element) as AIE
+// PLIO input files into aie_component/data/temp_input{0,1,2}.txt.  Each line
+// has 8 signed decimals: r0 i0 r1 i1 r2 i2 r3 i3, lowest lane first.  This is
+// the exact 128-bit stream that HLS tx() feeds to the AIE range FFTs.
 // Override the destination with THUPPA_AIE_DATA_DIR.
 // ---------------------------------------------------------------------------
 
@@ -197,9 +198,9 @@ bool find_aie_data_dir(std::string& dir) {
   return false;
 }
 
-// Export the windowed stream that HLS tx() sends to each AIE range FFT.
-// Channel 0 is used because one AIE PLIO input file holds a single 2048-point
-// frame (512 lines of four cint16 lanes in little-endian lane order).
+// Export the full windowed stream that HLS tx() sends to each AIE range FFT:
+// kTotalRxElements consecutive 2048-point frames per segment, written as
+// kBeats lines of four cint16 lanes in little-endian lane order.
 bool write_aie_range_inputs() {
   std::string dir;
   if (!find_aie_data_dir(dir)) {
@@ -219,7 +220,7 @@ bool write_aie_range_inputs() {
       continue;
     }
 
-    for (int beat = 0; beat < kBeatsPerSegment; ++beat) {
+    for (int beat = 0; beat < kBeats; ++beat) {
       for (int lane = 0; lane < kWordsPerBeat; ++lane) {
         const cint16 sample =
             windowed_input_word(s, beat * kWordsPerBeat + lane);
@@ -231,8 +232,9 @@ bool write_aie_range_inputs() {
       std::fputc('\n', f);
     }
     std::fclose(f);
-    std::printf("wrote AIE range input: %s (%d lines, channel 0, segment %d)\n",
-                path.c_str(), kBeatsPerSegment, s);
+    std::printf("wrote AIE range input: %s (%d lines = %d elements x %d "
+                "samples, segment %d)\n",
+                path.c_str(), kBeats, kTotalRxElements, kRangeFftLen, s);
   }
   return ok;
 }

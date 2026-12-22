@@ -125,8 +125,8 @@ max_amp = max(abs(ADC(:)));
 scale   = 30000 / max_amp;                 % ~95% of int16 range, 8% headroom
 
 % Permute to [element, sample, beat, frame] -> memory order element-fastest
-re_perm = permute(real(ADC), [2, 1, 3, 4]);
-im_perm = permute(imag(ADC), [2, 1, 3, 4]);
+re_perm = permute(real(ADC), [1, 2, 3, 4]);
+im_perm = permute(imag(ADC), [1, 2, 3, 4]);
 re_i16  = int16(round(re_perm(:) * scale));
 im_i16  = int16(round(im_perm(:) * scale));
 

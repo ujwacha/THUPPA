@@ -3,154 +3,42 @@
         {
             "LogicalInstance": "mygraph_tempout0",
             "PhysicalInstance": [
-                "AIE_ML_PL_X24Y0_AIE_ML_PL_M_AXIS_0"
+                "AIE_ML_PL_X18Y0_AIE_ML_PL_M_AXIS_0"
             ],
             "IsSoft": false
         },
         {
             "LogicalInstance": "mygraph_tempin0",
             "PhysicalInstance": [
-                "AIE_ML_PL_X23Y0_AIE_ML_PL_S_AXIS_0"
+                "AIE_ML_PL_X18Y0_AIE_ML_PL_S_AXIS_0"
             ],
             "IsSoft": false
         },
         {
             "LogicalInstance": "mygraph_tempout1",
             "PhysicalInstance": [
-                "AIE_ML_PL_X21Y0_AIE_ML_PL_M_AXIS_0"
+                "AIE_ML_PL_X17Y0_AIE_ML_PL_M_AXIS_0"
             ],
             "IsSoft": false
         },
         {
             "LogicalInstance": "mygraph_tempin1",
             "PhysicalInstance": [
-                "AIE_ML_PL_X20Y0_AIE_ML_PL_S_AXIS_0"
+                "AIE_ML_PL_X17Y0_AIE_ML_PL_S_AXIS_0"
             ],
             "IsSoft": false
         },
         {
             "LogicalInstance": "mygraph_tempout2",
             "PhysicalInstance": [
-                "AIE_ML_PL_X15Y0_AIE_ML_PL_M_AXIS_0"
+                "AIE_ML_PL_X19Y0_AIE_ML_PL_M_AXIS_0"
             ],
             "IsSoft": false
         },
         {
             "LogicalInstance": "mygraph_tempin2",
             "PhysicalInstance": [
-                "AIE_ML_PL_X17Y0_AIE_ML_PL_S_AXIS_0"
-            ],
-            "IsSoft": false
-        },
-        {
-            "LogicalInstance": "mygraph_tempout3",
-            "PhysicalInstance": [
-                "AIE_ML_PL_X11Y0_AIE_ML_PL_M_AXIS_0"
-            ],
-            "IsSoft": false
-        },
-        {
-            "LogicalInstance": "mygraph_tempin3",
-            "PhysicalInstance": [
-                "AIE_ML_PL_X11Y0_AIE_ML_PL_S_AXIS_0"
-            ],
-            "IsSoft": false
-        },
-        {
-            "LogicalInstance": "mygraph_tempout4",
-            "PhysicalInstance": [
-                "AIE_ML_PL_X19Y0_AIE_ML_PL_M_AXIS_0"
-            ],
-            "IsSoft": false
-        },
-        {
-            "LogicalInstance": "mygraph_tempin4",
-            "PhysicalInstance": [
                 "AIE_ML_PL_X19Y0_AIE_ML_PL_S_AXIS_0"
-            ],
-            "IsSoft": false
-        },
-        {
-            "LogicalInstance": "mygraph_tempout5",
-            "PhysicalInstance": [
-                "AIE_ML_PL_X14Y0_AIE_ML_PL_M_AXIS_2"
-            ],
-            "IsSoft": false
-        },
-        {
-            "LogicalInstance": "mygraph_tempin5",
-            "PhysicalInstance": [
-                "AIE_ML_PL_X14Y0_AIE_ML_PL_S_AXIS_0"
-            ],
-            "IsSoft": false
-        },
-        {
-            "LogicalInstance": "mygraph_tempout6",
-            "PhysicalInstance": [
-                "AIE_ML_PL_X13Y0_AIE_ML_PL_M_AXIS_0"
-            ],
-            "IsSoft": false
-        },
-        {
-            "LogicalInstance": "mygraph_tempin6",
-            "PhysicalInstance": [
-                "AIE_ML_PL_X13Y0_AIE_ML_PL_S_AXIS_0"
-            ],
-            "IsSoft": false
-        },
-        {
-            "LogicalInstance": "mygraph_tempout7",
-            "PhysicalInstance": [
-                "AIE_ML_PL_X27Y0_AIE_ML_PL_M_AXIS_0"
-            ],
-            "IsSoft": false
-        },
-        {
-            "LogicalInstance": "mygraph_tempin7",
-            "PhysicalInstance": [
-                "AIE_ML_PL_X27Y0_AIE_ML_PL_S_AXIS_0"
-            ],
-            "IsSoft": false
-        },
-        {
-            "LogicalInstance": "mygraph_tempout8",
-            "PhysicalInstance": [
-                "AIE_ML_PL_X9Y0_AIE_ML_PL_M_AXIS_0"
-            ],
-            "IsSoft": false
-        },
-        {
-            "LogicalInstance": "mygraph_tempin8",
-            "PhysicalInstance": [
-                "AIE_ML_PL_X9Y0_AIE_ML_PL_S_AXIS_0"
-            ],
-            "IsSoft": false
-        },
-        {
-            "LogicalInstance": "mygraph_tempout9",
-            "PhysicalInstance": [
-                "AIE_ML_PL_X14Y0_AIE_ML_PL_M_AXIS_4"
-            ],
-            "IsSoft": false
-        },
-        {
-            "LogicalInstance": "mygraph_tempin9",
-            "PhysicalInstance": [
-                "AIE_ML_PL_X14Y0_AIE_ML_PL_S_AXIS_4"
-            ],
-            "IsSoft": false
-        },
-        {
-            "LogicalInstance": "mygraph_tempout10",
-            "PhysicalInstance": [
-                "AIE_ML_PL_X25Y0_AIE_ML_PL_M_AXIS_0"
-            ],
-            "IsSoft": false
-        },
-        {
-            "LogicalInstance": "mygraph_tempin10",
-            "PhysicalInstance": [
-                "AIE_ML_PL_X25Y0_AIE_ML_PL_S_AXIS_0"
             ],
             "IsSoft": false
         }

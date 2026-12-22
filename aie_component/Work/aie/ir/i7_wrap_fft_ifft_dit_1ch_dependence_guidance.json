@@ -1,0 +1,711 @@
+{
+    "DependenceAnalysisHints": [
+        {
+            "FunctionName": "void xf::dsp::aie::fft::dit_1ch::opt_int_stage<cint32, cint32, cint32, cint16, 0, 8, 2048, 11, 8, 10, 1, 12, 4096>(cint32*, cint32*, cint32**, cint16**, unsigned int&, bool&)",
+            "Var1": "tmp_bufs.addr",
+            "ArgIndex1": "1",
+            "Var2": "arrayidx",
+            "ArgIndex2": "NotArgIndex"
+        },
+        {
+            "FunctionName": "void xf::dsp::aie::fft::dit_1ch::opt_int_stage<cint32, cint32, cint32, cint16, 0, 8, 2048, 11, 8, 10, 1, 12, 4096>(cint32*, cint32*, cint32**, cint16**, unsigned int&, bool&)",
+            "Var1": "tw_table.addr",
+            "ArgIndex1": "2",
+            "Var2": "arrayidx1",
+            "ArgIndex2": "NotArgIndex"
+        },
+        {
+            "FunctionName": "void xf::dsp::aie::fft::dit_1ch::opt_int_stage<cint32, cint32, cint32, cint16, 0, 8, 2048, 11, 8, 10, 1, 12, 4096>(cint32*, cint32*, cint32**, cint16**, unsigned int&, bool&)",
+            "Var1": "tw_table.addr",
+            "ArgIndex1": "2",
+            "Var2": "arrayidx2",
+            "ArgIndex2": "NotArgIndex"
+        },
+        {
+            "FunctionName": "void xf::dsp::aie::fft::dit_1ch::opt_int_stage<cint32, cint32, cint32, cint16, 0, 8, 2048, 11, 8, 10, 1, 12, 4096>(cint32*, cint32*, cint32**, cint16**, unsigned int&, bool&)",
+            "Var1": "tw_table.addr",
+            "ArgIndex1": "2",
+            "Var2": "arrayidx3",
+            "ArgIndex2": "NotArgIndex"
+        },
+        {
+            "FunctionName": "aie::detail::fft_dit_stage<4u, 4u, cint32, cint32, cint16>::run(cint32 const*, cint16 const*, cint16 const*, cint16 const*, unsigned int, unsigned int, unsigned int, bool, cint32*)",
+            "Var1": "call6",
+            "ArgIndex1": "NotArgIndex",
+            "Var2": "call7",
+            "ArgIndex2": "NotArgIndex"
+        },
+        {
+            "FunctionName": "aie::detail::fft_dit_stage<4u, 4u, cint32, cint32, cint16>::run(cint32 const*, cint16 const*, cint16 const*, cint16 const*, unsigned int, unsigned int, unsigned int, bool, cint32*)",
+            "Var1": "call9",
+            "ArgIndex1": "NotArgIndex",
+            "Var2": "call10",
+            "ArgIndex2": "NotArgIndex"
+        },
+        {
+            "FunctionName": "aie::detail::fft_dit_stage<4u, 4u, cint32, cint32, cint16>::run(cint32 const*, cint16 const*, cint16 const*, cint16 const*, unsigned int, unsigned int, unsigned int, bool, cint32*)",
+            "Var1": "call12",
+            "ArgIndex1": "NotArgIndex",
+            "Var2": "call13",
+            "ArgIndex2": "NotArgIndex"
+        },
+        {
+            "FunctionName": "aie::detail::fft_dit_stage<4u, 4u, cint32, cint32, cint16>::run(cint32 const*, cint16 const*, cint16 const*, cint16 const*, unsigned int, unsigned int, unsigned int, bool, cint32*)",
+            "Var1": "call15",
+            "ArgIndex1": "NotArgIndex",
+            "Var2": "call16",
+            "ArgIndex2": "NotArgIndex"
+        },
+        {
+            "FunctionName": "aie::detail::fft_dit<4u, 1u, 4u, cint32, cint32, cint16>::dit(aie::detail::fft_dit<4u, 1u, 4u, cint32, cint32, cint16>::input_data const&)",
+            "Var1": "this.addr",
+            "ArgIndex1": "0",
+            "Var2": "shift_tw_10",
+            "ArgIndex2": "NotArgIndex"
+        },
+        {
+            "FunctionName": "aie::detail::fft_dit<4u, 1u, 4u, cint32, cint32, cint16>::dit(aie::detail::fft_dit<4u, 1u, 4u, cint32, cint32, cint16>::input_data const&)",
+            "Var1": "this.addr",
+            "ArgIndex1": "0",
+            "Var2": "shift_tw_",
+            "ArgIndex2": "NotArgIndex"
+        },
+        {
+            "FunctionName": "aie::detail::fft_dit<4u, 1u, 4u, cint32, cint32, cint16>::dit(aie::detail::fft_dit<4u, 1u, 4u, cint32, cint32, cint16>::input_data const&)",
+            "Var1": "this.addr",
+            "ArgIndex1": "0",
+            "Var2": "inv_2",
+            "ArgIndex2": "NotArgIndex"
+        },
+        {
+            "FunctionName": "aie::detail::fft_dit<4u, 1u, 4u, cint32, cint32, cint16>::dit(aie::detail::fft_dit<4u, 1u, 4u, cint32, cint32, cint16>::input_data const&)",
+            "Var1": "this.addr",
+            "ArgIndex1": "0",
+            "Var2": "inv_",
+            "ArgIndex2": "NotArgIndex"
+        },
+        {
+            "FunctionName": "aie::detail::fft_dit<4u, 1u, 4u, cint32, cint32, cint16>::dit(aie::detail::fft_dit<4u, 1u, 4u, cint32, cint32, cint16>::input_data const&)",
+            "Var1": "data.addr",
+            "ArgIndex1": "1",
+            "Var2": "dat",
+            "ArgIndex2": "NotArgIndex"
+        },
+        {
+            "FunctionName": "aie::detail::fft_dit<4u, 1u, 4u, cint32, cint32, cint16>::dit(aie::detail::fft_dit<4u, 1u, 4u, cint32, cint32, cint16>::input_data const&)",
+            "Var1": "dat",
+            "ArgIndex1": "NotArgIndex",
+            "Var2": "arrayidx",
+            "ArgIndex2": "NotArgIndex"
+        },
+        {
+            "FunctionName": "aie::detail::fft_dit<4u, 1u, 4u, cint32, cint32, cint16>::dit(aie::detail::fft_dit<4u, 1u, 4u, cint32, cint32, cint16>::input_data const&)",
+            "Var1": "data.addr",
+            "ArgIndex1": "1",
+            "Var2": "dat8",
+            "ArgIndex2": "NotArgIndex"
+        },
+        {
+            "FunctionName": "aie::detail::fft_dit<4u, 1u, 4u, cint32, cint32, cint16>::dit(aie::detail::fft_dit<4u, 1u, 4u, cint32, cint32, cint16>::input_data const&)",
+            "Var1": "dat8",
+            "ArgIndex1": "NotArgIndex",
+            "Var2": "arrayidx9",
+            "ArgIndex2": "NotArgIndex"
+        },
+        {
+            "FunctionName": "aie::detail::fft_dit<4u, 1u, 4u, cint32, cint32, cint16>::dit(aie::detail::fft_dit<4u, 1u, 4u, cint32, cint32, cint16>::input_data const&)",
+            "Var1": "data.addr",
+            "ArgIndex1": "1",
+            "Var2": "dat12",
+            "ArgIndex2": "NotArgIndex"
+        },
+        {
+            "FunctionName": "aie::detail::fft_dit<4u, 1u, 4u, cint32, cint32, cint16>::dit(aie::detail::fft_dit<4u, 1u, 4u, cint32, cint32, cint16>::input_data const&)",
+            "Var1": "dat12",
+            "ArgIndex1": "NotArgIndex",
+            "Var2": "arrayidx13",
+            "ArgIndex2": "NotArgIndex"
+        },
+        {
+            "FunctionName": "aie::detail::fft_dit<4u, 1u, 4u, cint32, cint32, cint16>::dit(aie::detail::fft_dit<4u, 1u, 4u, cint32, cint32, cint16>::input_data const&)",
+            "Var1": "data.addr",
+            "ArgIndex1": "1",
+            "Var2": "dat15",
+            "ArgIndex2": "NotArgIndex"
+        },
+        {
+            "FunctionName": "aie::detail::fft_dit<4u, 1u, 4u, cint32, cint32, cint16>::dit(aie::detail::fft_dit<4u, 1u, 4u, cint32, cint32, cint16>::input_data const&)",
+            "Var1": "dat15",
+            "ArgIndex1": "NotArgIndex",
+            "Var2": "arrayidx16",
+            "ArgIndex2": "NotArgIndex"
+        },
+        {
+            "FunctionName": "aie::detail::fft_dit<4u, 1u, 4u, cint32, cint32, cint16>::dit(aie::detail::fft_dit<4u, 1u, 4u, cint32, cint32, cint16>::input_data const&)",
+            "Var1": "arrayidx16",
+            "ArgIndex1": "NotArgIndex",
+            "Var2": "arrayidx13",
+            "ArgIndex2": "NotArgIndex"
+        },
+        {
+            "FunctionName": "aie::detail::fft_dit<4u, 1u, 4u, cint32, cint32, cint16>::dit(aie::detail::fft_dit<4u, 1u, 4u, cint32, cint32, cint16>::input_data const&)",
+            "Var1": "c",
+            "ArgIndex1": "NotArgIndex",
+            "Var2": "arrayidx13",
+            "ArgIndex2": "NotArgIndex"
+        },
+        {
+            "FunctionName": "aie::detail::fft_dit<4u, 1u, 4u, cint32, cint32, cint16>::dit(aie::detail::fft_dit<4u, 1u, 4u, cint32, cint32, cint16>::input_data const&)",
+            "Var1": "data.addr",
+            "ArgIndex1": "1",
+            "Var2": "dat18",
+            "ArgIndex2": "NotArgIndex"
+        },
+        {
+            "FunctionName": "aie::detail::fft_dit<4u, 1u, 4u, cint32, cint32, cint16>::dit(aie::detail::fft_dit<4u, 1u, 4u, cint32, cint32, cint16>::input_data const&)",
+            "Var1": "dat18",
+            "ArgIndex1": "NotArgIndex",
+            "Var2": "arrayidx19",
+            "ArgIndex2": "NotArgIndex"
+        },
+        {
+            "FunctionName": "aie::detail::fft_dit<4u, 1u, 4u, cint32, cint32, cint16>::dit(aie::detail::fft_dit<4u, 1u, 4u, cint32, cint32, cint16>::input_data const&)",
+            "Var1": "arrayidx19",
+            "ArgIndex1": "NotArgIndex",
+            "Var2": "arrayidx16",
+            "ArgIndex2": "NotArgIndex"
+        },
+        {
+            "FunctionName": "aie::detail::fft_dit<4u, 1u, 4u, cint32, cint32, cint16>::dit(aie::detail::fft_dit<4u, 1u, 4u, cint32, cint32, cint16>::input_data const&)",
+            "Var1": "c",
+            "ArgIndex1": "NotArgIndex",
+            "Var2": "arrayidx16",
+            "ArgIndex2": "NotArgIndex"
+        },
+        {
+            "FunctionName": "aie::detail::fft_dit<4u, 1u, 4u, cint32, cint32, cint16>::dit(aie::detail::fft_dit<4u, 1u, 4u, cint32, cint32, cint16>::input_data const&)",
+            "Var1": "data.addr",
+            "ArgIndex1": "1",
+            "Var2": "dat21",
+            "ArgIndex2": "NotArgIndex"
+        },
+        {
+            "FunctionName": "aie::detail::fft_dit<4u, 1u, 4u, cint32, cint32, cint16>::dit(aie::detail::fft_dit<4u, 1u, 4u, cint32, cint32, cint16>::input_data const&)",
+            "Var1": "dat21",
+            "ArgIndex1": "NotArgIndex",
+            "Var2": "arrayidx22",
+            "ArgIndex2": "NotArgIndex"
+        },
+        {
+            "FunctionName": "aie::detail::fft_dit<4u, 1u, 4u, cint32, cint32, cint16>::dit(aie::detail::fft_dit<4u, 1u, 4u, cint32, cint32, cint16>::input_data const&)",
+            "Var1": "arrayidx22",
+            "ArgIndex1": "NotArgIndex",
+            "Var2": "arrayidx19",
+            "ArgIndex2": "NotArgIndex"
+        },
+        {
+            "FunctionName": "aie::detail::fft_dit<4u, 1u, 4u, cint32, cint32, cint16>::dit(aie::detail::fft_dit<4u, 1u, 4u, cint32, cint32, cint16>::input_data const&)",
+            "Var1": "b",
+            "ArgIndex1": "NotArgIndex",
+            "Var2": "arrayidx19",
+            "ArgIndex2": "NotArgIndex"
+        },
+        {
+            "FunctionName": "aie::detail::fft_dit<4u, 1u, 4u, cint32, cint32, cint16>::dit(aie::detail::fft_dit<4u, 1u, 4u, cint32, cint32, cint16>::input_data const&)",
+            "Var1": "data.addr",
+            "ArgIndex1": "1",
+            "Var2": "dat24",
+            "ArgIndex2": "NotArgIndex"
+        },
+        {
+            "FunctionName": "aie::detail::fft_dit<4u, 1u, 4u, cint32, cint32, cint16>::dit(aie::detail::fft_dit<4u, 1u, 4u, cint32, cint32, cint16>::input_data const&)",
+            "Var1": "dat24",
+            "ArgIndex1": "NotArgIndex",
+            "Var2": "arrayidx25",
+            "ArgIndex2": "NotArgIndex"
+        },
+        {
+            "FunctionName": "aie::detail::fft_dit<4u, 1u, 4u, cint32, cint32, cint16>::dit(aie::detail::fft_dit<4u, 1u, 4u, cint32, cint32, cint16>::input_data const&)",
+            "Var1": "arrayidx25",
+            "ArgIndex1": "NotArgIndex",
+            "Var2": "arrayidx22",
+            "ArgIndex2": "NotArgIndex"
+        },
+        {
+            "FunctionName": "aie::detail::fft_dit<4u, 1u, 4u, cint32, cint32, cint16>::dit(aie::detail::fft_dit<4u, 1u, 4u, cint32, cint32, cint16>::input_data const&)",
+            "Var1": "b",
+            "ArgIndex1": "NotArgIndex",
+            "Var2": "arrayidx22",
+            "ArgIndex2": "NotArgIndex"
+        },
+        {
+            "FunctionName": "aie::detail::fft_dit<4u, 1u, 4u, cint32, cint32, cint16>::dit(aie::detail::fft_dit<4u, 1u, 4u, cint32, cint32, cint16>::input_data const&)",
+            "Var1": "data.addr",
+            "ArgIndex1": "1",
+            "Var2": "dat27",
+            "ArgIndex2": "NotArgIndex"
+        },
+        {
+            "FunctionName": "aie::detail::fft_dit<4u, 1u, 4u, cint32, cint32, cint16>::dit(aie::detail::fft_dit<4u, 1u, 4u, cint32, cint32, cint16>::input_data const&)",
+            "Var1": "dat27",
+            "ArgIndex1": "NotArgIndex",
+            "Var2": "arrayidx28",
+            "ArgIndex2": "NotArgIndex"
+        },
+        {
+            "FunctionName": "aie::detail::fft_dit<4u, 1u, 4u, cint32, cint32, cint16>::dit(aie::detail::fft_dit<4u, 1u, 4u, cint32, cint32, cint16>::input_data const&)",
+            "Var1": "arrayidx28",
+            "ArgIndex1": "NotArgIndex",
+            "Var2": "arrayidx25",
+            "ArgIndex2": "NotArgIndex"
+        },
+        {
+            "FunctionName": "aie::detail::fft_dit<4u, 1u, 4u, cint32, cint32, cint16>::dit(aie::detail::fft_dit<4u, 1u, 4u, cint32, cint32, cint16>::input_data const&)",
+            "Var1": "d",
+            "ArgIndex1": "NotArgIndex",
+            "Var2": "arrayidx25",
+            "ArgIndex2": "NotArgIndex"
+        },
+        {
+            "FunctionName": "aie::detail::fft_dit<4u, 1u, 4u, cint32, cint32, cint16>::dit(aie::detail::fft_dit<4u, 1u, 4u, cint32, cint32, cint16>::input_data const&)",
+            "Var1": "tmp",
+            "ArgIndex1": "NotArgIndex",
+            "Var2": "g",
+            "ArgIndex2": "NotArgIndex"
+        },
+        {
+            "FunctionName": "aie::detail::fft_dit<4u, 1u, 4u, cint32, cint32, cint16>::dit(aie::detail::fft_dit<4u, 1u, 4u, cint32, cint32, cint16>::input_data const&)",
+            "Var1": "tmp40",
+            "ArgIndex1": "NotArgIndex",
+            "Var2": "h",
+            "ArgIndex2": "NotArgIndex"
+        },
+        {
+            "FunctionName": "aie::detail::fft_dit<4u, 1u, 4u, cint32, cint32, cint16>::dit(aie::detail::fft_dit<4u, 1u, 4u, cint32, cint32, cint16>::input_data const&)",
+            "Var1": "tmp49",
+            "ArgIndex1": "NotArgIndex",
+            "Var2": "k",
+            "ArgIndex2": "NotArgIndex"
+        },
+        {
+            "FunctionName": "aie::detail::fft_dit<4u, 1u, 4u, cint32, cint32, cint16>::dit(aie::detail::fft_dit<4u, 1u, 4u, cint32, cint32, cint16>::input_data const&)",
+            "Var1": "tmp56",
+            "ArgIndex1": "NotArgIndex",
+            "Var2": "l",
+            "ArgIndex2": "NotArgIndex"
+        },
+        {
+            "FunctionName": "aie::detail::fft_dit<4u, 1u, 4u, cint32, cint32, cint16>::dit(aie::detail::fft_dit<4u, 1u, 4u, cint32, cint32, cint16>::input_data const&)",
+            "Var1": "tmp65",
+            "ArgIndex1": "NotArgIndex",
+            "Var2": "o0",
+            "ArgIndex2": "NotArgIndex"
+        },
+        {
+            "FunctionName": "aie::detail::fft_dit<4u, 1u, 4u, cint32, cint32, cint16>::dit(aie::detail::fft_dit<4u, 1u, 4u, cint32, cint32, cint16>::input_data const&)",
+            "Var1": "tmp76",
+            "ArgIndex1": "NotArgIndex",
+            "Var2": "o2",
+            "ArgIndex2": "NotArgIndex"
+        },
+        {
+            "FunctionName": "aie::detail::fft_dit<4u, 1u, 4u, cint32, cint32, cint16>::dit(aie::detail::fft_dit<4u, 1u, 4u, cint32, cint32, cint16>::input_data const&)",
+            "Var1": "tmp87",
+            "ArgIndex1": "NotArgIndex",
+            "Var2": "o3",
+            "ArgIndex2": "NotArgIndex"
+        },
+        {
+            "FunctionName": "aie::detail::fft_dit<4u, 1u, 4u, cint32, cint32, cint16>::dit(aie::detail::fft_dit<4u, 1u, 4u, cint32, cint32, cint16>::input_data const&)",
+            "Var1": "tmp100",
+            "ArgIndex1": "NotArgIndex",
+            "Var2": "o1",
+            "ArgIndex2": "NotArgIndex"
+        },
+        {
+            "FunctionName": "aie::detail::fft_dit<4u, 1u, 4u, cint32, cint32, cint16>::dit(aie::detail::fft_dit<4u, 1u, 4u, cint32, cint32, cint16>::input_data const&)",
+            "Var1": "o0",
+            "ArgIndex1": "NotArgIndex",
+            "Var2": "__elems_",
+            "ArgIndex2": "NotArgIndex"
+        },
+        {
+            "FunctionName": "aie::detail::fft_dit<4u, 1u, 4u, cint32, cint32, cint16>::dit(aie::detail::fft_dit<4u, 1u, 4u, cint32, cint32, cint16>::input_data const&)",
+            "Var1": "o1",
+            "ArgIndex1": "NotArgIndex",
+            "Var2": "arrayinit.element",
+            "ArgIndex2": "NotArgIndex"
+        },
+        {
+            "FunctionName": "aie::detail::fft_dit<4u, 1u, 4u, cint32, cint32, cint16>::dit(aie::detail::fft_dit<4u, 1u, 4u, cint32, cint32, cint16>::input_data const&)",
+            "Var1": "o2",
+            "ArgIndex1": "NotArgIndex",
+            "Var2": "arrayinit.element114",
+            "ArgIndex2": "NotArgIndex"
+        },
+        {
+            "FunctionName": "aie::detail::fft_dit<4u, 1u, 4u, cint32, cint32, cint16>::dit(aie::detail::fft_dit<4u, 1u, 4u, cint32, cint32, cint16>::input_data const&)",
+            "Var1": "o3",
+            "ArgIndex1": "NotArgIndex",
+            "Var2": "arrayinit.element115",
+            "ArgIndex2": "NotArgIndex"
+        },
+        {
+            "FunctionName": "aie::detail::fft_dit<4u, 1u, 4u, cint32, cint32, cint16>::stage_iterator::operator++(int)",
+            "Var1": "this.addr",
+            "ArgIndex1": "0",
+            "Var2": "this1",
+            "ArgIndex2": "0"
+        },
+        {
+            "FunctionName": "aie::detail::fft_dit<4u, 1u, 4u, cint32, cint32, cint16>::stage_iterator::operator*()",
+            "Var1": "this.addr",
+            "ArgIndex1": "0",
+            "Var2": "ptw3_5",
+            "ArgIndex2": "NotArgIndex"
+        },
+        {
+            "FunctionName": "aie::detail::fft_dit<4u, 1u, 4u, cint32, cint32, cint16>::stage_iterator::operator*()",
+            "Var1": "this.addr",
+            "ArgIndex1": "0",
+            "Var2": "ptw3_",
+            "ArgIndex2": "NotArgIndex"
+        },
+        {
+            "FunctionName": "aie::detail::fft_dit<4u, 1u, 4u, cint32, cint32, cint16>::stage_iterator::operator*()",
+            "Var1": "this.addr",
+            "ArgIndex1": "0",
+            "Var2": "ptw2_3",
+            "ArgIndex2": "NotArgIndex"
+        },
+        {
+            "FunctionName": "aie::detail::fft_dit<4u, 1u, 4u, cint32, cint32, cint16>::stage_iterator::operator*()",
+            "Var1": "this.addr",
+            "ArgIndex1": "0",
+            "Var2": "ptw2_",
+            "ArgIndex2": "NotArgIndex"
+        },
+        {
+            "FunctionName": "aie::detail::fft_dit<4u, 1u, 4u, cint32, cint32, cint16>::stage_iterator::operator*()",
+            "Var1": "this.addr",
+            "ArgIndex1": "0",
+            "Var2": "ptw1_2",
+            "ArgIndex2": "NotArgIndex"
+        },
+        {
+            "FunctionName": "aie::detail::fft_dit<4u, 1u, 4u, cint32, cint32, cint16>::stage_iterator::operator*()",
+            "Var1": "this.addr",
+            "ArgIndex1": "0",
+            "Var2": "ptw1_",
+            "ArgIndex2": "NotArgIndex"
+        },
+        {
+            "FunctionName": "aie::detail::fft_dit<4u, 1u, 4u, cint32, cint32, cint16>::stage_iterator::operator*()",
+            "Var1": "this.addr",
+            "ArgIndex1": "0",
+            "Var2": "ptr_begin_",
+            "ArgIndex2": "NotArgIndex"
+        },
+        {
+            "FunctionName": "aie::detail::fft_dit<4u, 1u, 4u, cint32, cint32, cint16>::stage_iterator::operator*()",
+            "Var1": "ptw1_2",
+            "ArgIndex1": "NotArgIndex",
+            "Var2": "add.ptr",
+            "ArgIndex2": "NotArgIndex"
+        },
+        {
+            "FunctionName": "aie::detail::fft_dit<4u, 1u, 4u, cint32, cint32, cint16>::stage_iterator::operator*()",
+            "Var1": "add.ptr",
+            "ArgIndex1": "NotArgIndex",
+            "Var2": "tw1_1",
+            "ArgIndex2": "NotArgIndex"
+        },
+        {
+            "FunctionName": "aie::detail::fft_dit<4u, 1u, 4u, cint32, cint32, cint16>::stage_iterator::operator*()",
+            "Var1": "ptw2_3",
+            "ArgIndex1": "NotArgIndex",
+            "Var2": "add.ptr4",
+            "ArgIndex2": "NotArgIndex"
+        },
+        {
+            "FunctionName": "aie::detail::fft_dit<4u, 1u, 4u, cint32, cint32, cint16>::stage_iterator::operator*()",
+            "Var1": "add.ptr4",
+            "ArgIndex1": "NotArgIndex",
+            "Var2": "tw2_1",
+            "ArgIndex2": "NotArgIndex"
+        },
+        {
+            "FunctionName": "aie::detail::fft_dit<4u, 1u, 4u, cint32, cint32, cint16>::stage_iterator::operator*()",
+            "Var1": "ptw3_5",
+            "ArgIndex1": "NotArgIndex",
+            "Var2": "add.ptr6",
+            "ArgIndex2": "NotArgIndex"
+        },
+        {
+            "FunctionName": "aie::detail::fft_dit<4u, 1u, 4u, cint32, cint32, cint16>::stage_iterator::operator*()",
+            "Var1": "add.ptr6",
+            "ArgIndex1": "NotArgIndex",
+            "Var2": "tw3_1",
+            "ArgIndex2": "NotArgIndex"
+        },
+        {
+            "FunctionName": "aie::detail::accum_base<(aie::detail::AccumClass)1, 64u, 8u>& aie::detail::accum_base<(aie::detail::AccumClass)1, 64u, 8u>::insert<4u, 64u>(unsigned int, aie::detail::accum_base<(aie::detail::AccumClass)1, 64u, 4u> const&)",
+            "Var1": "this.addr",
+            "ArgIndex1": "0",
+            "Var2": "data",
+            "ArgIndex2": "NotArgIndex"
+        },
+        {
+            "FunctionName": "aie::detail::accum_base<(aie::detail::AccumClass)1, 64u, 8u>& aie::detail::accum_base<(aie::detail::AccumClass)1, 64u, 8u>::insert<4u, 64u>(unsigned int, aie::detail::accum_base<(aie::detail::AccumClass)1, 64u, 4u> const&)",
+            "Var1": "acc.addr",
+            "ArgIndex1": "1",
+            "Var2": "data2",
+            "ArgIndex2": "NotArgIndex"
+        },
+        {
+            "FunctionName": "aie::detail::accum_base<(aie::detail::AccumClass)1, 64u, 8u>& aie::detail::accum_base<(aie::detail::AccumClass)1, 64u, 8u>::insert<4u, 64u>(unsigned int, aie::detail::accum_base<(aie::detail::AccumClass)1, 64u, 4u> const&)",
+            "Var1": "tmp",
+            "ArgIndex1": "NotArgIndex",
+            "Var2": "data3",
+            "ArgIndex2": "NotArgIndex"
+        },
+        {
+            "FunctionName": "aie::detail::vector_base<cint32, 4u>::vector_base(v4cint32)",
+            "Var1": "data",
+            "ArgIndex1": "NotArgIndex",
+            "Var2": "data2",
+            "ArgIndex2": "NotArgIndex"
+        },
+        {
+            "FunctionName": "void aie::detail::accum_base<(aie::detail::AccumClass)1, 64u, 4u>::from_vector_sign<cint32>(aie::vector<cint32, 4u> const&, bool, int)",
+            "Var1": "tmp",
+            "ArgIndex1": "NotArgIndex",
+            "Var2": "data",
+            "ArgIndex2": "NotArgIndex"
+        },
+        {
+            "FunctionName": "aie::detail::vector_base<cint32, 4u>::to_native() const requires (aie::detail::vector_base::bits())<=(1024)",
+            "Var1": "this.addr",
+            "ArgIndex1": "0",
+            "Var2": "data",
+            "ArgIndex2": "NotArgIndex"
+        },
+        {
+            "FunctionName": "void aie::detail::vector_base<cint32, 8u>::insert_helper<4u>(unsigned int, aie::detail::vector_base<cint32, 4u> const&)",
+            "Var1": "this.addr",
+            "ArgIndex1": "0",
+            "Var2": "data",
+            "ArgIndex2": "NotArgIndex"
+        },
+        {
+            "FunctionName": "void aie::detail::vector_base<cint32, 8u>::insert_helper<4u>(unsigned int, aie::detail::vector_base<cint32, 4u> const&)",
+            "Var1": "tmp",
+            "ArgIndex1": "NotArgIndex",
+            "Var2": "data3",
+            "ArgIndex2": "NotArgIndex"
+        },
+        {
+            "FunctionName": "aie::detail::transpose_bits_impl<32u, cint16, 16u>::run(aie::vector<cint16, 16u> const&, unsigned int, unsigned int)",
+            "Var1": "index",
+            "ArgIndex1": "NotArgIndex",
+            "Var2": "arrayidx3",
+            "ArgIndex2": "NotArgIndex"
+        },
+        {
+            "FunctionName": "aie::detail::transpose_bits_impl<32u, cint16, 16u>::run(aie::vector<cint16, 16u> const&, unsigned int, unsigned int)",
+            "Var1": "tmp",
+            "ArgIndex1": "NotArgIndex",
+            "Var2": "retval",
+            "ArgIndex2": "0"
+        },
+        {
+            "FunctionName": "aie::detail::transpose_bits_impl<32u, cint16, 16u>::run(aie::vector<cint16, 16u> const&, unsigned int, unsigned int)",
+            "Var1": "index",
+            "ArgIndex1": "NotArgIndex",
+            "Var2": "arrayidx10",
+            "ArgIndex2": "NotArgIndex"
+        },
+        {
+            "FunctionName": "aie::detail::transpose_bits_impl<32u, cint16, 16u>::run(aie::vector<cint16, 16u> const&, unsigned int, unsigned int)",
+            "Var1": "tmp5",
+            "ArgIndex1": "NotArgIndex",
+            "Var2": "retval",
+            "ArgIndex2": "0"
+        },
+        {
+            "FunctionName": "aie::detail::vector_base<cint16, 16u>::vector_base(v16cint16)",
+            "Var1": "data",
+            "ArgIndex1": "NotArgIndex",
+            "Var2": "data2",
+            "ArgIndex2": "NotArgIndex"
+        },
+        {
+            "FunctionName": "_ZN3aie6detail12_GLOBAL__N_116native_broadcastILj64E6cint16Lj16EE3runIyQeqstTL0__Li8EEEDaT_",
+            "Var1": "ref.tmp",
+            "ArgIndex1": "NotArgIndex",
+            "Var2": "value",
+            "ArgIndex2": "0"
+        },
+        {
+            "FunctionName": "_ZN3aie6detail12_GLOBAL__N_116native_broadcastILj64E6cint16Lj16EE3runIyQeqstTL0__Li8EEEDaT_",
+            "Var1": "value",
+            "ArgIndex1": "0",
+            "Var2": "agg.tmp1",
+            "ArgIndex2": "0"
+        },
+        {
+            "FunctionName": "_ZZN3aie6detail12_GLOBAL__N_116native_broadcastILj64E6cint16Lj16EE3runIS3_Lj2EEEDaRAT0__KT_Qeqml11type_bits_vITL0__ETL0_0_Li64EENKUljjE_clEjj",
+            "Var1": "y.addr",
+            "ArgIndex1": "0",
+            "Var2": "arrayidx",
+            "ArgIndex2": "1"
+        },
+        {
+            "FunctionName": "_ZZN3aie6detail12_GLOBAL__N_116native_broadcastILj64E6cint16Lj16EE3runIS3_Lj2EEEDaRAT0__KT_Qeqml11type_bits_vITL0__ETL0_0_Li64EENKUljjE_clEjj",
+            "Var1": "y.addr",
+            "ArgIndex1": "0",
+            "Var2": "arrayidx2",
+            "ArgIndex2": "1"
+        },
+        {
+            "FunctionName": "_ZZN3aie6detail12_GLOBAL__N_116native_broadcastILj64E6cint16Lj16EE3runIS3_Lj2EEEDaRAT0__KT_Qeqml11type_bits_vITL0__ETL0_0_Li64EENKUljjE_clEjj",
+            "Var1": "x.addr",
+            "ArgIndex1": "1",
+            "Var2": "arrayidx2",
+            "ArgIndex2": "1"
+        },
+        {
+            "FunctionName": "mask64::operator uint64() const",
+            "Var1": "this.addr",
+            "ArgIndex1": "0",
+            "Var2": "this1",
+            "ArgIndex2": "0"
+        },
+        {
+            "FunctionName": "mask64::operator uint64() const",
+            "Var1": "this1",
+            "ArgIndex1": "0",
+            "Var2": "tmp",
+            "ArgIndex2": "NotArgIndex"
+        },
+        {
+            "FunctionName": "_ZZN3aie6detail12_GLOBAL__N_116native_broadcastILj64E6cint16Lj16EE3runIyQeqstTL0__Li8EEEDaT_ENKUl6cint32E_clES8_",
+            "Var1": "i",
+            "ArgIndex1": "NotArgIndex",
+            "Var2": "agg.tmp",
+            "ArgIndex2": "NotArgIndex"
+        },
+        {
+            "FunctionName": "v16cint16::v16cint16(v8cint32)",
+            "Var1": "tmp",
+            "ArgIndex1": "NotArgIndex",
+            "Var2": "this1",
+            "ArgIndex2": "0"
+        },
+        {
+            "FunctionName": "broadcast_to_v8cint32(cint32)",
+            "Var1": "b",
+            "ArgIndex1": "NotArgIndex",
+            "Var2": "agg.tmp1",
+            "ArgIndex2": "NotArgIndex"
+        },
+        {
+            "FunctionName": "cint32_w64::cint32_w64(cint32)",
+            "Var1": "tmp",
+            "ArgIndex1": "NotArgIndex",
+            "Var2": "w",
+            "ArgIndex2": "NotArgIndex"
+        },
+        {
+            "FunctionName": "cint32_w64::cint32_w64(cint32)",
+            "Var1": "w",
+            "ArgIndex1": "NotArgIndex",
+            "Var2": "w",
+            "ArgIndex2": "NotArgIndex"
+        },
+        {
+            "FunctionName": "cint32_w64::cint32_w64(cint32)",
+            "Var1": "tmp3",
+            "ArgIndex1": "NotArgIndex",
+            "Var2": "w",
+            "ArgIndex2": "NotArgIndex"
+        },
+        {
+            "FunctionName": "cint32_w64::cint32_w64(cint32)",
+            "Var1": "w",
+            "ArgIndex1": "NotArgIndex",
+            "Var2": "w",
+            "ArgIndex2": "NotArgIndex"
+        },
+        {
+            "FunctionName": "cint32_w64::cint32_w64(cint32)",
+            "Var1": "w",
+            "ArgIndex1": "NotArgIndex",
+            "Var2": "this1",
+            "ArgIndex2": "0"
+        },
+        {
+            "FunctionName": "v16cint16::v16cint16(chessllvmInternal, v128int4)",
+            "Var1": "aw",
+            "ArgIndex1": "NotArgIndex",
+            "Var2": "mw",
+            "ArgIndex2": "NotArgIndex"
+        },
+        {
+            "FunctionName": "aie::detail::vector_base<cint32, 8u>::to_native() const requires (aie::detail::vector_base::bits())<=(1024)",
+            "Var1": "this.addr",
+            "ArgIndex1": "0",
+            "Var2": "data",
+            "ArgIndex2": "NotArgIndex"
+        },
+        {
+            "FunctionName": "aie::detail::vector_base<cint16, 16u>::to_native() const requires (aie::detail::vector_base::bits())<=(1024)",
+            "Var1": "this.addr",
+            "ArgIndex1": "0",
+            "Var2": "data",
+            "ArgIndex2": "NotArgIndex"
+        },
+        {
+            "FunctionName": "aie::detail::accum_base<(aie::detail::AccumClass)1, 64u, 8u>::operator v8cacc64() const",
+            "Var1": "this.addr",
+            "ArgIndex1": "0",
+            "Var2": "data",
+            "ArgIndex2": "NotArgIndex"
+        },
+        {
+            "FunctionName": "aie::detail::accum_base<(aie::detail::AccumClass)1, 64u, 8u>::accum_base(v8cacc64)",
+            "Var1": "data",
+            "ArgIndex1": "NotArgIndex",
+            "Var2": "data2",
+            "ArgIndex2": "NotArgIndex"
+        },
+        {
+            "FunctionName": "aie::detail::accum_base<(aie::detail::AccumClass)1, 64u, 4u>::accum_base(v4cacc64)",
+            "Var1": "data",
+            "ArgIndex1": "NotArgIndex",
+            "Var2": "data2",
+            "ArgIndex2": "NotArgIndex"
+        },
+        {
+            "FunctionName": "void aie::detail::vector_base<cint32, 4u>::insert_helper<4u>(unsigned int, aie::detail::vector_base<cint32, 4u> const&)",
+            "Var1": "v.addr",
+            "ArgIndex1": "1",
+            "Var2": "data",
+            "ArgIndex2": "NotArgIndex"
+        },
+        {
+            "FunctionName": "void aie::detail::vector_base<cint32, 4u>::insert_helper<4u>(unsigned int, aie::detail::vector_base<cint32, 4u> const&)",
+            "Var1": "data",
+            "ArgIndex1": "NotArgIndex",
+            "Var2": "data2",
+            "ArgIndex2": "NotArgIndex"
+        },
+        {
+            "FunctionName": "aie::detail::accum_base<(aie::detail::AccumClass)1, 64u, 4u>::operator v4cacc64() const",
+            "Var1": "this.addr",
+            "ArgIndex1": "0",
+            "Var2": "data",
+            "ArgIndex2": "NotArgIndex"
+        }
+    ]
+}

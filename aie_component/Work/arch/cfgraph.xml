@@ -5,23 +5,7 @@
     <cf:port  cf:direction="out" cf:name="mygraph_tempout1" cf:portType="stream" >    </cf:port>
     <cf:port  cf:direction="in" cf:name="mygraph_tempin1" cf:portType="stream" >    </cf:port>
     <cf:port  cf:direction="out" cf:name="mygraph_tempout2" cf:portType="stream" >    </cf:port>
-    <cf:port  cf:direction="in" cf:name="mygraph_tempin2" cf:portType="stream" >    </cf:port>
-    <cf:port  cf:direction="out" cf:name="mygraph_tempout3" cf:portType="stream" >    </cf:port>
-    <cf:port  cf:direction="in" cf:name="mygraph_tempin3" cf:portType="stream" >    </cf:port>
-    <cf:port  cf:direction="out" cf:name="mygraph_tempout4" cf:portType="stream" >    </cf:port>
-    <cf:port  cf:direction="in" cf:name="mygraph_tempin4" cf:portType="stream" >    </cf:port>
-    <cf:port  cf:direction="out" cf:name="mygraph_tempout5" cf:portType="stream" >    </cf:port>
-    <cf:port  cf:direction="in" cf:name="mygraph_tempin5" cf:portType="stream" >    </cf:port>
-    <cf:port  cf:direction="out" cf:name="mygraph_tempout6" cf:portType="stream" >    </cf:port>
-    <cf:port  cf:direction="in" cf:name="mygraph_tempin6" cf:portType="stream" >    </cf:port>
-    <cf:port  cf:direction="out" cf:name="mygraph_tempout7" cf:portType="stream" >    </cf:port>
-    <cf:port  cf:direction="in" cf:name="mygraph_tempin7" cf:portType="stream" >    </cf:port>
-    <cf:port  cf:direction="out" cf:name="mygraph_tempout8" cf:portType="stream" >    </cf:port>
-    <cf:port  cf:direction="in" cf:name="mygraph_tempin8" cf:portType="stream" >    </cf:port>
-    <cf:port  cf:direction="out" cf:name="mygraph_tempout9" cf:portType="stream" >    </cf:port>
-    <cf:port  cf:direction="in" cf:name="mygraph_tempin9" cf:portType="stream" >    </cf:port>
-    <cf:port  cf:direction="out" cf:name="mygraph_tempout10" cf:portType="stream" >    </cf:port>
-    <cf:port  cf:direction="in" cf:name="mygraph_tempin10" cf:portType="stream" >    </cf:port>  
+    <cf:port  cf:direction="in" cf:name="mygraph_tempin2" cf:portType="stream" >    </cf:port>  
   </cf:block>
   <cf:comp  cf:name="ai_engine_0" xd:componentRef="ai_engine" >  
   </cf:comp>
@@ -31,22 +15,6 @@
     <cf:portMap cf:blockPort="mygraph_tempout1" cf:compPort="M01_AXIS" cf:paddedWidth="128" xd:isRegistered="true" >    </cf:portMap>
     <cf:portMap cf:blockPort="mygraph_tempin1" cf:compPort="S01_AXIS" cf:paddedWidth="128" xd:isRegistered="true" >    </cf:portMap>
     <cf:portMap cf:blockPort="mygraph_tempout2" cf:compPort="M02_AXIS" cf:paddedWidth="128" xd:isRegistered="true" >    </cf:portMap>
-    <cf:portMap cf:blockPort="mygraph_tempin2" cf:compPort="S02_AXIS" cf:paddedWidth="128" xd:isRegistered="true" >    </cf:portMap>
-    <cf:portMap cf:blockPort="mygraph_tempout3" cf:compPort="M03_AXIS" cf:paddedWidth="128" xd:isRegistered="true" >    </cf:portMap>
-    <cf:portMap cf:blockPort="mygraph_tempin3" cf:compPort="S03_AXIS" cf:paddedWidth="128" xd:isRegistered="true" >    </cf:portMap>
-    <cf:portMap cf:blockPort="mygraph_tempout4" cf:compPort="M04_AXIS" cf:paddedWidth="128" xd:isRegistered="true" >    </cf:portMap>
-    <cf:portMap cf:blockPort="mygraph_tempin4" cf:compPort="S04_AXIS" cf:paddedWidth="128" xd:isRegistered="true" >    </cf:portMap>
-    <cf:portMap cf:blockPort="mygraph_tempout5" cf:compPort="M05_AXIS" cf:paddedWidth="128" xd:isRegistered="true" >    </cf:portMap>
-    <cf:portMap cf:blockPort="mygraph_tempin5" cf:compPort="S05_AXIS" cf:paddedWidth="128" xd:isRegistered="true" >    </cf:portMap>
-    <cf:portMap cf:blockPort="mygraph_tempout6" cf:compPort="M06_AXIS" cf:paddedWidth="128" xd:isRegistered="true" >    </cf:portMap>
-    <cf:portMap cf:blockPort="mygraph_tempin6" cf:compPort="S06_AXIS" cf:paddedWidth="128" xd:isRegistered="true" >    </cf:portMap>
-    <cf:portMap cf:blockPort="mygraph_tempout7" cf:compPort="M07_AXIS" cf:paddedWidth="128" xd:isRegistered="true" >    </cf:portMap>
-    <cf:portMap cf:blockPort="mygraph_tempin7" cf:compPort="S07_AXIS" cf:paddedWidth="128" xd:isRegistered="true" >    </cf:portMap>
-    <cf:portMap cf:blockPort="mygraph_tempout8" cf:compPort="M08_AXIS" cf:paddedWidth="128" xd:isRegistered="true" >    </cf:portMap>
-    <cf:portMap cf:blockPort="mygraph_tempin8" cf:compPort="S08_AXIS" cf:paddedWidth="128" xd:isRegistered="true" >    </cf:portMap>
-    <cf:portMap cf:blockPort="mygraph_tempout9" cf:compPort="M09_AXIS" cf:paddedWidth="128" xd:isRegistered="true" >    </cf:portMap>
-    <cf:portMap cf:blockPort="mygraph_tempin9" cf:compPort="S09_AXIS" cf:paddedWidth="128" xd:isRegistered="true" >    </cf:portMap>
-    <cf:portMap cf:blockPort="mygraph_tempout10" cf:compPort="M10_AXIS" cf:paddedWidth="128" xd:isRegistered="true" >    </cf:portMap>
-    <cf:portMap cf:blockPort="mygraph_tempin10" cf:compPort="S10_AXIS" cf:paddedWidth="128" xd:isRegistered="true" >    </cf:portMap>  
+    <cf:portMap cf:blockPort="mygraph_tempin2" cf:compPort="S02_AXIS" cf:paddedWidth="128" xd:isRegistered="true" >    </cf:portMap>  
   </cf:instance>
 </cf:model>

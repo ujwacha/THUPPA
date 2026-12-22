@@ -69,182 +69,6 @@
             }
         },
         "b6": {
-            "type": "plio",
-            "ports": {
-                "pi0": {
-                    "type": "stream",
-                    "elementType": "cint16",
-                    "direction": "in",
-                    "portName": "tempout3.in[0]"
-                }
-            }
-        },
-        "b7": {
-            "type": "plio",
-            "ports": {
-                "po0": {
-                    "type": "stream",
-                    "elementType": "cint16",
-                    "direction": "out",
-                    "portName": "tempin3.out[0]"
-                }
-            }
-        },
-        "b8": {
-            "type": "plio",
-            "ports": {
-                "pi0": {
-                    "type": "stream",
-                    "elementType": "cint16",
-                    "direction": "in",
-                    "portName": "tempout4.in[0]"
-                }
-            }
-        },
-        "b9": {
-            "type": "plio",
-            "ports": {
-                "po0": {
-                    "type": "stream",
-                    "elementType": "cint16",
-                    "direction": "out",
-                    "portName": "tempin4.out[0]"
-                }
-            }
-        },
-        "b10": {
-            "type": "plio",
-            "ports": {
-                "pi0": {
-                    "type": "stream",
-                    "elementType": "cint16",
-                    "direction": "in",
-                    "portName": "tempout5.in[0]"
-                }
-            }
-        },
-        "b11": {
-            "type": "plio",
-            "ports": {
-                "po0": {
-                    "type": "stream",
-                    "elementType": "cint16",
-                    "direction": "out",
-                    "portName": "tempin5.out[0]"
-                }
-            }
-        },
-        "b12": {
-            "type": "plio",
-            "ports": {
-                "pi0": {
-                    "type": "stream",
-                    "elementType": "cint16",
-                    "direction": "in",
-                    "portName": "tempout6.in[0]"
-                }
-            }
-        },
-        "b13": {
-            "type": "plio",
-            "ports": {
-                "po0": {
-                    "type": "stream",
-                    "elementType": "cint16",
-                    "direction": "out",
-                    "portName": "tempin6.out[0]"
-                }
-            }
-        },
-        "b14": {
-            "type": "plio",
-            "ports": {
-                "pi0": {
-                    "type": "stream",
-                    "elementType": "cint16",
-                    "direction": "in",
-                    "portName": "tempout7.in[0]"
-                }
-            }
-        },
-        "b15": {
-            "type": "plio",
-            "ports": {
-                "po0": {
-                    "type": "stream",
-                    "elementType": "cint16",
-                    "direction": "out",
-                    "portName": "tempin7.out[0]"
-                }
-            }
-        },
-        "b16": {
-            "type": "plio",
-            "ports": {
-                "pi0": {
-                    "type": "stream",
-                    "elementType": "cint16",
-                    "direction": "in",
-                    "portName": "tempout8.in[0]"
-                }
-            }
-        },
-        "b17": {
-            "type": "plio",
-            "ports": {
-                "po0": {
-                    "type": "stream",
-                    "elementType": "cint16",
-                    "direction": "out",
-                    "portName": "tempin8.out[0]"
-                }
-            }
-        },
-        "b18": {
-            "type": "plio",
-            "ports": {
-                "pi0": {
-                    "type": "stream",
-                    "elementType": "cint16",
-                    "direction": "in",
-                    "portName": "tempout9.in[0]"
-                }
-            }
-        },
-        "b19": {
-            "type": "plio",
-            "ports": {
-                "po0": {
-                    "type": "stream",
-                    "elementType": "cint16",
-                    "direction": "out",
-                    "portName": "tempin9.out[0]"
-                }
-            }
-        },
-        "b20": {
-            "type": "plio",
-            "ports": {
-                "pi0": {
-                    "type": "stream",
-                    "elementType": "cint16",
-                    "direction": "in",
-                    "portName": "tempout10.in[0]"
-                }
-            }
-        },
-        "b21": {
-            "type": "plio",
-            "ports": {
-                "po0": {
-                    "type": "stream",
-                    "elementType": "cint16",
-                    "direction": "out",
-                    "portName": "tempin10.out[0]"
-                }
-            }
-        },
-        "b22": {
             "type": "function",
             "function": "fftMain",
             "mangledName": "_ZN2xf3dsp3aie3fft7dit_1ch16fft_ifft_dit_1chI6cint326cint16S6_Lj2048ELj1ELj11ELj10ELj12ELj0ELj2048ELj0ELj0ELj0ELj4ELj1ELj0EE7fftMainERN3adf9io_bufferIS5_NS8_9direction2inENS8_16io_buffer_configINS8_7extentsIJLj4294967295EEEENS8_7locking4syncENS8_10addressing6linearENS8_6marginILj0EEEEEEERNS9_IS6_NSA_3outESL_EE",
@@ -317,7 +141,7 @@
                 }
             }
         },
-        "b23": {
+        "b7": {
             "type": "function",
             "function": "fftMain",
             "mangledName": "_ZN2xf3dsp3aie3fft7dit_1ch16fft_ifft_dit_1chI6cint32S5_6cint16Lj2048ELj1ELj11ELj8ELj10ELj0ELj2048ELj0ELj0ELj0ELj4ELj1ELj0EE7fftMainERN3adf9io_bufferIS5_NS8_9direction2inENS8_16io_buffer_configINS8_7extentsIJLj4294967295EEEENS8_7locking4syncENS8_10addressing6linearENS8_6marginILj0EEEEEEERNS9_IS5_NSA_3outESL_EE",
@@ -368,7 +192,7 @@
                 }
             }
         },
-        "b24": {
+        "b8": {
             "type": "function",
             "function": "fftMain",
             "mangledName": "_ZN2xf3dsp3aie3fft7dit_1ch16fft_ifft_dit_1chI6cint32S5_6cint16Lj2048ELj1ELj11ELj4ELj8ELj0ELj2048ELj0ELj0ELj0ELj4ELj1ELj0EE7fftMainERN3adf9io_bufferIS5_NS8_9direction2inENS8_16io_buffer_configINS8_7extentsIJLj4294967295EEEENS8_7locking4syncENS8_10addressing6linearENS8_6marginILj0EEEEEEERNS9_IS5_NSA_3outESL_EE",
@@ -419,7 +243,7 @@
                 }
             }
         },
-        "b25": {
+        "b9": {
             "type": "function",
             "function": "fftMain",
             "mangledName": "_ZN2xf3dsp3aie3fft7dit_1ch16fft_ifft_dit_1chI6cint166cint32S5_Lj2048ELj1ELj11ELj0ELj4ELj0ELj2048ELj0ELj0ELj0ELj4ELj1ELj0EE7fftMainERN3adf9io_bufferIS5_NS8_9direction2inENS8_16io_buffer_configINS8_7extentsIJLj4294967295EEEENS8_7locking4syncENS8_10addressing6linearENS8_6marginILj0EEEEEEERNS9_IS6_NSA_3outESL_EE",
@@ -481,83 +305,7 @@
                 }
             }
         },
-        "b26": {
-            "type": "function",
-            "function": "fftMain",
-            "mangledName": "_ZN2xf3dsp3aie3fft7dit_1ch16fft_ifft_dit_1chI6cint16S5_S5_Lj128ELj1ELj7ELj0ELj8ELj0ELj128ELj1ELj1ELj0ELj4ELj1ELj0EE7fftMainEP12input_streamIS5_EP13output_streamIS5_E",
-            "srcFile": "fft_ifft_dit_1ch.cpp",
-            "srcFileLoc": "/home/utsav/amd/2026.1/tps/xf_dsp/L2/include/aie/fft_ifft_dit_1ch_graph.hpp:1056:13",
-            "headers": [
-                "fft_ifft_dit_1ch.hpp",
-                "/home/utsav/amd/2026.1/tps/xf_dsp/L1/include/aie/fft_ifft_dit_1ch.hpp"
-            ],
-            "class": "xf::dsp::aie::fft::dit_1ch::fft_ifft_dit_1ch<cint16, cint16, cint16, 128, 1, 7, 0, 8, 0, 128, 1, 1, 0, 4, 1, 0>",
-            "ports": {
-                "pi0": {
-                    "type": "stream",
-                    "elementType": "cint16",
-                    "direction": "in",
-                    "parameterIndex": 0,
-                    "portName": "in[0]",
-                    "varName": "inStream0",
-                    "cppDataType": "input_stream<cint16> *__restrict"
-                },
-                "po0": {
-                    "type": "stream",
-                    "elementType": "cint16",
-                    "direction": "out",
-                    "parameterIndex": 1,
-                    "portName": "out[0]",
-                    "varName": "outStream0",
-                    "cppDataType": "output_stream<cint16> *__restrict"
-                },
-                "fft_128_tmp1": {
-                    "type": "lut",
-                    "arrayType": {
-                        "elementType": "cint32",
-                        "indices": [
-                            128
-                        ]
-                    },
-                    "direction": "inout",
-                    "varName": "fft_buf1[0]"
-                },
-                "fft_128_tmp2": {
-                    "type": "lut",
-                    "arrayType": {
-                        "elementType": "cint32",
-                        "indices": [
-                            128
-                        ]
-                    },
-                    "direction": "inout",
-                    "varName": "fft_buf2[0]"
-                },
-                "inBuff": {
-                    "type": "lut",
-                    "arrayType": {
-                        "elementType": "cint16",
-                        "indices": [
-                            128
-                        ]
-                    },
-                    "direction": "inout",
-                    "isExternalArrayMemberVar": true
-                },
-                "outBuff": {
-                    "type": "lut",
-                    "arrayType": {
-                        "elementType": "cint16",
-                        "indices": [
-                            128
-                        ]
-                    },
-                    "direction": "inout",
-                    "isExternalArrayMemberVar": true
-                }
-            }
-        },
-        "ps_b27": {
+        "ps_b10": {
             "type": "function",
             "function": "ps_main",
             "srcFile": "/home/utsav/major_project/repos/THUPPA/aie_component/src/graph.cpp",
@@ -579,7 +327,7 @@
             "logicalName": "mygraph_tempout0",
             "plFreq": 312.5,
             "instanceId": 0,
-            "loc": "/home/utsav/major_project/repos/THUPPA/aie_component/src/graph.h:17:3"
+            "loc": "/home/utsav/major_project/repos/THUPPA/aie_component/src/graph.h:26:3"
         },
         "i1": {
             "blockType": "b1",
@@ -595,7 +343,7 @@
             "logicalName": "mygraph_tempin0",
             "plFreq": 312.5,
             "instanceId": 1,
-            "loc": "/home/utsav/major_project/repos/THUPPA/aie_component/src/graph.h:18:3"
+            "loc": "/home/utsav/major_project/repos/THUPPA/aie_component/src/graph.h:27:3"
         },
         "i2": {
             "blockType": "b2",
@@ -611,7 +359,7 @@
             "logicalName": "mygraph_tempout1",
             "plFreq": 312.5,
             "instanceId": 2,
-            "loc": "/home/utsav/major_project/repos/THUPPA/aie_component/src/graph.h:20:3"
+            "loc": "/home/utsav/major_project/repos/THUPPA/aie_component/src/graph.h:29:3"
         },
         "i3": {
             "blockType": "b3",
@@ -627,7 +375,7 @@
             "logicalName": "mygraph_tempin1",
             "plFreq": 312.5,
             "instanceId": 3,
-            "loc": "/home/utsav/major_project/repos/THUPPA/aie_component/src/graph.h:21:3"
+            "loc": "/home/utsav/major_project/repos/THUPPA/aie_component/src/graph.h:30:3"
         },
         "i4": {
             "blockType": "b4",
@@ -643,7 +391,7 @@
             "logicalName": "mygraph_tempout2",
             "plFreq": 312.5,
             "instanceId": 4,
-            "loc": "/home/utsav/major_project/repos/THUPPA/aie_component/src/graph.h:23:3"
+            "loc": "/home/utsav/major_project/repos/THUPPA/aie_component/src/graph.h:32:3"
         },
         "i5": {
             "blockType": "b5",
@@ -659,266 +407,10 @@
             "logicalName": "mygraph_tempin2",
             "plFreq": 312.5,
             "instanceId": 5,
-            "loc": "/home/utsav/major_project/repos/THUPPA/aie_component/src/graph.h:24:3"
+            "loc": "/home/utsav/major_project/repos/THUPPA/aie_component/src/graph.h:33:3"
         },
         "i6": {
             "blockType": "b6",
-            "graphIds": [
-                0
-            ],
-            "graphName": "mygraph",
-            "graphType": "my_graph",
-            "qualifiedGraphName": "mygraph",
-            "qualifiedName": "mygraph.tempout3",
-            "dataWidth": 128,
-            "dataFile": "data/temp_output3.txt",
-            "logicalName": "mygraph_tempout3",
-            "plFreq": 312.5,
-            "instanceId": 6,
-            "loc": "/home/utsav/major_project/repos/THUPPA/aie_component/src/graph.h:30:3"
-        },
-        "i7": {
-            "blockType": "b7",
-            "graphIds": [
-                0
-            ],
-            "graphName": "mygraph",
-            "graphType": "my_graph",
-            "qualifiedGraphName": "mygraph",
-            "qualifiedName": "mygraph.tempin3",
-            "dataWidth": 128,
-            "dataFile": "data/temp_input3.txt",
-            "logicalName": "mygraph_tempin3",
-            "plFreq": 312.5,
-            "instanceId": 7,
-            "loc": "/home/utsav/major_project/repos/THUPPA/aie_component/src/graph.h:31:3"
-        },
-        "i8": {
-            "blockType": "b8",
-            "graphIds": [
-                0
-            ],
-            "graphName": "mygraph",
-            "graphType": "my_graph",
-            "qualifiedGraphName": "mygraph",
-            "qualifiedName": "mygraph.tempout4",
-            "dataWidth": 128,
-            "dataFile": "data/temp_output4.txt",
-            "logicalName": "mygraph_tempout4",
-            "plFreq": 312.5,
-            "instanceId": 8,
-            "loc": "/home/utsav/major_project/repos/THUPPA/aie_component/src/graph.h:33:3"
-        },
-        "i9": {
-            "blockType": "b9",
-            "graphIds": [
-                0
-            ],
-            "graphName": "mygraph",
-            "graphType": "my_graph",
-            "qualifiedGraphName": "mygraph",
-            "qualifiedName": "mygraph.tempin4",
-            "dataWidth": 128,
-            "dataFile": "data/temp_input4.txt",
-            "logicalName": "mygraph_tempin4",
-            "plFreq": 312.5,
-            "instanceId": 9,
-            "loc": "/home/utsav/major_project/repos/THUPPA/aie_component/src/graph.h:34:3"
-        },
-        "i10": {
-            "blockType": "b10",
-            "graphIds": [
-                0
-            ],
-            "graphName": "mygraph",
-            "graphType": "my_graph",
-            "qualifiedGraphName": "mygraph",
-            "qualifiedName": "mygraph.tempout5",
-            "dataWidth": 128,
-            "dataFile": "data/temp_output5.txt",
-            "logicalName": "mygraph_tempout5",
-            "plFreq": 312.5,
-            "instanceId": 10,
-            "loc": "/home/utsav/major_project/repos/THUPPA/aie_component/src/graph.h:36:3"
-        },
-        "i11": {
-            "blockType": "b11",
-            "graphIds": [
-                0
-            ],
-            "graphName": "mygraph",
-            "graphType": "my_graph",
-            "qualifiedGraphName": "mygraph",
-            "qualifiedName": "mygraph.tempin5",
-            "dataWidth": 128,
-            "dataFile": "data/temp_input5.txt",
-            "logicalName": "mygraph_tempin5",
-            "plFreq": 312.5,
-            "instanceId": 11,
-            "loc": "/home/utsav/major_project/repos/THUPPA/aie_component/src/graph.h:37:3"
-        },
-        "i12": {
-            "blockType": "b12",
-            "graphIds": [
-                0
-            ],
-            "graphName": "mygraph",
-            "graphType": "my_graph",
-            "qualifiedGraphName": "mygraph",
-            "qualifiedName": "mygraph.tempout6",
-            "dataWidth": 128,
-            "dataFile": "data/temp_output6.txt",
-            "logicalName": "mygraph_tempout6",
-            "plFreq": 312.5,
-            "instanceId": 12,
-            "loc": "/home/utsav/major_project/repos/THUPPA/aie_component/src/graph.h:39:3"
-        },
-        "i13": {
-            "blockType": "b13",
-            "graphIds": [
-                0
-            ],
-            "graphName": "mygraph",
-            "graphType": "my_graph",
-            "qualifiedGraphName": "mygraph",
-            "qualifiedName": "mygraph.tempin6",
-            "dataWidth": 128,
-            "dataFile": "data/temp_input6.txt",
-            "logicalName": "mygraph_tempin6",
-            "plFreq": 312.5,
-            "instanceId": 13,
-            "loc": "/home/utsav/major_project/repos/THUPPA/aie_component/src/graph.h:40:3"
-        },
-        "i14": {
-            "blockType": "b14",
-            "graphIds": [
-                0
-            ],
-            "graphName": "mygraph",
-            "graphType": "my_graph",
-            "qualifiedGraphName": "mygraph",
-            "qualifiedName": "mygraph.tempout7",
-            "dataWidth": 128,
-            "dataFile": "data/temp_output7.txt",
-            "logicalName": "mygraph_tempout7",
-            "plFreq": 312.5,
-            "instanceId": 14,
-            "loc": "/home/utsav/major_project/repos/THUPPA/aie_component/src/graph.h:42:3"
-        },
-        "i15": {
-            "blockType": "b15",
-            "graphIds": [
-                0
-            ],
-            "graphName": "mygraph",
-            "graphType": "my_graph",
-            "qualifiedGraphName": "mygraph",
-            "qualifiedName": "mygraph.tempin7",
-            "dataWidth": 128,
-            "dataFile": "data/temp_input7.txt",
-            "logicalName": "mygraph_tempin7",
-            "plFreq": 312.5,
-            "instanceId": 15,
-            "loc": "/home/utsav/major_project/repos/THUPPA/aie_component/src/graph.h:43:3"
-        },
-        "i16": {
-            "blockType": "b16",
-            "graphIds": [
-                0
-            ],
-            "graphName": "mygraph",
-            "graphType": "my_graph",
-            "qualifiedGraphName": "mygraph",
-            "qualifiedName": "mygraph.tempout8",
-            "dataWidth": 128,
-            "dataFile": "data/temp_output8.txt",
-            "logicalName": "mygraph_tempout8",
-            "plFreq": 312.5,
-            "instanceId": 16,
-            "loc": "/home/utsav/major_project/repos/THUPPA/aie_component/src/graph.h:45:3"
-        },
-        "i17": {
-            "blockType": "b17",
-            "graphIds": [
-                0
-            ],
-            "graphName": "mygraph",
-            "graphType": "my_graph",
-            "qualifiedGraphName": "mygraph",
-            "qualifiedName": "mygraph.tempin8",
-            "dataWidth": 128,
-            "dataFile": "data/temp_input8.txt",
-            "logicalName": "mygraph_tempin8",
-            "plFreq": 312.5,
-            "instanceId": 17,
-            "loc": "/home/utsav/major_project/repos/THUPPA/aie_component/src/graph.h:46:3"
-        },
-        "i18": {
-            "blockType": "b18",
-            "graphIds": [
-                0
-            ],
-            "graphName": "mygraph",
-            "graphType": "my_graph",
-            "qualifiedGraphName": "mygraph",
-            "qualifiedName": "mygraph.tempout9",
-            "dataWidth": 128,
-            "dataFile": "data/temp_output9.txt",
-            "logicalName": "mygraph_tempout9",
-            "plFreq": 312.5,
-            "instanceId": 18,
-            "loc": "/home/utsav/major_project/repos/THUPPA/aie_component/src/graph.h:48:3"
-        },
-        "i19": {
-            "blockType": "b19",
-            "graphIds": [
-                0
-            ],
-            "graphName": "mygraph",
-            "graphType": "my_graph",
-            "qualifiedGraphName": "mygraph",
-            "qualifiedName": "mygraph.tempin9",
-            "dataWidth": 128,
-            "dataFile": "data/temp_input9.txt",
-            "logicalName": "mygraph_tempin9",
-            "plFreq": 312.5,
-            "instanceId": 19,
-            "loc": "/home/utsav/major_project/repos/THUPPA/aie_component/src/graph.h:49:3"
-        },
-        "i20": {
-            "blockType": "b20",
-            "graphIds": [
-                0
-            ],
-            "graphName": "mygraph",
-            "graphType": "my_graph",
-            "qualifiedGraphName": "mygraph",
-            "qualifiedName": "mygraph.tempout10",
-            "dataWidth": 128,
-            "dataFile": "data/temp_output10.txt",
-            "logicalName": "mygraph_tempout10",
-            "plFreq": 312.5,
-            "instanceId": 20,
-            "loc": "/home/utsav/major_project/repos/THUPPA/aie_component/src/graph.h:51:3"
-        },
-        "i21": {
-            "blockType": "b21",
-            "graphIds": [
-                0
-            ],
-            "graphName": "mygraph",
-            "graphType": "my_graph",
-            "qualifiedGraphName": "mygraph",
-            "qualifiedName": "mygraph.tempin10",
-            "dataWidth": 128,
-            "dataFile": "data/temp_input10.txt",
-            "logicalName": "mygraph_tempin10",
-            "plFreq": 312.5,
-            "instanceId": 21,
-            "loc": "/home/utsav/major_project/repos/THUPPA/aie_component/src/graph.h:52:3"
-        },
-        "i22": {
-            "blockType": "b22",
             "graphIds": [
                 2,
                 1,
@@ -933,8 +425,8 @@
             "instanceId": 0,
             "loc": "/home/utsav/amd/2026.1/tps/xf_dsp/L2/include/aie/fft_ifft_dit_1ch_graph.hpp:303:35"
         },
-        "i23": {
-            "blockType": "b23",
+        "i7": {
+            "blockType": "b7",
             "graphIds": [
                 2,
                 1,
@@ -949,8 +441,8 @@
             "instanceId": 1,
             "loc": "/home/utsav/amd/2026.1/tps/xf_dsp/L2/include/aie/fft_ifft_dit_1ch_graph.hpp:165:31"
         },
-        "i24": {
-            "blockType": "b24",
+        "i8": {
+            "blockType": "b8",
             "graphIds": [
                 2,
                 1,
@@ -965,8 +457,8 @@
             "instanceId": 2,
             "loc": "/home/utsav/amd/2026.1/tps/xf_dsp/L2/include/aie/fft_ifft_dit_1ch_graph.hpp:165:31"
         },
-        "i25": {
-            "blockType": "b25",
+        "i9": {
+            "blockType": "b9",
             "graphIds": [
                 2,
                 1,
@@ -981,8 +473,8 @@
             "instanceId": 3,
             "loc": "/home/utsav/amd/2026.1/tps/xf_dsp/L2/include/aie/fft_ifft_dit_1ch_graph.hpp:226:17"
         },
-        "i26": {
-            "blockType": "b22",
+        "i10": {
+            "blockType": "b6",
             "graphIds": [
                 4,
                 3,
@@ -997,8 +489,8 @@
             "instanceId": 4,
             "loc": "/home/utsav/amd/2026.1/tps/xf_dsp/L2/include/aie/fft_ifft_dit_1ch_graph.hpp:303:35"
         },
-        "i27": {
-            "blockType": "b23",
+        "i11": {
+            "blockType": "b7",
             "graphIds": [
                 4,
                 3,
@@ -1013,8 +505,8 @@
             "instanceId": 5,
             "loc": "/home/utsav/amd/2026.1/tps/xf_dsp/L2/include/aie/fft_ifft_dit_1ch_graph.hpp:165:31"
         },
-        "i28": {
-            "blockType": "b24",
+        "i12": {
+            "blockType": "b8",
             "graphIds": [
                 4,
                 3,
@@ -1029,8 +521,8 @@
             "instanceId": 6,
             "loc": "/home/utsav/amd/2026.1/tps/xf_dsp/L2/include/aie/fft_ifft_dit_1ch_graph.hpp:165:31"
         },
-        "i29": {
-            "blockType": "b25",
+        "i13": {
+            "blockType": "b9",
             "graphIds": [
                 4,
                 3,
@@ -1045,8 +537,8 @@
             "instanceId": 7,
             "loc": "/home/utsav/amd/2026.1/tps/xf_dsp/L2/include/aie/fft_ifft_dit_1ch_graph.hpp:226:17"
         },
-        "i30": {
-            "blockType": "b22",
+        "i14": {
+            "blockType": "b6",
             "graphIds": [
                 6,
                 5,
@@ -1061,8 +553,8 @@
             "instanceId": 8,
             "loc": "/home/utsav/amd/2026.1/tps/xf_dsp/L2/include/aie/fft_ifft_dit_1ch_graph.hpp:303:35"
         },
-        "i31": {
-            "blockType": "b23",
+        "i15": {
+            "blockType": "b7",
             "graphIds": [
                 6,
                 5,
@@ -1077,8 +569,8 @@
             "instanceId": 9,
             "loc": "/home/utsav/amd/2026.1/tps/xf_dsp/L2/include/aie/fft_ifft_dit_1ch_graph.hpp:165:31"
         },
-        "i32": {
-            "blockType": "b24",
+        "i16": {
+            "blockType": "b8",
             "graphIds": [
                 6,
                 5,
@@ -1093,8 +585,8 @@
             "instanceId": 10,
             "loc": "/home/utsav/amd/2026.1/tps/xf_dsp/L2/include/aie/fft_ifft_dit_1ch_graph.hpp:165:31"
         },
-        "i33": {
-            "blockType": "b25",
+        "i17": {
+            "blockType": "b9",
             "graphIds": [
                 6,
                 5,
@@ -1109,232 +601,8 @@
             "instanceId": 11,
             "loc": "/home/utsav/amd/2026.1/tps/xf_dsp/L2/include/aie/fft_ifft_dit_1ch_graph.hpp:226:17"
         },
-        "i34": {
-            "blockType": "b26",
-            "graphIds": [
-                8,
-                7,
-                0
-            ],
-            "graphName": "mygraph",
-            "graphType": "my_graph",
-            "qualifiedGraphName": "mygraph.fft_inst_angle0.FFTstrproc",
-            "qualifiedName": "mygraph.fft_inst_angle0.FFTstrproc.m_fftKernels[0]",
-            "runTime": 0.6998,
-            "fabric": "me",
-            "constructorParams": [
-                "{{0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}}",
-                "{{0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}}"
-            ],
-            "constructorParamArgNames": [
-                "",
-                ""
-            ],
-            "constructorParamDataTypes": [
-                "arr<cint16>[128]>",
-                "arr<cint16>[128]>"
-            ],
-            "instanceId": 12,
-            "loc": "/home/utsav/amd/2026.1/tps/xf_dsp/L2/include/aie/fft_ifft_dit_1ch_graph.hpp:378:41"
-        },
-        "i35": {
-            "blockType": "b26",
-            "graphIds": [
-                10,
-                9,
-                0
-            ],
-            "graphName": "mygraph",
-            "graphType": "my_graph",
-            "qualifiedGraphName": "mygraph.fft_inst_angle1.FFTstrproc",
-            "qualifiedName": "mygraph.fft_inst_angle1.FFTstrproc.m_fftKernels[0]",
-            "runTime": 0.6998,
-            "fabric": "me",
-            "constructorParams": [
-                "{{0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}}",
-                "{{0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}}"
-            ],
-            "constructorParamArgNames": [
-                "",
-                ""
-            ],
-            "constructorParamDataTypes": [
-                "arr<cint16>[128]>",
-                "arr<cint16>[128]>"
-            ],
-            "instanceId": 13,
-            "loc": "/home/utsav/amd/2026.1/tps/xf_dsp/L2/include/aie/fft_ifft_dit_1ch_graph.hpp:378:41"
-        },
-        "i36": {
-            "blockType": "b26",
-            "graphIds": [
-                12,
-                11,
-                0
-            ],
-            "graphName": "mygraph",
-            "graphType": "my_graph",
-            "qualifiedGraphName": "mygraph.fft_inst_angle2.FFTstrproc",
-            "qualifiedName": "mygraph.fft_inst_angle2.FFTstrproc.m_fftKernels[0]",
-            "runTime": 0.6998,
-            "fabric": "me",
-            "constructorParams": [
-                "{{0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}}",
-                "{{0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}}"
-            ],
-            "constructorParamArgNames": [
-                "",
-                ""
-            ],
-            "constructorParamDataTypes": [
-                "arr<cint16>[128]>",
-                "arr<cint16>[128]>"
-            ],
-            "instanceId": 14,
-            "loc": "/home/utsav/amd/2026.1/tps/xf_dsp/L2/include/aie/fft_ifft_dit_1ch_graph.hpp:378:41"
-        },
-        "i37": {
-            "blockType": "b26",
-            "graphIds": [
-                14,
-                13,
-                0
-            ],
-            "graphName": "mygraph",
-            "graphType": "my_graph",
-            "qualifiedGraphName": "mygraph.fft_inst_angle3.FFTstrproc",
-            "qualifiedName": "mygraph.fft_inst_angle3.FFTstrproc.m_fftKernels[0]",
-            "runTime": 0.6998,
-            "fabric": "me",
-            "constructorParams": [
-                "{{0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}}",
-                "{{0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}}"
-            ],
-            "constructorParamArgNames": [
-                "",
-                ""
-            ],
-            "constructorParamDataTypes": [
-                "arr<cint16>[128]>",
-                "arr<cint16>[128]>"
-            ],
-            "instanceId": 15,
-            "loc": "/home/utsav/amd/2026.1/tps/xf_dsp/L2/include/aie/fft_ifft_dit_1ch_graph.hpp:378:41"
-        },
-        "i38": {
-            "blockType": "b26",
-            "graphIds": [
-                16,
-                15,
-                0
-            ],
-            "graphName": "mygraph",
-            "graphType": "my_graph",
-            "qualifiedGraphName": "mygraph.fft_inst_angle4.FFTstrproc",
-            "qualifiedName": "mygraph.fft_inst_angle4.FFTstrproc.m_fftKernels[0]",
-            "runTime": 0.6998,
-            "fabric": "me",
-            "constructorParams": [
-                "{{0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}}",
-                "{{0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}}"
-            ],
-            "constructorParamArgNames": [
-                "",
-                ""
-            ],
-            "constructorParamDataTypes": [
-                "arr<cint16>[128]>",
-                "arr<cint16>[128]>"
-            ],
-            "instanceId": 16,
-            "loc": "/home/utsav/amd/2026.1/tps/xf_dsp/L2/include/aie/fft_ifft_dit_1ch_graph.hpp:378:41"
-        },
-        "i39": {
-            "blockType": "b26",
-            "graphIds": [
-                18,
-                17,
-                0
-            ],
-            "graphName": "mygraph",
-            "graphType": "my_graph",
-            "qualifiedGraphName": "mygraph.fft_inst_angle5.FFTstrproc",
-            "qualifiedName": "mygraph.fft_inst_angle5.FFTstrproc.m_fftKernels[0]",
-            "runTime": 0.6998,
-            "fabric": "me",
-            "constructorParams": [
-                "{{0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}}",
-                "{{0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}}"
-            ],
-            "constructorParamArgNames": [
-                "",
-                ""
-            ],
-            "constructorParamDataTypes": [
-                "arr<cint16>[128]>",
-                "arr<cint16>[128]>"
-            ],
-            "instanceId": 17,
-            "loc": "/home/utsav/amd/2026.1/tps/xf_dsp/L2/include/aie/fft_ifft_dit_1ch_graph.hpp:378:41"
-        },
-        "i40": {
-            "blockType": "b26",
-            "graphIds": [
-                20,
-                19,
-                0
-            ],
-            "graphName": "mygraph",
-            "graphType": "my_graph",
-            "qualifiedGraphName": "mygraph.fft_inst_angle6.FFTstrproc",
-            "qualifiedName": "mygraph.fft_inst_angle6.FFTstrproc.m_fftKernels[0]",
-            "runTime": 0.6998,
-            "fabric": "me",
-            "constructorParams": [
-                "{{0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}}",
-                "{{0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}}"
-            ],
-            "constructorParamArgNames": [
-                "",
-                ""
-            ],
-            "constructorParamDataTypes": [
-                "arr<cint16>[128]>",
-                "arr<cint16>[128]>"
-            ],
-            "instanceId": 18,
-            "loc": "/home/utsav/amd/2026.1/tps/xf_dsp/L2/include/aie/fft_ifft_dit_1ch_graph.hpp:378:41"
-        },
-        "i41": {
-            "blockType": "b26",
-            "graphIds": [
-                22,
-                21,
-                0
-            ],
-            "graphName": "mygraph",
-            "graphType": "my_graph",
-            "qualifiedGraphName": "mygraph.fft_inst_angle7.FFTstrproc",
-            "qualifiedName": "mygraph.fft_inst_angle7.FFTstrproc.m_fftKernels[0]",
-            "runTime": 0.6998,
-            "fabric": "me",
-            "constructorParams": [
-                "{{0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}}",
-                "{{0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}}"
-            ],
-            "constructorParamArgNames": [
-                "",
-                ""
-            ],
-            "constructorParamDataTypes": [
-                "arr<cint16>[128]>",
-                "arr<cint16>[128]>"
-            ],
-            "instanceId": 19,
-            "loc": "/home/utsav/amd/2026.1/tps/xf_dsp/L2/include/aie/fft_ifft_dit_1ch_graph.hpp:378:41"
-        },
-        "ps_i42": {
-            "blockType": "ps_b27",
+        "ps_i18": {
+            "blockType": "ps_b10",
             "graphIds": [
                 -1
             ],
@@ -1421,1107 +689,515 @@
             "port": "pi0",
             "graphName": "mygraph",
             "graphType": "my_graph",
-            "portName": "tempout3.in[0]",
-            "qualifiedName": "mygraph.tempout3.in[0]",
-            "qualifiedGraphPortAliasNames": [
-                "mygraph.fft_inst_angle0.out[0]"
-            ],
-            "blockInstance": "i6"
-        },
-        "i7_po0": {
-            "margin": 0,
-            "port": "po0",
-            "graphName": "mygraph",
-            "graphType": "my_graph",
-            "portName": "tempin3.out[0]",
-            "qualifiedName": "mygraph.tempin3.out[0]",
-            "qualifiedGraphPortAliasNames": [
-                "mygraph.fft_inst_angle0.in[0]"
-            ],
-            "blockInstance": "i7"
-        },
-        "i8_pi0": {
-            "margin": 0,
-            "port": "pi0",
-            "graphName": "mygraph",
-            "graphType": "my_graph",
-            "portName": "tempout4.in[0]",
-            "qualifiedName": "mygraph.tempout4.in[0]",
-            "qualifiedGraphPortAliasNames": [
-                "mygraph.fft_inst_angle1.out[0]"
-            ],
-            "blockInstance": "i8"
-        },
-        "i9_po0": {
-            "margin": 0,
-            "port": "po0",
-            "graphName": "mygraph",
-            "graphType": "my_graph",
-            "portName": "tempin4.out[0]",
-            "qualifiedName": "mygraph.tempin4.out[0]",
-            "qualifiedGraphPortAliasNames": [
-                "mygraph.fft_inst_angle1.in[0]"
-            ],
-            "blockInstance": "i9"
-        },
-        "i10_pi0": {
-            "margin": 0,
-            "port": "pi0",
-            "graphName": "mygraph",
-            "graphType": "my_graph",
-            "portName": "tempout5.in[0]",
-            "qualifiedName": "mygraph.tempout5.in[0]",
-            "qualifiedGraphPortAliasNames": [
-                "mygraph.fft_inst_angle2.out[0]"
-            ],
-            "blockInstance": "i10"
-        },
-        "i11_po0": {
-            "margin": 0,
-            "port": "po0",
-            "graphName": "mygraph",
-            "graphType": "my_graph",
-            "portName": "tempin5.out[0]",
-            "qualifiedName": "mygraph.tempin5.out[0]",
-            "qualifiedGraphPortAliasNames": [
-                "mygraph.fft_inst_angle2.in[0]"
-            ],
-            "blockInstance": "i11"
-        },
-        "i12_pi0": {
-            "margin": 0,
-            "port": "pi0",
-            "graphName": "mygraph",
-            "graphType": "my_graph",
-            "portName": "tempout6.in[0]",
-            "qualifiedName": "mygraph.tempout6.in[0]",
-            "qualifiedGraphPortAliasNames": [
-                "mygraph.fft_inst_angle3.out[0]"
-            ],
-            "blockInstance": "i12"
-        },
-        "i13_po0": {
-            "margin": 0,
-            "port": "po0",
-            "graphName": "mygraph",
-            "graphType": "my_graph",
-            "portName": "tempin6.out[0]",
-            "qualifiedName": "mygraph.tempin6.out[0]",
-            "qualifiedGraphPortAliasNames": [
-                "mygraph.fft_inst_angle3.in[0]"
-            ],
-            "blockInstance": "i13"
-        },
-        "i14_pi0": {
-            "margin": 0,
-            "port": "pi0",
-            "graphName": "mygraph",
-            "graphType": "my_graph",
-            "portName": "tempout7.in[0]",
-            "qualifiedName": "mygraph.tempout7.in[0]",
-            "qualifiedGraphPortAliasNames": [
-                "mygraph.fft_inst_angle4.out[0]"
-            ],
-            "blockInstance": "i14"
-        },
-        "i15_po0": {
-            "margin": 0,
-            "port": "po0",
-            "graphName": "mygraph",
-            "graphType": "my_graph",
-            "portName": "tempin7.out[0]",
-            "qualifiedName": "mygraph.tempin7.out[0]",
-            "qualifiedGraphPortAliasNames": [
-                "mygraph.fft_inst_angle4.in[0]"
-            ],
-            "blockInstance": "i15"
-        },
-        "i16_pi0": {
-            "margin": 0,
-            "port": "pi0",
-            "graphName": "mygraph",
-            "graphType": "my_graph",
-            "portName": "tempout8.in[0]",
-            "qualifiedName": "mygraph.tempout8.in[0]",
-            "qualifiedGraphPortAliasNames": [
-                "mygraph.fft_inst_angle5.out[0]"
-            ],
-            "blockInstance": "i16"
-        },
-        "i17_po0": {
-            "margin": 0,
-            "port": "po0",
-            "graphName": "mygraph",
-            "graphType": "my_graph",
-            "portName": "tempin8.out[0]",
-            "qualifiedName": "mygraph.tempin8.out[0]",
-            "qualifiedGraphPortAliasNames": [
-                "mygraph.fft_inst_angle5.in[0]"
-            ],
-            "blockInstance": "i17"
-        },
-        "i18_pi0": {
-            "margin": 0,
-            "port": "pi0",
-            "graphName": "mygraph",
-            "graphType": "my_graph",
-            "portName": "tempout9.in[0]",
-            "qualifiedName": "mygraph.tempout9.in[0]",
-            "qualifiedGraphPortAliasNames": [
-                "mygraph.fft_inst_angle6.out[0]"
-            ],
-            "blockInstance": "i18"
-        },
-        "i19_po0": {
-            "margin": 0,
-            "port": "po0",
-            "graphName": "mygraph",
-            "graphType": "my_graph",
-            "portName": "tempin9.out[0]",
-            "qualifiedName": "mygraph.tempin9.out[0]",
-            "qualifiedGraphPortAliasNames": [
-                "mygraph.fft_inst_angle6.in[0]"
-            ],
-            "blockInstance": "i19"
-        },
-        "i20_pi0": {
-            "margin": 0,
-            "port": "pi0",
-            "graphName": "mygraph",
-            "graphType": "my_graph",
-            "portName": "tempout10.in[0]",
-            "qualifiedName": "mygraph.tempout10.in[0]",
-            "qualifiedGraphPortAliasNames": [
-                "mygraph.fft_inst_angle7.out[0]"
-            ],
-            "blockInstance": "i20"
-        },
-        "i21_po0": {
-            "margin": 0,
-            "port": "po0",
-            "graphName": "mygraph",
-            "graphType": "my_graph",
-            "portName": "tempin10.out[0]",
-            "qualifiedName": "mygraph.tempin10.out[0]",
-            "qualifiedGraphPortAliasNames": [
-                "mygraph.fft_inst_angle7.in[0]"
-            ],
-            "blockInstance": "i21"
-        },
-        "i22_pi0": {
-            "margin": 0,
-            "port": "pi0",
-            "graphName": "mygraph",
-            "graphType": "my_graph",
             "portName": "m_fftKernels[3].in[0]",
             "qualifiedName": "mygraph.fft_inst_range0.FFTwinproc.m_fftKernels[3].in[0]",
-            "instanceId": 24,
-            "blockInstance": "i22",
+            "instanceId": 8,
+            "blockInstance": "i6",
             "blockSize": 16384,
             "dimensions": [
                 2048
             ],
             "disableOutOfOrderMode": true
         },
-        "i22_po0": {
+        "i6_po0": {
             "margin": 0,
             "port": "po0",
             "graphName": "mygraph",
             "graphType": "my_graph",
             "portName": "m_fftKernels[3].out[0]",
             "qualifiedName": "mygraph.fft_inst_range0.FFTwinproc.m_fftKernels[3].out[0]",
-            "instanceId": 25,
-            "blockInstance": "i22",
+            "instanceId": 9,
+            "blockInstance": "i6",
             "blockSize": 8192,
             "dimensions": [
                 2048
             ],
             "disableOutOfOrderMode": true
         },
-        "i22_fft_lut_tw1024_cint16_half": {
+        "i6_fft_lut_tw1024_cint16_half": {
             "margin": 0,
             "port": "fft_lut_tw1024_cint16_half",
             "qualifiedName": "mygraph.fft_inst_range0.FFTwinproc.fft_lut2[3]",
-            "blockInstance": "i22",
+            "blockInstance": "i6",
             "blockSize": 2048
         },
-        "i22_fft_lut_tw512_cint16": {
+        "i6_fft_lut_tw512_cint16": {
             "margin": 0,
             "port": "fft_lut_tw512_cint16",
             "qualifiedName": "mygraph.fft_inst_range0.FFTwinproc.fft_lut3[3]",
-            "blockInstance": "i22",
+            "blockInstance": "i6",
             "blockSize": 2048
         },
-        "i22_fft_2048_tmp1": {
+        "i6_fft_2048_tmp1": {
             "margin": 0,
             "port": "fft_2048_tmp1",
             "qualifiedName": "mygraph.fft_inst_range0.FFTwinproc.fft_buf1[3]",
-            "blockInstance": "i22",
+            "blockInstance": "i6",
             "blockSize": 16384
         },
-        "i23_pi0": {
+        "i7_pi0": {
             "margin": 0,
             "port": "pi0",
             "graphName": "mygraph",
             "graphType": "my_graph",
             "portName": "m_fftKernels[2].in[0]",
             "qualifiedName": "mygraph.fft_inst_range0.FFTwinproc.m_fftKernels[2].in[0]",
-            "instanceId": 26,
-            "blockInstance": "i23",
+            "instanceId": 10,
+            "blockInstance": "i7",
             "blockSize": 16384,
             "dimensions": [
                 2048
             ],
             "disableOutOfOrderMode": true
         },
-        "i23_po0": {
+        "i7_po0": {
             "margin": 0,
             "port": "po0",
             "graphName": "mygraph",
             "graphType": "my_graph",
             "portName": "m_fftKernels[2].out[0]",
             "qualifiedName": "mygraph.fft_inst_range0.FFTwinproc.m_fftKernels[2].out[0]",
-            "instanceId": 27,
-            "blockInstance": "i23",
+            "instanceId": 11,
+            "blockInstance": "i7",
             "blockSize": 16384,
             "dimensions": [
                 2048
             ],
             "disableOutOfOrderMode": true
         },
-        "i23_fft_lut_tw256_cint16": {
+        "i7_fft_lut_tw256_cint16": {
             "margin": 0,
             "port": "fft_lut_tw256_cint16",
             "qualifiedName": "mygraph.fft_inst_range0.FFTwinproc.fft_lut4[2]",
-            "blockInstance": "i23",
+            "blockInstance": "i7",
             "blockSize": 1024
         },
-        "i24_pi0": {
+        "i8_pi0": {
             "margin": 0,
             "port": "pi0",
             "graphName": "mygraph",
             "graphType": "my_graph",
             "portName": "m_fftKernels[1].in[0]",
             "qualifiedName": "mygraph.fft_inst_range0.FFTwinproc.m_fftKernels[1].in[0]",
-            "instanceId": 28,
-            "blockInstance": "i24",
+            "instanceId": 12,
+            "blockInstance": "i8",
             "blockSize": 16384,
             "dimensions": [
                 2048
             ],
             "disableOutOfOrderMode": true
         },
-        "i24_po0": {
+        "i8_po0": {
             "margin": 0,
             "port": "po0",
             "graphName": "mygraph",
             "graphType": "my_graph",
             "portName": "m_fftKernels[1].out[0]",
             "qualifiedName": "mygraph.fft_inst_range0.FFTwinproc.m_fftKernels[1].out[0]",
-            "instanceId": 29,
-            "blockInstance": "i24",
+            "instanceId": 13,
+            "blockInstance": "i8",
             "blockSize": 16384,
             "dimensions": [
                 2048
             ],
             "disableOutOfOrderMode": true
         },
-        "i24_fft_2048_tmp1": {
+        "i8_fft_2048_tmp1": {
             "margin": 0,
             "port": "fft_2048_tmp1",
             "qualifiedName": "mygraph.fft_inst_range0.FFTwinproc.fft_buf1[3]",
-            "blockInstance": "i24",
+            "blockInstance": "i8",
             "blockSize": 16384
         },
-        "i25_pi0": {
+        "i9_pi0": {
             "margin": 0,
             "port": "pi0",
             "graphName": "mygraph",
             "graphType": "my_graph",
             "portName": "m_fftKernels[0].in[0]",
             "qualifiedName": "mygraph.fft_inst_range0.FFTwinproc.m_fftKernels[0].in[0]",
-            "instanceId": 30,
-            "blockInstance": "i25",
+            "instanceId": 14,
+            "blockInstance": "i9",
             "blockSize": 8192,
             "dimensions": [
                 2048
             ],
             "disableOutOfOrderMode": true
         },
-        "i25_po0": {
+        "i9_po0": {
             "margin": 0,
             "port": "po0",
             "graphName": "mygraph",
             "graphType": "my_graph",
             "portName": "m_fftKernels[0].out[0]",
             "qualifiedName": "mygraph.fft_inst_range0.FFTwinproc.m_fftKernels[0].out[0]",
-            "instanceId": 31,
-            "blockInstance": "i25",
+            "instanceId": 15,
+            "blockInstance": "i9",
             "blockSize": 16384,
             "dimensions": [
                 2048
             ],
             "disableOutOfOrderMode": true
         },
-        "i25_fft_2048_tmp1": {
+        "i9_fft_2048_tmp1": {
             "margin": 0,
             "port": "fft_2048_tmp1",
             "qualifiedName": "mygraph.fft_inst_range0.FFTwinproc.fft_buf1[3]",
-            "blockInstance": "i25",
+            "blockInstance": "i9",
             "blockSize": 16384
         },
-        "i25_fft_2048_tmp2": {
+        "i9_fft_2048_tmp2": {
             "margin": 0,
             "port": "fft_2048_tmp2",
             "qualifiedName": "mygraph.fft_inst_range0.FFTwinproc.fft_buf2[0]",
-            "blockInstance": "i25",
+            "blockInstance": "i9",
             "blockSize": 16384
         },
-        "i26_pi0": {
+        "i10_pi0": {
             "margin": 0,
             "port": "pi0",
             "graphName": "mygraph",
             "graphType": "my_graph",
             "portName": "m_fftKernels[3].in[0]",
             "qualifiedName": "mygraph.fft_inst_range1.FFTwinproc.m_fftKernels[3].in[0]",
-            "instanceId": 36,
-            "blockInstance": "i26",
+            "instanceId": 20,
+            "blockInstance": "i10",
             "blockSize": 16384,
             "dimensions": [
                 2048
             ],
             "disableOutOfOrderMode": true
         },
-        "i26_po0": {
+        "i10_po0": {
             "margin": 0,
             "port": "po0",
             "graphName": "mygraph",
             "graphType": "my_graph",
             "portName": "m_fftKernels[3].out[0]",
             "qualifiedName": "mygraph.fft_inst_range1.FFTwinproc.m_fftKernels[3].out[0]",
-            "instanceId": 37,
-            "blockInstance": "i26",
+            "instanceId": 21,
+            "blockInstance": "i10",
             "blockSize": 8192,
             "dimensions": [
                 2048
             ],
             "disableOutOfOrderMode": true
         },
-        "i26_fft_lut_tw1024_cint16_half": {
+        "i10_fft_lut_tw1024_cint16_half": {
             "margin": 0,
             "port": "fft_lut_tw1024_cint16_half",
             "qualifiedName": "mygraph.fft_inst_range1.FFTwinproc.fft_lut2[3]",
-            "blockInstance": "i26",
+            "blockInstance": "i10",
             "blockSize": 2048
         },
-        "i26_fft_lut_tw512_cint16": {
+        "i10_fft_lut_tw512_cint16": {
             "margin": 0,
             "port": "fft_lut_tw512_cint16",
             "qualifiedName": "mygraph.fft_inst_range1.FFTwinproc.fft_lut3[3]",
-            "blockInstance": "i26",
+            "blockInstance": "i10",
             "blockSize": 2048
         },
-        "i26_fft_2048_tmp1": {
+        "i10_fft_2048_tmp1": {
             "margin": 0,
             "port": "fft_2048_tmp1",
             "qualifiedName": "mygraph.fft_inst_range1.FFTwinproc.fft_buf1[3]",
-            "blockInstance": "i26",
+            "blockInstance": "i10",
             "blockSize": 16384
         },
-        "i27_pi0": {
+        "i11_pi0": {
             "margin": 0,
             "port": "pi0",
             "graphName": "mygraph",
             "graphType": "my_graph",
             "portName": "m_fftKernels[2].in[0]",
             "qualifiedName": "mygraph.fft_inst_range1.FFTwinproc.m_fftKernels[2].in[0]",
-            "instanceId": 38,
-            "blockInstance": "i27",
+            "instanceId": 22,
+            "blockInstance": "i11",
             "blockSize": 16384,
             "dimensions": [
                 2048
             ],
             "disableOutOfOrderMode": true
         },
-        "i27_po0": {
+        "i11_po0": {
             "margin": 0,
             "port": "po0",
             "graphName": "mygraph",
             "graphType": "my_graph",
             "portName": "m_fftKernels[2].out[0]",
             "qualifiedName": "mygraph.fft_inst_range1.FFTwinproc.m_fftKernels[2].out[0]",
-            "instanceId": 39,
-            "blockInstance": "i27",
+            "instanceId": 23,
+            "blockInstance": "i11",
             "blockSize": 16384,
             "dimensions": [
                 2048
             ],
             "disableOutOfOrderMode": true
         },
-        "i27_fft_lut_tw256_cint16": {
+        "i11_fft_lut_tw256_cint16": {
             "margin": 0,
             "port": "fft_lut_tw256_cint16",
             "qualifiedName": "mygraph.fft_inst_range1.FFTwinproc.fft_lut4[2]",
-            "blockInstance": "i27",
+            "blockInstance": "i11",
             "blockSize": 1024
         },
-        "i28_pi0": {
+        "i12_pi0": {
             "margin": 0,
             "port": "pi0",
             "graphName": "mygraph",
             "graphType": "my_graph",
             "portName": "m_fftKernels[1].in[0]",
             "qualifiedName": "mygraph.fft_inst_range1.FFTwinproc.m_fftKernels[1].in[0]",
-            "instanceId": 40,
-            "blockInstance": "i28",
+            "instanceId": 24,
+            "blockInstance": "i12",
             "blockSize": 16384,
             "dimensions": [
                 2048
             ],
             "disableOutOfOrderMode": true
         },
-        "i28_po0": {
+        "i12_po0": {
             "margin": 0,
             "port": "po0",
             "graphName": "mygraph",
             "graphType": "my_graph",
             "portName": "m_fftKernels[1].out[0]",
             "qualifiedName": "mygraph.fft_inst_range1.FFTwinproc.m_fftKernels[1].out[0]",
-            "instanceId": 41,
-            "blockInstance": "i28",
+            "instanceId": 25,
+            "blockInstance": "i12",
             "blockSize": 16384,
             "dimensions": [
                 2048
             ],
             "disableOutOfOrderMode": true
         },
-        "i28_fft_2048_tmp1": {
+        "i12_fft_2048_tmp1": {
             "margin": 0,
             "port": "fft_2048_tmp1",
             "qualifiedName": "mygraph.fft_inst_range1.FFTwinproc.fft_buf1[3]",
-            "blockInstance": "i28",
+            "blockInstance": "i12",
             "blockSize": 16384
         },
-        "i29_pi0": {
+        "i13_pi0": {
             "margin": 0,
             "port": "pi0",
             "graphName": "mygraph",
             "graphType": "my_graph",
             "portName": "m_fftKernels[0].in[0]",
             "qualifiedName": "mygraph.fft_inst_range1.FFTwinproc.m_fftKernels[0].in[0]",
-            "instanceId": 42,
-            "blockInstance": "i29",
+            "instanceId": 26,
+            "blockInstance": "i13",
             "blockSize": 8192,
             "dimensions": [
                 2048
             ],
             "disableOutOfOrderMode": true
         },
-        "i29_po0": {
+        "i13_po0": {
             "margin": 0,
             "port": "po0",
             "graphName": "mygraph",
             "graphType": "my_graph",
             "portName": "m_fftKernels[0].out[0]",
             "qualifiedName": "mygraph.fft_inst_range1.FFTwinproc.m_fftKernels[0].out[0]",
-            "instanceId": 43,
-            "blockInstance": "i29",
+            "instanceId": 27,
+            "blockInstance": "i13",
             "blockSize": 16384,
             "dimensions": [
                 2048
             ],
             "disableOutOfOrderMode": true
         },
-        "i29_fft_2048_tmp1": {
+        "i13_fft_2048_tmp1": {
             "margin": 0,
             "port": "fft_2048_tmp1",
             "qualifiedName": "mygraph.fft_inst_range1.FFTwinproc.fft_buf1[3]",
-            "blockInstance": "i29",
+            "blockInstance": "i13",
             "blockSize": 16384
         },
-        "i29_fft_2048_tmp2": {
+        "i13_fft_2048_tmp2": {
             "margin": 0,
             "port": "fft_2048_tmp2",
             "qualifiedName": "mygraph.fft_inst_range1.FFTwinproc.fft_buf2[0]",
-            "blockInstance": "i29",
+            "blockInstance": "i13",
             "blockSize": 16384
         },
-        "i30_pi0": {
+        "i14_pi0": {
             "margin": 0,
             "port": "pi0",
             "graphName": "mygraph",
             "graphType": "my_graph",
             "portName": "m_fftKernels[3].in[0]",
             "qualifiedName": "mygraph.fft_inst_range2.FFTwinproc.m_fftKernels[3].in[0]",
-            "instanceId": 48,
-            "blockInstance": "i30",
+            "instanceId": 32,
+            "blockInstance": "i14",
             "blockSize": 16384,
             "dimensions": [
                 2048
             ],
             "disableOutOfOrderMode": true
         },
-        "i30_po0": {
+        "i14_po0": {
             "margin": 0,
             "port": "po0",
             "graphName": "mygraph",
             "graphType": "my_graph",
             "portName": "m_fftKernels[3].out[0]",
             "qualifiedName": "mygraph.fft_inst_range2.FFTwinproc.m_fftKernels[3].out[0]",
-            "instanceId": 49,
-            "blockInstance": "i30",
+            "instanceId": 33,
+            "blockInstance": "i14",
             "blockSize": 8192,
             "dimensions": [
                 2048
             ],
             "disableOutOfOrderMode": true
         },
-        "i30_fft_lut_tw1024_cint16_half": {
+        "i14_fft_lut_tw1024_cint16_half": {
             "margin": 0,
             "port": "fft_lut_tw1024_cint16_half",
             "qualifiedName": "mygraph.fft_inst_range2.FFTwinproc.fft_lut2[3]",
-            "blockInstance": "i30",
+            "blockInstance": "i14",
             "blockSize": 2048
         },
-        "i30_fft_lut_tw512_cint16": {
+        "i14_fft_lut_tw512_cint16": {
             "margin": 0,
             "port": "fft_lut_tw512_cint16",
             "qualifiedName": "mygraph.fft_inst_range2.FFTwinproc.fft_lut3[3]",
-            "blockInstance": "i30",
+            "blockInstance": "i14",
             "blockSize": 2048
         },
-        "i30_fft_2048_tmp1": {
+        "i14_fft_2048_tmp1": {
             "margin": 0,
             "port": "fft_2048_tmp1",
             "qualifiedName": "mygraph.fft_inst_range2.FFTwinproc.fft_buf1[3]",
-            "blockInstance": "i30",
+            "blockInstance": "i14",
             "blockSize": 16384
         },
-        "i31_pi0": {
+        "i15_pi0": {
             "margin": 0,
             "port": "pi0",
             "graphName": "mygraph",
             "graphType": "my_graph",
             "portName": "m_fftKernels[2].in[0]",
             "qualifiedName": "mygraph.fft_inst_range2.FFTwinproc.m_fftKernels[2].in[0]",
-            "instanceId": 50,
-            "blockInstance": "i31",
+            "instanceId": 34,
+            "blockInstance": "i15",
             "blockSize": 16384,
             "dimensions": [
                 2048
             ],
             "disableOutOfOrderMode": true
         },
-        "i31_po0": {
+        "i15_po0": {
             "margin": 0,
             "port": "po0",
             "graphName": "mygraph",
             "graphType": "my_graph",
             "portName": "m_fftKernels[2].out[0]",
             "qualifiedName": "mygraph.fft_inst_range2.FFTwinproc.m_fftKernels[2].out[0]",
-            "instanceId": 51,
-            "blockInstance": "i31",
+            "instanceId": 35,
+            "blockInstance": "i15",
             "blockSize": 16384,
             "dimensions": [
                 2048
             ],
             "disableOutOfOrderMode": true
         },
-        "i31_fft_lut_tw256_cint16": {
+        "i15_fft_lut_tw256_cint16": {
             "margin": 0,
             "port": "fft_lut_tw256_cint16",
             "qualifiedName": "mygraph.fft_inst_range2.FFTwinproc.fft_lut4[2]",
-            "blockInstance": "i31",
+            "blockInstance": "i15",
             "blockSize": 1024
         },
-        "i32_pi0": {
+        "i16_pi0": {
             "margin": 0,
             "port": "pi0",
             "graphName": "mygraph",
             "graphType": "my_graph",
             "portName": "m_fftKernels[1].in[0]",
             "qualifiedName": "mygraph.fft_inst_range2.FFTwinproc.m_fftKernels[1].in[0]",
-            "instanceId": 52,
-            "blockInstance": "i32",
+            "instanceId": 36,
+            "blockInstance": "i16",
             "blockSize": 16384,
             "dimensions": [
                 2048
             ],
             "disableOutOfOrderMode": true
         },
-        "i32_po0": {
+        "i16_po0": {
             "margin": 0,
             "port": "po0",
             "graphName": "mygraph",
             "graphType": "my_graph",
             "portName": "m_fftKernels[1].out[0]",
             "qualifiedName": "mygraph.fft_inst_range2.FFTwinproc.m_fftKernels[1].out[0]",
-            "instanceId": 53,
-            "blockInstance": "i32",
+            "instanceId": 37,
+            "blockInstance": "i16",
             "blockSize": 16384,
             "dimensions": [
                 2048
             ],
             "disableOutOfOrderMode": true
         },
-        "i32_fft_2048_tmp1": {
+        "i16_fft_2048_tmp1": {
             "margin": 0,
             "port": "fft_2048_tmp1",
             "qualifiedName": "mygraph.fft_inst_range2.FFTwinproc.fft_buf1[3]",
-            "blockInstance": "i32",
+            "blockInstance": "i16",
             "blockSize": 16384
         },
-        "i33_pi0": {
+        "i17_pi0": {
             "margin": 0,
             "port": "pi0",
             "graphName": "mygraph",
             "graphType": "my_graph",
             "portName": "m_fftKernels[0].in[0]",
             "qualifiedName": "mygraph.fft_inst_range2.FFTwinproc.m_fftKernels[0].in[0]",
-            "instanceId": 54,
-            "blockInstance": "i33",
+            "instanceId": 38,
+            "blockInstance": "i17",
             "blockSize": 8192,
             "dimensions": [
                 2048
             ],
             "disableOutOfOrderMode": true
         },
-        "i33_po0": {
+        "i17_po0": {
             "margin": 0,
             "port": "po0",
             "graphName": "mygraph",
             "graphType": "my_graph",
             "portName": "m_fftKernels[0].out[0]",
             "qualifiedName": "mygraph.fft_inst_range2.FFTwinproc.m_fftKernels[0].out[0]",
-            "instanceId": 55,
-            "blockInstance": "i33",
+            "instanceId": 39,
+            "blockInstance": "i17",
             "blockSize": 16384,
             "dimensions": [
                 2048
             ],
             "disableOutOfOrderMode": true
         },
-        "i33_fft_2048_tmp1": {
+        "i17_fft_2048_tmp1": {
             "margin": 0,
             "port": "fft_2048_tmp1",
             "qualifiedName": "mygraph.fft_inst_range2.FFTwinproc.fft_buf1[3]",
-            "blockInstance": "i33",
+            "blockInstance": "i17",
             "blockSize": 16384
         },
-        "i33_fft_2048_tmp2": {
+        "i17_fft_2048_tmp2": {
             "margin": 0,
             "port": "fft_2048_tmp2",
             "qualifiedName": "mygraph.fft_inst_range2.FFTwinproc.fft_buf2[0]",
-            "blockInstance": "i33",
+            "blockInstance": "i17",
             "blockSize": 16384
-        },
-        "i34_pi0": {
-            "margin": 0,
-            "port": "pi0",
-            "graphName": "mygraph",
-            "graphType": "my_graph",
-            "portName": "m_fftKernels[0].in[0]",
-            "qualifiedName": "mygraph.fft_inst_angle0.FFTstrproc.m_fftKernels[0].in[0]",
-            "instanceId": 61,
-            "blockInstance": "i34",
-            "disableOutOfOrderMode": true
-        },
-        "i34_po0": {
-            "margin": 0,
-            "port": "po0",
-            "graphName": "mygraph",
-            "graphType": "my_graph",
-            "portName": "m_fftKernels[0].out[0]",
-            "qualifiedName": "mygraph.fft_inst_angle0.FFTstrproc.m_fftKernels[0].out[0]",
-            "instanceId": 62,
-            "blockInstance": "i34",
-            "disableOutOfOrderMode": true
-        },
-        "i34_fft_128_tmp1": {
-            "margin": 0,
-            "port": "fft_128_tmp1",
-            "qualifiedName": "mygraph.fft_inst_angle0.FFTstrproc.fft_buf1[0]",
-            "blockInstance": "i34",
-            "blockSize": 1024
-        },
-        "i34_fft_128_tmp2": {
-            "margin": 0,
-            "port": "fft_128_tmp2",
-            "qualifiedName": "mygraph.fft_inst_angle0.FFTstrproc.fft_buf2[0]",
-            "blockInstance": "i34",
-            "blockSize": 1024
-        },
-        "i34_inBuff": {
-            "margin": 0,
-            "port": "inBuff",
-            "blockInstance": "i34",
-            "blockSize": 512,
-            "constructorIndex": 0
-        },
-        "i34_outBuff": {
-            "margin": 0,
-            "port": "outBuff",
-            "blockInstance": "i34",
-            "blockSize": 512,
-            "constructorIndex": 1
-        },
-        "i35_pi0": {
-            "margin": 0,
-            "port": "pi0",
-            "graphName": "mygraph",
-            "graphType": "my_graph",
-            "portName": "m_fftKernels[0].in[0]",
-            "qualifiedName": "mygraph.fft_inst_angle1.FFTstrproc.m_fftKernels[0].in[0]",
-            "instanceId": 68,
-            "blockInstance": "i35",
-            "disableOutOfOrderMode": true
-        },
-        "i35_po0": {
-            "margin": 0,
-            "port": "po0",
-            "graphName": "mygraph",
-            "graphType": "my_graph",
-            "portName": "m_fftKernels[0].out[0]",
-            "qualifiedName": "mygraph.fft_inst_angle1.FFTstrproc.m_fftKernels[0].out[0]",
-            "instanceId": 69,
-            "blockInstance": "i35",
-            "disableOutOfOrderMode": true
-        },
-        "i35_fft_128_tmp1": {
-            "margin": 0,
-            "port": "fft_128_tmp1",
-            "qualifiedName": "mygraph.fft_inst_angle1.FFTstrproc.fft_buf1[0]",
-            "blockInstance": "i35",
-            "blockSize": 1024
-        },
-        "i35_fft_128_tmp2": {
-            "margin": 0,
-            "port": "fft_128_tmp2",
-            "qualifiedName": "mygraph.fft_inst_angle1.FFTstrproc.fft_buf2[0]",
-            "blockInstance": "i35",
-            "blockSize": 1024
-        },
-        "i35_inBuff": {
-            "margin": 0,
-            "port": "inBuff",
-            "blockInstance": "i35",
-            "blockSize": 512,
-            "constructorIndex": 0
-        },
-        "i35_outBuff": {
-            "margin": 0,
-            "port": "outBuff",
-            "blockInstance": "i35",
-            "blockSize": 512,
-            "constructorIndex": 1
-        },
-        "i36_pi0": {
-            "margin": 0,
-            "port": "pi0",
-            "graphName": "mygraph",
-            "graphType": "my_graph",
-            "portName": "m_fftKernels[0].in[0]",
-            "qualifiedName": "mygraph.fft_inst_angle2.FFTstrproc.m_fftKernels[0].in[0]",
-            "instanceId": 75,
-            "blockInstance": "i36",
-            "disableOutOfOrderMode": true
-        },
-        "i36_po0": {
-            "margin": 0,
-            "port": "po0",
-            "graphName": "mygraph",
-            "graphType": "my_graph",
-            "portName": "m_fftKernels[0].out[0]",
-            "qualifiedName": "mygraph.fft_inst_angle2.FFTstrproc.m_fftKernels[0].out[0]",
-            "instanceId": 76,
-            "blockInstance": "i36",
-            "disableOutOfOrderMode": true
-        },
-        "i36_fft_128_tmp1": {
-            "margin": 0,
-            "port": "fft_128_tmp1",
-            "qualifiedName": "mygraph.fft_inst_angle2.FFTstrproc.fft_buf1[0]",
-            "blockInstance": "i36",
-            "blockSize": 1024
-        },
-        "i36_fft_128_tmp2": {
-            "margin": 0,
-            "port": "fft_128_tmp2",
-            "qualifiedName": "mygraph.fft_inst_angle2.FFTstrproc.fft_buf2[0]",
-            "blockInstance": "i36",
-            "blockSize": 1024
-        },
-        "i36_inBuff": {
-            "margin": 0,
-            "port": "inBuff",
-            "blockInstance": "i36",
-            "blockSize": 512,
-            "constructorIndex": 0
-        },
-        "i36_outBuff": {
-            "margin": 0,
-            "port": "outBuff",
-            "blockInstance": "i36",
-            "blockSize": 512,
-            "constructorIndex": 1
-        },
-        "i37_pi0": {
-            "margin": 0,
-            "port": "pi0",
-            "graphName": "mygraph",
-            "graphType": "my_graph",
-            "portName": "m_fftKernels[0].in[0]",
-            "qualifiedName": "mygraph.fft_inst_angle3.FFTstrproc.m_fftKernels[0].in[0]",
-            "instanceId": 82,
-            "blockInstance": "i37",
-            "disableOutOfOrderMode": true
-        },
-        "i37_po0": {
-            "margin": 0,
-            "port": "po0",
-            "graphName": "mygraph",
-            "graphType": "my_graph",
-            "portName": "m_fftKernels[0].out[0]",
-            "qualifiedName": "mygraph.fft_inst_angle3.FFTstrproc.m_fftKernels[0].out[0]",
-            "instanceId": 83,
-            "blockInstance": "i37",
-            "disableOutOfOrderMode": true
-        },
-        "i37_fft_128_tmp1": {
-            "margin": 0,
-            "port": "fft_128_tmp1",
-            "qualifiedName": "mygraph.fft_inst_angle3.FFTstrproc.fft_buf1[0]",
-            "blockInstance": "i37",
-            "blockSize": 1024
-        },
-        "i37_fft_128_tmp2": {
-            "margin": 0,
-            "port": "fft_128_tmp2",
-            "qualifiedName": "mygraph.fft_inst_angle3.FFTstrproc.fft_buf2[0]",
-            "blockInstance": "i37",
-            "blockSize": 1024
-        },
-        "i37_inBuff": {
-            "margin": 0,
-            "port": "inBuff",
-            "blockInstance": "i37",
-            "blockSize": 512,
-            "constructorIndex": 0
-        },
-        "i37_outBuff": {
-            "margin": 0,
-            "port": "outBuff",
-            "blockInstance": "i37",
-            "blockSize": 512,
-            "constructorIndex": 1
-        },
-        "i38_pi0": {
-            "margin": 0,
-            "port": "pi0",
-            "graphName": "mygraph",
-            "graphType": "my_graph",
-            "portName": "m_fftKernels[0].in[0]",
-            "qualifiedName": "mygraph.fft_inst_angle4.FFTstrproc.m_fftKernels[0].in[0]",
-            "instanceId": 89,
-            "blockInstance": "i38",
-            "disableOutOfOrderMode": true
-        },
-        "i38_po0": {
-            "margin": 0,
-            "port": "po0",
-            "graphName": "mygraph",
-            "graphType": "my_graph",
-            "portName": "m_fftKernels[0].out[0]",
-            "qualifiedName": "mygraph.fft_inst_angle4.FFTstrproc.m_fftKernels[0].out[0]",
-            "instanceId": 90,
-            "blockInstance": "i38",
-            "disableOutOfOrderMode": true
-        },
-        "i38_fft_128_tmp1": {
-            "margin": 0,
-            "port": "fft_128_tmp1",
-            "qualifiedName": "mygraph.fft_inst_angle4.FFTstrproc.fft_buf1[0]",
-            "blockInstance": "i38",
-            "blockSize": 1024
-        },
-        "i38_fft_128_tmp2": {
-            "margin": 0,
-            "port": "fft_128_tmp2",
-            "qualifiedName": "mygraph.fft_inst_angle4.FFTstrproc.fft_buf2[0]",
-            "blockInstance": "i38",
-            "blockSize": 1024
-        },
-        "i38_inBuff": {
-            "margin": 0,
-            "port": "inBuff",
-            "blockInstance": "i38",
-            "blockSize": 512,
-            "constructorIndex": 0
-        },
-        "i38_outBuff": {
-            "margin": 0,
-            "port": "outBuff",
-            "blockInstance": "i38",
-            "blockSize": 512,
-            "constructorIndex": 1
-        },
-        "i39_pi0": {
-            "margin": 0,
-            "port": "pi0",
-            "graphName": "mygraph",
-            "graphType": "my_graph",
-            "portName": "m_fftKernels[0].in[0]",
-            "qualifiedName": "mygraph.fft_inst_angle5.FFTstrproc.m_fftKernels[0].in[0]",
-            "instanceId": 96,
-            "blockInstance": "i39",
-            "disableOutOfOrderMode": true
-        },
-        "i39_po0": {
-            "margin": 0,
-            "port": "po0",
-            "graphName": "mygraph",
-            "graphType": "my_graph",
-            "portName": "m_fftKernels[0].out[0]",
-            "qualifiedName": "mygraph.fft_inst_angle5.FFTstrproc.m_fftKernels[0].out[0]",
-            "instanceId": 97,
-            "blockInstance": "i39",
-            "disableOutOfOrderMode": true
-        },
-        "i39_fft_128_tmp1": {
-            "margin": 0,
-            "port": "fft_128_tmp1",
-            "qualifiedName": "mygraph.fft_inst_angle5.FFTstrproc.fft_buf1[0]",
-            "blockInstance": "i39",
-            "blockSize": 1024
-        },
-        "i39_fft_128_tmp2": {
-            "margin": 0,
-            "port": "fft_128_tmp2",
-            "qualifiedName": "mygraph.fft_inst_angle5.FFTstrproc.fft_buf2[0]",
-            "blockInstance": "i39",
-            "blockSize": 1024
-        },
-        "i39_inBuff": {
-            "margin": 0,
-            "port": "inBuff",
-            "blockInstance": "i39",
-            "blockSize": 512,
-            "constructorIndex": 0
-        },
-        "i39_outBuff": {
-            "margin": 0,
-            "port": "outBuff",
-            "blockInstance": "i39",
-            "blockSize": 512,
-            "constructorIndex": 1
-        },
-        "i40_pi0": {
-            "margin": 0,
-            "port": "pi0",
-            "graphName": "mygraph",
-            "graphType": "my_graph",
-            "portName": "m_fftKernels[0].in[0]",
-            "qualifiedName": "mygraph.fft_inst_angle6.FFTstrproc.m_fftKernels[0].in[0]",
-            "instanceId": 103,
-            "blockInstance": "i40",
-            "disableOutOfOrderMode": true
-        },
-        "i40_po0": {
-            "margin": 0,
-            "port": "po0",
-            "graphName": "mygraph",
-            "graphType": "my_graph",
-            "portName": "m_fftKernels[0].out[0]",
-            "qualifiedName": "mygraph.fft_inst_angle6.FFTstrproc.m_fftKernels[0].out[0]",
-            "instanceId": 104,
-            "blockInstance": "i40",
-            "disableOutOfOrderMode": true
-        },
-        "i40_fft_128_tmp1": {
-            "margin": 0,
-            "port": "fft_128_tmp1",
-            "qualifiedName": "mygraph.fft_inst_angle6.FFTstrproc.fft_buf1[0]",
-            "blockInstance": "i40",
-            "blockSize": 1024
-        },
-        "i40_fft_128_tmp2": {
-            "margin": 0,
-            "port": "fft_128_tmp2",
-            "qualifiedName": "mygraph.fft_inst_angle6.FFTstrproc.fft_buf2[0]",
-            "blockInstance": "i40",
-            "blockSize": 1024
-        },
-        "i40_inBuff": {
-            "margin": 0,
-            "port": "inBuff",
-            "blockInstance": "i40",
-            "blockSize": 512,
-            "constructorIndex": 0
-        },
-        "i40_outBuff": {
-            "margin": 0,
-            "port": "outBuff",
-            "blockInstance": "i40",
-            "blockSize": 512,
-            "constructorIndex": 1
-        },
-        "i41_pi0": {
-            "margin": 0,
-            "port": "pi0",
-            "graphName": "mygraph",
-            "graphType": "my_graph",
-            "portName": "m_fftKernels[0].in[0]",
-            "qualifiedName": "mygraph.fft_inst_angle7.FFTstrproc.m_fftKernels[0].in[0]",
-            "instanceId": 110,
-            "blockInstance": "i41",
-            "disableOutOfOrderMode": true
-        },
-        "i41_po0": {
-            "margin": 0,
-            "port": "po0",
-            "graphName": "mygraph",
-            "graphType": "my_graph",
-            "portName": "m_fftKernels[0].out[0]",
-            "qualifiedName": "mygraph.fft_inst_angle7.FFTstrproc.m_fftKernels[0].out[0]",
-            "instanceId": 111,
-            "blockInstance": "i41",
-            "disableOutOfOrderMode": true
-        },
-        "i41_fft_128_tmp1": {
-            "margin": 0,
-            "port": "fft_128_tmp1",
-            "qualifiedName": "mygraph.fft_inst_angle7.FFTstrproc.fft_buf1[0]",
-            "blockInstance": "i41",
-            "blockSize": 1024
-        },
-        "i41_fft_128_tmp2": {
-            "margin": 0,
-            "port": "fft_128_tmp2",
-            "qualifiedName": "mygraph.fft_inst_angle7.FFTstrproc.fft_buf2[0]",
-            "blockInstance": "i41",
-            "blockSize": 1024
-        },
-        "i41_inBuff": {
-            "margin": 0,
-            "port": "inBuff",
-            "blockInstance": "i41",
-            "blockSize": 512,
-            "constructorIndex": 0
-        },
-        "i41_outBuff": {
-            "margin": 0,
-            "port": "outBuff",
-            "blockInstance": "i41",
-            "blockSize": 512,
-            "constructorIndex": 1
         }
     },
     "nets": {
         "net0": {
-            "srcInstance": "i25",
-            "srcPort": "i25_po0",
-            "dstInstance": "i24",
-            "dstPort": "i24_pi0",
+            "srcInstance": "i9",
+            "srcPort": "i9_po0",
+            "dstInstance": "i8",
+            "dstPort": "i8_pi0",
             "varNames": [
                 ""
             ],
@@ -2530,10 +1206,10 @@
             ]
         },
         "net1": {
-            "srcInstance": "i24",
-            "srcPort": "i24_po0",
-            "dstInstance": "i23",
-            "dstPort": "i23_pi0",
+            "srcInstance": "i8",
+            "srcPort": "i8_po0",
+            "dstInstance": "i7",
+            "dstPort": "i7_pi0",
             "varNames": [
                 ""
             ],
@@ -2542,10 +1218,10 @@
             ]
         },
         "net2": {
-            "srcInstance": "i23",
-            "srcPort": "i23_po0",
-            "dstInstance": "i22",
-            "dstPort": "i22_pi0",
+            "srcInstance": "i7",
+            "srcPort": "i7_po0",
+            "dstInstance": "i6",
+            "dstPort": "i6_pi0",
             "varNames": [
                 ""
             ],
@@ -2556,22 +1232,22 @@
         "net3": {
             "srcInstance": "i1",
             "srcPort": "i1_po0",
-            "dstInstance": "i25",
-            "dstPort": "i25_pi0",
+            "dstInstance": "i9",
+            "dstPort": "i9_pi0",
             "varNames": [
                 "",
                 "",
                 ""
             ],
             "locs": [
-                "/home/utsav/major_project/repos/THUPPA/aie_component/src/graph.h:238:5",
+                "/home/utsav/major_project/repos/THUPPA/aie_component/src/graph.h:253:5",
                 "/home/utsav/amd/2026.1/tps/xf_dsp/L2/include/aie/fft_ifft_dit_1ch_graph.hpp:2663:9",
                 "/home/utsav/amd/2026.1/tps/xf_dsp/L2/include/aie/fft_ifft_dit_1ch_graph.hpp:1110:9"
             ]
         },
         "net4": {
-            "srcInstance": "i22",
-            "srcPort": "i22_po0",
+            "srcInstance": "i6",
+            "srcPort": "i6_po0",
             "dstInstance": "i0",
             "dstPort": "i0_pi0",
             "varNames": [
@@ -2582,14 +1258,14 @@
             "locs": [
                 "/home/utsav/amd/2026.1/tps/xf_dsp/L2/include/aie/fft_ifft_dit_1ch_graph.hpp:1112:9",
                 "/home/utsav/amd/2026.1/tps/xf_dsp/L2/include/aie/fft_ifft_dit_1ch_graph.hpp:2666:17",
-                "/home/utsav/major_project/repos/THUPPA/aie_component/src/graph.h:239:5"
+                "/home/utsav/major_project/repos/THUPPA/aie_component/src/graph.h:254:5"
             ]
         },
         "net5": {
-            "srcInstance": "i29",
-            "srcPort": "i29_po0",
-            "dstInstance": "i28",
-            "dstPort": "i28_pi0",
+            "srcInstance": "i13",
+            "srcPort": "i13_po0",
+            "dstInstance": "i12",
+            "dstPort": "i12_pi0",
             "varNames": [
                 ""
             ],
@@ -2598,10 +1274,10 @@
             ]
         },
         "net6": {
-            "srcInstance": "i28",
-            "srcPort": "i28_po0",
-            "dstInstance": "i27",
-            "dstPort": "i27_pi0",
+            "srcInstance": "i12",
+            "srcPort": "i12_po0",
+            "dstInstance": "i11",
+            "dstPort": "i11_pi0",
             "varNames": [
                 ""
             ],
@@ -2610,10 +1286,10 @@
             ]
         },
         "net7": {
-            "srcInstance": "i27",
-            "srcPort": "i27_po0",
-            "dstInstance": "i26",
-            "dstPort": "i26_pi0",
+            "srcInstance": "i11",
+            "srcPort": "i11_po0",
+            "dstInstance": "i10",
+            "dstPort": "i10_pi0",
             "varNames": [
                 ""
             ],
@@ -2624,22 +1300,22 @@
         "net8": {
             "srcInstance": "i3",
             "srcPort": "i3_po0",
-            "dstInstance": "i29",
-            "dstPort": "i29_pi0",
+            "dstInstance": "i13",
+            "dstPort": "i13_pi0",
             "varNames": [
                 "",
                 "",
                 ""
             ],
             "locs": [
-                "/home/utsav/major_project/repos/THUPPA/aie_component/src/graph.h:241:5",
+                "/home/utsav/major_project/repos/THUPPA/aie_component/src/graph.h:256:5",
                 "/home/utsav/amd/2026.1/tps/xf_dsp/L2/include/aie/fft_ifft_dit_1ch_graph.hpp:2663:9",
                 "/home/utsav/amd/2026.1/tps/xf_dsp/L2/include/aie/fft_ifft_dit_1ch_graph.hpp:1110:9"
             ]
         },
         "net9": {
-            "srcInstance": "i26",
-            "srcPort": "i26_po0",
+            "srcInstance": "i10",
+            "srcPort": "i10_po0",
             "dstInstance": "i2",
             "dstPort": "i2_pi0",
             "varNames": [
@@ -2650,14 +1326,14 @@
             "locs": [
                 "/home/utsav/amd/2026.1/tps/xf_dsp/L2/include/aie/fft_ifft_dit_1ch_graph.hpp:1112:9",
                 "/home/utsav/amd/2026.1/tps/xf_dsp/L2/include/aie/fft_ifft_dit_1ch_graph.hpp:2666:17",
-                "/home/utsav/major_project/repos/THUPPA/aie_component/src/graph.h:242:5"
+                "/home/utsav/major_project/repos/THUPPA/aie_component/src/graph.h:257:5"
             ]
         },
         "net10": {
-            "srcInstance": "i33",
-            "srcPort": "i33_po0",
-            "dstInstance": "i32",
-            "dstPort": "i32_pi0",
+            "srcInstance": "i17",
+            "srcPort": "i17_po0",
+            "dstInstance": "i16",
+            "dstPort": "i16_pi0",
             "varNames": [
                 ""
             ],
@@ -2666,10 +1342,10 @@
             ]
         },
         "net11": {
-            "srcInstance": "i32",
-            "srcPort": "i32_po0",
-            "dstInstance": "i31",
-            "dstPort": "i31_pi0",
+            "srcInstance": "i16",
+            "srcPort": "i16_po0",
+            "dstInstance": "i15",
+            "dstPort": "i15_pi0",
             "varNames": [
                 ""
             ],
@@ -2678,10 +1354,10 @@
             ]
         },
         "net12": {
-            "srcInstance": "i31",
-            "srcPort": "i31_po0",
-            "dstInstance": "i30",
-            "dstPort": "i30_pi0",
+            "srcInstance": "i15",
+            "srcPort": "i15_po0",
+            "dstInstance": "i14",
+            "dstPort": "i14_pi0",
             "varNames": [
                 ""
             ],
@@ -2692,22 +1368,22 @@
         "net13": {
             "srcInstance": "i5",
             "srcPort": "i5_po0",
-            "dstInstance": "i33",
-            "dstPort": "i33_pi0",
+            "dstInstance": "i17",
+            "dstPort": "i17_pi0",
             "varNames": [
                 "",
                 "",
                 ""
             ],
             "locs": [
-                "/home/utsav/major_project/repos/THUPPA/aie_component/src/graph.h:244:5",
+                "/home/utsav/major_project/repos/THUPPA/aie_component/src/graph.h:259:5",
                 "/home/utsav/amd/2026.1/tps/xf_dsp/L2/include/aie/fft_ifft_dit_1ch_graph.hpp:2663:9",
                 "/home/utsav/amd/2026.1/tps/xf_dsp/L2/include/aie/fft_ifft_dit_1ch_graph.hpp:1110:9"
             ]
         },
         "net14": {
-            "srcInstance": "i30",
-            "srcPort": "i30_po0",
+            "srcInstance": "i14",
+            "srcPort": "i14_po0",
             "dstInstance": "i4",
             "dstPort": "i4_pi0",
             "varNames": [
@@ -2718,263 +1394,7 @@
             "locs": [
                 "/home/utsav/amd/2026.1/tps/xf_dsp/L2/include/aie/fft_ifft_dit_1ch_graph.hpp:1112:9",
                 "/home/utsav/amd/2026.1/tps/xf_dsp/L2/include/aie/fft_ifft_dit_1ch_graph.hpp:2666:17",
-                "/home/utsav/major_project/repos/THUPPA/aie_component/src/graph.h:245:5"
-            ]
-        },
-        "net15": {
-            "srcInstance": "i7",
-            "srcPort": "i7_po0",
-            "dstInstance": "i34",
-            "dstPort": "i34_pi0",
-            "varNames": [
-                "",
-                "",
-                ""
-            ],
-            "locs": [
-                "/home/utsav/major_project/repos/THUPPA/aie_component/src/graph.h:247:5",
-                "/home/utsav/amd/2026.1/tps/xf_dsp/L2/include/aie/fft_ifft_dit_1ch_graph.hpp:2779:13",
-                "/home/utsav/amd/2026.1/tps/xf_dsp/L2/include/aie/fft_ifft_dit_1ch_graph.hpp:1174:13"
-            ]
-        },
-        "net16": {
-            "srcInstance": "i34",
-            "srcPort": "i34_po0",
-            "dstInstance": "i6",
-            "dstPort": "i6_pi0",
-            "varNames": [
-                "",
-                "",
-                ""
-            ],
-            "locs": [
-                "/home/utsav/amd/2026.1/tps/xf_dsp/L2/include/aie/fft_ifft_dit_1ch_graph.hpp:1175:13",
-                "/home/utsav/amd/2026.1/tps/xf_dsp/L2/include/aie/fft_ifft_dit_1ch_graph.hpp:2784:17",
-                "/home/utsav/major_project/repos/THUPPA/aie_component/src/graph.h:248:5"
-            ]
-        },
-        "net17": {
-            "srcInstance": "i9",
-            "srcPort": "i9_po0",
-            "dstInstance": "i35",
-            "dstPort": "i35_pi0",
-            "varNames": [
-                "",
-                "",
-                ""
-            ],
-            "locs": [
-                "/home/utsav/major_project/repos/THUPPA/aie_component/src/graph.h:250:5",
-                "/home/utsav/amd/2026.1/tps/xf_dsp/L2/include/aie/fft_ifft_dit_1ch_graph.hpp:2779:13",
-                "/home/utsav/amd/2026.1/tps/xf_dsp/L2/include/aie/fft_ifft_dit_1ch_graph.hpp:1174:13"
-            ]
-        },
-        "net18": {
-            "srcInstance": "i35",
-            "srcPort": "i35_po0",
-            "dstInstance": "i8",
-            "dstPort": "i8_pi0",
-            "varNames": [
-                "",
-                "",
-                ""
-            ],
-            "locs": [
-                "/home/utsav/amd/2026.1/tps/xf_dsp/L2/include/aie/fft_ifft_dit_1ch_graph.hpp:1175:13",
-                "/home/utsav/amd/2026.1/tps/xf_dsp/L2/include/aie/fft_ifft_dit_1ch_graph.hpp:2784:17",
-                "/home/utsav/major_project/repos/THUPPA/aie_component/src/graph.h:251:5"
-            ]
-        },
-        "net19": {
-            "srcInstance": "i11",
-            "srcPort": "i11_po0",
-            "dstInstance": "i36",
-            "dstPort": "i36_pi0",
-            "varNames": [
-                "",
-                "",
-                ""
-            ],
-            "locs": [
-                "/home/utsav/major_project/repos/THUPPA/aie_component/src/graph.h:253:5",
-                "/home/utsav/amd/2026.1/tps/xf_dsp/L2/include/aie/fft_ifft_dit_1ch_graph.hpp:2779:13",
-                "/home/utsav/amd/2026.1/tps/xf_dsp/L2/include/aie/fft_ifft_dit_1ch_graph.hpp:1174:13"
-            ]
-        },
-        "net20": {
-            "srcInstance": "i36",
-            "srcPort": "i36_po0",
-            "dstInstance": "i10",
-            "dstPort": "i10_pi0",
-            "varNames": [
-                "",
-                "",
-                ""
-            ],
-            "locs": [
-                "/home/utsav/amd/2026.1/tps/xf_dsp/L2/include/aie/fft_ifft_dit_1ch_graph.hpp:1175:13",
-                "/home/utsav/amd/2026.1/tps/xf_dsp/L2/include/aie/fft_ifft_dit_1ch_graph.hpp:2784:17",
-                "/home/utsav/major_project/repos/THUPPA/aie_component/src/graph.h:254:5"
-            ]
-        },
-        "net21": {
-            "srcInstance": "i13",
-            "srcPort": "i13_po0",
-            "dstInstance": "i37",
-            "dstPort": "i37_pi0",
-            "varNames": [
-                "",
-                "",
-                ""
-            ],
-            "locs": [
-                "/home/utsav/major_project/repos/THUPPA/aie_component/src/graph.h:256:5",
-                "/home/utsav/amd/2026.1/tps/xf_dsp/L2/include/aie/fft_ifft_dit_1ch_graph.hpp:2779:13",
-                "/home/utsav/amd/2026.1/tps/xf_dsp/L2/include/aie/fft_ifft_dit_1ch_graph.hpp:1174:13"
-            ]
-        },
-        "net22": {
-            "srcInstance": "i37",
-            "srcPort": "i37_po0",
-            "dstInstance": "i12",
-            "dstPort": "i12_pi0",
-            "varNames": [
-                "",
-                "",
-                ""
-            ],
-            "locs": [
-                "/home/utsav/amd/2026.1/tps/xf_dsp/L2/include/aie/fft_ifft_dit_1ch_graph.hpp:1175:13",
-                "/home/utsav/amd/2026.1/tps/xf_dsp/L2/include/aie/fft_ifft_dit_1ch_graph.hpp:2784:17",
-                "/home/utsav/major_project/repos/THUPPA/aie_component/src/graph.h:257:5"
-            ]
-        },
-        "net23": {
-            "srcInstance": "i15",
-            "srcPort": "i15_po0",
-            "dstInstance": "i38",
-            "dstPort": "i38_pi0",
-            "varNames": [
-                "",
-                "",
-                ""
-            ],
-            "locs": [
-                "/home/utsav/major_project/repos/THUPPA/aie_component/src/graph.h:259:5",
-                "/home/utsav/amd/2026.1/tps/xf_dsp/L2/include/aie/fft_ifft_dit_1ch_graph.hpp:2779:13",
-                "/home/utsav/amd/2026.1/tps/xf_dsp/L2/include/aie/fft_ifft_dit_1ch_graph.hpp:1174:13"
-            ]
-        },
-        "net24": {
-            "srcInstance": "i38",
-            "srcPort": "i38_po0",
-            "dstInstance": "i14",
-            "dstPort": "i14_pi0",
-            "varNames": [
-                "",
-                "",
-                ""
-            ],
-            "locs": [
-                "/home/utsav/amd/2026.1/tps/xf_dsp/L2/include/aie/fft_ifft_dit_1ch_graph.hpp:1175:13",
-                "/home/utsav/amd/2026.1/tps/xf_dsp/L2/include/aie/fft_ifft_dit_1ch_graph.hpp:2784:17",
                 "/home/utsav/major_project/repos/THUPPA/aie_component/src/graph.h:260:5"
-            ]
-        },
-        "net25": {
-            "srcInstance": "i17",
-            "srcPort": "i17_po0",
-            "dstInstance": "i39",
-            "dstPort": "i39_pi0",
-            "varNames": [
-                "",
-                "",
-                ""
-            ],
-            "locs": [
-                "/home/utsav/major_project/repos/THUPPA/aie_component/src/graph.h:262:5",
-                "/home/utsav/amd/2026.1/tps/xf_dsp/L2/include/aie/fft_ifft_dit_1ch_graph.hpp:2779:13",
-                "/home/utsav/amd/2026.1/tps/xf_dsp/L2/include/aie/fft_ifft_dit_1ch_graph.hpp:1174:13"
-            ]
-        },
-        "net26": {
-            "srcInstance": "i39",
-            "srcPort": "i39_po0",
-            "dstInstance": "i16",
-            "dstPort": "i16_pi0",
-            "varNames": [
-                "",
-                "",
-                ""
-            ],
-            "locs": [
-                "/home/utsav/amd/2026.1/tps/xf_dsp/L2/include/aie/fft_ifft_dit_1ch_graph.hpp:1175:13",
-                "/home/utsav/amd/2026.1/tps/xf_dsp/L2/include/aie/fft_ifft_dit_1ch_graph.hpp:2784:17",
-                "/home/utsav/major_project/repos/THUPPA/aie_component/src/graph.h:263:5"
-            ]
-        },
-        "net27": {
-            "srcInstance": "i19",
-            "srcPort": "i19_po0",
-            "dstInstance": "i40",
-            "dstPort": "i40_pi0",
-            "varNames": [
-                "",
-                "",
-                ""
-            ],
-            "locs": [
-                "/home/utsav/major_project/repos/THUPPA/aie_component/src/graph.h:265:5",
-                "/home/utsav/amd/2026.1/tps/xf_dsp/L2/include/aie/fft_ifft_dit_1ch_graph.hpp:2779:13",
-                "/home/utsav/amd/2026.1/tps/xf_dsp/L2/include/aie/fft_ifft_dit_1ch_graph.hpp:1174:13"
-            ]
-        },
-        "net28": {
-            "srcInstance": "i40",
-            "srcPort": "i40_po0",
-            "dstInstance": "i18",
-            "dstPort": "i18_pi0",
-            "varNames": [
-                "",
-                "",
-                ""
-            ],
-            "locs": [
-                "/home/utsav/amd/2026.1/tps/xf_dsp/L2/include/aie/fft_ifft_dit_1ch_graph.hpp:1175:13",
-                "/home/utsav/amd/2026.1/tps/xf_dsp/L2/include/aie/fft_ifft_dit_1ch_graph.hpp:2784:17",
-                "/home/utsav/major_project/repos/THUPPA/aie_component/src/graph.h:266:5"
-            ]
-        },
-        "net29": {
-            "srcInstance": "i21",
-            "srcPort": "i21_po0",
-            "dstInstance": "i41",
-            "dstPort": "i41_pi0",
-            "varNames": [
-                "",
-                "",
-                ""
-            ],
-            "locs": [
-                "/home/utsav/major_project/repos/THUPPA/aie_component/src/graph.h:268:5",
-                "/home/utsav/amd/2026.1/tps/xf_dsp/L2/include/aie/fft_ifft_dit_1ch_graph.hpp:2779:13",
-                "/home/utsav/amd/2026.1/tps/xf_dsp/L2/include/aie/fft_ifft_dit_1ch_graph.hpp:1174:13"
-            ]
-        },
-        "net30": {
-            "srcInstance": "i41",
-            "srcPort": "i41_po0",
-            "dstInstance": "i20",
-            "dstPort": "i20_pi0",
-            "varNames": [
-                "",
-                "",
-                ""
-            ],
-            "locs": [
-                "/home/utsav/amd/2026.1/tps/xf_dsp/L2/include/aie/fft_ifft_dit_1ch_graph.hpp:1175:13",
-                "/home/utsav/amd/2026.1/tps/xf_dsp/L2/include/aie/fft_ifft_dit_1ch_graph.hpp:2784:17",
-                "/home/utsav/major_project/repos/THUPPA/aie_component/src/graph.h:269:5"
             ]
         }
     },
@@ -2998,114 +1418,42 @@
             "varName": "tempin2"
         },
         "i6": {
-            "varName": "tempout3"
+            "varName": "m_fftKernels[3]"
         },
         "i7": {
-            "varName": "tempin3"
+            "varName": "m_fftKernels[2]"
         },
         "i8": {
-            "varName": "tempout4"
+            "varName": "m_fftKernels[1]"
         },
         "i9": {
-            "varName": "tempin4"
+            "varName": "m_fftKernels[0]"
         },
         "i10": {
-            "varName": "tempout5"
+            "varName": "m_fftKernels[3]"
         },
         "i11": {
-            "varName": "tempin5"
+            "varName": "m_fftKernels[2]"
         },
         "i12": {
-            "varName": "tempout6"
+            "varName": "m_fftKernels[1]"
         },
         "i13": {
-            "varName": "tempin6"
+            "varName": "m_fftKernels[0]"
         },
         "i14": {
-            "varName": "tempout7"
+            "varName": "m_fftKernels[3]"
         },
         "i15": {
-            "varName": "tempin7"
+            "varName": "m_fftKernels[2]"
         },
         "i16": {
-            "varName": "tempout8"
+            "varName": "m_fftKernels[1]"
         },
         "i17": {
-            "varName": "tempin8"
-        },
-        "i18": {
-            "varName": "tempout9"
-        },
-        "i19": {
-            "varName": "tempin9"
-        },
-        "i20": {
-            "varName": "tempout10"
-        },
-        "i21": {
-            "varName": "tempin10"
-        },
-        "i22": {
-            "varName": "m_fftKernels[3]"
-        },
-        "i23": {
-            "varName": "m_fftKernels[2]"
-        },
-        "i24": {
-            "varName": "m_fftKernels[1]"
-        },
-        "i25": {
             "varName": "m_fftKernels[0]"
         },
-        "i26": {
-            "varName": "m_fftKernels[3]"
-        },
-        "i27": {
-            "varName": "m_fftKernels[2]"
-        },
-        "i28": {
-            "varName": "m_fftKernels[1]"
-        },
-        "i29": {
-            "varName": "m_fftKernels[0]"
-        },
-        "i30": {
-            "varName": "m_fftKernels[3]"
-        },
-        "i31": {
-            "varName": "m_fftKernels[2]"
-        },
-        "i32": {
-            "varName": "m_fftKernels[1]"
-        },
-        "i33": {
-            "varName": "m_fftKernels[0]"
-        },
-        "i34": {
-            "varName": "m_fftKernels[0]"
-        },
-        "i35": {
-            "varName": "m_fftKernels[0]"
-        },
-        "i36": {
-            "varName": "m_fftKernels[0]"
-        },
-        "i37": {
-            "varName": "m_fftKernels[0]"
-        },
-        "i38": {
-            "varName": "m_fftKernels[0]"
-        },
-        "i39": {
-            "varName": "m_fftKernels[0]"
-        },
-        "i40": {
-            "varName": "m_fftKernels[0]"
-        },
-        "i41": {
-            "varName": "m_fftKernels[0]"
-        },
-        "ps_i42": {
+        "ps_i18": {
             "varName": ""
         },
         "i0_pi0": {
@@ -3127,331 +1475,139 @@
             "varName": "tempin2.out[0]"
         },
         "i6_pi0": {
-            "varName": "tempout3.in[0]"
+            "varName": "m_fftKernels[3].in[0]"
+        },
+        "i6_po0": {
+            "varName": "m_fftKernels[3].out[0]"
+        },
+        "i6_fft_lut_tw1024_cint16_half": {
+            "varName": "fft_lut2[3]"
+        },
+        "i6_fft_lut_tw512_cint16": {
+            "varName": "fft_lut3[3]"
+        },
+        "i6_fft_2048_tmp1": {
+            "varName": "fft_buf1[3]"
+        },
+        "i7_pi0": {
+            "varName": "m_fftKernels[2].in[0]"
         },
         "i7_po0": {
-            "varName": "tempin3.out[0]"
+            "varName": "m_fftKernels[2].out[0]"
+        },
+        "i7_fft_lut_tw256_cint16": {
+            "varName": "fft_lut4[2]"
         },
         "i8_pi0": {
-            "varName": "tempout4.in[0]"
+            "varName": "m_fftKernels[1].in[0]"
+        },
+        "i8_po0": {
+            "varName": "m_fftKernels[1].out[0]"
+        },
+        "i8_fft_2048_tmp1": {
+            "varName": "fft_buf1[3]"
+        },
+        "i9_pi0": {
+            "varName": "m_fftKernels[0].in[0]"
         },
         "i9_po0": {
-            "varName": "tempin4.out[0]"
+            "varName": "m_fftKernels[0].out[0]"
+        },
+        "i9_fft_2048_tmp1": {
+            "varName": "fft_buf1[3]"
+        },
+        "i9_fft_2048_tmp2": {
+            "varName": "fft_buf2[0]"
         },
         "i10_pi0": {
-            "varName": "tempout5.in[0]"
+            "varName": "m_fftKernels[3].in[0]"
+        },
+        "i10_po0": {
+            "varName": "m_fftKernels[3].out[0]"
+        },
+        "i10_fft_lut_tw1024_cint16_half": {
+            "varName": "fft_lut2[3]"
+        },
+        "i10_fft_lut_tw512_cint16": {
+            "varName": "fft_lut3[3]"
+        },
+        "i10_fft_2048_tmp1": {
+            "varName": "fft_buf1[3]"
+        },
+        "i11_pi0": {
+            "varName": "m_fftKernels[2].in[0]"
         },
         "i11_po0": {
-            "varName": "tempin5.out[0]"
+            "varName": "m_fftKernels[2].out[0]"
+        },
+        "i11_fft_lut_tw256_cint16": {
+            "varName": "fft_lut4[2]"
         },
         "i12_pi0": {
-            "varName": "tempout6.in[0]"
+            "varName": "m_fftKernels[1].in[0]"
+        },
+        "i12_po0": {
+            "varName": "m_fftKernels[1].out[0]"
+        },
+        "i12_fft_2048_tmp1": {
+            "varName": "fft_buf1[3]"
+        },
+        "i13_pi0": {
+            "varName": "m_fftKernels[0].in[0]"
         },
         "i13_po0": {
-            "varName": "tempin6.out[0]"
+            "varName": "m_fftKernels[0].out[0]"
+        },
+        "i13_fft_2048_tmp1": {
+            "varName": "fft_buf1[3]"
+        },
+        "i13_fft_2048_tmp2": {
+            "varName": "fft_buf2[0]"
         },
         "i14_pi0": {
-            "varName": "tempout7.in[0]"
+            "varName": "m_fftKernels[3].in[0]"
+        },
+        "i14_po0": {
+            "varName": "m_fftKernels[3].out[0]"
+        },
+        "i14_fft_lut_tw1024_cint16_half": {
+            "varName": "fft_lut2[3]"
+        },
+        "i14_fft_lut_tw512_cint16": {
+            "varName": "fft_lut3[3]"
+        },
+        "i14_fft_2048_tmp1": {
+            "varName": "fft_buf1[3]"
+        },
+        "i15_pi0": {
+            "varName": "m_fftKernels[2].in[0]"
         },
         "i15_po0": {
-            "varName": "tempin7.out[0]"
+            "varName": "m_fftKernels[2].out[0]"
+        },
+        "i15_fft_lut_tw256_cint16": {
+            "varName": "fft_lut4[2]"
         },
         "i16_pi0": {
-            "varName": "tempout8.in[0]"
+            "varName": "m_fftKernels[1].in[0]"
+        },
+        "i16_po0": {
+            "varName": "m_fftKernels[1].out[0]"
+        },
+        "i16_fft_2048_tmp1": {
+            "varName": "fft_buf1[3]"
+        },
+        "i17_pi0": {
+            "varName": "m_fftKernels[0].in[0]"
         },
         "i17_po0": {
-            "varName": "tempin8.out[0]"
+            "varName": "m_fftKernels[0].out[0]"
         },
-        "i18_pi0": {
-            "varName": "tempout9.in[0]"
-        },
-        "i19_po0": {
-            "varName": "tempin9.out[0]"
-        },
-        "i20_pi0": {
-            "varName": "tempout10.in[0]"
-        },
-        "i21_po0": {
-            "varName": "tempin10.out[0]"
-        },
-        "i22_pi0": {
-            "varName": "m_fftKernels[3].in[0]"
-        },
-        "i22_po0": {
-            "varName": "m_fftKernels[3].out[0]"
-        },
-        "i22_fft_lut_tw1024_cint16_half": {
-            "varName": "fft_lut2[3]"
-        },
-        "i22_fft_lut_tw512_cint16": {
-            "varName": "fft_lut3[3]"
-        },
-        "i22_fft_2048_tmp1": {
+        "i17_fft_2048_tmp1": {
             "varName": "fft_buf1[3]"
         },
-        "i23_pi0": {
-            "varName": "m_fftKernels[2].in[0]"
-        },
-        "i23_po0": {
-            "varName": "m_fftKernels[2].out[0]"
-        },
-        "i23_fft_lut_tw256_cint16": {
-            "varName": "fft_lut4[2]"
-        },
-        "i24_pi0": {
-            "varName": "m_fftKernels[1].in[0]"
-        },
-        "i24_po0": {
-            "varName": "m_fftKernels[1].out[0]"
-        },
-        "i24_fft_2048_tmp1": {
-            "varName": "fft_buf1[3]"
-        },
-        "i25_pi0": {
-            "varName": "m_fftKernels[0].in[0]"
-        },
-        "i25_po0": {
-            "varName": "m_fftKernels[0].out[0]"
-        },
-        "i25_fft_2048_tmp1": {
-            "varName": "fft_buf1[3]"
-        },
-        "i25_fft_2048_tmp2": {
+        "i17_fft_2048_tmp2": {
             "varName": "fft_buf2[0]"
-        },
-        "i26_pi0": {
-            "varName": "m_fftKernels[3].in[0]"
-        },
-        "i26_po0": {
-            "varName": "m_fftKernels[3].out[0]"
-        },
-        "i26_fft_lut_tw1024_cint16_half": {
-            "varName": "fft_lut2[3]"
-        },
-        "i26_fft_lut_tw512_cint16": {
-            "varName": "fft_lut3[3]"
-        },
-        "i26_fft_2048_tmp1": {
-            "varName": "fft_buf1[3]"
-        },
-        "i27_pi0": {
-            "varName": "m_fftKernels[2].in[0]"
-        },
-        "i27_po0": {
-            "varName": "m_fftKernels[2].out[0]"
-        },
-        "i27_fft_lut_tw256_cint16": {
-            "varName": "fft_lut4[2]"
-        },
-        "i28_pi0": {
-            "varName": "m_fftKernels[1].in[0]"
-        },
-        "i28_po0": {
-            "varName": "m_fftKernels[1].out[0]"
-        },
-        "i28_fft_2048_tmp1": {
-            "varName": "fft_buf1[3]"
-        },
-        "i29_pi0": {
-            "varName": "m_fftKernels[0].in[0]"
-        },
-        "i29_po0": {
-            "varName": "m_fftKernels[0].out[0]"
-        },
-        "i29_fft_2048_tmp1": {
-            "varName": "fft_buf1[3]"
-        },
-        "i29_fft_2048_tmp2": {
-            "varName": "fft_buf2[0]"
-        },
-        "i30_pi0": {
-            "varName": "m_fftKernels[3].in[0]"
-        },
-        "i30_po0": {
-            "varName": "m_fftKernels[3].out[0]"
-        },
-        "i30_fft_lut_tw1024_cint16_half": {
-            "varName": "fft_lut2[3]"
-        },
-        "i30_fft_lut_tw512_cint16": {
-            "varName": "fft_lut3[3]"
-        },
-        "i30_fft_2048_tmp1": {
-            "varName": "fft_buf1[3]"
-        },
-        "i31_pi0": {
-            "varName": "m_fftKernels[2].in[0]"
-        },
-        "i31_po0": {
-            "varName": "m_fftKernels[2].out[0]"
-        },
-        "i31_fft_lut_tw256_cint16": {
-            "varName": "fft_lut4[2]"
-        },
-        "i32_pi0": {
-            "varName": "m_fftKernels[1].in[0]"
-        },
-        "i32_po0": {
-            "varName": "m_fftKernels[1].out[0]"
-        },
-        "i32_fft_2048_tmp1": {
-            "varName": "fft_buf1[3]"
-        },
-        "i33_pi0": {
-            "varName": "m_fftKernels[0].in[0]"
-        },
-        "i33_po0": {
-            "varName": "m_fftKernels[0].out[0]"
-        },
-        "i33_fft_2048_tmp1": {
-            "varName": "fft_buf1[3]"
-        },
-        "i33_fft_2048_tmp2": {
-            "varName": "fft_buf2[0]"
-        },
-        "i34_pi0": {
-            "varName": "m_fftKernels[0].in[0]"
-        },
-        "i34_po0": {
-            "varName": "m_fftKernels[0].out[0]"
-        },
-        "i34_fft_128_tmp1": {
-            "varName": "fft_buf1[0]"
-        },
-        "i34_fft_128_tmp2": {
-            "varName": "fft_buf2[0]"
-        },
-        "i34_inBuff": {
-            "varName": "m_fftKernels[0].param[0]"
-        },
-        "i34_outBuff": {
-            "varName": "m_fftKernels[0].param[1]"
-        },
-        "i35_pi0": {
-            "varName": "m_fftKernels[0].in[0]"
-        },
-        "i35_po0": {
-            "varName": "m_fftKernels[0].out[0]"
-        },
-        "i35_fft_128_tmp1": {
-            "varName": "fft_buf1[0]"
-        },
-        "i35_fft_128_tmp2": {
-            "varName": "fft_buf2[0]"
-        },
-        "i35_inBuff": {
-            "varName": "m_fftKernels[0].param[0]"
-        },
-        "i35_outBuff": {
-            "varName": "m_fftKernels[0].param[1]"
-        },
-        "i36_pi0": {
-            "varName": "m_fftKernels[0].in[0]"
-        },
-        "i36_po0": {
-            "varName": "m_fftKernels[0].out[0]"
-        },
-        "i36_fft_128_tmp1": {
-            "varName": "fft_buf1[0]"
-        },
-        "i36_fft_128_tmp2": {
-            "varName": "fft_buf2[0]"
-        },
-        "i36_inBuff": {
-            "varName": "m_fftKernels[0].param[0]"
-        },
-        "i36_outBuff": {
-            "varName": "m_fftKernels[0].param[1]"
-        },
-        "i37_pi0": {
-            "varName": "m_fftKernels[0].in[0]"
-        },
-        "i37_po0": {
-            "varName": "m_fftKernels[0].out[0]"
-        },
-        "i37_fft_128_tmp1": {
-            "varName": "fft_buf1[0]"
-        },
-        "i37_fft_128_tmp2": {
-            "varName": "fft_buf2[0]"
-        },
-        "i37_inBuff": {
-            "varName": "m_fftKernels[0].param[0]"
-        },
-        "i37_outBuff": {
-            "varName": "m_fftKernels[0].param[1]"
-        },
-        "i38_pi0": {
-            "varName": "m_fftKernels[0].in[0]"
-        },
-        "i38_po0": {
-            "varName": "m_fftKernels[0].out[0]"
-        },
-        "i38_fft_128_tmp1": {
-            "varName": "fft_buf1[0]"
-        },
-        "i38_fft_128_tmp2": {
-            "varName": "fft_buf2[0]"
-        },
-        "i38_inBuff": {
-            "varName": "m_fftKernels[0].param[0]"
-        },
-        "i38_outBuff": {
-            "varName": "m_fftKernels[0].param[1]"
-        },
-        "i39_pi0": {
-            "varName": "m_fftKernels[0].in[0]"
-        },
-        "i39_po0": {
-            "varName": "m_fftKernels[0].out[0]"
-        },
-        "i39_fft_128_tmp1": {
-            "varName": "fft_buf1[0]"
-        },
-        "i39_fft_128_tmp2": {
-            "varName": "fft_buf2[0]"
-        },
-        "i39_inBuff": {
-            "varName": "m_fftKernels[0].param[0]"
-        },
-        "i39_outBuff": {
-            "varName": "m_fftKernels[0].param[1]"
-        },
-        "i40_pi0": {
-            "varName": "m_fftKernels[0].in[0]"
-        },
-        "i40_po0": {
-            "varName": "m_fftKernels[0].out[0]"
-        },
-        "i40_fft_128_tmp1": {
-            "varName": "fft_buf1[0]"
-        },
-        "i40_fft_128_tmp2": {
-            "varName": "fft_buf2[0]"
-        },
-        "i40_inBuff": {
-            "varName": "m_fftKernels[0].param[0]"
-        },
-        "i40_outBuff": {
-            "varName": "m_fftKernels[0].param[1]"
-        },
-        "i41_pi0": {
-            "varName": "m_fftKernels[0].in[0]"
-        },
-        "i41_po0": {
-            "varName": "m_fftKernels[0].out[0]"
-        },
-        "i41_fft_128_tmp1": {
-            "varName": "fft_buf1[0]"
-        },
-        "i41_fft_128_tmp2": {
-            "varName": "fft_buf2[0]"
-        },
-        "i41_inBuff": {
-            "varName": "m_fftKernels[0].param[0]"
-        },
-        "i41_outBuff": {
-            "varName": "m_fftKernels[0].param[1]"
         }
     },
     "graphFilesInfo": {
@@ -3465,7 +1621,7 @@
             "i0": {
                 "plioInfo": {
                     "tile": "shim",
-                    "column": 25,
+                    "column": 19,
                     "direction": "aie2pl",
                     "channel": 0
                 }
@@ -3473,611 +1629,153 @@
             "i1": {
                 "plioInfo": {
                     "tile": "shim",
-                    "column": 24,
+                    "column": 19,
                     "direction": "pl2aie",
                     "channel": 0
                 }
             },
             "i10": {
-                "plioInfo": {
-                    "tile": "shim",
-                    "column": 15,
-                    "direction": "aie2pl",
-                    "channel": 2
+                "coreInfo": {
+                    "tile": "aie",
+                    "column": 18,
+                    "row": 0,
+                    "schedule": 0
                 }
             },
             "i11": {
-                "plioInfo": {
-                    "tile": "shim",
-                    "column": 15,
-                    "direction": "pl2aie",
-                    "channel": 0
+                "coreInfo": {
+                    "tile": "aie",
+                    "column": 18,
+                    "row": 2,
+                    "schedule": 0
                 }
             },
             "i12": {
-                "plioInfo": {
-                    "tile": "shim",
-                    "column": 14,
-                    "direction": "aie2pl",
-                    "channel": 0
+                "coreInfo": {
+                    "tile": "aie",
+                    "column": 18,
+                    "row": 3,
+                    "schedule": 0
                 }
             },
             "i13": {
-                "plioInfo": {
-                    "tile": "shim",
-                    "column": 14,
-                    "direction": "pl2aie",
-                    "channel": 0
+                "coreInfo": {
+                    "tile": "aie",
+                    "column": 18,
+                    "row": 1,
+                    "schedule": 0
                 }
             },
             "i14": {
-                "plioInfo": {
-                    "tile": "shim",
-                    "column": 28,
-                    "direction": "aie2pl",
-                    "channel": 0
+                "coreInfo": {
+                    "tile": "aie",
+                    "column": 20,
+                    "row": 0,
+                    "schedule": 0
                 }
             },
             "i15": {
-                "plioInfo": {
-                    "tile": "shim",
-                    "column": 28,
-                    "direction": "pl2aie",
-                    "channel": 0
+                "coreInfo": {
+                    "tile": "aie",
+                    "column": 20,
+                    "row": 2,
+                    "schedule": 0
                 }
             },
             "i16": {
-                "plioInfo": {
-                    "tile": "shim",
-                    "column": 10,
-                    "direction": "aie2pl",
-                    "channel": 0
+                "coreInfo": {
+                    "tile": "aie",
+                    "column": 20,
+                    "row": 3,
+                    "schedule": 0
                 }
             },
             "i17": {
-                "plioInfo": {
-                    "tile": "shim",
-                    "column": 10,
-                    "direction": "pl2aie",
-                    "channel": 0
-                }
-            },
-            "i18": {
-                "plioInfo": {
-                    "tile": "shim",
-                    "column": 15,
-                    "direction": "aie2pl",
-                    "channel": 4
-                }
-            },
-            "i19": {
-                "plioInfo": {
-                    "tile": "shim",
-                    "column": 15,
-                    "direction": "pl2aie",
-                    "channel": 4
+                "coreInfo": {
+                    "tile": "aie",
+                    "column": 20,
+                    "row": 1,
+                    "schedule": 0
                 }
             },
             "i2": {
                 "plioInfo": {
                     "tile": "shim",
-                    "column": 22,
+                    "column": 18,
                     "direction": "aie2pl",
                     "channel": 0
-                }
-            },
-            "i20": {
-                "plioInfo": {
-                    "tile": "shim",
-                    "column": 26,
-                    "direction": "aie2pl",
-                    "channel": 0
-                }
-            },
-            "i21": {
-                "plioInfo": {
-                    "tile": "shim",
-                    "column": 26,
-                    "direction": "pl2aie",
-                    "channel": 0
-                }
-            },
-            "i22": {
-                "coreInfo": {
-                    "tile": "aie",
-                    "column": 25,
-                    "row": 0,
-                    "schedule": 0
-                }
-            },
-            "i23": {
-                "coreInfo": {
-                    "tile": "aie",
-                    "column": 25,
-                    "row": 2,
-                    "schedule": 0
-                }
-            },
-            "i24": {
-                "coreInfo": {
-                    "tile": "aie",
-                    "column": 25,
-                    "row": 1,
-                    "schedule": 0
-                }
-            },
-            "i25": {
-                "coreInfo": {
-                    "tile": "aie",
-                    "column": 24,
-                    "row": 0,
-                    "schedule": 0
-                }
-            },
-            "i26": {
-                "coreInfo": {
-                    "tile": "aie",
-                    "column": 22,
-                    "row": 0,
-                    "schedule": 0
-                }
-            },
-            "i27": {
-                "coreInfo": {
-                    "tile": "aie",
-                    "column": 22,
-                    "row": 2,
-                    "schedule": 0
-                }
-            },
-            "i28": {
-                "coreInfo": {
-                    "tile": "aie",
-                    "column": 22,
-                    "row": 1,
-                    "schedule": 0
-                }
-            },
-            "i29": {
-                "coreInfo": {
-                    "tile": "aie",
-                    "column": 21,
-                    "row": 0,
-                    "schedule": 0
                 }
             },
             "i3": {
                 "plioInfo": {
                     "tile": "shim",
-                    "column": 21,
+                    "column": 18,
                     "direction": "pl2aie",
                     "channel": 0
-                }
-            },
-            "i30": {
-                "coreInfo": {
-                    "tile": "aie",
-                    "column": 16,
-                    "row": 0,
-                    "schedule": 0
-                }
-            },
-            "i31": {
-                "coreInfo": {
-                    "tile": "aie",
-                    "column": 17,
-                    "row": 1,
-                    "schedule": 0
-                }
-            },
-            "i32": {
-                "coreInfo": {
-                    "tile": "aie",
-                    "column": 18,
-                    "row": 1,
-                    "schedule": 0
-                }
-            },
-            "i33": {
-                "coreInfo": {
-                    "tile": "aie",
-                    "column": 18,
-                    "row": 0,
-                    "schedule": 0
-                }
-            },
-            "i34": {
-                "coreInfo": {
-                    "tile": "aie",
-                    "column": 12,
-                    "row": 0,
-                    "schedule": 0
-                }
-            },
-            "i35": {
-                "coreInfo": {
-                    "tile": "aie",
-                    "column": 20,
-                    "row": 0,
-                    "schedule": 0
-                }
-            },
-            "i36": {
-                "coreInfo": {
-                    "tile": "aie",
-                    "column": 15,
-                    "row": 0,
-                    "schedule": 0
-                }
-            },
-            "i37": {
-                "coreInfo": {
-                    "tile": "aie",
-                    "column": 14,
-                    "row": 0,
-                    "schedule": 0
-                }
-            },
-            "i38": {
-                "coreInfo": {
-                    "tile": "aie",
-                    "column": 28,
-                    "row": 0,
-                    "schedule": 0
-                }
-            },
-            "i39": {
-                "coreInfo": {
-                    "tile": "aie",
-                    "column": 10,
-                    "row": 0,
-                    "schedule": 0
                 }
             },
             "i4": {
                 "plioInfo": {
                     "tile": "shim",
-                    "column": 16,
+                    "column": 20,
                     "direction": "aie2pl",
                     "channel": 0
-                }
-            },
-            "i40": {
-                "coreInfo": {
-                    "tile": "aie",
-                    "column": 15,
-                    "row": 1,
-                    "schedule": 0
-                }
-            },
-            "i41": {
-                "coreInfo": {
-                    "tile": "aie",
-                    "column": 26,
-                    "row": 0,
-                    "schedule": 0
                 }
             },
             "i5": {
                 "plioInfo": {
                     "tile": "shim",
-                    "column": 18,
+                    "column": 20,
                     "direction": "pl2aie",
                     "channel": 0
                 }
             },
             "i6": {
-                "plioInfo": {
-                    "tile": "shim",
-                    "column": 12,
-                    "direction": "aie2pl",
-                    "channel": 0
+                "coreInfo": {
+                    "tile": "aie",
+                    "column": 19,
+                    "row": 0,
+                    "schedule": 0
                 }
             },
             "i7": {
-                "plioInfo": {
-                    "tile": "shim",
-                    "column": 12,
-                    "direction": "pl2aie",
-                    "channel": 0
+                "coreInfo": {
+                    "tile": "aie",
+                    "column": 19,
+                    "row": 2,
+                    "schedule": 0
                 }
             },
             "i8": {
-                "plioInfo": {
-                    "tile": "shim",
-                    "column": 20,
-                    "direction": "aie2pl",
-                    "channel": 0
+                "coreInfo": {
+                    "tile": "aie",
+                    "column": 19,
+                    "row": 3,
+                    "schedule": 0
                 }
             },
             "i9": {
-                "plioInfo": {
-                    "tile": "shim",
-                    "column": 20,
-                    "direction": "pl2aie",
-                    "channel": 0
+                "coreInfo": {
+                    "tile": "aie",
+                    "column": 19,
+                    "row": 1,
+                    "schedule": 0
                 }
             }
         },
         "portInstanceMapping": {
             "i0_pi0": {},
-            "i10_pi0": {},
-            "i11_po0": {},
-            "i12_pi0": {},
-            "i13_po0": {},
-            "i14_pi0": {},
-            "i15_po0": {},
-            "i16_pi0": {},
-            "i17_po0": {},
-            "i18_pi0": {},
-            "i19_po0": {},
-            "i1_po0": {},
-            "i20_pi0": {},
-            "i21_po0": {},
-            "i22_fft_2048_tmp1": {},
-            "i22_fft_lut_tw1024_cint16_half": {},
-            "i22_fft_lut_tw512_cint16": {},
-            "i22_pi0": {
-                "bufferInfo": [
-                    {
-                        "generatedName": "buf2",
-                        "tile": "aie",
-                        "column": 25,
-                        "row": 1,
-                        "offset": 49152,
-                        "size": 16384,
-                        "lock": [
-                            0,
-                            1
-                        ]
-                    },
-                    {
-                        "generatedName": "buf2d",
-                        "tile": "aie",
-                        "column": 25,
-                        "row": 1,
-                        "offset": 16384,
-                        "size": 16384,
-                        "lock": [
-                            0,
-                            1
-                        ]
-                    }
-                ]
-            },
-            "i22_po0": {
-                "bufferInfo": [
-                    {
-                        "generatedName": "buf4",
-                        "tile": "aie",
-                        "column": 24,
-                        "row": 0,
-                        "offset": 32768,
-                        "size": 8192,
-                        "lock": [
-                            0,
-                            1
-                        ]
-                    },
-                    {
-                        "generatedName": "buf4d",
-                        "tile": "aie",
-                        "column": 24,
-                        "row": 0,
-                        "offset": 57344,
-                        "size": 8192,
-                        "lock": [
-                            0,
-                            1
-                        ]
-                    }
-                ],
-                "dmaInfo": {
-                    "tile": "aie",
-                    "column": 24,
-                    "row": 0,
-                    "direction": "mm2s",
-                    "channel": 0,
-                    "bufferDescriptor": [
-                        0,
-                        1
-                    ]
-                }
-            },
-            "i23_fft_lut_tw256_cint16": {},
-            "i23_pi0": {
-                "bufferInfo": [
-                    {
-                        "generatedName": "buf1",
-                        "tile": "aie",
-                        "column": 25,
-                        "row": 2,
-                        "offset": 16384,
-                        "size": 16384,
-                        "lock": [
-                            0,
-                            1
-                        ]
-                    },
-                    {
-                        "generatedName": "buf1d",
-                        "tile": "aie",
-                        "column": 25,
-                        "row": 2,
-                        "offset": 0,
-                        "size": 16384,
-                        "lock": [
-                            0,
-                            1
-                        ]
-                    }
-                ]
-            },
-            "i23_po0": {
-                "bufferInfo": [
-                    {
-                        "generatedName": "buf2",
-                        "tile": "aie",
-                        "column": 25,
-                        "row": 1,
-                        "offset": 49152,
-                        "size": 16384,
-                        "lock": [
-                            0,
-                            1
-                        ]
-                    },
-                    {
-                        "generatedName": "buf2d",
-                        "tile": "aie",
-                        "column": 25,
-                        "row": 1,
-                        "offset": 16384,
-                        "size": 16384,
-                        "lock": [
-                            0,
-                            1
-                        ]
-                    }
-                ]
-            },
-            "i24_fft_2048_tmp1": {},
-            "i24_pi0": {
-                "bufferInfo": [
-                    {
-                        "generatedName": "buf0",
-                        "tile": "aie",
-                        "column": 24,
-                        "row": 1,
-                        "offset": 16384,
-                        "size": 16384,
-                        "lock": [
-                            0,
-                            1
-                        ]
-                    },
-                    {
-                        "generatedName": "buf0d",
-                        "tile": "aie",
-                        "column": 24,
-                        "row": 1,
-                        "offset": 32768,
-                        "size": 16384,
-                        "lock": [
-                            0,
-                            1
-                        ]
-                    }
-                ]
-            },
-            "i24_po0": {
-                "bufferInfo": [
-                    {
-                        "generatedName": "buf1",
-                        "tile": "aie",
-                        "column": 25,
-                        "row": 2,
-                        "offset": 16384,
-                        "size": 16384,
-                        "lock": [
-                            0,
-                            1
-                        ]
-                    },
-                    {
-                        "generatedName": "buf1d",
-                        "tile": "aie",
-                        "column": 25,
-                        "row": 2,
-                        "offset": 0,
-                        "size": 16384,
-                        "lock": [
-                            0,
-                            1
-                        ]
-                    }
-                ]
-            },
-            "i25_fft_2048_tmp1": {},
-            "i25_fft_2048_tmp2": {},
-            "i25_pi0": {
-                "bufferInfo": [
-                    {
-                        "generatedName": "buf3",
-                        "tile": "aie",
-                        "column": 23,
-                        "row": 0,
-                        "offset": 0,
-                        "size": 8192,
-                        "lock": [
-                            0,
-                            1
-                        ]
-                    },
-                    {
-                        "generatedName": "buf3d",
-                        "tile": "aie",
-                        "column": 23,
-                        "row": 0,
-                        "offset": 16384,
-                        "size": 8192,
-                        "lock": [
-                            0,
-                            1
-                        ]
-                    }
-                ],
-                "dmaInfo": {
-                    "tile": "aie",
-                    "column": 23,
-                    "row": 0,
-                    "direction": "s2mm",
-                    "channel": 0,
-                    "bufferDescriptor": [
-                        0,
-                        1
-                    ]
-                }
-            },
-            "i25_po0": {
-                "bufferInfo": [
-                    {
-                        "generatedName": "buf0",
-                        "tile": "aie",
-                        "column": 24,
-                        "row": 1,
-                        "offset": 16384,
-                        "size": 16384,
-                        "lock": [
-                            0,
-                            1
-                        ]
-                    },
-                    {
-                        "generatedName": "buf0d",
-                        "tile": "aie",
-                        "column": 24,
-                        "row": 1,
-                        "offset": 32768,
-                        "size": 16384,
-                        "lock": [
-                            0,
-                            1
-                        ]
-                    }
-                ]
-            },
-            "i26_fft_2048_tmp1": {},
-            "i26_fft_lut_tw1024_cint16_half": {},
-            "i26_fft_lut_tw512_cint16": {},
-            "i26_pi0": {
+            "i10_fft_2048_tmp1": {},
+            "i10_fft_lut_tw1024_cint16_half": {},
+            "i10_fft_lut_tw512_cint16": {},
+            "i10_pi0": {
                 "bufferInfo": [
                     {
                         "generatedName": "buf7",
                         "tile": "aie",
-                        "column": 22,
+                        "column": 18,
                         "row": 1,
-                        "offset": 49152,
+                        "offset": 32768,
                         "size": 16384,
                         "lock": [
                             0,
@@ -4087,9 +1785,9 @@
                     {
                         "generatedName": "buf7d",
                         "tile": "aie",
-                        "column": 22,
+                        "column": 18,
                         "row": 1,
-                        "offset": 0,
+                        "offset": 16384,
                         "size": 16384,
                         "lock": [
                             0,
@@ -4098,37 +1796,37 @@
                     }
                 ]
             },
-            "i26_po0": {
+            "i10_po0": {
                 "bufferInfo": [
                     {
                         "generatedName": "buf9",
                         "tile": "aie",
-                        "column": 22,
-                        "row": 0,
-                        "offset": 32768,
+                        "column": 18,
+                        "row": 1,
+                        "offset": 0,
                         "size": 8192,
                         "lock": [
-                            0,
-                            1
+                            2,
+                            3
                         ]
                     },
                     {
                         "generatedName": "buf9d",
                         "tile": "aie",
-                        "column": 22,
-                        "row": 0,
-                        "offset": 49152,
+                        "column": 18,
+                        "row": 1,
+                        "offset": 57344,
                         "size": 8192,
                         "lock": [
-                            0,
-                            1
+                            2,
+                            3
                         ]
                     }
                 ],
                 "dmaInfo": {
                     "tile": "aie",
-                    "column": 22,
-                    "row": 0,
+                    "column": 18,
+                    "row": 1,
                     "direction": "mm2s",
                     "channel": 0,
                     "bufferDescriptor": [
@@ -4137,14 +1835,14 @@
                     ]
                 }
             },
-            "i27_fft_lut_tw256_cint16": {},
-            "i27_pi0": {
+            "i11_fft_lut_tw256_cint16": {},
+            "i11_pi0": {
                 "bufferInfo": [
                     {
                         "generatedName": "buf6",
                         "tile": "aie",
-                        "column": 22,
-                        "row": 2,
+                        "column": 18,
+                        "row": 3,
                         "offset": 16384,
                         "size": 16384,
                         "lock": [
@@ -4155,9 +1853,9 @@
                     {
                         "generatedName": "buf6d",
                         "tile": "aie",
-                        "column": 22,
-                        "row": 2,
-                        "offset": 49152,
+                        "column": 18,
+                        "row": 3,
+                        "offset": 32768,
                         "size": 16384,
                         "lock": [
                             0,
@@ -4166,14 +1864,14 @@
                     }
                 ]
             },
-            "i27_po0": {
+            "i11_po0": {
                 "bufferInfo": [
                     {
                         "generatedName": "buf7",
                         "tile": "aie",
-                        "column": 22,
+                        "column": 18,
                         "row": 1,
-                        "offset": 49152,
+                        "offset": 32768,
                         "size": 16384,
                         "lock": [
                             0,
@@ -4183,9 +1881,9 @@
                     {
                         "generatedName": "buf7d",
                         "tile": "aie",
-                        "column": 22,
+                        "column": 18,
                         "row": 1,
-                        "offset": 0,
+                        "offset": 16384,
                         "size": 16384,
                         "lock": [
                             0,
@@ -4194,15 +1892,15 @@
                     }
                 ]
             },
-            "i28_fft_2048_tmp1": {},
-            "i28_pi0": {
+            "i12_fft_2048_tmp1": {},
+            "i12_pi0": {
                 "bufferInfo": [
                     {
                         "generatedName": "buf5",
                         "tile": "aie",
-                        "column": 21,
-                        "row": 1,
-                        "offset": 32768,
+                        "column": 18,
+                        "row": 2,
+                        "offset": 16384,
                         "size": 16384,
                         "lock": [
                             0,
@@ -4212,9 +1910,9 @@
                     {
                         "generatedName": "buf5d",
                         "tile": "aie",
-                        "column": 21,
-                        "row": 1,
-                        "offset": 49152,
+                        "column": 18,
+                        "row": 2,
+                        "offset": 32768,
                         "size": 16384,
                         "lock": [
                             0,
@@ -4223,13 +1921,13 @@
                     }
                 ]
             },
-            "i28_po0": {
+            "i12_po0": {
                 "bufferInfo": [
                     {
                         "generatedName": "buf6",
                         "tile": "aie",
-                        "column": 22,
-                        "row": 2,
+                        "column": 18,
+                        "row": 3,
                         "offset": 16384,
                         "size": 16384,
                         "lock": [
@@ -4240,9 +1938,9 @@
                     {
                         "generatedName": "buf6d",
                         "tile": "aie",
-                        "column": 22,
-                        "row": 2,
-                        "offset": 49152,
+                        "column": 18,
+                        "row": 3,
+                        "offset": 32768,
                         "size": 16384,
                         "lock": [
                             0,
@@ -4251,55 +1949,55 @@
                     }
                 ]
             },
-            "i29_fft_2048_tmp1": {},
-            "i29_fft_2048_tmp2": {},
-            "i29_pi0": {
+            "i13_fft_2048_tmp1": {},
+            "i13_fft_2048_tmp2": {},
+            "i13_pi0": {
                 "bufferInfo": [
                     {
                         "generatedName": "buf8",
                         "tile": "aie",
-                        "column": 21,
+                        "column": 18,
                         "row": 1,
-                        "offset": 0,
+                        "offset": 49152,
                         "size": 8192,
                         "lock": [
-                            2,
-                            3
+                            4,
+                            5
                         ]
                     },
                     {
                         "generatedName": "buf8d",
                         "tile": "aie",
-                        "column": 21,
+                        "column": 18,
                         "row": 1,
-                        "offset": 16384,
+                        "offset": 8192,
                         "size": 8192,
                         "lock": [
-                            2,
-                            3
+                            4,
+                            5
                         ]
                     }
                 ],
                 "dmaInfo": {
                     "tile": "aie",
-                    "column": 21,
+                    "column": 18,
                     "row": 1,
                     "direction": "s2mm",
                     "channel": 0,
                     "bufferDescriptor": [
-                        0,
-                        1
+                        2,
+                        3
                     ]
                 }
             },
-            "i29_po0": {
+            "i13_po0": {
                 "bufferInfo": [
                     {
                         "generatedName": "buf5",
                         "tile": "aie",
-                        "column": 21,
-                        "row": 1,
-                        "offset": 32768,
+                        "column": 18,
+                        "row": 2,
+                        "offset": 16384,
                         "size": 16384,
                         "lock": [
                             0,
@@ -4309,9 +2007,9 @@
                     {
                         "generatedName": "buf5d",
                         "tile": "aie",
-                        "column": 21,
-                        "row": 1,
-                        "offset": 49152,
+                        "column": 18,
+                        "row": 2,
+                        "offset": 32768,
                         "size": 16384,
                         "lock": [
                             0,
@@ -4320,18 +2018,17 @@
                     }
                 ]
             },
-            "i2_pi0": {},
-            "i30_fft_2048_tmp1": {},
-            "i30_fft_lut_tw1024_cint16_half": {},
-            "i30_fft_lut_tw512_cint16": {},
-            "i30_pi0": {
+            "i14_fft_2048_tmp1": {},
+            "i14_fft_lut_tw1024_cint16_half": {},
+            "i14_fft_lut_tw512_cint16": {},
+            "i14_pi0": {
                 "bufferInfo": [
                     {
                         "generatedName": "buf12",
                         "tile": "aie",
-                        "column": 16,
+                        "column": 20,
                         "row": 1,
-                        "offset": 49152,
+                        "offset": 32768,
                         "size": 16384,
                         "lock": [
                             0,
@@ -4341,9 +2038,9 @@
                     {
                         "generatedName": "buf12d",
                         "tile": "aie",
-                        "column": 16,
+                        "column": 20,
                         "row": 1,
-                        "offset": 32768,
+                        "offset": 16384,
                         "size": 16384,
                         "lock": [
                             0,
@@ -4352,14 +2049,14 @@
                     }
                 ]
             },
-            "i30_po0": {
+            "i14_po0": {
                 "bufferInfo": [
                     {
                         "generatedName": "buf14",
                         "tile": "aie",
-                        "column": 16,
+                        "column": 20,
                         "row": 1,
-                        "offset": 16384,
+                        "offset": 0,
                         "size": 8192,
                         "lock": [
                             2,
@@ -4369,9 +2066,9 @@
                     {
                         "generatedName": "buf14d",
                         "tile": "aie",
-                        "column": 16,
+                        "column": 20,
                         "row": 1,
-                        "offset": 1024,
+                        "offset": 57344,
                         "size": 8192,
                         "lock": [
                             2,
@@ -4381,7 +2078,7 @@
                 ],
                 "dmaInfo": {
                     "tile": "aie",
-                    "column": 16,
+                    "column": 20,
                     "row": 1,
                     "direction": "mm2s",
                     "channel": 0,
@@ -4391,14 +2088,14 @@
                     ]
                 }
             },
-            "i31_fft_lut_tw256_cint16": {},
-            "i31_pi0": {
+            "i15_fft_lut_tw256_cint16": {},
+            "i15_pi0": {
                 "bufferInfo": [
                     {
                         "generatedName": "buf11",
                         "tile": "aie",
-                        "column": 17,
-                        "row": 1,
+                        "column": 20,
+                        "row": 3,
                         "offset": 16384,
                         "size": 16384,
                         "lock": [
@@ -4409,8 +2106,8 @@
                     {
                         "generatedName": "buf11d",
                         "tile": "aie",
-                        "column": 17,
-                        "row": 1,
+                        "column": 20,
+                        "row": 3,
                         "offset": 32768,
                         "size": 16384,
                         "lock": [
@@ -4420,14 +2117,14 @@
                     }
                 ]
             },
-            "i31_po0": {
+            "i15_po0": {
                 "bufferInfo": [
                     {
                         "generatedName": "buf12",
                         "tile": "aie",
-                        "column": 16,
+                        "column": 20,
                         "row": 1,
-                        "offset": 49152,
+                        "offset": 32768,
                         "size": 16384,
                         "lock": [
                             0,
@@ -4437,9 +2134,9 @@
                     {
                         "generatedName": "buf12d",
                         "tile": "aie",
-                        "column": 16,
+                        "column": 20,
                         "row": 1,
-                        "offset": 32768,
+                        "offset": 16384,
                         "size": 16384,
                         "lock": [
                             0,
@@ -4448,14 +2145,14 @@
                     }
                 ]
             },
-            "i32_fft_2048_tmp1": {},
-            "i32_pi0": {
+            "i16_fft_2048_tmp1": {},
+            "i16_pi0": {
                 "bufferInfo": [
                     {
                         "generatedName": "buf10",
                         "tile": "aie",
-                        "column": 18,
-                        "row": 0,
+                        "column": 20,
+                        "row": 2,
                         "offset": 16384,
                         "size": 16384,
                         "lock": [
@@ -4466,9 +2163,9 @@
                     {
                         "generatedName": "buf10d",
                         "tile": "aie",
-                        "column": 18,
-                        "row": 0,
-                        "offset": 0,
+                        "column": 20,
+                        "row": 2,
+                        "offset": 32768,
                         "size": 16384,
                         "lock": [
                             0,
@@ -4477,13 +2174,13 @@
                     }
                 ]
             },
-            "i32_po0": {
+            "i16_po0": {
                 "bufferInfo": [
                     {
                         "generatedName": "buf11",
                         "tile": "aie",
-                        "column": 17,
-                        "row": 1,
+                        "column": 20,
+                        "row": 3,
                         "offset": 16384,
                         "size": 16384,
                         "lock": [
@@ -4494,8 +2191,8 @@
                     {
                         "generatedName": "buf11d",
                         "tile": "aie",
-                        "column": 17,
-                        "row": 1,
+                        "column": 20,
+                        "row": 3,
                         "offset": 32768,
                         "size": 16384,
                         "lock": [
@@ -4505,54 +2202,54 @@
                     }
                 ]
             },
-            "i33_fft_2048_tmp1": {},
-            "i33_fft_2048_tmp2": {},
-            "i33_pi0": {
+            "i17_fft_2048_tmp1": {},
+            "i17_fft_2048_tmp2": {},
+            "i17_pi0": {
                 "bufferInfo": [
                     {
                         "generatedName": "buf13",
                         "tile": "aie",
-                        "column": 18,
-                        "row": 0,
+                        "column": 20,
+                        "row": 1,
                         "offset": 49152,
                         "size": 8192,
                         "lock": [
-                            2,
-                            3
+                            4,
+                            5
                         ]
                     },
                     {
                         "generatedName": "buf13d",
                         "tile": "aie",
-                        "column": 18,
-                        "row": 0,
-                        "offset": 40960,
+                        "column": 20,
+                        "row": 1,
+                        "offset": 8192,
                         "size": 8192,
                         "lock": [
-                            2,
-                            3
+                            4,
+                            5
                         ]
                     }
                 ],
                 "dmaInfo": {
                     "tile": "aie",
-                    "column": 18,
-                    "row": 0,
+                    "column": 20,
+                    "row": 1,
                     "direction": "s2mm",
                     "channel": 0,
                     "bufferDescriptor": [
-                        0,
-                        1
+                        2,
+                        3
                     ]
                 }
             },
-            "i33_po0": {
+            "i17_po0": {
                 "bufferInfo": [
                     {
                         "generatedName": "buf10",
                         "tile": "aie",
-                        "column": 18,
-                        "row": 0,
+                        "column": 20,
+                        "row": 2,
                         "offset": 16384,
                         "size": 16384,
                         "lock": [
@@ -4563,9 +2260,9 @@
                     {
                         "generatedName": "buf10d",
                         "tile": "aie",
-                        "column": 18,
-                        "row": 0,
-                        "offset": 0,
+                        "column": 20,
+                        "row": 2,
+                        "offset": 32768,
                         "size": 16384,
                         "lock": [
                             0,
@@ -4574,264 +2271,339 @@
                     }
                 ]
             },
-            "i34_fft_128_tmp1": {},
-            "i34_fft_128_tmp2": {},
-            "i34_inBuff": {},
-            "i34_outBuff": {},
-            "i34_pi0": {
-                "streamInfo": {
-                    "direction": "slave",
-                    "channel": 0
-                }
-            },
-            "i34_po0": {
-                "streamInfo": {
-                    "direction": "master",
-                    "channel": 0
-                }
-            },
-            "i35_fft_128_tmp1": {},
-            "i35_fft_128_tmp2": {},
-            "i35_inBuff": {},
-            "i35_outBuff": {},
-            "i35_pi0": {
-                "streamInfo": {
-                    "direction": "slave",
-                    "channel": 0
-                }
-            },
-            "i35_po0": {
-                "streamInfo": {
-                    "direction": "master",
-                    "channel": 0
-                }
-            },
-            "i36_fft_128_tmp1": {},
-            "i36_fft_128_tmp2": {},
-            "i36_inBuff": {},
-            "i36_outBuff": {},
-            "i36_pi0": {
-                "streamInfo": {
-                    "direction": "slave",
-                    "channel": 0
-                }
-            },
-            "i36_po0": {
-                "streamInfo": {
-                    "direction": "master",
-                    "channel": 0
-                }
-            },
-            "i37_fft_128_tmp1": {},
-            "i37_fft_128_tmp2": {},
-            "i37_inBuff": {},
-            "i37_outBuff": {},
-            "i37_pi0": {
-                "streamInfo": {
-                    "direction": "slave",
-                    "channel": 0
-                }
-            },
-            "i37_po0": {
-                "streamInfo": {
-                    "direction": "master",
-                    "channel": 0
-                }
-            },
-            "i38_fft_128_tmp1": {},
-            "i38_fft_128_tmp2": {},
-            "i38_inBuff": {},
-            "i38_outBuff": {},
-            "i38_pi0": {
-                "streamInfo": {
-                    "direction": "slave",
-                    "channel": 0
-                }
-            },
-            "i38_po0": {
-                "streamInfo": {
-                    "direction": "master",
-                    "channel": 0
-                }
-            },
-            "i39_fft_128_tmp1": {},
-            "i39_fft_128_tmp2": {},
-            "i39_inBuff": {},
-            "i39_outBuff": {},
-            "i39_pi0": {
-                "streamInfo": {
-                    "direction": "slave",
-                    "channel": 0
-                }
-            },
-            "i39_po0": {
-                "streamInfo": {
-                    "direction": "master",
-                    "channel": 0
-                }
-            },
+            "i1_po0": {},
+            "i2_pi0": {},
             "i3_po0": {},
-            "i40_fft_128_tmp1": {},
-            "i40_fft_128_tmp2": {},
-            "i40_inBuff": {},
-            "i40_outBuff": {},
-            "i40_pi0": {
-                "streamInfo": {
-                    "direction": "slave",
-                    "channel": 0
-                }
-            },
-            "i40_po0": {
-                "streamInfo": {
-                    "direction": "master",
-                    "channel": 0
-                }
-            },
-            "i41_fft_128_tmp1": {},
-            "i41_fft_128_tmp2": {},
-            "i41_inBuff": {},
-            "i41_outBuff": {},
-            "i41_pi0": {
-                "streamInfo": {
-                    "direction": "slave",
-                    "channel": 0
-                }
-            },
-            "i41_po0": {
-                "streamInfo": {
-                    "direction": "master",
-                    "channel": 0
-                }
-            },
             "i4_pi0": {},
             "i5_po0": {},
-            "i6_pi0": {},
-            "i7_po0": {},
-            "i8_pi0": {},
-            "i9_po0": {}
+            "i6_fft_2048_tmp1": {},
+            "i6_fft_lut_tw1024_cint16_half": {},
+            "i6_fft_lut_tw512_cint16": {},
+            "i6_pi0": {
+                "bufferInfo": [
+                    {
+                        "generatedName": "buf2",
+                        "tile": "aie",
+                        "column": 19,
+                        "row": 1,
+                        "offset": 32768,
+                        "size": 16384,
+                        "lock": [
+                            0,
+                            1
+                        ]
+                    },
+                    {
+                        "generatedName": "buf2d",
+                        "tile": "aie",
+                        "column": 19,
+                        "row": 1,
+                        "offset": 16384,
+                        "size": 16384,
+                        "lock": [
+                            0,
+                            1
+                        ]
+                    }
+                ]
+            },
+            "i6_po0": {
+                "bufferInfo": [
+                    {
+                        "generatedName": "buf4",
+                        "tile": "aie",
+                        "column": 19,
+                        "row": 1,
+                        "offset": 0,
+                        "size": 8192,
+                        "lock": [
+                            2,
+                            3
+                        ]
+                    },
+                    {
+                        "generatedName": "buf4d",
+                        "tile": "aie",
+                        "column": 19,
+                        "row": 1,
+                        "offset": 57344,
+                        "size": 8192,
+                        "lock": [
+                            2,
+                            3
+                        ]
+                    }
+                ],
+                "dmaInfo": {
+                    "tile": "aie",
+                    "column": 19,
+                    "row": 1,
+                    "direction": "mm2s",
+                    "channel": 0,
+                    "bufferDescriptor": [
+                        0,
+                        1
+                    ]
+                }
+            },
+            "i7_fft_lut_tw256_cint16": {},
+            "i7_pi0": {
+                "bufferInfo": [
+                    {
+                        "generatedName": "buf1",
+                        "tile": "aie",
+                        "column": 19,
+                        "row": 3,
+                        "offset": 16384,
+                        "size": 16384,
+                        "lock": [
+                            0,
+                            1
+                        ]
+                    },
+                    {
+                        "generatedName": "buf1d",
+                        "tile": "aie",
+                        "column": 19,
+                        "row": 3,
+                        "offset": 32768,
+                        "size": 16384,
+                        "lock": [
+                            0,
+                            1
+                        ]
+                    }
+                ]
+            },
+            "i7_po0": {
+                "bufferInfo": [
+                    {
+                        "generatedName": "buf2",
+                        "tile": "aie",
+                        "column": 19,
+                        "row": 1,
+                        "offset": 32768,
+                        "size": 16384,
+                        "lock": [
+                            0,
+                            1
+                        ]
+                    },
+                    {
+                        "generatedName": "buf2d",
+                        "tile": "aie",
+                        "column": 19,
+                        "row": 1,
+                        "offset": 16384,
+                        "size": 16384,
+                        "lock": [
+                            0,
+                            1
+                        ]
+                    }
+                ]
+            },
+            "i8_fft_2048_tmp1": {},
+            "i8_pi0": {
+                "bufferInfo": [
+                    {
+                        "generatedName": "buf0",
+                        "tile": "aie",
+                        "column": 19,
+                        "row": 2,
+                        "offset": 16384,
+                        "size": 16384,
+                        "lock": [
+                            0,
+                            1
+                        ]
+                    },
+                    {
+                        "generatedName": "buf0d",
+                        "tile": "aie",
+                        "column": 19,
+                        "row": 2,
+                        "offset": 32768,
+                        "size": 16384,
+                        "lock": [
+                            0,
+                            1
+                        ]
+                    }
+                ]
+            },
+            "i8_po0": {
+                "bufferInfo": [
+                    {
+                        "generatedName": "buf1",
+                        "tile": "aie",
+                        "column": 19,
+                        "row": 3,
+                        "offset": 16384,
+                        "size": 16384,
+                        "lock": [
+                            0,
+                            1
+                        ]
+                    },
+                    {
+                        "generatedName": "buf1d",
+                        "tile": "aie",
+                        "column": 19,
+                        "row": 3,
+                        "offset": 32768,
+                        "size": 16384,
+                        "lock": [
+                            0,
+                            1
+                        ]
+                    }
+                ]
+            },
+            "i9_fft_2048_tmp1": {},
+            "i9_fft_2048_tmp2": {},
+            "i9_pi0": {
+                "bufferInfo": [
+                    {
+                        "generatedName": "buf3",
+                        "tile": "aie",
+                        "column": 19,
+                        "row": 1,
+                        "offset": 49152,
+                        "size": 8192,
+                        "lock": [
+                            4,
+                            5
+                        ]
+                    },
+                    {
+                        "generatedName": "buf3d",
+                        "tile": "aie",
+                        "column": 19,
+                        "row": 1,
+                        "offset": 8192,
+                        "size": 8192,
+                        "lock": [
+                            4,
+                            5
+                        ]
+                    }
+                ],
+                "dmaInfo": {
+                    "tile": "aie",
+                    "column": 19,
+                    "row": 1,
+                    "direction": "s2mm",
+                    "channel": 0,
+                    "bufferDescriptor": [
+                        2,
+                        3
+                    ]
+                }
+            },
+            "i9_po0": {
+                "bufferInfo": [
+                    {
+                        "generatedName": "buf0",
+                        "tile": "aie",
+                        "column": 19,
+                        "row": 2,
+                        "offset": 16384,
+                        "size": 16384,
+                        "lock": [
+                            0,
+                            1
+                        ]
+                    },
+                    {
+                        "generatedName": "buf0d",
+                        "tile": "aie",
+                        "column": 19,
+                        "row": 2,
+                        "offset": 32768,
+                        "size": 16384,
+                        "lock": [
+                            0,
+                            1
+                        ]
+                    }
+                ]
+            }
         },
         "graphInstanceMapping": {
             "mygraph": {
                 "graphInfo": {
                     "core_columns": [
-                        10,
-                        12,
-                        14,
-                        15,
-                        15,
-                        16,
-                        17,
                         18,
                         18,
+                        18,
+                        18,
+                        19,
+                        19,
+                        19,
+                        19,
                         20,
-                        21,
-                        22,
-                        22,
-                        22,
-                        24,
-                        25,
-                        25,
-                        25,
-                        26,
-                        28
+                        20,
+                        20,
+                        20
                     ],
                     "core_rows": [
                         0,
-                        0,
-                        0,
-                        0,
                         1,
-                        0,
-                        1,
-                        0,
-                        1,
-                        0,
-                        0,
+                        2,
+                        3,
                         0,
                         1,
                         2,
-                        0,
+                        3,
                         0,
                         1,
                         2,
-                        0,
-                        0
+                        3
                     ],
                     "iteration_memory_columns": [
-                        10,
-                        12,
-                        14,
-                        15,
-                        15,
-                        16,
-                        17,
-                        17,
                         18,
+                        18,
+                        18,
+                        18,
+                        19,
+                        19,
+                        19,
+                        19,
                         20,
-                        21,
-                        21,
-                        22,
-                        22,
-                        24,
-                        25,
-                        25,
-                        25,
-                        26,
-                        28
+                        20,
+                        20,
+                        20
                     ],
                     "iteration_memory_rows": [
                         0,
                         0,
-                        0,
-                        0,
-                        1,
-                        0,
-                        0,
-                        0,
-                        0,
-                        0,
-                        1,
-                        0,
-                        0,
+                        3,
                         2,
                         0,
                         0,
+                        3,
+                        2,
+                        0,
                         0,
                         3,
-                        0,
-                        0
+                        2
                     ],
                     "iteration_memory_addresses": [
-                        20612,
-                        20612,
-                        20612,
-                        49156,
-                        49156,
+                        34820,
+                        31140,
                         4,
-                        16388,
-                        7396,
-                        32772,
-                        20612,
-                        8196,
+                        1028,
+                        34820,
+                        31140,
                         4,
+                        1028,
+                        34820,
+                        31140,
                         4,
-                        4,
-                        49156,
-                        8932,
-                        49156,
-                        4,
-                        20612,
-                        20612
+                        1028
                     ],
                     "multirate_triggers": [
-                        0,
-                        0,
-                        0,
-                        0,
-                        0,
-                        0,
-                        0,
-                        0,
                         0,
                         0,
                         0,
@@ -4852,205 +2624,125 @@
         "systemMemory": [
             {
                 "tile": "aie",
-                "column": 10,
+                "column": 18,
                 "row": 0,
-                "offset": 20608,
-                "size": 3226
-            },
-            {
-                "tile": "aie",
-                "column": 12,
-                "row": 0,
-                "offset": 20608,
-                "size": 3226
-            },
-            {
-                "tile": "aie",
-                "column": 14,
-                "row": 0,
-                "offset": 20608,
-                "size": 3226
-            },
-            {
-                "tile": "aie",
-                "column": 15,
-                "row": 0,
-                "offset": 49152,
-                "size": 3226
-            },
-            {
-                "tile": "aie",
-                "column": 15,
-                "row": 1,
-                "offset": 49152,
-                "size": 3226
-            },
-            {
-                "tile": "aie",
-                "column": 16,
-                "row": 0,
-                "offset": 0,
+                "offset": 34816,
                 "size": 7448
-            },
-            {
-                "tile": "aie",
-                "column": 17,
-                "row": 0,
-                "offset": 16384,
-                "size": 5526
-            },
-            {
-                "tile": "aie",
-                "column": 17,
-                "row": 0,
-                "offset": 7392,
-                "size": 1609
             },
             {
                 "tile": "aie",
                 "column": 18,
                 "row": 0,
-                "offset": 32768,
-                "size": 2896
-            },
-            {
-                "tile": "aie",
-                "column": 20,
-                "row": 0,
-                "offset": 20608,
-                "size": 3226
-            },
-            {
-                "tile": "aie",
-                "column": 21,
-                "row": 1,
-                "offset": 8192,
+                "offset": 31136,
                 "size": 1609
             },
             {
                 "tile": "aie",
-                "column": 21,
-                "row": 0,
-                "offset": 0,
-                "size": 7448
-            },
-            {
-                "tile": "aie",
-                "column": 22,
-                "row": 0,
-                "offset": 0,
-                "size": 2896
-            },
-            {
-                "tile": "aie",
-                "column": 22,
-                "row": 2,
-                "offset": 0,
-                "size": 5526
-            },
-            {
-                "tile": "aie",
-                "column": 24,
-                "row": 0,
-                "offset": 49152,
-                "size": 1609
-            },
-            {
-                "tile": "aie",
-                "column": 25,
-                "row": 0,
-                "offset": 8928,
-                "size": 7448
-            },
-            {
-                "tile": "aie",
-                "column": 25,
-                "row": 0,
-                "offset": 49152,
-                "size": 2896
-            },
-            {
-                "tile": "aie",
-                "column": 25,
+                "column": 18,
                 "row": 3,
                 "offset": 0,
                 "size": 5526
             },
             {
                 "tile": "aie",
-                "column": 26,
-                "row": 0,
-                "offset": 20608,
-                "size": 3226
+                "column": 18,
+                "row": 2,
+                "offset": 1024,
+                "size": 2896
             },
             {
                 "tile": "aie",
-                "column": 28,
+                "column": 19,
                 "row": 0,
-                "offset": 20608,
-                "size": 3226
+                "offset": 34816,
+                "size": 7448
+            },
+            {
+                "tile": "aie",
+                "column": 19,
+                "row": 0,
+                "offset": 31136,
+                "size": 1609
+            },
+            {
+                "tile": "aie",
+                "column": 19,
+                "row": 3,
+                "offset": 0,
+                "size": 5526
+            },
+            {
+                "tile": "aie",
+                "column": 19,
+                "row": 2,
+                "offset": 1024,
+                "size": 2896
+            },
+            {
+                "tile": "aie",
+                "column": 20,
+                "row": 0,
+                "offset": 34816,
+                "size": 7448
+            },
+            {
+                "tile": "aie",
+                "column": 20,
+                "row": 0,
+                "offset": 31136,
+                "size": 1609
+            },
+            {
+                "tile": "aie",
+                "column": 20,
+                "row": 3,
+                "offset": 0,
+                "size": 5526
+            },
+            {
+                "tile": "aie",
+                "column": 20,
+                "row": 2,
+                "offset": 1024,
+                "size": 2896
             }
         ]
     },
     "scheduling": {
-        "i22": {
+        "i10": {
             "repetition_count": 1
         },
-        "i23": {
+        "i11": {
             "repetition_count": 1
         },
-        "i24": {
+        "i12": {
             "repetition_count": 1
         },
-        "i25": {
+        "i13": {
             "repetition_count": 1
         },
-        "i26": {
+        "i14": {
             "repetition_count": 1
         },
-        "i27": {
+        "i15": {
             "repetition_count": 1
         },
-        "i28": {
+        "i16": {
             "repetition_count": 1
         },
-        "i29": {
+        "i17": {
             "repetition_count": 1
         },
-        "i30": {
+        "i6": {
             "repetition_count": 1
         },
-        "i31": {
+        "i7": {
             "repetition_count": 1
         },
-        "i32": {
+        "i8": {
             "repetition_count": 1
         },
-        "i33": {
-            "repetition_count": 1
-        },
-        "i34": {
-            "repetition_count": 1
-        },
-        "i35": {
-            "repetition_count": 1
-        },
-        "i36": {
-            "repetition_count": 1
-        },
-        "i37": {
-            "repetition_count": 1
-        },
-        "i38": {
-            "repetition_count": 1
-        },
-        "i39": {
-            "repetition_count": 1
-        },
-        "i40": {
-            "repetition_count": 1
-        },
-        "i41": {
+        "i9": {
             "repetition_count": 1
         }
     },
@@ -5309,47 +3001,25 @@
         "column_nums": "0, 1, 2, 3, 4, 33, 34, 35, 36, 37"
     },
     "equivalent_cores": {
-        "10_0": [
-            "10_0",
-            "12_0",
-            "14_0",
-            "15_0",
-            "15_1",
-            "20_0",
-            "26_0",
-            "28_0"
-        ],
-        "16_0": [
-            "16_0"
-        ],
-        "17_1": [
-            "17_1"
-        ],
         "18_0": [
-            "18_0"
+            "18_0",
+            "19_0",
+            "20_0"
         ],
         "18_1": [
-            "18_1"
+            "18_1",
+            "19_1",
+            "20_1"
         ],
-        "21_0": [
-            "21_0"
+        "18_2": [
+            "18_2",
+            "19_2",
+            "20_2"
         ],
-        "22_0": [
-            "22_0"
-        ],
-        "22_1": [
-            "22_1",
-            "25_1"
-        ],
-        "22_2": [
-            "22_2",
-            "25_2"
-        ],
-        "24_0": [
-            "24_0"
-        ],
-        "25_0": [
-            "25_0"
+        "18_3": [
+            "18_3",
+            "19_3",
+            "20_3"
         ]
     },
     "part": "xcve2802-vsvh1760-2MP-e-S",

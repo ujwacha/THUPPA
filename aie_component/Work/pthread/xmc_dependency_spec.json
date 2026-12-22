@@ -1,0 +1,14 @@
+{
+  "dependencies":
+    [
+      "PthreadSim.cpp.d",
+      "PthreadSimXmc.cpp.d",
+      "wrap_fft_ifft_dit_1ch.cpp.d"
+    ],
+  "generated_sources":
+    [
+      "PthreadSim.cpp",
+      "PthreadSimXmc.cpp",
+      "wrap_fft_ifft_dit_1ch.cpp"
+    ]
+}

@@ -1,0 +1,1771 @@
+{
+    "ModuleName": "i9_wrap_fft_ifft_dit_1ch",
+    "SourceFileName": "/home/utsav/major_project/repos/THUPPA/aie_component/Work/aie/ir/i9_wrap_fft_ifft_dit_1ch.cpp",
+    "StructTypes": [
+        {
+            "Name": "struct.cint32",
+            "Size": 8
+        },
+        {
+            "Name": "class.xf::dsp::aie::fft::dit_1ch::fft_ifft_dit_1ch",
+            "Size": 1
+        },
+        {
+            "Name": "struct.cint16",
+            "Size": 4
+        },
+        {
+            "Name": "class.anon",
+            "Size": 1
+        },
+        {
+            "Name": "struct.aie::detail::utils::iteration_dim",
+            "Size": 1
+        },
+        {
+            "Name": "struct.std::__2::pair",
+            "Size": 8
+        },
+        {
+            "Name": "class.anon.14",
+            "Size": 1
+        },
+        {
+            "Name": "struct.aie::detail::utils::iteration_dim.17",
+            "Size": 1
+        },
+        {
+            "Name": "struct.aie::detail::utils::iteration_dim.18",
+            "Size": 1
+        },
+        {
+            "Name": "class.anon.23",
+            "Size": 1
+        },
+        {
+            "Name": "struct.aie::detail::utils::iteration_dim.26",
+            "Size": 1
+        },
+        {
+            "Name": "struct.aie::detail::utils::iteration_dim.27",
+            "Size": 1
+        },
+        {
+            "Name": "struct.aie::detail::utils::iteration_dim.28",
+            "Size": 1
+        },
+        {
+            "Name": "struct.aie::detail::utils::iteration_dim.29",
+            "Size": 1
+        },
+        {
+            "Name": "struct.adf::detail::io_buffer_base",
+            "Size": 4
+        },
+        {
+            "Name": "struct.adf::detail::io_buffer_base.1",
+            "Size": 4
+        },
+        {
+            "Name": "class.aie::tile",
+            "Size": 1
+        },
+        {
+            "Name": "class.aie::detail::tile",
+            "Size": 1
+        },
+        {
+            "Name": "struct.aie::detail::fft_dit",
+            "Size": 44
+        },
+        {
+            "Name": "struct.v8cint16",
+            "Size": 32
+        },
+        {
+            "Name": "struct.ipd.custom_type.v64int4",
+            "Size": 32
+        },
+        {
+            "Name": "class.aie::detail::fft_dit<1024, 0, 2, cint16, cint32, cint16>::stage_iterator",
+            "Size": 20
+        },
+        {
+            "Name": "struct.ipd.custom_type.addr_t",
+            "Size": 4
+        },
+        {
+            "Name": "class.aie::detail::restrict_vector_iterator",
+            "Size": 4
+        },
+        {
+            "Name": "struct.std::__2::array",
+            "Size": 128
+        },
+        {
+            "Name": "class.aie::vector",
+            "Size": 64
+        },
+        {
+            "Name": "class.aie::detail::vector_base",
+            "Size": 64
+        },
+        {
+            "Name": "struct.v8cint32",
+            "Size": 64
+        },
+        {
+            "Name": "struct.ipd.custom_type.v128int4",
+            "Size": 64
+        },
+        {
+            "Name": "struct.aie::detail::fft_dit<1024, 0, 2, cint16, cint32, cint16>::input_data",
+            "Size": 96
+        },
+        {
+            "Name": "class.aie::vector.4",
+            "Size": 32
+        },
+        {
+            "Name": "class.aie::detail::vector_base.5",
+            "Size": 32
+        },
+        {
+            "Name": "class.aie::accum",
+            "Size": 128
+        },
+        {
+            "Name": "class.aie::detail::accum_base",
+            "Size": 128
+        },
+        {
+            "Name": "struct.v8cacc64",
+            "Size": 128
+        },
+        {
+            "Name": "struct.ipd.custom_type.v32acc32",
+            "Size": 128
+        },
+        {
+            "Name": "class.aie::vector.6",
+            "Size": 64
+        },
+        {
+            "Name": "class.aie::detail::vector_base.7",
+            "Size": 64
+        },
+        {
+            "Name": "struct.v16cint16",
+            "Size": 64
+        },
+        {
+            "Name": "struct.std::__2::array.8",
+            "Size": 256
+        },
+        {
+            "Name": "struct.v16int32",
+            "Size": 64
+        },
+        {
+            "Name": "struct.ipd.custom_type.uint1_t",
+            "Size": 1
+        },
+        {
+            "Name": "class.anon.9",
+            "Size": 12
+        },
+        {
+            "Name": "struct.ipd.custom_type.uint6_t",
+            "Size": 1
+        },
+        {
+            "Name": "struct.ipd.custom_type.uint2_t",
+            "Size": 1
+        },
+        {
+            "Name": "struct.me_primitive::chessout_v8cacc64_ups_w2c_v8cint16_uint6_t_uint1_t_uint1_t_uint2_t_bool",
+            "Size": 129
+        },
+        {
+            "Name": "class.aie::vector.10",
+            "Size": 32
+        },
+        {
+            "Name": "class.aie::detail::vector_base.11",
+            "Size": 32
+        },
+        {
+            "Name": "struct.v4cint32",
+            "Size": 32
+        },
+        {
+            "Name": "class.aie::accum.12",
+            "Size": 64
+        },
+        {
+            "Name": "class.aie::detail::accum_base.13",
+            "Size": 64
+        },
+        {
+            "Name": "struct.v4cacc64",
+            "Size": 64
+        },
+        {
+            "Name": "struct.ipd.custom_type.v16acc32",
+            "Size": 64
+        },
+        {
+            "Name": "class.anon.16",
+            "Size": 20
+        },
+        {
+            "Name": "struct.ipd.custom_type.uint4_t",
+            "Size": 1
+        },
+        {
+            "Name": "struct.me_primitive::chessout_v4cint32_lsrs_v4cacc64_uint6_t_uint1_t_uint1_t_uint2_t_uint4_t_bool",
+            "Size": 33
+        },
+        {
+            "Name": "struct.chessout___Pvoid_add_2d_int___Pvoid___sint___sint_addr_t_addr_t_addr_t",
+            "Size": 8
+        },
+        {
+            "Name": "struct.aie::detail::fft_dit.19",
+            "Size": 12
+        },
+        {
+            "Name": "class.aie::detail::fft_dit<256, 0, 4, cint32, cint32, cint16>::stage_iterator",
+            "Size": 48
+        },
+        {
+            "Name": "struct.std::__2::array.21",
+            "Size": 256
+        },
+        {
+            "Name": "struct.aie::detail::fft_dit<256, 0, 4, cint32, cint32, cint16>::input_data",
+            "Size": 24
+        },
+        {
+            "Name": "struct.std::__2::array.22",
+            "Size": 512
+        },
+        {
+            "Name": "class.anon.25",
+            "Size": 12
+        },
+        {
+            "Name": "struct.me_primitive::chessout_v4cacc64_ups_w2b_v4cint32_uint6_t_uint1_t_uint1_t_uint2_t_bool",
+            "Size": 65
+        },
+        {
+            "Name": "struct.ipd.custom_type.tm_byte_t",
+            "Size": 1
+        },
+        {
+            "Name": "vector<cint32, 4U>",
+            "Size": 64
+        },
+        {
+            "Name": "accum<cacc64, 4U>",
+            "Size": 128
+        },
+        {
+            "Name": "vector_base<cint32, 4U>",
+            "Size": 64
+        },
+        {
+            "Name": "vector_base<cint32, 8U>",
+            "Size": 64
+        },
+        {
+            "Name": "kernelFFTClass<cint16, cint32, cint16, 2048U, 1U, 11U, 0U, 4U, 0U, 2048U, 0U, 0U>",
+            "Size": 0
+        },
+        {
+            "Name": "io_buffer<cint32, adf::direction::out, adf::io_buffer_config<adf::extents<4294967295U>, adf::locking::sync, adf::addressing::linear, adf::margin<0U> > >",
+            "Size": 0
+        },
+        {
+            "Name": "vector<cint32, 8U>",
+            "Size": 64
+        },
+        {
+            "Name": "tile",
+            "Size": 0
+        },
+        {
+            "Name": "fft_ifft_dit_1ch<cint16, cint32, cint16, 2048U, 1U, 11U, 0U, 4U, 0U, 2048U, 0U, 0U, 0U, 4U, 1U, 0U>",
+            "Size": 1
+        },
+        {
+            "Name": "vector<cint16, 16U>",
+            "Size": 64
+        },
+        {
+            "Name": "io_buffer<cint16, adf::direction::in, adf::io_buffer_config<adf::extents<4294967295U>, adf::locking::sync, adf::addressing::linear, adf::margin<0U> > >",
+            "Size": 0
+        },
+        {
+            "Name": "restrict_vector_iterator<cint32, 8U, 1U, (aie_dm_resource)0>",
+            "Size": 4
+        },
+        {
+            "Name": "stage_iterator",
+            "Size": 0
+        },
+        {
+            "Name": "vector_base<cint16, 8U>",
+            "Size": 64
+        },
+        {
+            "Name": "accum_base<(aie::detail::AccumClass)1, 64U, 8U>",
+            "Size": 128
+        },
+        {
+            "Name": "vector<cint16, 8U>",
+            "Size": 64
+        },
+        {
+            "Name": "accum_base<(aie::detail::AccumClass)1, 64U, 4U>",
+            "Size": 128
+        },
+        {
+            "Name": "vector_base<cint16, 16U>",
+            "Size": 64
+        },
+        {
+            "Name": "stockhamStages<cint16, cint32, cint16, cint32, 2048U, 1U, 11U, 0U, 4U, 0U, 2048U, 0U, 0U>",
+            "Size": 0
+        },
+        {
+            "Name": "accum<cacc64, 8U>",
+            "Size": 128
+        }
+    ],
+    "Globals": [
+        {
+            "Name": "fft_2048_tmp1",
+            "Size": 16384,
+            "SoftFloat": false
+        },
+        {
+            "Name": "fft_2048_tmp2",
+            "Size": 16384,
+            "SoftFloat": false
+        },
+        {
+            "Name": "i9",
+            "Size": 1,
+            "SoftFloat": false
+        },
+        {
+            "Name": "me_primitive::control_sat",
+            "MangledName": "_ZN12me_primitive11control_satE",
+            "Size": 4,
+            "SoftFloat": false
+        },
+        {
+            "Name": "fft_lut_tw1_cint16",
+            "MangledName": "_ZL18fft_lut_tw1_cint16",
+            "Size": 32,
+            "SoftFloat": false
+        },
+        {
+            "Name": "fft_lut_tw2_cint16",
+            "MangledName": "_ZL18fft_lut_tw2_cint16",
+            "Size": 32,
+            "SoftFloat": false
+        },
+        {
+            "Name": "fft_lut_tw4_cint16",
+            "MangledName": "_ZL18fft_lut_tw4_cint16",
+            "Size": 32,
+            "SoftFloat": false
+        },
+        {
+            "Name": "fft_lut_cint16_r4_1_2",
+            "MangledName": "_ZL21fft_lut_cint16_r4_1_2",
+            "Size": 32,
+            "SoftFloat": false
+        },
+        {
+            "Name": "fft_lut_cint16_r4_2_4",
+            "MangledName": "_ZL21fft_lut_cint16_r4_2_4",
+            "Size": 32,
+            "SoftFloat": false
+        },
+        {
+            "Name": "fft_lut_cint16_r4_4_8",
+            "MangledName": "_ZL21fft_lut_cint16_r4_4_8",
+            "Size": 32,
+            "SoftFloat": false
+        },
+        {
+            "Name": "fft_lut_cint16_r4_8_16",
+            "MangledName": "_ZL22fft_lut_cint16_r4_8_16",
+            "Size": 32,
+            "SoftFloat": false
+        },
+        {
+            "Name": "xf::dsp::aie::fft::dit_1ch::kernelFFTClass<cint16, cint32, cint16, 2048u, 1u, 11u, 0u, 4u, 0u, 2048u, 0u, 0u>::kernelFFT(cint16*, cint32*)::tw_table",
+            "MangledName": "_ZZN2xf3dsp3aie3fft7dit_1ch14kernelFFTClassI6cint166cint32S5_Lj2048ELj1ELj11ELj0ELj4ELj0ELj2048ELj0ELj0EE9kernelFFTEPS5_PS6_E8tw_table",
+            "Size": 96,
+            "SoftFloat": false
+        },
+        {
+            "Name": "__const._ZN3aie6detail10accum_baseILNS0_10AccumClassE1ELj64ELj8EE16from_vector_signI6cint16EEvRKNS_6vectorIT_Lj8EEEbi.fn",
+            "Size": 1,
+            "SoftFloat": false
+        },
+        {
+            "Name": "__const._ZN3aie6detail5utils20unroll_for_helper_2dIjLj0ELj2ELj0ELj1ELj0ELj2ELj0ELj1EE7executeIZNS0_14fft_dit_commonILj1024ELj0ELj2E6cint166cint32S6_E9to_outputILj256ETkNS_17AccumElemBaseTypeE6cacc64JRjEEENSt3__25arrayINS_6vectorIS7_Lj8EEELj2EEERKNSD_INS_5accumIT0_Lj8EEELj2EEEDpOT1_EUljjE_EEvOT_.itY",
+            "Size": 1,
+            "SoftFloat": false
+        },
+        {
+            "Name": "__const._ZN3aie6detail5utils20unroll_for_helper_2dIjLj0ELj2ELj0ELj1ELj0ELj2ELj0ELj1EE7executeIZNS0_14fft_dit_commonILj1024ELj0ELj2E6cint166cint32S6_E9to_outputILj256ETkNS_17AccumElemBaseTypeE6cacc64JRjEEENSt3__25arrayINS_6vectorIS7_Lj8EEELj2EEERKNSD_INS_5accumIT0_Lj8EEELj2EEEDpOT1_EUljjE_EEvOT_.itX",
+            "Size": 1,
+            "SoftFloat": false
+        },
+        {
+            "Name": "__const._ZN3aie6detail5utils20unroll_for_helper_2dIjLj0ELj2ELj0ELj1ELj0ELj2ELj0ELj1EE7executeIZNS0_14fft_dit_commonILj1024ELj0ELj2E6cint166cint32S6_E9to_outputILj256ETkNS_17AccumElemBaseTypeE6cacc64JRjEEENSt3__25arrayINS_6vectorIS7_Lj8EEELj2EEERKNSD_INS_5accumIT0_Lj8EEELj2EEEDpOT1_EUljjE_EEvOT_.next_it",
+            "Size": 8,
+            "SoftFloat": false
+        },
+        {
+            "Name": "__const._ZNK3aie6detail10accum_baseILNS0_10AccumClassE1ELj64ELj4EE14to_vector_signI6cint32EENS_6vectorIT_Lj4EEEbi.fn",
+            "Size": 1,
+            "SoftFloat": false
+        },
+        {
+            "Name": "__const._ZN3aie6detail5utils17unroll_for_helperIjLj0ELj1ELj0ELj1EE7executeIZNKS0_10accum_baseILNS0_10AccumClassE1ELj64ELj4EE14to_vector_signI6cint32EENS_6vectorIT_Lj4EEEbiEUljE_EEvOSB_.it",
+            "Size": 1,
+            "SoftFloat": false
+        },
+        {
+            "Name": "me_primitive::control_rnd",
+            "MangledName": "_ZN12me_primitive11control_rndE",
+            "Size": 4,
+            "SoftFloat": false
+        },
+        {
+            "Name": "__const._ZN3aie6detail5utils20unroll_for_helper_2dIjLj0ELj2ELj0ELj1ELj0ELj2ELj1ELj1EE7executeIZNS0_14fft_dit_commonILj1024ELj0ELj2E6cint166cint32S6_E9to_outputILj256ETkNS_17AccumElemBaseTypeE6cacc64JRjEEENSt3__25arrayINS_6vectorIS7_Lj8EEELj2EEERKNSD_INS_5accumIT0_Lj8EEELj2EEEDpOT1_EUljjE_EEvOT_.itY",
+            "Size": 1,
+            "SoftFloat": false
+        },
+        {
+            "Name": "__const._ZN3aie6detail5utils20unroll_for_helper_2dIjLj0ELj2ELj0ELj1ELj0ELj2ELj1ELj1EE7executeIZNS0_14fft_dit_commonILj1024ELj0ELj2E6cint166cint32S6_E9to_outputILj256ETkNS_17AccumElemBaseTypeE6cacc64JRjEEENSt3__25arrayINS_6vectorIS7_Lj8EEELj2EEERKNSD_INS_5accumIT0_Lj8EEELj2EEEDpOT1_EUljjE_EEvOT_.itX",
+            "Size": 1,
+            "SoftFloat": false
+        },
+        {
+            "Name": "__const._ZN3aie6detail5utils20unroll_for_helper_2dIjLj0ELj2ELj0ELj1ELj0ELj2ELj1ELj1EE7executeIZNS0_14fft_dit_commonILj1024ELj0ELj2E6cint166cint32S6_E9to_outputILj256ETkNS_17AccumElemBaseTypeE6cacc64JRjEEENSt3__25arrayINS_6vectorIS7_Lj8EEELj2EEERKNSD_INS_5accumIT0_Lj8EEELj2EEEDpOT1_EUljjE_EEvOT_.next_it",
+            "Size": 8,
+            "SoftFloat": false
+        },
+        {
+            "Name": "__const._ZN3aie6detail5utils20unroll_for_helper_2dIjLj0ELj2ELj1ELj1ELj0ELj2ELj0ELj1EE7executeIZNS0_14fft_dit_commonILj1024ELj0ELj2E6cint166cint32S6_E9to_outputILj256ETkNS_17AccumElemBaseTypeE6cacc64JRjEEENSt3__25arrayINS_6vectorIS7_Lj8EEELj2EEERKNSD_INS_5accumIT0_Lj8EEELj2EEEDpOT1_EUljjE_EEvOT_.itY",
+            "Size": 1,
+            "SoftFloat": false
+        },
+        {
+            "Name": "__const._ZN3aie6detail5utils20unroll_for_helper_2dIjLj0ELj2ELj1ELj1ELj0ELj2ELj0ELj1EE7executeIZNS0_14fft_dit_commonILj1024ELj0ELj2E6cint166cint32S6_E9to_outputILj256ETkNS_17AccumElemBaseTypeE6cacc64JRjEEENSt3__25arrayINS_6vectorIS7_Lj8EEELj2EEERKNSD_INS_5accumIT0_Lj8EEELj2EEEDpOT1_EUljjE_EEvOT_.itX",
+            "Size": 1,
+            "SoftFloat": false
+        },
+        {
+            "Name": "__const._ZN3aie6detail5utils20unroll_for_helper_2dIjLj0ELj2ELj1ELj1ELj0ELj2ELj0ELj1EE7executeIZNS0_14fft_dit_commonILj1024ELj0ELj2E6cint166cint32S6_E9to_outputILj256ETkNS_17AccumElemBaseTypeE6cacc64JRjEEENSt3__25arrayINS_6vectorIS7_Lj8EEELj2EEERKNSD_INS_5accumIT0_Lj8EEELj2EEEDpOT1_EUljjE_EEvOT_.next_it",
+            "Size": 8,
+            "SoftFloat": false
+        },
+        {
+            "Name": "__const._ZN3aie6detail5utils20unroll_for_helper_2dIjLj0ELj2ELj1ELj1ELj0ELj2ELj1ELj1EE7executeIZNS0_14fft_dit_commonILj1024ELj0ELj2E6cint166cint32S6_E9to_outputILj256ETkNS_17AccumElemBaseTypeE6cacc64JRjEEENSt3__25arrayINS_6vectorIS7_Lj8EEELj2EEERKNSD_INS_5accumIT0_Lj8EEELj2EEEDpOT1_EUljjE_EEvOT_.itY",
+            "Size": 1,
+            "SoftFloat": false
+        },
+        {
+            "Name": "__const._ZN3aie6detail5utils20unroll_for_helper_2dIjLj0ELj2ELj1ELj1ELj0ELj2ELj1ELj1EE7executeIZNS0_14fft_dit_commonILj1024ELj0ELj2E6cint166cint32S6_E9to_outputILj256ETkNS_17AccumElemBaseTypeE6cacc64JRjEEENSt3__25arrayINS_6vectorIS7_Lj8EEELj2EEERKNSD_INS_5accumIT0_Lj8EEELj2EEEDpOT1_EUljjE_EEvOT_.itX",
+            "Size": 1,
+            "SoftFloat": false
+        },
+        {
+            "Name": "__const._ZN3aie6detail5utils20unroll_for_helper_2dIjLj0ELj2ELj1ELj1ELj0ELj2ELj1ELj1EE7executeIZNS0_14fft_dit_commonILj1024ELj0ELj2E6cint166cint32S6_E9to_outputILj256ETkNS_17AccumElemBaseTypeE6cacc64JRjEEENSt3__25arrayINS_6vectorIS7_Lj8EEELj2EEERKNSD_INS_5accumIT0_Lj8EEELj2EEEDpOT1_EUljjE_EEvOT_.next_it",
+            "Size": 8,
+            "SoftFloat": false
+        },
+        {
+            "Name": "__const._ZN3aie6detail10accum_baseILNS0_10AccumClassE1ELj64ELj4EE16from_vector_signI6cint32EEvRKNS_6vectorIT_Lj4EEEbi.fn",
+            "Size": 1,
+            "SoftFloat": false
+        },
+        {
+            "Name": "__const._ZN3aie6detail5utils20unroll_for_helper_2dIjLj0ELj4ELj0ELj1ELj0ELj2ELj0ELj1EE7executeIZNS0_14fft_dit_commonILj256ELj0ELj4E6cint32S6_6cint16E9to_outputILj256ETkNS_17AccumElemBaseTypeE6cacc64JRjEEENSt3__25arrayINS_6vectorIS6_Lj8EEELj4EEERKNSD_INS_5accumIT0_Lj8EEELj4EEEDpOT1_EUljjE_EEvOT_.itY",
+            "Size": 1,
+            "SoftFloat": false
+        },
+        {
+            "Name": "__const._ZN3aie6detail5utils20unroll_for_helper_2dIjLj0ELj4ELj0ELj1ELj0ELj2ELj0ELj1EE7executeIZNS0_14fft_dit_commonILj256ELj0ELj4E6cint32S6_6cint16E9to_outputILj256ETkNS_17AccumElemBaseTypeE6cacc64JRjEEENSt3__25arrayINS_6vectorIS6_Lj8EEELj4EEERKNSD_INS_5accumIT0_Lj8EEELj4EEEDpOT1_EUljjE_EEvOT_.itX",
+            "Size": 1,
+            "SoftFloat": false
+        },
+        {
+            "Name": "__const._ZN3aie6detail5utils20unroll_for_helper_2dIjLj0ELj4ELj0ELj1ELj0ELj2ELj0ELj1EE7executeIZNS0_14fft_dit_commonILj256ELj0ELj4E6cint32S6_6cint16E9to_outputILj256ETkNS_17AccumElemBaseTypeE6cacc64JRjEEENSt3__25arrayINS_6vectorIS6_Lj8EEELj4EEERKNSD_INS_5accumIT0_Lj8EEELj4EEEDpOT1_EUljjE_EEvOT_.next_it",
+            "Size": 8,
+            "SoftFloat": false
+        },
+        {
+            "Name": "__const._ZN3aie6detail5utils20unroll_for_helper_2dIjLj0ELj4ELj0ELj1ELj0ELj2ELj1ELj1EE7executeIZNS0_14fft_dit_commonILj256ELj0ELj4E6cint32S6_6cint16E9to_outputILj256ETkNS_17AccumElemBaseTypeE6cacc64JRjEEENSt3__25arrayINS_6vectorIS6_Lj8EEELj4EEERKNSD_INS_5accumIT0_Lj8EEELj4EEEDpOT1_EUljjE_EEvOT_.itY",
+            "Size": 1,
+            "SoftFloat": false
+        },
+        {
+            "Name": "__const._ZN3aie6detail5utils20unroll_for_helper_2dIjLj0ELj4ELj0ELj1ELj0ELj2ELj1ELj1EE7executeIZNS0_14fft_dit_commonILj256ELj0ELj4E6cint32S6_6cint16E9to_outputILj256ETkNS_17AccumElemBaseTypeE6cacc64JRjEEENSt3__25arrayINS_6vectorIS6_Lj8EEELj4EEERKNSD_INS_5accumIT0_Lj8EEELj4EEEDpOT1_EUljjE_EEvOT_.itX",
+            "Size": 1,
+            "SoftFloat": false
+        },
+        {
+            "Name": "__const._ZN3aie6detail5utils20unroll_for_helper_2dIjLj0ELj4ELj0ELj1ELj0ELj2ELj1ELj1EE7executeIZNS0_14fft_dit_commonILj256ELj0ELj4E6cint32S6_6cint16E9to_outputILj256ETkNS_17AccumElemBaseTypeE6cacc64JRjEEENSt3__25arrayINS_6vectorIS6_Lj8EEELj4EEERKNSD_INS_5accumIT0_Lj8EEELj4EEEDpOT1_EUljjE_EEvOT_.next_it",
+            "Size": 8,
+            "SoftFloat": false
+        },
+        {
+            "Name": "__const._ZN3aie6detail5utils20unroll_for_helper_2dIjLj0ELj4ELj1ELj1ELj0ELj2ELj0ELj1EE7executeIZNS0_14fft_dit_commonILj256ELj0ELj4E6cint32S6_6cint16E9to_outputILj256ETkNS_17AccumElemBaseTypeE6cacc64JRjEEENSt3__25arrayINS_6vectorIS6_Lj8EEELj4EEERKNSD_INS_5accumIT0_Lj8EEELj4EEEDpOT1_EUljjE_EEvOT_.itY",
+            "Size": 1,
+            "SoftFloat": false
+        },
+        {
+            "Name": "__const._ZN3aie6detail5utils20unroll_for_helper_2dIjLj0ELj4ELj1ELj1ELj0ELj2ELj0ELj1EE7executeIZNS0_14fft_dit_commonILj256ELj0ELj4E6cint32S6_6cint16E9to_outputILj256ETkNS_17AccumElemBaseTypeE6cacc64JRjEEENSt3__25arrayINS_6vectorIS6_Lj8EEELj4EEERKNSD_INS_5accumIT0_Lj8EEELj4EEEDpOT1_EUljjE_EEvOT_.itX",
+            "Size": 1,
+            "SoftFloat": false
+        },
+        {
+            "Name": "__const._ZN3aie6detail5utils20unroll_for_helper_2dIjLj0ELj4ELj1ELj1ELj0ELj2ELj0ELj1EE7executeIZNS0_14fft_dit_commonILj256ELj0ELj4E6cint32S6_6cint16E9to_outputILj256ETkNS_17AccumElemBaseTypeE6cacc64JRjEEENSt3__25arrayINS_6vectorIS6_Lj8EEELj4EEERKNSD_INS_5accumIT0_Lj8EEELj4EEEDpOT1_EUljjE_EEvOT_.next_it",
+            "Size": 8,
+            "SoftFloat": false
+        },
+        {
+            "Name": "__const._ZN3aie6detail5utils20unroll_for_helper_2dIjLj0ELj4ELj1ELj1ELj0ELj2ELj1ELj1EE7executeIZNS0_14fft_dit_commonILj256ELj0ELj4E6cint32S6_6cint16E9to_outputILj256ETkNS_17AccumElemBaseTypeE6cacc64JRjEEENSt3__25arrayINS_6vectorIS6_Lj8EEELj4EEERKNSD_INS_5accumIT0_Lj8EEELj4EEEDpOT1_EUljjE_EEvOT_.itY",
+            "Size": 1,
+            "SoftFloat": false
+        },
+        {
+            "Name": "__const._ZN3aie6detail5utils20unroll_for_helper_2dIjLj0ELj4ELj1ELj1ELj0ELj2ELj1ELj1EE7executeIZNS0_14fft_dit_commonILj256ELj0ELj4E6cint32S6_6cint16E9to_outputILj256ETkNS_17AccumElemBaseTypeE6cacc64JRjEEENSt3__25arrayINS_6vectorIS6_Lj8EEELj4EEERKNSD_INS_5accumIT0_Lj8EEELj4EEEDpOT1_EUljjE_EEvOT_.itX",
+            "Size": 1,
+            "SoftFloat": false
+        },
+        {
+            "Name": "__const._ZN3aie6detail5utils20unroll_for_helper_2dIjLj0ELj4ELj1ELj1ELj0ELj2ELj1ELj1EE7executeIZNS0_14fft_dit_commonILj256ELj0ELj4E6cint32S6_6cint16E9to_outputILj256ETkNS_17AccumElemBaseTypeE6cacc64JRjEEENSt3__25arrayINS_6vectorIS6_Lj8EEELj4EEERKNSD_INS_5accumIT0_Lj8EEELj4EEEDpOT1_EUljjE_EEvOT_.next_it",
+            "Size": 8,
+            "SoftFloat": false
+        },
+        {
+            "Name": "__const._ZN3aie6detail5utils20unroll_for_helper_2dIjLj0ELj4ELj2ELj1ELj0ELj2ELj0ELj1EE7executeIZNS0_14fft_dit_commonILj256ELj0ELj4E6cint32S6_6cint16E9to_outputILj256ETkNS_17AccumElemBaseTypeE6cacc64JRjEEENSt3__25arrayINS_6vectorIS6_Lj8EEELj4EEERKNSD_INS_5accumIT0_Lj8EEELj4EEEDpOT1_EUljjE_EEvOT_.itY",
+            "Size": 1,
+            "SoftFloat": false
+        },
+        {
+            "Name": "__const._ZN3aie6detail5utils20unroll_for_helper_2dIjLj0ELj4ELj2ELj1ELj0ELj2ELj0ELj1EE7executeIZNS0_14fft_dit_commonILj256ELj0ELj4E6cint32S6_6cint16E9to_outputILj256ETkNS_17AccumElemBaseTypeE6cacc64JRjEEENSt3__25arrayINS_6vectorIS6_Lj8EEELj4EEERKNSD_INS_5accumIT0_Lj8EEELj4EEEDpOT1_EUljjE_EEvOT_.itX",
+            "Size": 1,
+            "SoftFloat": false
+        },
+        {
+            "Name": "__const._ZN3aie6detail5utils20unroll_for_helper_2dIjLj0ELj4ELj2ELj1ELj0ELj2ELj0ELj1EE7executeIZNS0_14fft_dit_commonILj256ELj0ELj4E6cint32S6_6cint16E9to_outputILj256ETkNS_17AccumElemBaseTypeE6cacc64JRjEEENSt3__25arrayINS_6vectorIS6_Lj8EEELj4EEERKNSD_INS_5accumIT0_Lj8EEELj4EEEDpOT1_EUljjE_EEvOT_.next_it",
+            "Size": 8,
+            "SoftFloat": false
+        },
+        {
+            "Name": "__const._ZN3aie6detail5utils20unroll_for_helper_2dIjLj0ELj4ELj2ELj1ELj0ELj2ELj1ELj1EE7executeIZNS0_14fft_dit_commonILj256ELj0ELj4E6cint32S6_6cint16E9to_outputILj256ETkNS_17AccumElemBaseTypeE6cacc64JRjEEENSt3__25arrayINS_6vectorIS6_Lj8EEELj4EEERKNSD_INS_5accumIT0_Lj8EEELj4EEEDpOT1_EUljjE_EEvOT_.itY",
+            "Size": 1,
+            "SoftFloat": false
+        },
+        {
+            "Name": "__const._ZN3aie6detail5utils20unroll_for_helper_2dIjLj0ELj4ELj2ELj1ELj0ELj2ELj1ELj1EE7executeIZNS0_14fft_dit_commonILj256ELj0ELj4E6cint32S6_6cint16E9to_outputILj256ETkNS_17AccumElemBaseTypeE6cacc64JRjEEENSt3__25arrayINS_6vectorIS6_Lj8EEELj4EEERKNSD_INS_5accumIT0_Lj8EEELj4EEEDpOT1_EUljjE_EEvOT_.itX",
+            "Size": 1,
+            "SoftFloat": false
+        },
+        {
+            "Name": "__const._ZN3aie6detail5utils20unroll_for_helper_2dIjLj0ELj4ELj2ELj1ELj0ELj2ELj1ELj1EE7executeIZNS0_14fft_dit_commonILj256ELj0ELj4E6cint32S6_6cint16E9to_outputILj256ETkNS_17AccumElemBaseTypeE6cacc64JRjEEENSt3__25arrayINS_6vectorIS6_Lj8EEELj4EEERKNSD_INS_5accumIT0_Lj8EEELj4EEEDpOT1_EUljjE_EEvOT_.next_it",
+            "Size": 8,
+            "SoftFloat": false
+        },
+        {
+            "Name": "__const._ZN3aie6detail5utils20unroll_for_helper_2dIjLj0ELj4ELj3ELj1ELj0ELj2ELj0ELj1EE7executeIZNS0_14fft_dit_commonILj256ELj0ELj4E6cint32S6_6cint16E9to_outputILj256ETkNS_17AccumElemBaseTypeE6cacc64JRjEEENSt3__25arrayINS_6vectorIS6_Lj8EEELj4EEERKNSD_INS_5accumIT0_Lj8EEELj4EEEDpOT1_EUljjE_EEvOT_.itY",
+            "Size": 1,
+            "SoftFloat": false
+        },
+        {
+            "Name": "__const._ZN3aie6detail5utils20unroll_for_helper_2dIjLj0ELj4ELj3ELj1ELj0ELj2ELj0ELj1EE7executeIZNS0_14fft_dit_commonILj256ELj0ELj4E6cint32S6_6cint16E9to_outputILj256ETkNS_17AccumElemBaseTypeE6cacc64JRjEEENSt3__25arrayINS_6vectorIS6_Lj8EEELj4EEERKNSD_INS_5accumIT0_Lj8EEELj4EEEDpOT1_EUljjE_EEvOT_.itX",
+            "Size": 1,
+            "SoftFloat": false
+        },
+        {
+            "Name": "__const._ZN3aie6detail5utils20unroll_for_helper_2dIjLj0ELj4ELj3ELj1ELj0ELj2ELj0ELj1EE7executeIZNS0_14fft_dit_commonILj256ELj0ELj4E6cint32S6_6cint16E9to_outputILj256ETkNS_17AccumElemBaseTypeE6cacc64JRjEEENSt3__25arrayINS_6vectorIS6_Lj8EEELj4EEERKNSD_INS_5accumIT0_Lj8EEELj4EEEDpOT1_EUljjE_EEvOT_.next_it",
+            "Size": 8,
+            "SoftFloat": false
+        },
+        {
+            "Name": "__const._ZN3aie6detail5utils20unroll_for_helper_2dIjLj0ELj4ELj3ELj1ELj0ELj2ELj1ELj1EE7executeIZNS0_14fft_dit_commonILj256ELj0ELj4E6cint32S6_6cint16E9to_outputILj256ETkNS_17AccumElemBaseTypeE6cacc64JRjEEENSt3__25arrayINS_6vectorIS6_Lj8EEELj4EEERKNSD_INS_5accumIT0_Lj8EEELj4EEEDpOT1_EUljjE_EEvOT_.itY",
+            "Size": 1,
+            "SoftFloat": false
+        },
+        {
+            "Name": "__const._ZN3aie6detail5utils20unroll_for_helper_2dIjLj0ELj4ELj3ELj1ELj0ELj2ELj1ELj1EE7executeIZNS0_14fft_dit_commonILj256ELj0ELj4E6cint32S6_6cint16E9to_outputILj256ETkNS_17AccumElemBaseTypeE6cacc64JRjEEENSt3__25arrayINS_6vectorIS6_Lj8EEELj4EEERKNSD_INS_5accumIT0_Lj8EEELj4EEEDpOT1_EUljjE_EEvOT_.itX",
+            "Size": 1,
+            "SoftFloat": false
+        },
+        {
+            "Name": "__const._ZN3aie6detail5utils20unroll_for_helper_2dIjLj0ELj4ELj3ELj1ELj0ELj2ELj1ELj1EE7executeIZNS0_14fft_dit_commonILj256ELj0ELj4E6cint32S6_6cint16E9to_outputILj256ETkNS_17AccumElemBaseTypeE6cacc64JRjEEENSt3__25arrayINS_6vectorIS6_Lj8EEELj4EEERKNSD_INS_5accumIT0_Lj8EEELj4EEEDpOT1_EUljjE_EEvOT_.next_it",
+            "Size": 8,
+            "SoftFloat": false
+        }
+    ],
+    "UsesCmathStaticVars": false,
+    "Functions": [
+        {
+            "FunctionName": "adf::io_buffer<cint16, adf::direction::in, adf::io_buffer_config<adf::extents<4294967295u>, adf::locking::sync, adf::addressing::linear, adf::margin<0u> > >::data() const",
+            "StackSize": 4,
+            "SoftFloat": false
+        },
+        {
+            "FunctionName": "xf::dsp::aie::fft::dit_1ch::fft_ifft_dit_1ch<cint16, cint32, cint16, 2048u, 1u, 11u, 0u, 4u, 0u, 2048u, 0u, 0u, 0u, 4u, 1u, 0u>::fftMain(adf::io_buffer<cint16, adf::direction::in, adf::io_buffer_config<adf::extents<4294967295u>, adf::locking::sync, adf::addressing::linear, adf::margin<0u> > >&, adf::io_buffer<cint32, adf::direction::out, adf::io_buffer_config<adf::extents<4294967295u>, adf::locking::sync, adf::addressing::linear, adf::margin<0u> > >&)",
+            "StackSize": 9573,
+            "SoftFloat": false
+        },
+        {
+            "FunctionName": "adf::io_buffer<cint32, adf::direction::out, adf::io_buffer_config<adf::extents<4294967295u>, adf::locking::sync, adf::addressing::linear, adf::margin<0u> > >::data() const",
+            "StackSize": 4,
+            "SoftFloat": false
+        },
+        {
+            "FunctionName": "void xf::dsp::aie::set_rnd_mode<4u>()",
+            "StackSize": 0,
+            "SoftFloat": false
+        },
+        {
+            "FunctionName": "void xf::dsp::aie::set_sat_mode<1u>()",
+            "StackSize": 26,
+            "SoftFloat": false
+        },
+        {
+            "FunctionName": "xf::dsp::aie::fft::dit_1ch::kernelFFTClass<cint16, cint32, cint16, 2048u, 1u, 11u, 0u, 4u, 0u, 2048u, 0u, 0u>::kernelFFT(cint16*, cint32*)",
+            "StackSize": 9553,
+            "SoftFloat": false
+        },
+        {
+            "FunctionName": "xf::dsp::aie::fft::dit_1ch::stockhamStages<cint16, cint32, cint16, cint32, 2048u, 1u, 11u, 0u, 4u, 0u, 2048u, 0u, 0u>::stagePreamble(cint16**, cint32*, cint32*, cint16*, cint32*)",
+            "StackSize": 9529,
+            "SoftFloat": false
+        },
+        {
+            "FunctionName": "xf::dsp::aie::fft::dit_1ch::fft_ifft_dit_1ch<cint16, cint32, cint16, 2048u, 1u, 11u, 0u, 4u, 0u, 2048u, 0u, 0u, 0u, 4u, 1u, 0u>::fft_ifft_dit_1ch()",
+            "StackSize": 12,
+            "SoftFloat": false
+        },
+        {
+            "FunctionName": "i9_user()",
+            "StackSize": 0,
+            "SoftFloat": false
+        },
+        {
+            "FunctionName": "aie::set_saturation(aie::saturation_mode)",
+            "StackSize": 26,
+            "SoftFloat": false
+        },
+        {
+            "FunctionName": "aie::tile::current()",
+            "StackSize": 11,
+            "SoftFloat": false
+        },
+        {
+            "FunctionName": "aie::tile::set_saturation(aie::saturation_mode)",
+            "StackSize": 20,
+            "SoftFloat": false
+        },
+        {
+            "FunctionName": "aie::detail::tile::current()",
+            "StackSize": 5,
+            "SoftFloat": false
+        },
+        {
+            "FunctionName": "aie::tile::tile(aie::detail::tile const&)",
+            "StackSize": 8,
+            "SoftFloat": false
+        },
+        {
+            "FunctionName": "aie::detail::tile::tile()",
+            "StackSize": 4,
+            "SoftFloat": false
+        },
+        {
+            "FunctionName": "aie::detail::tile::set_saturation(aie::saturation_mode)",
+            "StackSize": 12,
+            "SoftFloat": false
+        },
+        {
+            "FunctionName": "set_satmode(unsigned int)",
+            "StackSize": 4,
+            "SoftFloat": false
+        },
+        {
+            "FunctionName": "aie::vector<cint32, 8u>::vector(v8cint32)",
+            "StackSize": 136,
+            "SoftFloat": false
+        },
+        {
+            "FunctionName": "xf::dsp::aie::fft::dit_1ch::stockhamStages<cint16, cint32, cint16, cint32, 2048u, 1u, 11u, 0u, 4u, 0u, 2048u, 0u, 0u>::calc(cint16*, cint16**, cint32*, cint32*, cint32*)",
+            "StackSize": 9484,
+            "SoftFloat": false
+        },
+        {
+            "FunctionName": "void xf::dsp::aie::fft::dit_1ch::opt_int_stage<cint16, cint32, cint32, cint16, 0, 0, 2048, 11, 0, 4, 1, 12, 4096>(cint16*, cint32*, cint32**, cint16**, unsigned int&, bool&)",
+            "StackSize": 3351,
+            "SoftFloat": false
+        },
+        {
+            "FunctionName": "void xf::dsp::aie::fft::dit_1ch::opt_int_stage<cint16, cint32, cint32, cint16, 0, 2, 2048, 11, 0, 4, 1, 12, 4096>(cint16*, cint32*, cint32**, cint16**, unsigned int&, bool&)",
+            "StackSize": 9419,
+            "SoftFloat": false
+        },
+        {
+            "FunctionName": "void xf::dsp::aie::fft::dit_1ch::opt_int_stage<cint16, cint32, cint32, cint16, 0, 4, 2048, 11, 0, 4, 1, 12, 4096>(cint16*, cint32*, cint32**, cint16**, unsigned int&, bool&)",
+            "StackSize": 28,
+            "SoftFloat": false
+        },
+        {
+            "FunctionName": "void xf::dsp::aie::fft::dit_1ch::opt_int_stage<cint16, cint32, cint32, cint16, 0, 6, 2048, 11, 0, 4, 1, 12, 4096>(cint16*, cint32*, cint32**, cint16**, unsigned int&, bool&)",
+            "StackSize": 28,
+            "SoftFloat": false
+        },
+        {
+            "FunctionName": "void xf::dsp::aie::fft::dit_1ch::opt_int_stage<cint16, cint32, cint32, cint16, 0, 8, 2048, 11, 0, 4, 1, 12, 4096>(cint16*, cint32*, cint32**, cint16**, unsigned int&, bool&)",
+            "StackSize": 28,
+            "SoftFloat": false
+        },
+        {
+            "FunctionName": "void xf::dsp::aie::fft::dit_1ch::opt_int_stage<cint16, cint32, cint32, cint16, 0, 10, 2048, 11, 0, 4, 1, 12, 4096>(cint16*, cint32*, cint32**, cint16**, unsigned int&, bool&)",
+            "StackSize": 28,
+            "SoftFloat": false
+        },
+        {
+            "FunctionName": "aie::detail::vector_base<cint16, 8u>::to_native() const requires (aie::detail::vector_base::bits())<=(1024)",
+            "StackSize": 4,
+            "SoftFloat": false
+        },
+        {
+            "FunctionName": "void xf::dsp::aie::fft::dit_1ch::stage_radix2_dit<cint16, cint32, cint16, 1024u, 0u>(cint16 const*, cint16 const*, unsigned int const&, unsigned int const&, cint32*, bool const&)",
+            "StackSize": 3311,
+            "SoftFloat": false
+        },
+        {
+            "FunctionName": "void aie::fft_dit_r2_stage<1024u, cint16, cint32, cint16>(cint16 const*, cint16 const*, unsigned int, unsigned int, unsigned int, bool, cint32*) requires (aie::arch::is<aie::arch::ArchGeneration, aie::arch::ArchGeneration requires ((std::is_same_v<1024u, aie::arch::ArchGeneration>)&&...)>)((aie::arch::ArchGeneration)1, (aie::arch::ArchGeneration)2)",
+            "StackSize": 3283,
+            "SoftFloat": false
+        },
+        {
+            "FunctionName": "aie::detail::fft_dit_stage<2u, 1024u, cint16, cint32, cint16>::run(cint16 const*, cint16 const*, unsigned int, unsigned int, unsigned int, bool, cint32*)",
+            "StackSize": 3254,
+            "SoftFloat": false
+        },
+        {
+            "FunctionName": "aie::vector<cint16, 16u> aie::vector<cint16, 16u>::extract<16u>(unsigned int) const",
+            "StackSize": 225,
+            "SoftFloat": false
+        },
+        {
+            "FunctionName": "aie::detail::broadcast_bits_common_impl<32u, cint16, 16u>::run(cint16 const&)",
+            "StackSize": 468,
+            "SoftFloat": false
+        },
+        {
+            "FunctionName": "aie::detail::fft_dit<1024u, 0u, 2u, cint16, cint32, cint16>::fft_dit(unsigned int, unsigned int, bool)",
+            "StackSize": 705,
+            "SoftFloat": false
+        },
+        {
+            "FunctionName": "aie::detail::fft_dit_common<1024u, 0u, 2u, cint16, cint32, cint16>::block_size(unsigned int)",
+            "StackSize": 9,
+            "SoftFloat": false
+        },
+        {
+            "FunctionName": "aie::detail::fft_dit<1024u, 0u, 2u, cint16, cint32, cint16>::begin_stage(cint16 const*, cint16 const*)",
+            "StackSize": 40,
+            "SoftFloat": false
+        },
+        {
+            "FunctionName": "aie::detail::fft_dit<1024u, 0u, 2u, cint16, cint32, cint16>::dit(aie::detail::fft_dit<1024u, 0u, 2u, cint16, cint32, cint16>::input_data const&)",
+            "StackSize": 2893,
+            "SoftFloat": false
+        },
+        {
+            "FunctionName": "aie::detail::fft_dit<1024u, 0u, 2u, cint16, cint32, cint16>::stage_iterator::operator++(int)",
+            "StackSize": 80,
+            "SoftFloat": false
+        },
+        {
+            "FunctionName": "aie::detail::fft_dit<1024u, 0u, 2u, cint16, cint32, cint16>::stage_iterator::operator*()",
+            "StackSize": 80,
+            "SoftFloat": false
+        },
+        {
+            "FunctionName": "std::__2::array<aie::vector<cint32, 8u>, 2u>::operator[][abi:v160003](unsigned int) const",
+            "StackSize": 8,
+            "SoftFloat": false
+        },
+        {
+            "FunctionName": "aie::detail::restrict_vector_iterator<cint32, 8u, 1u, (aie_dm_resource)0>::operator++(int)",
+            "StackSize": 32,
+            "SoftFloat": false
+        },
+        {
+            "FunctionName": "aie::detail::restrict_vector_iterator<cint32, 8u, 1u, (aie_dm_resource)0>::operator*()",
+            "StackSize": 13,
+            "SoftFloat": false
+        },
+        {
+            "FunctionName": "aie::detail::zeros_bits<32u, cint16, 8u>::run()",
+            "StackSize": 660,
+            "SoftFloat": false
+        },
+        {
+            "FunctionName": "aie::vector<cint16, 8u>::operator v8cint16() const",
+            "StackSize": 12,
+            "SoftFloat": false
+        },
+        {
+            "FunctionName": "aie::detail::zeros_bits_common_impl<32u, cint16, 8u>::run()",
+            "StackSize": 660,
+            "SoftFloat": false
+        },
+        {
+            "FunctionName": "aie::vector<cint16, 8u>::vector()",
+            "StackSize": 8,
+            "SoftFloat": false
+        },
+        {
+            "FunctionName": "aie::detail::zeros_bits_common_impl<32u, cint16, 16u>::run()",
+            "StackSize": 528,
+            "SoftFloat": false
+        },
+        {
+            "FunctionName": "aie::vector<cint16, 8u> aie::vector<cint16, 16u>::extract<8u>(unsigned int) const",
+            "StackSize": 337,
+            "SoftFloat": false
+        },
+        {
+            "FunctionName": "aie::detail::vector_base<cint16, 8u>::vector_base()",
+            "StackSize": 4,
+            "SoftFloat": false
+        },
+        {
+            "FunctionName": "aie::detail::vector_storage<cint16, 8u>::undef()",
+            "StackSize": 0,
+            "SoftFloat": false
+        },
+        {
+            "FunctionName": "undef_v8cint16()",
+            "StackSize": 0,
+            "SoftFloat": false
+        },
+        {
+            "FunctionName": "aie::vector<cint16, 16u>::vector()",
+            "StackSize": 8,
+            "SoftFloat": false
+        },
+        {
+            "FunctionName": "aie::detail::(anonymous namespace)::native_broadcast<32u, cint16, 16u>::run_zeros()",
+            "StackSize": 332,
+            "SoftFloat": false
+        },
+        {
+            "FunctionName": "aie::vector<cint16, 16u>::vector(v16cint16)",
+            "StackSize": 136,
+            "SoftFloat": false
+        },
+        {
+            "FunctionName": "aie::detail::vector_base<cint16, 16u>::vector_base()",
+            "StackSize": 4,
+            "SoftFloat": false
+        },
+        {
+            "FunctionName": "aie::detail::vector_storage<cint16, 16u>::undef()",
+            "StackSize": 0,
+            "SoftFloat": false
+        },
+        {
+            "FunctionName": "undef_v16cint16()",
+            "StackSize": 0,
+            "SoftFloat": false
+        },
+        {
+            "FunctionName": "broadcast_zero_to_v16int32()",
+            "StackSize": 4,
+            "SoftFloat": false
+        },
+        {
+            "FunctionName": "v16cint16::v16cint16(v16int32)",
+            "StackSize": 204,
+            "SoftFloat": false
+        },
+        {
+            "FunctionName": "broadcast_s32(int)",
+            "StackSize": 4,
+            "SoftFloat": false
+        },
+        {
+            "FunctionName": "v16cint16::v16cint16(chessllvmInternal, v128int4)",
+            "StackSize": 72,
+            "SoftFloat": false
+        },
+        {
+            "FunctionName": "aie::detail::vector_base<cint16, 16u>::vector_base(v16cint16)",
+            "StackSize": 68,
+            "SoftFloat": false
+        },
+        {
+            "FunctionName": "aie::detail::vector_base<cint16, 8u> aie::detail::vector_base<cint16, 16u>::extract<8u>(unsigned int) const",
+            "StackSize": 265,
+            "SoftFloat": false
+        },
+        {
+            "FunctionName": "aie::vector<cint16, 8u>::vector(aie::detail::vector_base<cint16, 8u> const&)",
+            "StackSize": 8,
+            "SoftFloat": false
+        },
+        {
+            "FunctionName": "aie::detail::vector_base<cint16, 8u> aie::detail::vector_base<cint16, 16u>::extract_helper<8u>(unsigned int) const",
+            "StackSize": 256,
+            "SoftFloat": false
+        },
+        {
+            "FunctionName": "me_primitive::ext_ch(v8cacc64)",
+            "StackSize": 128,
+            "SoftFloat": false
+        },
+        {
+            "FunctionName": "aie::vector<cint32, 4u> aie::detail::accum_base<(aie::detail::AccumClass)1, 64u, 4u>::to_vector<cint32>(int) const",
+            "StackSize": 468,
+            "SoftFloat": false
+        },
+        {
+            "FunctionName": "aie::vector<cint32, 4u> aie::detail::accum_base<(aie::detail::AccumClass)1, 64u, 4u>::to_vector_sign<cint32>(bool, int) const",
+            "StackSize": 460,
+            "SoftFloat": false
+        },
+        {
+            "FunctionName": "auto aie::detail::vector_extract<8u, v16cint16>(v16cint16 const&, unsigned int)",
+            "StackSize": 172,
+            "SoftFloat": false
+        },
+        {
+            "FunctionName": "aie::detail::vector_base<cint16, 8u>::vector_base(v8cint16)",
+            "StackSize": 36,
+            "SoftFloat": false
+        },
+        {
+            "FunctionName": "extract_v8cint16(v16cint16, int)",
+            "StackSize": 164,
+            "SoftFloat": false
+        },
+        {
+            "FunctionName": "me_primitive::ext_xl(v16cint16)",
+            "StackSize": 64,
+            "SoftFloat": false
+        },
+        {
+            "FunctionName": "me_primitive::ext_xh(v16cint16)",
+            "StackSize": 64,
+            "SoftFloat": false
+        },
+        {
+            "FunctionName": "aie::vector<cint16, 8u>::to_native() const",
+            "StackSize": 8,
+            "SoftFloat": false
+        },
+        {
+            "FunctionName": "aie::detail::restrict_vector_iterator<cint32, 8u, 1u, (aie_dm_resource)0>::operator+=(int)",
+            "StackSize": 16,
+            "SoftFloat": false
+        },
+        {
+            "FunctionName": "aie::detail::fft_dit<1024u, 0u, 2u, cint16, cint32, cint16>::stage_iterator::stage_iterator(cint16 const*, cint16 const*, unsigned int)",
+            "StackSize": 24,
+            "SoftFloat": false
+        },
+        {
+            "FunctionName": "aie::detail::utils::iteration_dim<unsigned int, 0u, 2u, 0u>::operator unsigned int() const",
+            "StackSize": 8,
+            "SoftFloat": false
+        },
+        {
+            "FunctionName": "addr_t::addr_t(int)",
+            "StackSize": 8,
+            "SoftFloat": false
+        },
+        {
+            "FunctionName": "std::__2::array<aie::vector<cint32, 8u>, 2u>::array()",
+            "StackSize": 12,
+            "SoftFloat": false
+        },
+        {
+            "FunctionName": "aie::accum<cacc64, 8u>::accum()",
+            "StackSize": 8,
+            "SoftFloat": false
+        },
+        {
+            "FunctionName": "concat(v8cint16, v8cint16)",
+            "StackSize": 128,
+            "SoftFloat": false
+        },
+        {
+            "FunctionName": "aie::detail::broadcast_bits<32u, cint16, 16u>::run(cint16 const&)",
+            "StackSize": 472,
+            "SoftFloat": false
+        },
+        {
+            "FunctionName": "aie::accum<cacc64, 8u>::accum<cint16>(aie::vector<cint16, 8u> const&, int)",
+            "StackSize": 437,
+            "SoftFloat": false
+        },
+        {
+            "FunctionName": "mac_elem_8_2_conf(v16cint16, v16cint16, v8cacc64, int, int, int, int, int)",
+            "StackSize": 544,
+            "SoftFloat": false
+        },
+        {
+            "FunctionName": "aie::vector<cint16, 16u>::operator v16cint16() const",
+            "StackSize": 12,
+            "SoftFloat": false
+        },
+        {
+            "FunctionName": "aie::accum<cacc64, 8u>::operator v8cacc64() const",
+            "StackSize": 8,
+            "SoftFloat": false
+        },
+        {
+            "FunctionName": "aie::accum<cacc64, 8u>::accum(v8cacc64)",
+            "StackSize": 264,
+            "SoftFloat": false
+        },
+        {
+            "FunctionName": "msc_elem_8_2_conf(v16cint16, v16cint16, v8cacc64, int, int, int, int, int)",
+            "StackSize": 544,
+            "SoftFloat": false
+        },
+        {
+            "FunctionName": "aie::vector<cint32, 8u>::vector()",
+            "StackSize": 8,
+            "SoftFloat": false
+        },
+        {
+            "FunctionName": "aie::detail::vector_base<cint32, 8u>::vector_base()",
+            "StackSize": 4,
+            "SoftFloat": false
+        },
+        {
+            "FunctionName": "aie::detail::vector_storage<cint32, 8u>::undef()",
+            "StackSize": 0,
+            "SoftFloat": false
+        },
+        {
+            "FunctionName": "undef_v8cint32()",
+            "StackSize": 0,
+            "SoftFloat": false
+        },
+        {
+            "FunctionName": "aie::detail::accum_base<(aie::detail::AccumClass)1, 64u, 8u>::accum_base()",
+            "StackSize": 4,
+            "SoftFloat": false
+        },
+        {
+            "FunctionName": "aie::detail::accum_storage<(aie::detail::AccumClass)1, 64u, 8u>::undef()",
+            "StackSize": 0,
+            "SoftFloat": false
+        },
+        {
+            "FunctionName": "undef_v8cacc64()",
+            "StackSize": 0,
+            "SoftFloat": false
+        },
+        {
+            "FunctionName": "me_primitive::concat_x_w(v8cint16, v8cint16)",
+            "StackSize": 64,
+            "SoftFloat": false
+        },
+        {
+            "FunctionName": "aie::detail::fft_dit<256u, 0u, 4u, cint32, cint32, cint16>::stage_iterator::operator++(int)",
+            "StackSize": 80,
+            "SoftFloat": false
+        },
+        {
+            "FunctionName": "broadcast_to_v16int32(int)",
+            "StackSize": 4,
+            "SoftFloat": false
+        },
+        {
+            "FunctionName": "aie::detail::vector_base<cint16, 16u> aie::detail::vector_base<cint16, 16u>::extract<16u>(unsigned int) const",
+            "StackSize": 89,
+            "SoftFloat": false
+        },
+        {
+            "FunctionName": "aie::vector<cint16, 16u>::vector(aie::detail::vector_base<cint16, 16u> const&)",
+            "StackSize": 8,
+            "SoftFloat": false
+        },
+        {
+            "FunctionName": "aie::detail::vector_base<cint16, 16u> aie::detail::vector_base<cint16, 16u>::extract_helper<16u>(unsigned int) const",
+            "StackSize": 80,
+            "SoftFloat": false
+        },
+        {
+            "FunctionName": "void aie::accum<cacc64, 8u>::from_vector<cint16>(aie::vector<cint16, 8u> const&, int)",
+            "StackSize": 425,
+            "SoftFloat": false
+        },
+        {
+            "FunctionName": "void aie::detail::accum_base<(aie::detail::AccumClass)1, 64u, 8u>::from_vector<cint16>(aie::vector<cint16, 8u> const&, int)",
+            "StackSize": 413,
+            "SoftFloat": false
+        },
+        {
+            "FunctionName": "void aie::detail::accum_base<(aie::detail::AccumClass)1, 64u, 8u>::from_vector_sign<cint16>(aie::vector<cint16, 8u> const&, bool, int)",
+            "StackSize": 401,
+            "SoftFloat": false
+        },
+        {
+            "FunctionName": "auto aie::detail::accum_base<(aie::detail::AccumClass)1, 64u, 8u>::get_ups<cint16, 8u>()::{lambda(auto:1 const&, int, bool)#1}::operator()<aie::vector<cint16, 8u> >(aie::vector<cint16, 8u> const&, int, bool) const",
+            "StackSize": 259,
+            "SoftFloat": false
+        },
+        {
+            "FunctionName": "ups_to_v8cacc64(v8cint16, int, int)",
+            "StackSize": 214,
+            "SoftFloat": false
+        },
+        {
+            "FunctionName": "uint6_t::uint6_t(int)",
+            "StackSize": 8,
+            "SoftFloat": false
+        },
+        {
+            "FunctionName": "chessEnableIf<chessIsCompatible<chessRemoveQual<bool>::type, bool>::value, v8cacc64>::type me_primitive::ups_w2c<bool>(v8cint16, uint6_t, uint1_t, uint1_t, uint2_t, bool&)",
+            "StackSize": 169,
+            "SoftFloat": false
+        },
+        {
+            "FunctionName": "uint1_t::uint1_t(int)",
+            "StackSize": 8,
+            "SoftFloat": false
+        },
+        {
+            "FunctionName": "get_satmode()",
+            "StackSize": 0,
+            "SoftFloat": false
+        },
+        {
+            "FunctionName": "uint2_t::uint2_t(unsigned int)",
+            "StackSize": 8,
+            "SoftFloat": false
+        },
+        {
+            "FunctionName": "me_detail::compute_control(int, int, int, int, int, int, int, int, int, int, int)",
+            "StackSize": 44,
+            "SoftFloat": false
+        },
+        {
+            "FunctionName": "me_primitive::mac16_conf(v16cint16, v16cint16, v8cacc64, int, uint1_t, uint1_t)",
+            "StackSize": 262,
+            "SoftFloat": false
+        },
+        {
+            "FunctionName": "aie::vector<cint16, 16u>::to_native() const",
+            "StackSize": 8,
+            "SoftFloat": false
+        },
+        {
+            "FunctionName": "aie::detail::vector_base<cint16, 16u>::to_native() const requires (aie::detail::vector_base::bits())<=(1024)",
+            "StackSize": 4,
+            "SoftFloat": false
+        },
+        {
+            "FunctionName": "aie::detail::accum_base<(aie::detail::AccumClass)1, 64u, 8u>::operator v8cacc64() const",
+            "StackSize": 4,
+            "SoftFloat": false
+        },
+        {
+            "FunctionName": "aie::detail::accum_base<(aie::detail::AccumClass)1, 64u, 8u>::accum_base(v8cacc64)",
+            "StackSize": 132,
+            "SoftFloat": false
+        },
+        {
+            "FunctionName": "aie::vector<cint32, 8u>& aie::vector<cint32, 8u>::insert<4u>(unsigned int, aie::vector<cint32, 4u> const&)",
+            "StackSize": 397,
+            "SoftFloat": false
+        },
+        {
+            "FunctionName": "std::__2::array<aie::vector<cint32, 8u>, 2u>::operator[][abi:v160003](unsigned int)",
+            "StackSize": 8,
+            "SoftFloat": false
+        },
+        {
+            "FunctionName": "std::__2::array<aie::accum<cacc64, 8u>, 2u>::operator[][abi:v160003](unsigned int) const",
+            "StackSize": 8,
+            "SoftFloat": false
+        },
+        {
+            "FunctionName": "aie::accum<cacc64, 4u> aie::accum<cacc64, 8u>::extract<4u>(unsigned int) const",
+            "StackSize": 753,
+            "SoftFloat": false
+        },
+        {
+            "FunctionName": "aie::vector<cint32, 4u> aie::accum<cacc64, 4u>::to_vector<cint32>(int) const",
+            "StackSize": 476,
+            "SoftFloat": false
+        },
+        {
+            "FunctionName": "aie::detail::vector_base<cint32, 8u>& aie::detail::vector_base<cint32, 8u>::insert<4u>(unsigned int, aie::detail::vector_base<cint32, 4u> const&)",
+            "StackSize": 385,
+            "SoftFloat": false
+        },
+        {
+            "FunctionName": "void aie::detail::vector_base<cint32, 8u>::insert_helper<4u>(unsigned int, aie::detail::vector_base<cint32, 4u> const&)",
+            "StackSize": 372,
+            "SoftFloat": false
+        },
+        {
+            "FunctionName": "insert(v8cint32, int, v4cint32)",
+            "StackSize": 260,
+            "SoftFloat": false
+        },
+        {
+            "FunctionName": "aie::detail::vector_base<cint32, 4u>::operator v4cint32() const requires (aie::detail::vector_base::bits())<=(1024)",
+            "StackSize": 8,
+            "SoftFloat": false
+        },
+        {
+            "FunctionName": "me_primitive::upd_xl(v8cint32, v4cint32)",
+            "StackSize": 96,
+            "SoftFloat": false
+        },
+        {
+            "FunctionName": "me_primitive::upd_xh(v8cint32, v4cint32)",
+            "StackSize": 96,
+            "SoftFloat": false
+        },
+        {
+            "FunctionName": "aie::detail::vector_base<cint32, 4u>::to_native() const requires (aie::detail::vector_base::bits())<=(1024)",
+            "StackSize": 4,
+            "SoftFloat": false
+        },
+        {
+            "FunctionName": "aie::detail::accum_base<(aie::detail::AccumClass)1, 64u, 4u> aie::detail::accum_base<(aie::detail::AccumClass)1, 64u, 8u>::extract<4u>(unsigned int) const",
+            "StackSize": 617,
+            "SoftFloat": false
+        },
+        {
+            "FunctionName": "aie::accum<cacc64, 4u>::accum(aie::detail::accum_base<(aie::detail::AccumClass)1, 64u, 4u> const&)",
+            "StackSize": 8,
+            "SoftFloat": false
+        },
+        {
+            "FunctionName": "aie::detail::accum_base<(aie::detail::AccumClass)1, 64u, 4u>::accum_base()",
+            "StackSize": 4,
+            "SoftFloat": false
+        },
+        {
+            "FunctionName": "auto aie::detail::accum_extract<4u, v8cacc64>(v8cacc64 const&, unsigned int)",
+            "StackSize": 332,
+            "SoftFloat": false
+        },
+        {
+            "FunctionName": "aie::detail::accum_base<(aie::detail::AccumClass)1, 64u, 4u>::accum_base(v4cacc64)",
+            "StackSize": 68,
+            "SoftFloat": false
+        },
+        {
+            "FunctionName": "aie::detail::accum_storage<(aie::detail::AccumClass)1, 64u, 4u>::undef()",
+            "StackSize": 0,
+            "SoftFloat": false
+        },
+        {
+            "FunctionName": "undef_v4cacc64()",
+            "StackSize": 0,
+            "SoftFloat": false
+        },
+        {
+            "FunctionName": "extract_v4cacc64(v8cacc64, int)",
+            "StackSize": 324,
+            "SoftFloat": false
+        },
+        {
+            "FunctionName": "me_primitive::ext_cl(v8cacc64)",
+            "StackSize": 128,
+            "SoftFloat": false
+        },
+        {
+            "FunctionName": "aie::vector<cint32, 4u>::vector()",
+            "StackSize": 8,
+            "SoftFloat": false
+        },
+        {
+            "FunctionName": "void aie::detail::utils::unroll_times<1u, aie::detail::accum_base<(aie::detail::AccumClass)1, 64u, 4u>::to_vector_sign<cint32>(bool, int) const::{lambda(unsigned int)#1}>(aie::detail::accum_base<(aie::detail::AccumClass)1, 64u, 4u>::to_vector_sign<cint32>(bool, int) const::{lambda(unsigned int)#1}&&)",
+            "StackSize": 382,
+            "SoftFloat": false
+        },
+        {
+            "FunctionName": "aie::detail::vector_base<cint32, 4u>::vector_base()",
+            "StackSize": 4,
+            "SoftFloat": false
+        },
+        {
+            "FunctionName": "aie::detail::vector_storage<cint32, 4u>::undef()",
+            "StackSize": 0,
+            "SoftFloat": false
+        },
+        {
+            "FunctionName": "undef_v4cint32()",
+            "StackSize": 0,
+            "SoftFloat": false
+        },
+        {
+            "FunctionName": "void aie::detail::utils::unroll_for_helper<unsigned int, 0u, 1u, 0u, 1u>::execute<aie::detail::accum_base<(aie::detail::AccumClass)1, 64u, 4u>::to_vector_sign<cint32>(bool, int) const::{lambda(unsigned int)#1}>(aie::detail::accum_base<(aie::detail::AccumClass)1, 64u, 4u>::to_vector_sign<cint32>(bool, int) const::{lambda(unsigned int)#1}&&)",
+            "StackSize": 374,
+            "SoftFloat": false
+        },
+        {
+            "FunctionName": "aie::detail::accum_base<(aie::detail::AccumClass)1, 64u, 4u>::to_vector_sign<cint32>(bool, int) const::{lambda(unsigned int)#1}::operator()(unsigned int) const",
+            "StackSize": 365,
+            "SoftFloat": false
+        },
+        {
+            "FunctionName": "aie::detail::utils::iteration_dim<unsigned int, 0u, 1u, 0u>::operator unsigned int() const",
+            "StackSize": 8,
+            "SoftFloat": false
+        },
+        {
+            "FunctionName": "void aie::detail::utils::unroll_for_helper<unsigned int, 0u, 1u, 1u, 1u>::execute<aie::detail::accum_base<(aie::detail::AccumClass)1, 64u, 4u>::to_vector_sign<cint32>(bool, int) const::{lambda(unsigned int)#1}>(aie::detail::accum_base<(aie::detail::AccumClass)1, 64u, 4u>::to_vector_sign<cint32>(bool, int) const::{lambda(unsigned int)#1}&&)",
+            "StackSize": 4,
+            "SoftFloat": false
+        },
+        {
+            "FunctionName": "auto aie::detail::accum_base<(aie::detail::AccumClass)1, 64u, 4u>::get_srs<cint32>()::{lambda(auto:1 const&, int, bool)#1}::operator()<aie::detail::accum_base<(aie::detail::AccumClass)1, 64u, 4u> >(aie::detail::accum_base<(aie::detail::AccumClass)1, 64u, 4u> const&, int, bool) const",
+            "StackSize": 261,
+            "SoftFloat": false
+        },
+        {
+            "FunctionName": "aie::detail::accum_base<(aie::detail::AccumClass)1, 64u, 4u> aie::detail::accum_base<(aie::detail::AccumClass)1, 64u, 4u>::extract<4u>(unsigned int) const",
+            "StackSize": 81,
+            "SoftFloat": false
+        },
+        {
+            "FunctionName": "aie::vector<cint32, 4u>::vector(v4cint32)",
+            "StackSize": 72,
+            "SoftFloat": false
+        },
+        {
+            "FunctionName": "aie::vector<cint32, 4u>& aie::vector<cint32, 4u>::insert<4u>(unsigned int, aie::vector<cint32, 4u> const&)",
+            "StackSize": 41,
+            "SoftFloat": false
+        },
+        {
+            "FunctionName": "aie::detail::vector_base<cint32, 4u>::vector_base(v4cint32)",
+            "StackSize": 36,
+            "SoftFloat": false
+        },
+        {
+            "FunctionName": "aie::detail::vector_base<cint32, 4u>& aie::detail::vector_base<cint32, 4u>::insert<4u>(unsigned int, aie::detail::vector_base<cint32, 4u> const&)",
+            "StackSize": 29,
+            "SoftFloat": false
+        },
+        {
+            "FunctionName": "void aie::detail::vector_base<cint32, 4u>::insert_helper<4u>(unsigned int, aie::detail::vector_base<cint32, 4u> const&)",
+            "StackSize": 16,
+            "SoftFloat": false
+        },
+        {
+            "FunctionName": "srs_to_v4cint32(v4cacc64, int, int)",
+            "StackSize": 184,
+            "SoftFloat": false
+        },
+        {
+            "FunctionName": "aie::detail::accum_base<(aie::detail::AccumClass)1, 64u, 4u>::operator v4cacc64() const",
+            "StackSize": 4,
+            "SoftFloat": false
+        },
+        {
+            "FunctionName": "chessEnableIf<chessIsCompatible<chessRemoveQual<bool>::type, bool>::value, v4cint32>::type me_primitive::lsrs<bool>(v4cacc64, uint6_t, uint1_t, uint1_t, uint2_t, uint4_t, bool&)",
+            "StackSize": 106,
+            "SoftFloat": false
+        },
+        {
+            "FunctionName": "get_rnd()",
+            "StackSize": 0,
+            "SoftFloat": false
+        },
+        {
+            "FunctionName": "uint4_t::uint4_t(unsigned int)",
+            "StackSize": 8,
+            "SoftFloat": false
+        },
+        {
+            "FunctionName": "aie::detail::utils::iteration_dim<unsigned int, 0u, 1u, 0u>::current() const",
+            "StackSize": 4,
+            "SoftFloat": false
+        },
+        {
+            "FunctionName": "aie::detail::utils::iteration_dim<unsigned int, 0u, 2u, 0u>::current() const",
+            "StackSize": 4,
+            "SoftFloat": false
+        },
+        {
+            "FunctionName": "aie::detail::utils::iteration_dim<unsigned int, 0u, 2u, 1u>::operator unsigned int() const",
+            "StackSize": 8,
+            "SoftFloat": false
+        },
+        {
+            "FunctionName": "aie::detail::utils::iteration_dim<unsigned int, 0u, 2u, 1u>::current() const",
+            "StackSize": 4,
+            "SoftFloat": false
+        },
+        {
+            "FunctionName": "aie::detail::fft_dit<1024u, 0u, 2u, cint16, cint32, cint16>::stage_iterator::operator++()",
+            "StackSize": 68,
+            "SoftFloat": false
+        },
+        {
+            "FunctionName": "v8cint16 const chess_storage_DM_bankA* add_2d_ptr<v8cint16 const chess_storage_DM_bankA>(v8cint16 const chess_storage_DM_bankA, int, int, addr_t&, int)",
+            "StackSize": 64,
+            "SoftFloat": false
+        },
+        {
+            "FunctionName": "cint16 const* add_2d_ptr<cint16 const>(cint16 const*, int, int, addr_t&, int)",
+            "StackSize": 64,
+            "SoftFloat": false
+        },
+        {
+            "FunctionName": "chessEnableIf<chessIsCompatible<chessRemoveQual<addr_t>::type, addr_t>::value, cint16 const*>::type add_2d_int<cint16 const, addr_t>(cint16 const*, int, int, addr_t, addr_t, addr_t&)",
+            "StackSize": 32,
+            "SoftFloat": false
+        },
+        {
+            "FunctionName": "chessEnableIf<chessIsCompatible<chessRemoveQual<addr_t>::type, v8cint16 const chess_storage_DM_bankA>::value, v8cint16 const chess_storage_DM_bankA*>::type add_2d_int<v8cint16 const chess_storage_DM_bankA, addr_t>(v8cint16 const chess_storage_DM_bankA, int, int, v8cint16 const chess_storage_DM_bankA, v8cint16 const chess_storage_DM_bankA, chessRemoveQual&)",
+            "StackSize": 32,
+            "SoftFloat": false
+        },
+        {
+            "FunctionName": "aie::vector<cint16, 8u>::vector(v8cint16)",
+            "StackSize": 72,
+            "SoftFloat": false
+        },
+        {
+            "FunctionName": "aie::detail::restrict_vector_iterator<cint32, 8u, 1u, (aie_dm_resource)0>::operator++()",
+            "StackSize": 20,
+            "SoftFloat": false
+        },
+        {
+            "FunctionName": "aie::detail::restrict_vector_iterator<cint32, 8u, 1u, (aie_dm_resource)0>::increment(int) const",
+            "StackSize": 8,
+            "SoftFloat": false
+        },
+        {
+            "FunctionName": "aie::detail::iterator_stride<1u>::value()",
+            "StackSize": 0,
+            "SoftFloat": false
+        },
+        {
+            "FunctionName": "bool aie::detail::check_vector_alignment<8u, cint32>(cint32 const*)",
+            "StackSize": 4,
+            "SoftFloat": false
+        },
+        {
+            "FunctionName": "void xf::dsp::aie::fft::dit_1ch::stage_radix4_dit<cint32, cint32, cint16, 256u, 0u>(cint32 const*, cint16 const*, cint16 const*, cint16 const*, unsigned int const&, unsigned int const&, cint32*, bool const&)",
+            "StackSize": 9379,
+            "SoftFloat": false
+        },
+        {
+            "FunctionName": "void aie::fft_dit_r4_stage<256u, cint32, cint32, cint16>(cint32 const*, cint16 const*, cint16 const*, cint16 const*, unsigned int, unsigned int, unsigned int, bool, cint32*) requires (aie::arch::is<aie::arch::ArchGeneration, aie::arch::ArchGeneration requires ((std::is_same_v<256u, aie::arch::ArchGeneration>)&&...)>)((aie::arch::ArchGeneration)1, (aie::arch::ArchGeneration)2)",
+            "StackSize": 9343,
+            "SoftFloat": false
+        },
+        {
+            "FunctionName": "aie::detail::fft_dit_common<256u, 0u, 4u, cint32, cint32, cint16>::block_size(unsigned int)",
+            "StackSize": 9,
+            "SoftFloat": false
+        },
+        {
+            "FunctionName": "aie::detail::fft_dit<256u, 0u, 4u, cint32, cint32, cint16>::dit(aie::detail::fft_dit<256u, 0u, 4u, cint32, cint32, cint16>::input_data const&)",
+            "StackSize": 8869,
+            "SoftFloat": false
+        },
+        {
+            "FunctionName": "aie::detail::fft_dit_stage<4u, 256u, cint32, cint32, cint16>::run(cint32 const*, cint16 const*, cint16 const*, cint16 const*, unsigned int, unsigned int, unsigned int, bool, cint32*)",
+            "StackSize": 9306,
+            "SoftFloat": false
+        },
+        {
+            "FunctionName": "aie::detail::fft_dit<256u, 0u, 4u, cint32, cint32, cint16>::fft_dit(unsigned int, unsigned int, bool)",
+            "StackSize": 13,
+            "SoftFloat": false
+        },
+        {
+            "FunctionName": "aie::detail::fft_dit<256u, 0u, 4u, cint32, cint32, cint16>::begin_stage(cint32 const*, cint16 const*, cint16 const*, cint16 const*)",
+            "StackSize": 56,
+            "SoftFloat": false
+        },
+        {
+            "FunctionName": "mul_elem_8_conf(v8cint32, v16cint16, int, int)",
+            "StackSize": 274,
+            "SoftFloat": false
+        },
+        {
+            "FunctionName": "aie::detail::flip_complex(aie::vector<cint16, 16u>)",
+            "StackSize": 456,
+            "SoftFloat": false
+        },
+        {
+            "FunctionName": "aie::detail::fft_dit<256u, 0u, 4u, cint32, cint32, cint16>::stage_iterator::operator*()",
+            "StackSize": 8,
+            "SoftFloat": false
+        },
+        {
+            "FunctionName": "std::__2::array<aie::vector<cint32, 8u>, 4u>::operator[][abi:v160003](unsigned int) const",
+            "StackSize": 8,
+            "SoftFloat": false
+        },
+        {
+            "FunctionName": "aie::detail::fft_dit<256u, 0u, 4u, cint32, cint32, cint16>::stage_iterator::stage_iterator(cint32 const*, cint16 const*, cint16 const*, cint16 const*, unsigned int)",
+            "StackSize": 32,
+            "SoftFloat": false
+        },
+        {
+            "FunctionName": "std::__2::array<aie::vector<cint32, 8u>, 4u>::array()",
+            "StackSize": 12,
+            "SoftFloat": false
+        },
+        {
+            "FunctionName": "chessDirectValueType<int, void>::type chess_copy<int>(int)",
+            "StackSize": 4,
+            "SoftFloat": false
+        },
+        {
+            "FunctionName": "concat(v4cacc64, v4cacc64)",
+            "StackSize": 256,
+            "SoftFloat": false
+        },
+        {
+            "FunctionName": "aie::accum<cacc64, 4u>::accum<cint32>(aie::vector<cint32, 4u> const&, int)",
+            "StackSize": 309,
+            "SoftFloat": false
+        },
+        {
+            "FunctionName": "aie::accum<cacc64, 4u>::operator v4cacc64() const",
+            "StackSize": 8,
+            "SoftFloat": false
+        },
+        {
+            "FunctionName": "concat(v4cint32, v4cint32)",
+            "StackSize": 128,
+            "SoftFloat": false
+        },
+        {
+            "FunctionName": "mac_elem_8_conf(v8cint32, v16cint16, v8cacc64, int, int, int, int, int)",
+            "StackSize": 544,
+            "SoftFloat": false
+        },
+        {
+            "FunctionName": "aie::vector<cint32, 8u>::operator v8cint32() const",
+            "StackSize": 12,
+            "SoftFloat": false
+        },
+        {
+            "FunctionName": "msc_elem_8_conf(v8cint32, v16cint16, v8cacc64, int, int, int, int, int)",
+            "StackSize": 544,
+            "SoftFloat": false
+        },
+        {
+            "FunctionName": "addmac_elem_8_conf(v8cint32, v16cint16, v8cacc64, v8cacc64, int, int, int, int, int, int)",
+            "StackSize": 804,
+            "SoftFloat": false
+        },
+        {
+            "FunctionName": "addmsc_elem_8_conf(v8cint32, v16cint16, v8cacc64, v8cacc64, int, int, int, int, int, int)",
+            "StackSize": 804,
+            "SoftFloat": false
+        },
+        {
+            "FunctionName": "submsc_elem_8_conf(v8cint32, v16cint16, v8cacc64, v8cacc64, int, int, int, int, int)",
+            "StackSize": 800,
+            "SoftFloat": false
+        },
+        {
+            "FunctionName": "submac_elem_8_conf(v8cint32, v16cint16, v8cacc64, v8cacc64, int, int, int, int, int)",
+            "StackSize": 800,
+            "SoftFloat": false
+        },
+        {
+            "FunctionName": "int __regcall3__chessLcopy<int>(int)",
+            "StackSize": 0,
+            "SoftFloat": false
+        },
+        {
+            "FunctionName": "me_primitive::concat_cm_bm(v4cacc64, v4cacc64)",
+            "StackSize": 128,
+            "SoftFloat": false
+        },
+        {
+            "FunctionName": "void aie::accum<cacc64, 4u>::from_vector<cint32>(aie::vector<cint32, 4u> const&, int)",
+            "StackSize": 297,
+            "SoftFloat": false
+        },
+        {
+            "FunctionName": "void aie::detail::accum_base<(aie::detail::AccumClass)1, 64u, 4u>::from_vector<cint32>(aie::vector<cint32, 4u> const&, int)",
+            "StackSize": 285,
+            "SoftFloat": false
+        },
+        {
+            "FunctionName": "void aie::detail::accum_base<(aie::detail::AccumClass)1, 64u, 4u>::from_vector_sign<cint32>(aie::vector<cint32, 4u> const&, bool, int)",
+            "StackSize": 273,
+            "SoftFloat": false
+        },
+        {
+            "FunctionName": "auto aie::detail::accum_base<(aie::detail::AccumClass)1, 64u, 4u>::get_ups<cint32, 4u>()::{lambda(auto:1 const&, int, bool)#1}::operator()<aie::vector<cint32, 4u> >(aie::vector<cint32, 4u> const&, int, bool) const",
+            "StackSize": 195,
+            "SoftFloat": false
+        },
+        {
+            "FunctionName": "ups_to_v4cacc64(v4cint32, int, int)",
+            "StackSize": 150,
+            "SoftFloat": false
+        },
+        {
+            "FunctionName": "aie::vector<cint32, 4u>::operator v4cint32() const",
+            "StackSize": 12,
+            "SoftFloat": false
+        },
+        {
+            "FunctionName": "chessEnableIf<chessIsCompatible<chessRemoveQual<bool>::type, bool>::value, v4cacc64>::type me_primitive::ups_w2b<bool>(v4cint32, uint6_t, uint1_t, uint1_t, uint2_t, bool&)",
+            "StackSize": 105,
+            "SoftFloat": false
+        },
+        {
+            "FunctionName": "aie::vector<cint32, 4u>::to_native() const",
+            "StackSize": 8,
+            "SoftFloat": false
+        },
+        {
+            "FunctionName": "me_primitive::concat_x_w(v4cint32, v4cint32)",
+            "StackSize": 64,
+            "SoftFloat": false
+        },
+        {
+            "FunctionName": "aie::detail::vector_base<cint32, 8u>::vector_base(v8cint32)",
+            "StackSize": 68,
+            "SoftFloat": false
+        },
+        {
+            "FunctionName": "me_primitive::mac16_conf(v8cint32, v16cint16, v8cacc64, int, uint1_t, uint1_t)",
+            "StackSize": 262,
+            "SoftFloat": false
+        },
+        {
+            "FunctionName": "aie::vector<cint32, 8u>::to_native() const",
+            "StackSize": 8,
+            "SoftFloat": false
+        },
+        {
+            "FunctionName": "aie::detail::vector_base<cint32, 8u>::to_native() const requires (aie::detail::vector_base::bits())<=(1024)",
+            "StackSize": 4,
+            "SoftFloat": false
+        },
+        {
+            "FunctionName": "me_primitive::mul16_conf(v8cint32, v16cint16, int, uint1_t)",
+            "StackSize": 133,
+            "SoftFloat": false
+        },
+        {
+            "FunctionName": "shuffle(v16cint16, v16cint16, unsigned int)",
+            "StackSize": 132,
+            "SoftFloat": false
+        },
+        {
+            "FunctionName": "me_primitive::addmac16_conf(v8cint32, v16cint16, v8cacc64, v8cacc64, int, uint1_t, uint1_t)",
+            "StackSize": 390,
+            "SoftFloat": false
+        },
+        {
+            "FunctionName": "aie::detail::utils::iteration_dim<unsigned int, 0u, 4u, 0u>::operator unsigned int() const",
+            "StackSize": 8,
+            "SoftFloat": false
+        },
+        {
+            "FunctionName": "std::__2::array<aie::vector<cint32, 8u>, 4u>::operator[][abi:v160003](unsigned int)",
+            "StackSize": 8,
+            "SoftFloat": false
+        },
+        {
+            "FunctionName": "std::__2::array<aie::accum<cacc64, 8u>, 4u>::operator[][abi:v160003](unsigned int) const",
+            "StackSize": 8,
+            "SoftFloat": false
+        },
+        {
+            "FunctionName": "aie::detail::utils::iteration_dim<unsigned int, 0u, 4u, 0u>::current() const",
+            "StackSize": 4,
+            "SoftFloat": false
+        },
+        {
+            "FunctionName": "aie::detail::utils::iteration_dim<unsigned int, 0u, 4u, 1u>::operator unsigned int() const",
+            "StackSize": 8,
+            "SoftFloat": false
+        },
+        {
+            "FunctionName": "aie::detail::utils::iteration_dim<unsigned int, 0u, 4u, 1u>::current() const",
+            "StackSize": 4,
+            "SoftFloat": false
+        },
+        {
+            "FunctionName": "aie::detail::utils::iteration_dim<unsigned int, 0u, 4u, 2u>::operator unsigned int() const",
+            "StackSize": 8,
+            "SoftFloat": false
+        },
+        {
+            "FunctionName": "aie::detail::utils::iteration_dim<unsigned int, 0u, 4u, 2u>::current() const",
+            "StackSize": 4,
+            "SoftFloat": false
+        },
+        {
+            "FunctionName": "aie::detail::utils::iteration_dim<unsigned int, 0u, 4u, 3u>::operator unsigned int() const",
+            "StackSize": 8,
+            "SoftFloat": false
+        },
+        {
+            "FunctionName": "aie::detail::utils::iteration_dim<unsigned int, 0u, 4u, 3u>::current() const",
+            "StackSize": 4,
+            "SoftFloat": false
+        },
+        {
+            "FunctionName": "aie::detail::fft_dit<256u, 0u, 4u, cint32, cint32, cint16>::stage_iterator::operator++()",
+            "StackSize": 68,
+            "SoftFloat": false
+        },
+        {
+            "FunctionName": "v4cint32 const* add_2d_ptr<v4cint32 const>(v4cint32 const*, int, int, addr_t&, int)",
+            "StackSize": 64,
+            "SoftFloat": false
+        },
+        {
+            "FunctionName": "chessEnableIf<chessIsCompatible<chessRemoveQual<addr_t>::type, addr_t>::value, v4cint32 const*>::type add_2d_int<v4cint32 const, addr_t>(v4cint32 const*, int, int, addr_t, addr_t, addr_t&)",
+            "StackSize": 32,
+            "SoftFloat": false
+        },
+        {
+            "FunctionName": "xf::dsp::aie::fft::dit_1ch::kernelFFTClass<cint16, cint32, cint16, 2048u, 1u, 11u, 0u, 4u, 0u, 2048u, 0u, 0u>::kernelFFTClass()",
+            "StackSize": 8,
+            "SoftFloat": false
+        },
+        {
+            "FunctionName": "xf::dsp::aie::fft::dit_1ch::stockhamStages<cint16, cint32, cint16, cint32, 2048u, 1u, 11u, 0u, 4u, 0u, 2048u, 0u, 0u>::stockhamStages()",
+            "StackSize": 4,
+            "SoftFloat": false
+        }
+    ]
+}

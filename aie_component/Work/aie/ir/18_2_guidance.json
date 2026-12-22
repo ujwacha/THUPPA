@@ -1,0 +1,37 @@
+{
+    "Alignment Hints": [],
+    "Size Hints": [
+        "Global array fft_64_tmp1 is 512 bytes. Consider making it mapper-managed LUT or memory buffer.",
+        "Global array fft_64_tmp2 is 512 bytes. Consider making it mapper-managed LUT or memory buffer.",
+        "Global array fft_128_tmp1 is 1024 bytes. Consider making it mapper-managed LUT or memory buffer.",
+        "Global array fft_128_tmp2 is 1024 bytes. Consider making it mapper-managed LUT or memory buffer.",
+        "Global array fft_256_tmp1 is 2048 bytes. Consider making it mapper-managed LUT or memory buffer.",
+        "Global array fft_256_tmp2 is 2048 bytes. Consider making it mapper-managed LUT or memory buffer.",
+        "Global array fft_512_tmp1 is 4096 bytes. Consider making it mapper-managed LUT or memory buffer.",
+        "Global array fft_512_tmp2 is 4096 bytes. Consider making it mapper-managed LUT or memory buffer.",
+        "Global array fft_1024_tmp1 is 8192 bytes. Consider making it mapper-managed LUT or memory buffer.",
+        "Global array fft_1024_tmp2 is 8192 bytes. Consider making it mapper-managed LUT or memory buffer.",
+        "Global array fft_4096_tmp1 is 32768 bytes. Consider making it mapper-managed LUT or memory buffer.",
+        "Global array fft_4096_tmp2 is 32768 bytes. Consider making it mapper-managed LUT or memory buffer.",
+        "Global array fft_lut_tw128_cint16 is 512 bytes. Consider making it mapper-managed LUT or memory buffer.",
+        "Global array fft_lut_cint16_r4_128_256 is 512 bytes. Consider making it mapper-managed LUT or memory buffer.",
+        "Global array fft_lut_cint16_r4_256_512 is 1024 bytes. Consider making it mapper-managed LUT or memory buffer.",
+        "Global array fft_lut_cint16_r4_512_1024 is 2048 bytes. Consider making it mapper-managed LUT or memory buffer."
+    ],
+    "Name Mangling Hints": [
+        "The name of mapper-managed buffer fft_lut_tw256_cint16 is mangled to _ZL20fft_lut_tw256_cint16. Synopsys linker might not honor the memory reserved for it in the configuration (.bcf) file for xlopt=0."
+    ],
+    "Global Var Read-Before-Write Hints": [],
+    "Global Var Conflict Hints": [],
+    "Operator Hints": [
+        "Operator urem at line 323 in file amd/2026.1/Vitis/aietools/include/aie_api/adf/../detail/fft.hpp will degrade performance",
+        "Operator srem at line -1 in file unknown will degrade performance",
+        "Operator srem at line -1 in file unknown will degrade performance",
+        "Operator srem at line -1 in file unknown will degrade performance",
+        "Operator srem at line -1 in file unknown will degrade performance",
+        "Operator srem at line -1 in file unknown will degrade performance",
+        "Operator urem at line 201 in file amd/2026.1/Vitis/aietools/include/aie_api/adf/../detail/../detail/aie2/../ld_st.hpp will degrade performance"
+    ],
+    "Bank Conflict Hints": [],
+    "RestrictAliasAnalysisHints": []
+}

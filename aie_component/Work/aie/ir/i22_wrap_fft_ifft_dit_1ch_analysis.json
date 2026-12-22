@@ -744,11 +744,6 @@
             "SoftFloat": false
         },
         {
-            "FunctionName": "aie::detail::vector_base<cint32, 4u>::operator v4cint32() const requires (aie::detail::vector_base::bits())<=(1024)",
-            "StackSize": 8,
-            "SoftFloat": false
-        },
-        {
             "FunctionName": "aie::vector<cint16, 16u> aie::vector<cint16, 8u>::grow<16u>(unsigned int) const",
             "StackSize": 492,
             "SoftFloat": false
@@ -861,6 +856,11 @@
         {
             "FunctionName": "aie::detail::vector_base<cint32, 8u>& aie::detail::vector_base<cint32, 8u>::insert<4u>(unsigned int, aie::detail::vector_base<cint32, 4u> const&)",
             "StackSize": 385,
+            "SoftFloat": false
+        },
+        {
+            "FunctionName": "aie::detail::vector_base<cint32, 4u>::operator v4cint32() const requires (aie::detail::vector_base::bits())<=(1024)",
+            "StackSize": 8,
             "SoftFloat": false
         },
         {

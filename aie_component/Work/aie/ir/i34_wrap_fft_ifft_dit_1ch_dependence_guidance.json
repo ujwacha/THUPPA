@@ -1461,21 +1461,21 @@
             "Var1": "y.addr",
             "ArgIndex1": "0",
             "Var2": "arrayidx",
-            "ArgIndex2": "0"
+            "ArgIndex2": "1"
         },
         {
             "FunctionName": "_ZZN3aie6detail12_GLOBAL__N_116native_broadcastILj64E6cint16Lj16EE3runIS3_Lj2EEEDaRAT0__KT_Qeqml11type_bits_vITL0__ETL0_0_Li64EENKUljjE_clEjj",
             "Var1": "y.addr",
             "ArgIndex1": "0",
             "Var2": "arrayidx2",
-            "ArgIndex2": "0"
+            "ArgIndex2": "1"
         },
         {
             "FunctionName": "_ZZN3aie6detail12_GLOBAL__N_116native_broadcastILj64E6cint16Lj16EE3runIS3_Lj2EEEDaRAT0__KT_Qeqml11type_bits_vITL0__ETL0_0_Li64EENKUljjE_clEjj",
             "Var1": "x.addr",
             "ArgIndex1": "1",
             "Var2": "arrayidx2",
-            "ArgIndex2": "0"
+            "ArgIndex2": "1"
         },
         {
             "FunctionName": "mask64::operator uint64() const",

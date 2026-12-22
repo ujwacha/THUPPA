@@ -19,7 +19,7 @@
 
   adf::GraphConfig GraphConfigurations[] = {
   //{id, name, graphLoadElfFunc, graphInitFunc, graphDebugHalt, coreColumns, coreRows, iterMemColumns, iterMemRows, iterMemAddrs, triggered, plKernelInstanceNames, plAxiLiteModes, plDriverStartFuncs, plDriverCheckIPDoneFuncs}
-    {0, "mygraph", nullptr, nullptr, nullptr, {10, 12, 14, 15, 15, 16, 17, 18, 18, 20, 21, 22, 22, 22, 24, 25, 25, 25, 26, 28}, {0, 0, 0, 0, 1, 0, 1, 0, 1, 0, 0, 0, 1, 2, 0, 0, 1, 2, 0, 0}, {10, 12, 14, 15, 15, 16, 17, 17, 18, 20, 21, 21, 22, 22, 24, 25, 25, 25, 26, 28}, {0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 1, 0, 0, 2, 0, 0, 0, 3, 0, 0}, {0x5084, 0x5084, 0x5084, 0xc004, 0xc004, 0x4, 0x4004, 0x1ce4, 0x8004, 0x5084, 0x2004, 0x4, 0x4, 0x4, 0xc004, 0x22e4, 0xc004, 0x4, 0x5084, 0x5084}, {0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0}, {}, {}, {}, {},  }, 
+    {0, "mygraph", nullptr, nullptr, nullptr, {18, 18, 18, 18, 19, 19, 19, 19, 20, 20, 20, 20}, {0, 1, 2, 3, 0, 1, 2, 3, 0, 1, 2, 3}, {18, 18, 18, 18, 19, 19, 19, 19, 20, 20, 20, 20}, {0, 0, 3, 2, 0, 0, 3, 2, 0, 0, 3, 2}, {0x8804, 0x79a4, 0x4, 0x404, 0x8804, 0x79a4, 0x4, 0x404, 0x8804, 0x79a4, 0x4, 0x404}, {0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0}, {}, {}, {}, {},  }, 
   };
   const int NUM_GRAPH = 1;
 
@@ -27,30 +27,14 @@
 
   adf::PLIOConfig PLIOConfigurations[] = {
   //{id, name, loginal_name, shim_column, slaveOrMaster, streamId}
-    {0, "mygraph.tempout0", "mygraph_tempout0", 25, 1, 0},
-    {1, "mygraph.tempin0", "mygraph_tempin0", 24, 0, 0},
-    {2, "mygraph.tempout1", "mygraph_tempout1", 22, 1, 0},
-    {3, "mygraph.tempin1", "mygraph_tempin1", 21, 0, 0},
-    {4, "mygraph.tempout2", "mygraph_tempout2", 16, 1, 0},
-    {5, "mygraph.tempin2", "mygraph_tempin2", 18, 0, 0},
-    {6, "mygraph.tempout3", "mygraph_tempout3", 12, 1, 0},
-    {7, "mygraph.tempin3", "mygraph_tempin3", 12, 0, 0},
-    {8, "mygraph.tempout4", "mygraph_tempout4", 20, 1, 0},
-    {9, "mygraph.tempin4", "mygraph_tempin4", 20, 0, 0},
-    {10, "mygraph.tempout5", "mygraph_tempout5", 15, 1, 2},
-    {11, "mygraph.tempin5", "mygraph_tempin5", 15, 0, 0},
-    {12, "mygraph.tempout6", "mygraph_tempout6", 14, 1, 0},
-    {13, "mygraph.tempin6", "mygraph_tempin6", 14, 0, 0},
-    {14, "mygraph.tempout7", "mygraph_tempout7", 28, 1, 0},
-    {15, "mygraph.tempin7", "mygraph_tempin7", 28, 0, 0},
-    {16, "mygraph.tempout8", "mygraph_tempout8", 10, 1, 0},
-    {17, "mygraph.tempin8", "mygraph_tempin8", 10, 0, 0},
-    {18, "mygraph.tempout9", "mygraph_tempout9", 15, 1, 4},
-    {19, "mygraph.tempin9", "mygraph_tempin9", 15, 0, 4},
-    {20, "mygraph.tempout10", "mygraph_tempout10", 26, 1, 0},
-    {21, "mygraph.tempin10", "mygraph_tempin10", 26, 0, 0},
+    {0, "mygraph.tempout0", "mygraph_tempout0", 19, 1, 0},
+    {1, "mygraph.tempin0", "mygraph_tempin0", 19, 0, 0},
+    {2, "mygraph.tempout1", "mygraph_tempout1", 18, 1, 0},
+    {3, "mygraph.tempin1", "mygraph_tempin1", 18, 0, 0},
+    {4, "mygraph.tempout2", "mygraph_tempout2", 20, 1, 0},
+    {5, "mygraph.tempin2", "mygraph_tempin2", 20, 0, 0},
   };
-  const int NUM_PLIO = 22;
+  const int NUM_PLIO = 6;
 
 
 /************************** ADF API initializer *****************************/
@@ -88,7 +72,6 @@
   using namespace adf;
 
 // Kernel Stub Definition
-template<> void xf::dsp::aie::fft::dit_1ch::fft_ifft_dit_1ch<cint16, cint16, cint16, 128, 1, 7, 0, 8, 0, 128, 1, 1, 0, 4, 1, 0>::fftMain(input_stream<cint16> *__restrict,output_stream<cint16> *__restrict) { /* Stub */ } 
 template<> void xf::dsp::aie::fft::dit_1ch::fft_ifft_dit_1ch<cint16, cint32, cint16, 2048, 1, 11, 0, 4, 0, 2048, 0, 0, 0, 4, 1, 0>::fftMain(adf::io_buffer<cint16, adf::direction::in, adf::io_buffer_config<>> &__restrict,adf::io_buffer<cint32, adf::direction::out, adf::io_buffer_config<>> &__restrict) { /* Stub */ } 
 template<> void xf::dsp::aie::fft::dit_1ch::fft_ifft_dit_1ch<cint32, cint16, cint16, 2048, 1, 11, 10, 12, 0, 2048, 0, 0, 0, 4, 1, 0>::fftMain(adf::io_buffer<cint32, adf::direction::in, adf::io_buffer_config<>> &__restrict,adf::io_buffer<cint16, adf::direction::out, adf::io_buffer_config<>> &__restrict) { /* Stub */ } 
 template<> void xf::dsp::aie::fft::dit_1ch::fft_ifft_dit_1ch<cint32, cint32, cint16, 2048, 1, 11, 4, 8, 0, 2048, 0, 0, 0, 4, 1, 0>::fftMain(adf::io_buffer<cint32, adf::direction::in, adf::io_buffer_config<>> &__restrict,adf::io_buffer<cint32, adf::direction::out, adf::io_buffer_config<>> &__restrict) { /* Stub */ } 

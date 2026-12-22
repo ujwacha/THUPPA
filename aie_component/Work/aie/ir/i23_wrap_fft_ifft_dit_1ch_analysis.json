@@ -632,11 +632,6 @@
             "SoftFloat": false
         },
         {
-            "FunctionName": "mul_elem_8_conf(v8cint32, v16cint16, int, int)",
-            "StackSize": 274,
-            "SoftFloat": false
-        },
-        {
             "FunctionName": "xf::dsp::aie::fft::dit_1ch::stockhamStages<cint32, cint32, cint16, cint32, 2048u, 1u, 11u, 8u, 10u, 0u, 2048u, 0u, 0u>::calc(cint32*, cint16**, cint32*, cint32*, cint32*)",
             "StackSize": 8649,
             "SoftFloat": false
@@ -712,6 +707,11 @@
             "SoftFloat": false
         },
         {
+            "FunctionName": "mul_elem_8_conf(v8cint32, v16cint16, int, int)",
+            "StackSize": 274,
+            "SoftFloat": false
+        },
+        {
             "FunctionName": "aie::detail::fft_dit<4u, 1u, 4u, cint32, cint32, cint16>::fft_dit(unsigned int, unsigned int, bool)",
             "StackSize": 13,
             "SoftFloat": false
@@ -749,6 +749,11 @@
         {
             "FunctionName": "std::__2::array<aie::vector<cint32, 8u>, 4u>::operator[][abi:v160003](unsigned int) const",
             "StackSize": 8,
+            "SoftFloat": false
+        },
+        {
+            "FunctionName": "addmsc_elem_8_conf(v8cint32, v16cint16, v8cacc64, v8cacc64, int, int, int, int, int, int)",
+            "StackSize": 804,
             "SoftFloat": false
         },
         {
@@ -832,11 +837,6 @@
             "SoftFloat": false
         },
         {
-            "FunctionName": "aie::detail::utils::iteration_dim<unsigned int, 0u, 4u, 2u>::operator unsigned int() const",
-            "StackSize": 8,
-            "SoftFloat": false
-        },
-        {
             "FunctionName": "aie::detail::utils::iteration_dim<unsigned int, 0u, 4u, 2u>::current() const",
             "StackSize": 4,
             "SoftFloat": false
@@ -844,11 +844,6 @@
         {
             "FunctionName": "aie::detail::utils::iteration_dim<unsigned int, 0u, 4u, 3u>::operator unsigned int() const",
             "StackSize": 8,
-            "SoftFloat": false
-        },
-        {
-            "FunctionName": "addmsc_elem_8_conf(v8cint32, v16cint16, v8cacc64, v8cacc64, int, int, int, int, int, int)",
-            "StackSize": 804,
             "SoftFloat": false
         },
         {
@@ -894,6 +889,11 @@
         {
             "FunctionName": "auto aie::detail::accum_base<(aie::detail::AccumClass)1, 64u, 8u>::insert<4u, 64u>(unsigned int, aie::detail::accum_base<(aie::detail::AccumClass)1, 64u, 4u> const&)::{lambda(auto:1, unsigned int, auto:2)#1}::operator()<v8cacc64, v4cacc64>(v8cacc64, unsigned int, v4cacc64) const",
             "StackSize": 717,
+            "SoftFloat": false
+        },
+        {
+            "FunctionName": "aie::detail::utils::iteration_dim<unsigned int, 0u, 4u, 2u>::operator unsigned int() const",
+            "StackSize": 8,
             "SoftFloat": false
         },
         {

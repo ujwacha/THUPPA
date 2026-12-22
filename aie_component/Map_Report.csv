@@ -1,154 +1,90 @@
 
 
 BUFFER,FROM_INSTANCE.PORT,TO_INSTANCE.PORT,SIZE,MEMORY_GROUP,BANK,OFFSET,DMA_NEEDED
-buf59,mygraph.fft_inst_angle5.FFTstrproc.m_fftKernels[0].outBuff,-,512,"(10, 0)",0,0,-
-buf56,mygraph.fft_inst_angle5.FFTstrproc.m_fftKernels[0].fft_128_tmp1,-,1024,"(10, 0)",0,15360,-
-buf57,mygraph.fft_inst_angle5.FFTstrproc.m_fftKernels[0].fft_128_tmp2,-,1024,"(10, 0)",3,2688,-
-buf58,mygraph.fft_inst_angle5.FFTstrproc.m_fftKernels[0].inBuff,-,512,"(10, 0)",2,15872,-
-sysmem84,-,-,3226,"(28, 0)",1,4224,-
-buf52,mygraph.fft_inst_angle4.FFTstrproc.m_fftKernels[0].fft_128_tmp1,-,1024,"(28, 0)",0,15360,-
-buf53,mygraph.fft_inst_angle4.FFTstrproc.m_fftKernels[0].fft_128_tmp2,-,1024,"(28, 0)",3,2688,-
-buf54,mygraph.fft_inst_angle4.FFTstrproc.m_fftKernels[0].inBuff,-,512,"(28, 0)",2,15872,-
-buf55,mygraph.fft_inst_angle4.FFTstrproc.m_fftKernels[0].outBuff,-,512,"(28, 0)",0,0,-
-sysmem87,-,-,3226,"(26, 0)",1,4224,-
-buf64,mygraph.fft_inst_angle7.FFTstrproc.m_fftKernels[0].fft_128_tmp1,-,1024,"(26, 0)",0,15360,-
-buf66,mygraph.fft_inst_angle7.FFTstrproc.m_fftKernels[0].inBuff,-,512,"(26, 0)",2,15872,-
-sysmem80,-,-,3226,"(12, 0)",1,4224,-
-buf36,mygraph.fft_inst_angle0.FFTstrproc.m_fftKernels[0].fft_128_tmp1,-,1024,"(12, 0)",0,15360,-
-buf37,mygraph.fft_inst_angle0.FFTstrproc.m_fftKernels[0].fft_128_tmp2,-,1024,"(12, 0)",3,2688,-
-buf88,mygraph.fft_inst_range0.FFTwinproc.m_fftKernels[0].po0,mygraph.fft_inst_range0.FFTwinproc.m_fftKernels[1].pi0,16384,"(24, 1)",2,0,-
-buf67,mygraph.fft_inst_angle7.FFTstrproc.m_fftKernels[0].outBuff,-,512,"(26, 0)",0,0,-
-buf0,mygraph.fft_inst_range0.FFTwinproc.m_fftKernels[0].po0,mygraph.fft_inst_range0.FFTwinproc.m_fftKernels[1].pi0,16384,"(24, 1)",1,0,-
-sysmem69,-,-,5526,"(25, 3)",0,0,-
-buf65,mygraph.fft_inst_angle7.FFTstrproc.m_fftKernels[0].fft_128_tmp2,-,1024,"(26, 0)",3,2688,-
-buf21,mygraph.fft_inst_range0.FFTwinproc.m_fftKernels[0].fft_2048_tmp2,-,16384,"(24, 0)",0,0,-
-sysmem68,-,-,7448,"(25, 0)",0,8928,-
-buf20,mygraph.fft_inst_range0.FFTwinproc.m_fftKernels[0].fft_2048_tmp1,-,16384,"(24, 1)",0,0,-
-buf16,mygraph.fft_inst_range0.FFTwinproc.m_fftKernels[3].fft_lut_tw512_cint16,-,2048,"(25, 0)",1,3840,-
-buf38,mygraph.fft_inst_angle0.FFTstrproc.m_fftKernels[0].inBuff,-,512,"(12, 0)",2,15872,-
-buf3,mygraph_tempin0.po0,mygraph.fft_inst_range0.FFTwinproc.m_fftKernels[0].pi0,8192,"(23, 0)",0,0,-
-buf17,mygraph.fft_inst_range0.FFTwinproc.m_fftKernels[3].fft_2048_tmp1,-,16384,"(24, 0)",1,0,-
-buf39,mygraph.fft_inst_angle0.FFTstrproc.m_fftKernels[0].outBuff,-,512,"(12, 0)",0,0,-
-buf4,mygraph.fft_inst_range0.FFTwinproc.m_fftKernels[3].po0,mygraph_tempout0.pi0,8192,"(24, 0)",2,0,-
-buf2,mygraph.fft_inst_range0.FFTwinproc.m_fftKernels[2].po0,mygraph.fft_inst_range0.FFTwinproc.m_fftKernels[3].pi0,16384,"(25, 1)",3,0,-
-sysmem70,-,-,2896,"(25, 0)",3,0,-
-sysmem71,-,-,1609,"(24, 0)",3,0,-
-buf89,mygraph.fft_inst_range0.FFTwinproc.m_fftKernels[1].po0,mygraph.fft_inst_range0.FFTwinproc.m_fftKernels[2].pi0,16384,"(25, 2)",0,0,-
-buf90,mygraph.fft_inst_range0.FFTwinproc.m_fftKernels[2].po0,mygraph.fft_inst_range0.FFTwinproc.m_fftKernels[3].pi0,16384,"(25, 1)",1,0,-
-buf91,mygraph_tempin0.po0,mygraph.fft_inst_range0.FFTwinproc.m_fftKernels[0].pi0,8192,"(23, 0)",1,0,-
-buf92,mygraph.fft_inst_range0.FFTwinproc.m_fftKernels[3].po0,mygraph_tempout0.pi0,8192,"(24, 0)",3,8192,-
-sysmem85,-,-,3226,"(10, 0)",1,4224,-
-buf22,mygraph.fft_inst_range1.FFTwinproc.m_fftKernels[3].fft_lut_tw1024_cint16_half,-,2048,"(22, 1)",2,0,-
-buf19,mygraph.fft_inst_range0.FFTwinproc.m_fftKernels[1].fft_2048_tmp1,-,16384,"(25, 1)",0,0,-
-buf35,mygraph.fft_inst_range2.FFTwinproc.m_fftKernels[0].fft_2048_tmp2,-,16384,"(18, 1)",0,0,-
-sysmem79,-,-,1609,"(17, 0)",0,7392,-
-buf63,mygraph.fft_inst_angle6.FFTstrproc.m_fftKernels[0].outBuff,-,512,"(15, 1)",0,512,-
-buf33,mygraph.fft_inst_range2.FFTwinproc.m_fftKernels[1].fft_2048_tmp1,-,16384,"(17, 1)",0,0,-
-sysmem78,-,-,2896,"(18, 0)",2,0,-
-buf98,mygraph.fft_inst_range2.FFTwinproc.m_fftKernels[0].po0,mygraph.fft_inst_range2.FFTwinproc.m_fftKernels[1].pi0,16384,"(18, 0)",0,0,-
-buf23,mygraph.fft_inst_range1.FFTwinproc.m_fftKernels[3].fft_lut_tw512_cint16,-,2048,"(21, 0)",3,0,-
-buf62,mygraph.fft_inst_angle6.FFTstrproc.m_fftKernels[0].inBuff,-,512,"(15, 1)",0,0,-
-buf32,mygraph.fft_inst_range2.FFTwinproc.m_fftKernels[2].fft_lut_tw256_cint16,-,1024,"(17, 2)",0,0,-
-buf12,mygraph.fft_inst_range2.FFTwinproc.m_fftKernels[2].po0,mygraph.fft_inst_range2.FFTwinproc.m_fftKernels[3].pi0,16384,"(16, 1)",3,0,-
-buf47,mygraph.fft_inst_angle2.FFTstrproc.m_fftKernels[0].outBuff,-,512,"(15, 0)",0,512,-
-sysmem77,-,-,5526,"(17, 0)",1,0,-
-sysmem72,-,-,7448,"(21, 0)",0,0,-
-buf45,mygraph.fft_inst_angle2.FFTstrproc.m_fftKernels[0].fft_128_tmp2,-,1024,"(15, 0)",1,0,-
-buf10,mygraph.fft_inst_range2.FFTwinproc.m_fftKernels[0].po0,mygraph.fft_inst_range2.FFTwinproc.m_fftKernels[1].pi0,16384,"(18, 0)",1,0,-
-buf30,mygraph.fft_inst_range2.FFTwinproc.m_fftKernels[3].fft_lut_tw512_cint16,-,2048,"(16, 0)",1,0,-
-buf60,mygraph.fft_inst_angle6.FFTstrproc.m_fftKernels[0].fft_128_tmp1,-,1024,"(15, 1)",2,0,-
-sysmem86,-,-,3226,"(15, 1)",3,0,-
-buf31,mygraph.fft_inst_range2.FFTwinproc.m_fftKernels[3].fft_2048_tmp1,-,16384,"(16, 0)",2,0,-
-buf29,mygraph.fft_inst_range2.FFTwinproc.m_fftKernels[3].fft_lut_tw1024_cint16_half,-,2048,"(16, 0)",3,0,-
-buf49,mygraph.fft_inst_angle3.FFTstrproc.m_fftKernels[0].fft_128_tmp2,-,1024,"(14, 0)",3,2688,-
-buf14,mygraph.fft_inst_range2.FFTwinproc.m_fftKernels[3].po0,mygraph_tempout2.pi0,8192,"(16, 1)",1,0,-
-buf34,mygraph.fft_inst_range2.FFTwinproc.m_fftKernels[0].fft_2048_tmp1,-,16384,"(17, 0)",2,0,-
-sysmem82,-,-,3226,"(15, 0)",3,0,-
-buf102,mygraph.fft_inst_range2.FFTwinproc.m_fftKernels[3].po0,mygraph_tempout2.pi0,8192,"(16, 1)",0,1024,-
-buf27,mygraph.fft_inst_range1.FFTwinproc.m_fftKernels[0].fft_2048_tmp1,-,16384,"(21, 0)",2,0,-
-sysmem76,-,-,7448,"(16, 0)",0,0,-
-buf61,mygraph.fft_inst_angle6.FFTstrproc.m_fftKernels[0].fft_128_tmp2,-,1024,"(15, 1)",1,0,-
-buf46,mygraph.fft_inst_angle2.FFTstrproc.m_fftKernels[0].inBuff,-,512,"(15, 0)",0,0,-
-buf11,mygraph.fft_inst_range2.FFTwinproc.m_fftKernels[1].po0,mygraph.fft_inst_range2.FFTwinproc.m_fftKernels[2].pi0,16384,"(17, 1)",1,0,-
-buf15,mygraph.fft_inst_range0.FFTwinproc.m_fftKernels[3].fft_lut_tw1024_cint16_half,-,2048,"(25, 0)",2,0,-
-buf50,mygraph.fft_inst_angle3.FFTstrproc.m_fftKernels[0].inBuff,-,512,"(14, 0)",2,15872,-
-buf24,mygraph.fft_inst_range1.FFTwinproc.m_fftKernels[3].fft_2048_tmp1,-,16384,"(22, 1)",1,0,-
-buf99,mygraph.fft_inst_range2.FFTwinproc.m_fftKernels[1].po0,mygraph.fft_inst_range2.FFTwinproc.m_fftKernels[2].pi0,16384,"(17, 1)",2,0,-
-buf25,mygraph.fft_inst_range1.FFTwinproc.m_fftKernels[2].fft_lut_tw256_cint16,-,1024,"(21, 2)",0,0,-
-buf100,mygraph.fft_inst_range2.FFTwinproc.m_fftKernels[2].po0,mygraph.fft_inst_range2.FFTwinproc.m_fftKernels[3].pi0,16384,"(16, 1)",2,0,-
-buf51,mygraph.fft_inst_angle3.FFTstrproc.m_fftKernels[0].outBuff,-,512,"(14, 0)",0,0,-
-buf13,mygraph_tempin2.po0,mygraph.fft_inst_range2.FFTwinproc.m_fftKernels[0].pi0,8192,"(18, 0)",3,0,-
-buf48,mygraph.fft_inst_angle3.FFTstrproc.m_fftKernels[0].fft_128_tmp1,-,1024,"(14, 0)",0,15360,-
-buf44,mygraph.fft_inst_angle2.FFTstrproc.m_fftKernels[0].fft_128_tmp1,-,1024,"(15, 0)",2,0,-
-buf9,mygraph.fft_inst_range1.FFTwinproc.m_fftKernels[3].po0,mygraph_tempout1.pi0,8192,"(22, 0)",2,0,-
-sysmem83,-,-,3226,"(14, 0)",1,4224,-
-buf1,mygraph.fft_inst_range0.FFTwinproc.m_fftKernels[1].po0,mygraph.fft_inst_range0.FFTwinproc.m_fftKernels[2].pi0,16384,"(25, 2)",1,0,-
-buf28,mygraph.fft_inst_range1.FFTwinproc.m_fftKernels[0].fft_2048_tmp2,-,16384,"(21, 0)",1,0,-
-buf7,mygraph.fft_inst_range1.FFTwinproc.m_fftKernels[2].po0,mygraph.fft_inst_range1.FFTwinproc.m_fftKernels[3].pi0,16384,"(22, 1)",3,0,-
-buf42,mygraph.fft_inst_angle1.FFTstrproc.m_fftKernels[0].inBuff,-,512,"(20, 0)",2,15872,-
-buf97,mygraph.fft_inst_range1.FFTwinproc.m_fftKernels[3].po0,mygraph_tempout1.pi0,8192,"(22, 0)",3,0,-
-buf6,mygraph.fft_inst_range1.FFTwinproc.m_fftKernels[1].po0,mygraph.fft_inst_range1.FFTwinproc.m_fftKernels[2].pi0,16384,"(22, 2)",1,0,-
-buf41,mygraph.fft_inst_angle1.FFTstrproc.m_fftKernels[0].fft_128_tmp2,-,1024,"(20, 0)",3,2688,-
-buf96,mygraph_tempin1.po0,mygraph.fft_inst_range1.FFTwinproc.m_fftKernels[0].pi0,8192,"(21, 1)",1,0,-
-buf5,mygraph.fft_inst_range1.FFTwinproc.m_fftKernels[0].po0,mygraph.fft_inst_range1.FFTwinproc.m_fftKernels[1].pi0,16384,"(21, 1)",2,0,-
-buf40,mygraph.fft_inst_angle1.FFTstrproc.m_fftKernels[0].fft_128_tmp1,-,1024,"(20, 0)",0,15360,-
-buf95,mygraph.fft_inst_range1.FFTwinproc.m_fftKernels[2].po0,mygraph.fft_inst_range1.FFTwinproc.m_fftKernels[3].pi0,16384,"(22, 1)",0,0,-
-buf8,mygraph_tempin1.po0,mygraph.fft_inst_range1.FFTwinproc.m_fftKernels[0].pi0,8192,"(21, 1)",0,0,-
-buf43,mygraph.fft_inst_angle1.FFTstrproc.m_fftKernels[0].outBuff,-,512,"(20, 0)",0,0,-
-sysmem81,-,-,3226,"(20, 0)",1,4224,-
-buf101,mygraph_tempin2.po0,mygraph.fft_inst_range2.FFTwinproc.m_fftKernels[0].pi0,8192,"(18, 0)",2,8192,-
-buf26,mygraph.fft_inst_range1.FFTwinproc.m_fftKernels[1].fft_2048_tmp1,-,16384,"(22, 0)",1,0,-
-buf18,mygraph.fft_inst_range0.FFTwinproc.m_fftKernels[2].fft_lut_tw256_cint16,-,1024,"(25, 1)",2,0,-
-buf94,mygraph.fft_inst_range1.FFTwinproc.m_fftKernels[1].po0,mygraph.fft_inst_range1.FFTwinproc.m_fftKernels[2].pi0,16384,"(22, 2)",3,0,-
-buf93,mygraph.fft_inst_range1.FFTwinproc.m_fftKernels[0].po0,mygraph.fft_inst_range1.FFTwinproc.m_fftKernels[1].pi0,16384,"(21, 1)",3,0,-
-sysmem75,-,-,1609,"(21, 1)",0,8192,-
-sysmem74,-,-,2896,"(22, 0)",0,0,-
-sysmem73,-,-,5526,"(22, 2)",0,0,-
+buf52,mygraph.fft_inst_range0.FFTwinproc.m_fftKernels[3].po0,mygraph_tempout0.pi0,8192,"(19, 1)",3,8192,-
+buf51,mygraph_tempin0.po0,mygraph.fft_inst_range0.FFTwinproc.m_fftKernels[0].pi0,8192,"(19, 1)",0,8192,-
+buf50,mygraph.fft_inst_range0.FFTwinproc.m_fftKernels[2].po0,mygraph.fft_inst_range0.FFTwinproc.m_fftKernels[3].pi0,16384,"(19, 1)",1,0,-
+buf49,mygraph.fft_inst_range0.FFTwinproc.m_fftKernels[1].po0,mygraph.fft_inst_range0.FFTwinproc.m_fftKernels[2].pi0,16384,"(19, 3)",2,0,-
+sysmem40,-,-,7448,"(20, 0)",2,2048,-
+sysmem47,-,-,1609,"(19, 0)",1,14752,-
+sysmem45,-,-,5526,"(19, 3)",0,0,-
+sysmem38,-,-,2896,"(18, 2)",0,1024,-
+buf13,mygraph_tempin2.po0,mygraph.fft_inst_range2.FFTwinproc.m_fftKernels[0].pi0,8192,"(20, 1)",3,0,-
+sysmem37,-,-,5526,"(18, 3)",0,0,-
+buf57,mygraph.fft_inst_range1.FFTwinproc.m_fftKernels[3].po0,mygraph_tempout1.pi0,8192,"(18, 1)",3,8192,-
+buf55,mygraph.fft_inst_range1.FFTwinproc.m_fftKernels[2].po0,mygraph.fft_inst_range1.FFTwinproc.m_fftKernels[3].pi0,16384,"(18, 1)",1,0,-
+buf4,mygraph.fft_inst_range0.FFTwinproc.m_fftKernels[3].po0,mygraph_tempout0.pi0,8192,"(19, 1)",0,0,-
+buf27,mygraph.fft_inst_range1.FFTwinproc.m_fftKernels[0].fft_2048_tmp1,-,16384,"(18, 2)",3,0,-
+sysmem41,-,-,5526,"(20, 3)",0,0,-
+sysmem36,-,-,7448,"(18, 0)",2,2048,-
+buf56,mygraph_tempin1.po0,mygraph.fft_inst_range1.FFTwinproc.m_fftKernels[0].pi0,8192,"(18, 1)",0,8192,-
+buf10,mygraph.fft_inst_range2.FFTwinproc.m_fftKernels[0].po0,mygraph.fft_inst_range2.FFTwinproc.m_fftKernels[1].pi0,16384,"(20, 2)",1,0,-
+buf54,mygraph.fft_inst_range1.FFTwinproc.m_fftKernels[1].po0,mygraph.fft_inst_range1.FFTwinproc.m_fftKernels[2].pi0,16384,"(18, 3)",2,0,-
+buf26,mygraph.fft_inst_range1.FFTwinproc.m_fftKernels[1].fft_2048_tmp1,-,16384,"(18, 3)",3,0,-
+buf15,mygraph.fft_inst_range0.FFTwinproc.m_fftKernels[3].fft_lut_tw1024_cint16_half,-,2048,"(19, 0)",1,0,-
+buf53,mygraph.fft_inst_range1.FFTwinproc.m_fftKernels[0].po0,mygraph.fft_inst_range1.FFTwinproc.m_fftKernels[1].pi0,16384,"(18, 2)",2,0,-
+buf11,mygraph.fft_inst_range2.FFTwinproc.m_fftKernels[1].po0,mygraph.fft_inst_range2.FFTwinproc.m_fftKernels[2].pi0,16384,"(20, 3)",1,0,-
+buf14,mygraph.fft_inst_range2.FFTwinproc.m_fftKernels[3].po0,mygraph_tempout2.pi0,8192,"(20, 1)",0,0,-
+sysmem42,-,-,2896,"(20, 2)",0,1024,-
+buf28,mygraph.fft_inst_range1.FFTwinproc.m_fftKernels[0].fft_2048_tmp2,-,16384,"(18, 0)",0,0,-
+sysmem39,-,-,1609,"(18, 0)",1,14752,-
+sysmem46,-,-,2896,"(19, 2)",0,1024,-
+buf24,mygraph.fft_inst_range1.FFTwinproc.m_fftKernels[3].fft_2048_tmp1,-,16384,"(18, 0)",3,0,-
+buf0,mygraph.fft_inst_range0.FFTwinproc.m_fftKernels[0].po0,mygraph.fft_inst_range0.FFTwinproc.m_fftKernels[1].pi0,16384,"(19, 2)",1,0,-
+buf6,mygraph.fft_inst_range1.FFTwinproc.m_fftKernels[1].po0,mygraph.fft_inst_range1.FFTwinproc.m_fftKernels[2].pi0,16384,"(18, 3)",1,0,-
+buf7,mygraph.fft_inst_range1.FFTwinproc.m_fftKernels[2].po0,mygraph.fft_inst_range1.FFTwinproc.m_fftKernels[3].pi0,16384,"(18, 1)",2,0,-
+buf31,mygraph.fft_inst_range2.FFTwinproc.m_fftKernels[3].fft_2048_tmp1,-,16384,"(20, 0)",3,0,-
+buf3,mygraph_tempin0.po0,mygraph.fft_inst_range0.FFTwinproc.m_fftKernels[0].pi0,8192,"(19, 1)",3,0,-
+buf35,mygraph.fft_inst_range2.FFTwinproc.m_fftKernels[0].fft_2048_tmp2,-,16384,"(20, 0)",0,0,-
+buf23,mygraph.fft_inst_range1.FFTwinproc.m_fftKernels[3].fft_lut_tw512_cint16,-,2048,"(18, 0)",2,0,-
+buf12,mygraph.fft_inst_range2.FFTwinproc.m_fftKernels[2].po0,mygraph.fft_inst_range2.FFTwinproc.m_fftKernels[3].pi0,16384,"(20, 1)",2,0,-
+buf5,mygraph.fft_inst_range1.FFTwinproc.m_fftKernels[0].po0,mygraph.fft_inst_range1.FFTwinproc.m_fftKernels[1].pi0,16384,"(18, 2)",1,0,-
+buf8,mygraph_tempin1.po0,mygraph.fft_inst_range1.FFTwinproc.m_fftKernels[0].pi0,8192,"(18, 1)",3,0,-
+buf32,mygraph.fft_inst_range2.FFTwinproc.m_fftKernels[2].fft_lut_tw256_cint16,-,1024,"(20, 2)",0,0,-
+buf9,mygraph.fft_inst_range1.FFTwinproc.m_fftKernels[3].po0,mygraph_tempout1.pi0,8192,"(18, 1)",0,0,-
+buf25,mygraph.fft_inst_range1.FFTwinproc.m_fftKernels[2].fft_lut_tw256_cint16,-,1024,"(18, 2)",0,0,-
+buf2,mygraph.fft_inst_range0.FFTwinproc.m_fftKernels[2].po0,mygraph.fft_inst_range0.FFTwinproc.m_fftKernels[3].pi0,16384,"(19, 1)",2,0,-
+sysmem43,-,-,1609,"(20, 0)",1,14752,-
+buf29,mygraph.fft_inst_range2.FFTwinproc.m_fftKernels[3].fft_lut_tw1024_cint16_half,-,2048,"(20, 0)",1,0,-
+sysmem44,-,-,7448,"(19, 0)",2,2048,-
+buf30,mygraph.fft_inst_range2.FFTwinproc.m_fftKernels[3].fft_lut_tw512_cint16,-,2048,"(20, 0)",2,0,-
+buf22,mygraph.fft_inst_range1.FFTwinproc.m_fftKernels[3].fft_lut_tw1024_cint16_half,-,2048,"(18, 0)",1,0,-
+buf34,mygraph.fft_inst_range2.FFTwinproc.m_fftKernels[0].fft_2048_tmp1,-,16384,"(20, 2)",3,0,-
+buf58,mygraph.fft_inst_range2.FFTwinproc.m_fftKernels[0].po0,mygraph.fft_inst_range2.FFTwinproc.m_fftKernels[1].pi0,16384,"(20, 2)",2,0,-
+buf59,mygraph.fft_inst_range2.FFTwinproc.m_fftKernels[1].po0,mygraph.fft_inst_range2.FFTwinproc.m_fftKernels[2].pi0,16384,"(20, 3)",2,0,-
+buf60,mygraph.fft_inst_range2.FFTwinproc.m_fftKernels[2].po0,mygraph.fft_inst_range2.FFTwinproc.m_fftKernels[3].pi0,16384,"(20, 1)",1,0,-
+buf61,mygraph_tempin2.po0,mygraph.fft_inst_range2.FFTwinproc.m_fftKernels[0].pi0,8192,"(20, 1)",0,8192,-
+buf62,mygraph.fft_inst_range2.FFTwinproc.m_fftKernels[3].po0,mygraph_tempout2.pi0,8192,"(20, 1)",3,8192,-
+buf1,mygraph.fft_inst_range0.FFTwinproc.m_fftKernels[1].po0,mygraph.fft_inst_range0.FFTwinproc.m_fftKernels[2].pi0,16384,"(19, 3)",1,0,-
+buf16,mygraph.fft_inst_range0.FFTwinproc.m_fftKernels[3].fft_lut_tw512_cint16,-,2048,"(19, 0)",2,0,-
+buf17,mygraph.fft_inst_range0.FFTwinproc.m_fftKernels[3].fft_2048_tmp1,-,16384,"(19, 0)",3,0,-
+buf18,mygraph.fft_inst_range0.FFTwinproc.m_fftKernels[2].fft_lut_tw256_cint16,-,1024,"(19, 2)",0,0,-
+buf19,mygraph.fft_inst_range0.FFTwinproc.m_fftKernels[1].fft_2048_tmp1,-,16384,"(19, 3)",3,0,-
+buf20,mygraph.fft_inst_range0.FFTwinproc.m_fftKernels[0].fft_2048_tmp1,-,16384,"(19, 2)",3,0,-
+buf33,mygraph.fft_inst_range2.FFTwinproc.m_fftKernels[1].fft_2048_tmp1,-,16384,"(20, 3)",3,0,-
+buf21,mygraph.fft_inst_range0.FFTwinproc.m_fftKernels[0].fft_2048_tmp2,-,16384,"(19, 0)",0,0,-
+buf48,mygraph.fft_inst_range0.FFTwinproc.m_fftKernels[0].po0,mygraph.fft_inst_range0.FFTwinproc.m_fftKernels[1].pi0,16384,"(19, 2)",2,0,-
 
 
 PLIO,IN/OUT,TILE_COLUMN,CHANNEL
-mygraph_tempout8,out,10,0
-mygraph_tempout7,out,28,0
-mygraph_tempin10,in,26,0
-mygraph_tempin3,in,12,0
-mygraph_tempin0,in,24,0
-mygraph_tempin2,in,18,0
-mygraph_tempout3,out,12,0
-mygraph_tempin6,in,14,0
-mygraph_tempout9,out,15,4
-mygraph_tempin8,in,10,0
-mygraph_tempout5,out,15,2
-mygraph_tempout2,out,16,0
-mygraph_tempin5,in,15,0
-mygraph_tempin9,in,15,4
-mygraph_tempout6,out,14,0
-mygraph_tempin7,in,28,0
-mygraph_tempout4,out,20,0
-mygraph_tempout10,out,26,0
-mygraph_tempin1,in,21,0
-mygraph_tempin4,in,20,0
-mygraph_tempout1,out,22,0
-mygraph_tempout0,out,25,0
+mygraph_tempin0,in,19,0
+mygraph_tempout0,out,19,0
+mygraph_tempin2,in,20,0
+mygraph_tempout1,out,18,0
+mygraph_tempout2,out,20,0
+mygraph_tempin1,in,18,0
 
 
 CLUSTER,KERNELS,TILE
-PT16,"mygraph.fft_inst_angle4.FFTstrproc.m_fftKernels[0],","(28, 0)"
-PT19,"mygraph.fft_inst_angle7.FFTstrproc.m_fftKernels[0],","(26, 0)"
-PT12,"mygraph.fft_inst_angle0.FFTstrproc.m_fftKernels[0],","(12, 0)"
-PT3,"mygraph.fft_inst_range0.FFTwinproc.m_fftKernels[0],","(24, 0)"
-PT1,"mygraph.fft_inst_range0.FFTwinproc.m_fftKernels[2],","(25, 2)"
-PT14,"mygraph.fft_inst_angle2.FFTstrproc.m_fftKernels[0],","(15, 0)"
-PT4,"mygraph.fft_inst_range1.FFTwinproc.m_fftKernels[3],","(22, 0)"
-PT8,"mygraph.fft_inst_range2.FFTwinproc.m_fftKernels[3],","(16, 0)"
-PT18,"mygraph.fft_inst_angle6.FFTstrproc.m_fftKernels[0],","(15, 1)"
-PT0,"mygraph.fft_inst_range0.FFTwinproc.m_fftKernels[3],","(25, 0)"
-PT10,"mygraph.fft_inst_range2.FFTwinproc.m_fftKernels[1],","(18, 1)"
-PT11,"mygraph.fft_inst_range2.FFTwinproc.m_fftKernels[0],","(18, 0)"
-PT15,"mygraph.fft_inst_angle3.FFTstrproc.m_fftKernels[0],","(14, 0)"
-PT13,"mygraph.fft_inst_angle1.FFTstrproc.m_fftKernels[0],","(20, 0)"
-PT17,"mygraph.fft_inst_angle5.FFTstrproc.m_fftKernels[0],","(10, 0)"
-PT5,"mygraph.fft_inst_range1.FFTwinproc.m_fftKernels[2],","(22, 2)"
-PT6,"mygraph.fft_inst_range1.FFTwinproc.m_fftKernels[1],","(22, 1)"
-PT2,"mygraph.fft_inst_range0.FFTwinproc.m_fftKernels[1],","(25, 1)"
-PT9,"mygraph.fft_inst_range2.FFTwinproc.m_fftKernels[2],","(17, 1)"
-PT7,"mygraph.fft_inst_range1.FFTwinproc.m_fftKernels[0],","(21, 0)"
+PT8,"mygraph.fft_inst_range0.FFTwinproc.m_fftKernels[3],","(19, 0)"
+PT9,"mygraph.fft_inst_range0.FFTwinproc.m_fftKernels[2],","(19, 2)"
+PT4,"mygraph.fft_inst_range2.FFTwinproc.m_fftKernels[3],","(20, 0)"
+PT5,"mygraph.fft_inst_range2.FFTwinproc.m_fftKernels[2],","(20, 2)"
+PT11,"mygraph.fft_inst_range0.FFTwinproc.m_fftKernels[0],","(19, 1)"
+PT6,"mygraph.fft_inst_range2.FFTwinproc.m_fftKernels[1],","(20, 3)"
+PT10,"mygraph.fft_inst_range0.FFTwinproc.m_fftKernels[1],","(19, 3)"
+PT7,"mygraph.fft_inst_range2.FFTwinproc.m_fftKernels[0],","(20, 1)"
+PT2,"mygraph.fft_inst_range1.FFTwinproc.m_fftKernels[1],","(18, 3)"
+PT0,"mygraph.fft_inst_range1.FFTwinproc.m_fftKernels[3],","(18, 0)"
+PT1,"mygraph.fft_inst_range1.FFTwinproc.m_fftKernels[2],","(18, 2)"
+PT3,"mygraph.fft_inst_range1.FFTwinproc.m_fftKernels[0],","(18, 1)"

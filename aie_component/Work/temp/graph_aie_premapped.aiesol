@@ -37,18 +37,18 @@
         "buf33",
         "buf34",
         "buf35",
-        "buf36",
-        "buf37",
-        "buf38",
-        "buf39",
-        "buf40",
-        "buf41",
-        "buf42",
-        "buf43",
-        "buf44",
-        "buf45",
-        "buf46",
-        "buf47",
+        "sysmem36",
+        "sysmem37",
+        "sysmem38",
+        "sysmem39",
+        "sysmem40",
+        "sysmem41",
+        "sysmem42",
+        "sysmem43",
+        "sysmem44",
+        "sysmem45",
+        "sysmem46",
+        "sysmem47",
         "buf48",
         "buf49",
         "buf50",
@@ -64,46 +64,6 @@
         "buf60",
         "buf61",
         "buf62",
-        "buf63",
-        "buf64",
-        "buf65",
-        "buf66",
-        "buf67",
-        "sysmem68",
-        "sysmem69",
-        "sysmem70",
-        "sysmem71",
-        "sysmem72",
-        "sysmem73",
-        "sysmem74",
-        "sysmem75",
-        "sysmem76",
-        "sysmem77",
-        "sysmem78",
-        "sysmem79",
-        "sysmem80",
-        "sysmem81",
-        "sysmem82",
-        "sysmem83",
-        "sysmem84",
-        "sysmem85",
-        "sysmem86",
-        "sysmem87",
-        "buf88",
-        "buf89",
-        "buf90",
-        "buf91",
-        "buf92",
-        "buf93",
-        "buf94",
-        "buf95",
-        "buf96",
-        "buf97",
-        "buf98",
-        "buf99",
-        "buf100",
-        "buf101",
-        "buf102",
         "PT0",
         "PT1",
         "PT2",
@@ -116,14 +76,6 @@
         "PT9",
         "PT10",
         "PT11",
-        "PT12",
-        "PT13",
-        "PT14",
-        "PT15",
-        "PT16",
-        "PT17",
-        "PT18",
-        "PT19",
         "net0",
         "net1",
         "net2",
@@ -139,75 +91,27 @@
         "net12",
         "net13",
         "net14",
-        "net15",
-        "net16",
-        "net17",
-        "net18",
-        "net19",
-        "net20",
-        "net21",
-        "net22",
-        "net23",
-        "net24",
-        "net25",
-        "net26",
-        "net27",
-        "net28",
-        "net29",
-        "net30",
+        "self15",
+        "self16",
+        "self17",
+        "self18",
+        "self19",
+        "self20",
+        "self21",
+        "self22",
+        "self23",
+        "self24",
+        "self25",
+        "self26",
+        "self27",
+        "self28",
+        "self29",
+        "self30",
         "self31",
         "self32",
         "self33",
         "self34",
         "self35",
-        "self36",
-        "self37",
-        "self38",
-        "self39",
-        "self40",
-        "self41",
-        "self42",
-        "self43",
-        "self44",
-        "self45",
-        "self46",
-        "self47",
-        "self48",
-        "self49",
-        "self50",
-        "self51",
-        "self52",
-        "self53",
-        "self54",
-        "self55",
-        "self56",
-        "self57",
-        "self58",
-        "self59",
-        "self60",
-        "self61",
-        "self62",
-        "self63",
-        "self64",
-        "self65",
-        "self66",
-        "self67",
-        "self68",
-        "self69",
-        "self70",
-        "self71",
-        "self72",
-        "self73",
-        "self74",
-        "self75",
-        "self76",
-        "self77",
-        "self78",
-        "self79",
-        "self80",
-        "self81",
-        "self82",
-        "self83",
         "D_net0",
         "D_net1",
         "D_net2",
@@ -237,23 +141,7 @@
         "unconstraint_fifo11",
         "unconstraint_fifo12",
         "unconstraint_fifo13",
-        "unconstraint_fifo14",
-        "unconstraint_fifo15",
-        "unconstraint_fifo16",
-        "unconstraint_fifo17",
-        "unconstraint_fifo18",
-        "unconstraint_fifo19",
-        "unconstraint_fifo20",
-        "unconstraint_fifo21",
-        "unconstraint_fifo22",
-        "unconstraint_fifo23",
-        "unconstraint_fifo24",
-        "unconstraint_fifo25",
-        "unconstraint_fifo26",
-        "unconstraint_fifo27",
-        "unconstraint_fifo28",
-        "unconstraint_fifo29",
-        "unconstraint_fifo30"
+        "unconstraint_fifo14"
     ],
     "Non-Netlist Instance Placement": [],
     "Instance Placement": [],
@@ -262,102 +150,62 @@
     "Non-Netlist Instance Links": [
         {
             "PT0": [
-                "mygraph.fft_inst_range0.FFTwinproc.m_fftKernels[3]"
-            ]
-        },
-        {
-            "PT1": [
-                "mygraph.fft_inst_range0.FFTwinproc.m_fftKernels[2]"
-            ]
-        },
-        {
-            "PT2": [
-                "mygraph.fft_inst_range0.FFTwinproc.m_fftKernels[1]"
-            ]
-        },
-        {
-            "PT3": [
-                "mygraph.fft_inst_range0.FFTwinproc.m_fftKernels[0]"
-            ]
-        },
-        {
-            "PT4": [
                 "mygraph.fft_inst_range1.FFTwinproc.m_fftKernels[3]"
             ]
         },
         {
-            "PT5": [
+            "PT1": [
                 "mygraph.fft_inst_range1.FFTwinproc.m_fftKernels[2]"
             ]
         },
         {
-            "PT6": [
+            "PT2": [
                 "mygraph.fft_inst_range1.FFTwinproc.m_fftKernels[1]"
             ]
         },
         {
-            "PT7": [
+            "PT3": [
                 "mygraph.fft_inst_range1.FFTwinproc.m_fftKernels[0]"
             ]
         },
         {
-            "PT8": [
+            "PT4": [
                 "mygraph.fft_inst_range2.FFTwinproc.m_fftKernels[3]"
             ]
         },
         {
-            "PT9": [
+            "PT5": [
                 "mygraph.fft_inst_range2.FFTwinproc.m_fftKernels[2]"
             ]
         },
         {
-            "PT10": [
+            "PT6": [
                 "mygraph.fft_inst_range2.FFTwinproc.m_fftKernels[1]"
             ]
         },
         {
-            "PT11": [
+            "PT7": [
                 "mygraph.fft_inst_range2.FFTwinproc.m_fftKernels[0]"
             ]
         },
         {
-            "PT12": [
-                "mygraph.fft_inst_angle0.FFTstrproc.m_fftKernels[0]"
+            "PT8": [
+                "mygraph.fft_inst_range0.FFTwinproc.m_fftKernels[3]"
             ]
         },
         {
-            "PT13": [
-                "mygraph.fft_inst_angle1.FFTstrproc.m_fftKernels[0]"
+            "PT9": [
+                "mygraph.fft_inst_range0.FFTwinproc.m_fftKernels[2]"
             ]
         },
         {
-            "PT14": [
-                "mygraph.fft_inst_angle2.FFTstrproc.m_fftKernels[0]"
+            "PT10": [
+                "mygraph.fft_inst_range0.FFTwinproc.m_fftKernels[1]"
             ]
         },
         {
-            "PT15": [
-                "mygraph.fft_inst_angle3.FFTstrproc.m_fftKernels[0]"
-            ]
-        },
-        {
-            "PT16": [
-                "mygraph.fft_inst_angle4.FFTstrproc.m_fftKernels[0]"
-            ]
-        },
-        {
-            "PT17": [
-                "mygraph.fft_inst_angle5.FFTstrproc.m_fftKernels[0]"
-            ]
-        },
-        {
-            "PT18": [
-                "mygraph.fft_inst_angle6.FFTstrproc.m_fftKernels[0]"
-            ]
-        },
-        {
-            "PT19": [
-                "mygraph.fft_inst_angle7.FFTstrproc.m_fftKernels[0]"
+            "PT11": [
+                "mygraph.fft_inst_range0.FFTwinproc.m_fftKernels[0]"
             ]
         },
         {
@@ -434,86 +282,6 @@
             "unconstraint_fifo14": [
                 "mygraph_tempout2/pi0"
             ]
-        },
-        {
-            "unconstraint_fifo15": [
-                "mygraph.fft_inst_angle0.FFTstrproc.m_fftKernels[0]/pi0"
-            ]
-        },
-        {
-            "unconstraint_fifo16": [
-                "mygraph_tempout3/pi0"
-            ]
-        },
-        {
-            "unconstraint_fifo17": [
-                "mygraph.fft_inst_angle1.FFTstrproc.m_fftKernels[0]/pi0"
-            ]
-        },
-        {
-            "unconstraint_fifo18": [
-                "mygraph_tempout4/pi0"
-            ]
-        },
-        {
-            "unconstraint_fifo19": [
-                "mygraph.fft_inst_angle2.FFTstrproc.m_fftKernels[0]/pi0"
-            ]
-        },
-        {
-            "unconstraint_fifo20": [
-                "mygraph_tempout5/pi0"
-            ]
-        },
-        {
-            "unconstraint_fifo21": [
-                "mygraph.fft_inst_angle3.FFTstrproc.m_fftKernels[0]/pi0"
-            ]
-        },
-        {
-            "unconstraint_fifo22": [
-                "mygraph_tempout6/pi0"
-            ]
-        },
-        {
-            "unconstraint_fifo23": [
-                "mygraph.fft_inst_angle4.FFTstrproc.m_fftKernels[0]/pi0"
-            ]
-        },
-        {
-            "unconstraint_fifo24": [
-                "mygraph_tempout7/pi0"
-            ]
-        },
-        {
-            "unconstraint_fifo25": [
-                "mygraph.fft_inst_angle5.FFTstrproc.m_fftKernels[0]/pi0"
-            ]
-        },
-        {
-            "unconstraint_fifo26": [
-                "mygraph_tempout8/pi0"
-            ]
-        },
-        {
-            "unconstraint_fifo27": [
-                "mygraph.fft_inst_angle6.FFTstrproc.m_fftKernels[0]/pi0"
-            ]
-        },
-        {
-            "unconstraint_fifo28": [
-                "mygraph_tempout9/pi0"
-            ]
-        },
-        {
-            "unconstraint_fifo29": [
-                "mygraph.fft_inst_angle7.FFTstrproc.m_fftKernels[0]/pi0"
-            ]
-        },
-        {
-            "unconstraint_fifo30": [
-                "mygraph_tempout10/pi0"
-            ]
         }
     ],
     "Non-Netlist Instance Attrs": [
@@ -554,7 +322,7 @@
                 },
                 {
                     "Key": "pongBufferName",
-                    "Val": "STRING buf88"
+                    "Val": "STRING buf48"
                 },
                 {
                     "Key": "name",
@@ -615,7 +383,7 @@
                 },
                 {
                     "Key": "pongBufferName",
-                    "Val": "STRING buf89"
+                    "Val": "STRING buf49"
                 },
                 {
                     "Key": "name",
@@ -676,7 +444,7 @@
                 },
                 {
                     "Key": "pongBufferName",
-                    "Val": "STRING buf90"
+                    "Val": "STRING buf50"
                 },
                 {
                     "Key": "name",
@@ -737,7 +505,7 @@
                 },
                 {
                     "Key": "pongBufferName",
-                    "Val": "STRING buf91"
+                    "Val": "STRING buf51"
                 },
                 {
                     "Key": "name",
@@ -798,7 +566,7 @@
                 },
                 {
                     "Key": "pongBufferName",
-                    "Val": "STRING buf92"
+                    "Val": "STRING buf52"
                 },
                 {
                     "Key": "name",
@@ -859,7 +627,7 @@
                 },
                 {
                     "Key": "pongBufferName",
-                    "Val": "STRING buf93"
+                    "Val": "STRING buf53"
                 },
                 {
                     "Key": "name",
@@ -920,7 +688,7 @@
                 },
                 {
                     "Key": "pongBufferName",
-                    "Val": "STRING buf94"
+                    "Val": "STRING buf54"
                 },
                 {
                     "Key": "name",
@@ -981,7 +749,7 @@
                 },
                 {
                     "Key": "pongBufferName",
-                    "Val": "STRING buf95"
+                    "Val": "STRING buf55"
                 },
                 {
                     "Key": "name",
@@ -1042,7 +810,7 @@
                 },
                 {
                     "Key": "pongBufferName",
-                    "Val": "STRING buf96"
+                    "Val": "STRING buf56"
                 },
                 {
                     "Key": "name",
@@ -1103,7 +871,7 @@
                 },
                 {
                     "Key": "pongBufferName",
-                    "Val": "STRING buf97"
+                    "Val": "STRING buf57"
                 },
                 {
                     "Key": "name",
@@ -1164,7 +932,7 @@
                 },
                 {
                     "Key": "pongBufferName",
-                    "Val": "STRING buf98"
+                    "Val": "STRING buf58"
                 },
                 {
                     "Key": "name",
@@ -1225,7 +993,7 @@
                 },
                 {
                     "Key": "pongBufferName",
-                    "Val": "STRING buf99"
+                    "Val": "STRING buf59"
                 },
                 {
                     "Key": "name",
@@ -1286,7 +1054,7 @@
                 },
                 {
                     "Key": "pongBufferName",
-                    "Val": "STRING buf100"
+                    "Val": "STRING buf60"
                 },
                 {
                     "Key": "name",
@@ -1347,7 +1115,7 @@
                 },
                 {
                     "Key": "pongBufferName",
-                    "Val": "STRING buf101"
+                    "Val": "STRING buf61"
                 },
                 {
                     "Key": "name",
@@ -1408,7 +1176,7 @@
                 },
                 {
                     "Key": "pongBufferName",
-                    "Val": "STRING buf102"
+                    "Val": "STRING buf62"
                 },
                 {
                     "Key": "name",
@@ -2630,43 +2398,27 @@
             ]
         },
         {
-            "Name": "buf36",
+            "Name": "sysmem36",
             "attrs": [
                 {
                     "Key": "is_memory_buffer",
                     "Val": "BOOL 1"
                 },
                 {
-                    "Key": "is_port_data_memory_buffer",
+                    "Key": "is_partition_reserved_memory",
                     "Val": "BOOL 1"
                 },
                 {
-                    "Key": "bufferType",
-                    "Val": "STRING lut"
+                    "Key": "stackSize",
+                    "Val": "INT 1024"
                 },
                 {
-                    "Key": "srcPort",
-                    "Val": "STRING mygraph.fft_inst_angle0.FFTstrproc.m_fftKernels[0]/fft_128_tmp1"
-                },
-                {
-                    "Key": "srcInstance",
-                    "Val": "STRING mygraph.fft_inst_angle0.FFTstrproc.m_fftKernels[0]"
-                },
-                {
-                    "Key": "dstPort",
-                    "Val": "STRING mygraph.fft_inst_angle0.FFTstrproc.m_fftKernels[0]/fft_128_tmp1"
-                },
-                {
-                    "Key": "dstInstance",
-                    "Val": "STRING mygraph.fft_inst_angle0.FFTstrproc.m_fftKernels[0]"
-                },
-                {
-                    "Key": "IsPing",
-                    "Val": "BOOL 1"
+                    "Key": "heapSize",
+                    "Val": "INT 6392"
                 },
                 {
                     "Key": "name",
-                    "Val": "STRING fft_128_tmp1"
+                    "Val": "STRING sysmem36"
                 },
                 {
                     "Key": "fabric",
@@ -2674,56 +2426,36 @@
                 },
                 {
                     "Key": "fullSize",
-                    "Val": "INT 1024"
+                    "Val": "INT 7448"
                 },
                 {
                     "Key": "size",
-                    "Val": "INT 1024"
-                },
-                {
-                    "Key": "dataSplits",
-                    "Val": "STRING_LIST buf36"
+                    "Val": "INT 7448"
                 }
             ]
         },
         {
-            "Name": "buf37",
+            "Name": "sysmem37",
             "attrs": [
                 {
                     "Key": "is_memory_buffer",
                     "Val": "BOOL 1"
                 },
                 {
-                    "Key": "is_port_data_memory_buffer",
+                    "Key": "is_partition_reserved_memory",
                     "Val": "BOOL 1"
                 },
                 {
-                    "Key": "bufferType",
-                    "Val": "STRING lut"
+                    "Key": "stackSize",
+                    "Val": "INT 1024"
                 },
                 {
-                    "Key": "srcPort",
-                    "Val": "STRING mygraph.fft_inst_angle0.FFTstrproc.m_fftKernels[0]/fft_128_tmp2"
-                },
-                {
-                    "Key": "srcInstance",
-                    "Val": "STRING mygraph.fft_inst_angle0.FFTstrproc.m_fftKernels[0]"
-                },
-                {
-                    "Key": "dstPort",
-                    "Val": "STRING mygraph.fft_inst_angle0.FFTstrproc.m_fftKernels[0]/fft_128_tmp2"
-                },
-                {
-                    "Key": "dstInstance",
-                    "Val": "STRING mygraph.fft_inst_angle0.FFTstrproc.m_fftKernels[0]"
-                },
-                {
-                    "Key": "IsPing",
-                    "Val": "BOOL 1"
+                    "Key": "heapSize",
+                    "Val": "INT 4470"
                 },
                 {
                     "Key": "name",
-                    "Val": "STRING fft_128_tmp2"
+                    "Val": "STRING sysmem37"
                 },
                 {
                     "Key": "fabric",
@@ -2731,227 +2463,36 @@
                 },
                 {
                     "Key": "fullSize",
-                    "Val": "INT 1024"
+                    "Val": "INT 5526"
                 },
                 {
                     "Key": "size",
-                    "Val": "INT 1024"
-                },
-                {
-                    "Key": "dataSplits",
-                    "Val": "STRING_LIST buf37"
+                    "Val": "INT 5526"
                 }
             ]
         },
         {
-            "Name": "buf38",
+            "Name": "sysmem38",
             "attrs": [
                 {
                     "Key": "is_memory_buffer",
                     "Val": "BOOL 1"
                 },
                 {
-                    "Key": "is_port_data_memory_buffer",
+                    "Key": "is_partition_reserved_memory",
                     "Val": "BOOL 1"
                 },
                 {
-                    "Key": "bufferType",
-                    "Val": "STRING lut"
-                },
-                {
-                    "Key": "srcPort",
-                    "Val": "STRING mygraph.fft_inst_angle0.FFTstrproc.m_fftKernels[0]/inBuff"
-                },
-                {
-                    "Key": "srcInstance",
-                    "Val": "STRING mygraph.fft_inst_angle0.FFTstrproc.m_fftKernels[0]"
-                },
-                {
-                    "Key": "dstPort",
-                    "Val": "STRING mygraph.fft_inst_angle0.FFTstrproc.m_fftKernels[0]/inBuff"
-                },
-                {
-                    "Key": "dstInstance",
-                    "Val": "STRING mygraph.fft_inst_angle0.FFTstrproc.m_fftKernels[0]"
-                },
-                {
-                    "Key": "IsPing",
-                    "Val": "BOOL 1"
-                },
-                {
-                    "Key": "name",
-                    "Val": "STRING inBuff"
-                },
-                {
-                    "Key": "fabric",
-                    "Val": "STRING me"
-                },
-                {
-                    "Key": "fullSize",
-                    "Val": "INT 512"
-                },
-                {
-                    "Key": "size",
-                    "Val": "INT 512"
-                },
-                {
-                    "Key": "dataSplits",
-                    "Val": "STRING_LIST buf38"
-                }
-            ]
-        },
-        {
-            "Name": "buf39",
-            "attrs": [
-                {
-                    "Key": "is_memory_buffer",
-                    "Val": "BOOL 1"
-                },
-                {
-                    "Key": "is_port_data_memory_buffer",
-                    "Val": "BOOL 1"
-                },
-                {
-                    "Key": "bufferType",
-                    "Val": "STRING lut"
-                },
-                {
-                    "Key": "srcPort",
-                    "Val": "STRING mygraph.fft_inst_angle0.FFTstrproc.m_fftKernels[0]/outBuff"
-                },
-                {
-                    "Key": "srcInstance",
-                    "Val": "STRING mygraph.fft_inst_angle0.FFTstrproc.m_fftKernels[0]"
-                },
-                {
-                    "Key": "dstPort",
-                    "Val": "STRING mygraph.fft_inst_angle0.FFTstrproc.m_fftKernels[0]/outBuff"
-                },
-                {
-                    "Key": "dstInstance",
-                    "Val": "STRING mygraph.fft_inst_angle0.FFTstrproc.m_fftKernels[0]"
-                },
-                {
-                    "Key": "IsPing",
-                    "Val": "BOOL 1"
-                },
-                {
-                    "Key": "name",
-                    "Val": "STRING outBuff"
-                },
-                {
-                    "Key": "fabric",
-                    "Val": "STRING me"
-                },
-                {
-                    "Key": "fullSize",
-                    "Val": "INT 512"
-                },
-                {
-                    "Key": "size",
-                    "Val": "INT 512"
-                },
-                {
-                    "Key": "dataSplits",
-                    "Val": "STRING_LIST buf39"
-                }
-            ]
-        },
-        {
-            "Name": "buf40",
-            "attrs": [
-                {
-                    "Key": "is_memory_buffer",
-                    "Val": "BOOL 1"
-                },
-                {
-                    "Key": "is_port_data_memory_buffer",
-                    "Val": "BOOL 1"
-                },
-                {
-                    "Key": "bufferType",
-                    "Val": "STRING lut"
-                },
-                {
-                    "Key": "srcPort",
-                    "Val": "STRING mygraph.fft_inst_angle1.FFTstrproc.m_fftKernels[0]/fft_128_tmp1"
-                },
-                {
-                    "Key": "srcInstance",
-                    "Val": "STRING mygraph.fft_inst_angle1.FFTstrproc.m_fftKernels[0]"
-                },
-                {
-                    "Key": "dstPort",
-                    "Val": "STRING mygraph.fft_inst_angle1.FFTstrproc.m_fftKernels[0]/fft_128_tmp1"
-                },
-                {
-                    "Key": "dstInstance",
-                    "Val": "STRING mygraph.fft_inst_angle1.FFTstrproc.m_fftKernels[0]"
-                },
-                {
-                    "Key": "IsPing",
-                    "Val": "BOOL 1"
-                },
-                {
-                    "Key": "name",
-                    "Val": "STRING fft_128_tmp1"
-                },
-                {
-                    "Key": "fabric",
-                    "Val": "STRING me"
-                },
-                {
-                    "Key": "fullSize",
+                    "Key": "stackSize",
                     "Val": "INT 1024"
                 },
                 {
-                    "Key": "size",
-                    "Val": "INT 1024"
-                },
-                {
-                    "Key": "dataSplits",
-                    "Val": "STRING_LIST buf40"
-                }
-            ]
-        },
-        {
-            "Name": "buf41",
-            "attrs": [
-                {
-                    "Key": "is_memory_buffer",
-                    "Val": "BOOL 1"
-                },
-                {
-                    "Key": "is_port_data_memory_buffer",
-                    "Val": "BOOL 1"
-                },
-                {
-                    "Key": "bufferType",
-                    "Val": "STRING lut"
-                },
-                {
-                    "Key": "srcPort",
-                    "Val": "STRING mygraph.fft_inst_angle1.FFTstrproc.m_fftKernels[0]/fft_128_tmp2"
-                },
-                {
-                    "Key": "srcInstance",
-                    "Val": "STRING mygraph.fft_inst_angle1.FFTstrproc.m_fftKernels[0]"
-                },
-                {
-                    "Key": "dstPort",
-                    "Val": "STRING mygraph.fft_inst_angle1.FFTstrproc.m_fftKernels[0]/fft_128_tmp2"
-                },
-                {
-                    "Key": "dstInstance",
-                    "Val": "STRING mygraph.fft_inst_angle1.FFTstrproc.m_fftKernels[0]"
-                },
-                {
-                    "Key": "IsPing",
-                    "Val": "BOOL 1"
+                    "Key": "heapSize",
+                    "Val": "INT 1840"
                 },
                 {
                     "Key": "name",
-                    "Val": "STRING fft_128_tmp2"
+                    "Val": "STRING sysmem38"
                 },
                 {
                     "Key": "fabric",
@@ -2959,56 +2500,36 @@
                 },
                 {
                     "Key": "fullSize",
-                    "Val": "INT 1024"
+                    "Val": "INT 2896"
                 },
                 {
                     "Key": "size",
-                    "Val": "INT 1024"
-                },
-                {
-                    "Key": "dataSplits",
-                    "Val": "STRING_LIST buf41"
+                    "Val": "INT 2896"
                 }
             ]
         },
         {
-            "Name": "buf42",
+            "Name": "sysmem39",
             "attrs": [
                 {
                     "Key": "is_memory_buffer",
                     "Val": "BOOL 1"
                 },
                 {
-                    "Key": "is_port_data_memory_buffer",
+                    "Key": "is_partition_reserved_memory",
                     "Val": "BOOL 1"
                 },
                 {
-                    "Key": "bufferType",
-                    "Val": "STRING lut"
+                    "Key": "stackSize",
+                    "Val": "INT 1024"
                 },
                 {
-                    "Key": "srcPort",
-                    "Val": "STRING mygraph.fft_inst_angle1.FFTstrproc.m_fftKernels[0]/inBuff"
-                },
-                {
-                    "Key": "srcInstance",
-                    "Val": "STRING mygraph.fft_inst_angle1.FFTstrproc.m_fftKernels[0]"
-                },
-                {
-                    "Key": "dstPort",
-                    "Val": "STRING mygraph.fft_inst_angle1.FFTstrproc.m_fftKernels[0]/inBuff"
-                },
-                {
-                    "Key": "dstInstance",
-                    "Val": "STRING mygraph.fft_inst_angle1.FFTstrproc.m_fftKernels[0]"
-                },
-                {
-                    "Key": "IsPing",
-                    "Val": "BOOL 1"
+                    "Key": "heapSize",
+                    "Val": "INT 553"
                 },
                 {
                     "Key": "name",
-                    "Val": "STRING inBuff"
+                    "Val": "STRING sysmem39"
                 },
                 {
                     "Key": "fabric",
@@ -3016,170 +2537,36 @@
                 },
                 {
                     "Key": "fullSize",
-                    "Val": "INT 512"
+                    "Val": "INT 1609"
                 },
                 {
                     "Key": "size",
-                    "Val": "INT 512"
-                },
-                {
-                    "Key": "dataSplits",
-                    "Val": "STRING_LIST buf42"
+                    "Val": "INT 1609"
                 }
             ]
         },
         {
-            "Name": "buf43",
+            "Name": "sysmem40",
             "attrs": [
                 {
                     "Key": "is_memory_buffer",
                     "Val": "BOOL 1"
                 },
                 {
-                    "Key": "is_port_data_memory_buffer",
+                    "Key": "is_partition_reserved_memory",
                     "Val": "BOOL 1"
                 },
                 {
-                    "Key": "bufferType",
-                    "Val": "STRING lut"
-                },
-                {
-                    "Key": "srcPort",
-                    "Val": "STRING mygraph.fft_inst_angle1.FFTstrproc.m_fftKernels[0]/outBuff"
-                },
-                {
-                    "Key": "srcInstance",
-                    "Val": "STRING mygraph.fft_inst_angle1.FFTstrproc.m_fftKernels[0]"
-                },
-                {
-                    "Key": "dstPort",
-                    "Val": "STRING mygraph.fft_inst_angle1.FFTstrproc.m_fftKernels[0]/outBuff"
-                },
-                {
-                    "Key": "dstInstance",
-                    "Val": "STRING mygraph.fft_inst_angle1.FFTstrproc.m_fftKernels[0]"
-                },
-                {
-                    "Key": "IsPing",
-                    "Val": "BOOL 1"
-                },
-                {
-                    "Key": "name",
-                    "Val": "STRING outBuff"
-                },
-                {
-                    "Key": "fabric",
-                    "Val": "STRING me"
-                },
-                {
-                    "Key": "fullSize",
-                    "Val": "INT 512"
-                },
-                {
-                    "Key": "size",
-                    "Val": "INT 512"
-                },
-                {
-                    "Key": "dataSplits",
-                    "Val": "STRING_LIST buf43"
-                }
-            ]
-        },
-        {
-            "Name": "buf44",
-            "attrs": [
-                {
-                    "Key": "is_memory_buffer",
-                    "Val": "BOOL 1"
-                },
-                {
-                    "Key": "is_port_data_memory_buffer",
-                    "Val": "BOOL 1"
-                },
-                {
-                    "Key": "bufferType",
-                    "Val": "STRING lut"
-                },
-                {
-                    "Key": "srcPort",
-                    "Val": "STRING mygraph.fft_inst_angle2.FFTstrproc.m_fftKernels[0]/fft_128_tmp1"
-                },
-                {
-                    "Key": "srcInstance",
-                    "Val": "STRING mygraph.fft_inst_angle2.FFTstrproc.m_fftKernels[0]"
-                },
-                {
-                    "Key": "dstPort",
-                    "Val": "STRING mygraph.fft_inst_angle2.FFTstrproc.m_fftKernels[0]/fft_128_tmp1"
-                },
-                {
-                    "Key": "dstInstance",
-                    "Val": "STRING mygraph.fft_inst_angle2.FFTstrproc.m_fftKernels[0]"
-                },
-                {
-                    "Key": "IsPing",
-                    "Val": "BOOL 1"
-                },
-                {
-                    "Key": "name",
-                    "Val": "STRING fft_128_tmp1"
-                },
-                {
-                    "Key": "fabric",
-                    "Val": "STRING me"
-                },
-                {
-                    "Key": "fullSize",
+                    "Key": "stackSize",
                     "Val": "INT 1024"
                 },
                 {
-                    "Key": "size",
-                    "Val": "INT 1024"
-                },
-                {
-                    "Key": "dataSplits",
-                    "Val": "STRING_LIST buf44"
-                }
-            ]
-        },
-        {
-            "Name": "buf45",
-            "attrs": [
-                {
-                    "Key": "is_memory_buffer",
-                    "Val": "BOOL 1"
-                },
-                {
-                    "Key": "is_port_data_memory_buffer",
-                    "Val": "BOOL 1"
-                },
-                {
-                    "Key": "bufferType",
-                    "Val": "STRING lut"
-                },
-                {
-                    "Key": "srcPort",
-                    "Val": "STRING mygraph.fft_inst_angle2.FFTstrproc.m_fftKernels[0]/fft_128_tmp2"
-                },
-                {
-                    "Key": "srcInstance",
-                    "Val": "STRING mygraph.fft_inst_angle2.FFTstrproc.m_fftKernels[0]"
-                },
-                {
-                    "Key": "dstPort",
-                    "Val": "STRING mygraph.fft_inst_angle2.FFTstrproc.m_fftKernels[0]/fft_128_tmp2"
-                },
-                {
-                    "Key": "dstInstance",
-                    "Val": "STRING mygraph.fft_inst_angle2.FFTstrproc.m_fftKernels[0]"
-                },
-                {
-                    "Key": "IsPing",
-                    "Val": "BOOL 1"
+                    "Key": "heapSize",
+                    "Val": "INT 6392"
                 },
                 {
                     "Key": "name",
-                    "Val": "STRING fft_128_tmp2"
+                    "Val": "STRING sysmem40"
                 },
                 {
                     "Key": "fabric",
@@ -3187,56 +2574,36 @@
                 },
                 {
                     "Key": "fullSize",
-                    "Val": "INT 1024"
+                    "Val": "INT 7448"
                 },
                 {
                     "Key": "size",
-                    "Val": "INT 1024"
-                },
-                {
-                    "Key": "dataSplits",
-                    "Val": "STRING_LIST buf45"
+                    "Val": "INT 7448"
                 }
             ]
         },
         {
-            "Name": "buf46",
+            "Name": "sysmem41",
             "attrs": [
                 {
                     "Key": "is_memory_buffer",
                     "Val": "BOOL 1"
                 },
                 {
-                    "Key": "is_port_data_memory_buffer",
+                    "Key": "is_partition_reserved_memory",
                     "Val": "BOOL 1"
                 },
                 {
-                    "Key": "bufferType",
-                    "Val": "STRING lut"
+                    "Key": "stackSize",
+                    "Val": "INT 1024"
                 },
                 {
-                    "Key": "srcPort",
-                    "Val": "STRING mygraph.fft_inst_angle2.FFTstrproc.m_fftKernels[0]/inBuff"
-                },
-                {
-                    "Key": "srcInstance",
-                    "Val": "STRING mygraph.fft_inst_angle2.FFTstrproc.m_fftKernels[0]"
-                },
-                {
-                    "Key": "dstPort",
-                    "Val": "STRING mygraph.fft_inst_angle2.FFTstrproc.m_fftKernels[0]/inBuff"
-                },
-                {
-                    "Key": "dstInstance",
-                    "Val": "STRING mygraph.fft_inst_angle2.FFTstrproc.m_fftKernels[0]"
-                },
-                {
-                    "Key": "IsPing",
-                    "Val": "BOOL 1"
+                    "Key": "heapSize",
+                    "Val": "INT 4470"
                 },
                 {
                     "Key": "name",
-                    "Val": "STRING inBuff"
+                    "Val": "STRING sysmem41"
                 },
                 {
                     "Key": "fabric",
@@ -3244,56 +2611,36 @@
                 },
                 {
                     "Key": "fullSize",
-                    "Val": "INT 512"
+                    "Val": "INT 5526"
                 },
                 {
                     "Key": "size",
-                    "Val": "INT 512"
-                },
-                {
-                    "Key": "dataSplits",
-                    "Val": "STRING_LIST buf46"
+                    "Val": "INT 5526"
                 }
             ]
         },
         {
-            "Name": "buf47",
+            "Name": "sysmem42",
             "attrs": [
                 {
                     "Key": "is_memory_buffer",
                     "Val": "BOOL 1"
                 },
                 {
-                    "Key": "is_port_data_memory_buffer",
+                    "Key": "is_partition_reserved_memory",
                     "Val": "BOOL 1"
                 },
                 {
-                    "Key": "bufferType",
-                    "Val": "STRING lut"
+                    "Key": "stackSize",
+                    "Val": "INT 1024"
                 },
                 {
-                    "Key": "srcPort",
-                    "Val": "STRING mygraph.fft_inst_angle2.FFTstrproc.m_fftKernels[0]/outBuff"
-                },
-                {
-                    "Key": "srcInstance",
-                    "Val": "STRING mygraph.fft_inst_angle2.FFTstrproc.m_fftKernels[0]"
-                },
-                {
-                    "Key": "dstPort",
-                    "Val": "STRING mygraph.fft_inst_angle2.FFTstrproc.m_fftKernels[0]/outBuff"
-                },
-                {
-                    "Key": "dstInstance",
-                    "Val": "STRING mygraph.fft_inst_angle2.FFTstrproc.m_fftKernels[0]"
-                },
-                {
-                    "Key": "IsPing",
-                    "Val": "BOOL 1"
+                    "Key": "heapSize",
+                    "Val": "INT 1840"
                 },
                 {
                     "Key": "name",
-                    "Val": "STRING outBuff"
+                    "Val": "STRING sysmem42"
                 },
                 {
                     "Key": "fabric",
@@ -3301,1900 +2648,201 @@
                 },
                 {
                     "Key": "fullSize",
-                    "Val": "INT 512"
+                    "Val": "INT 2896"
                 },
                 {
                     "Key": "size",
-                    "Val": "INT 512"
+                    "Val": "INT 2896"
+                }
+            ]
+        },
+        {
+            "Name": "sysmem43",
+            "attrs": [
+                {
+                    "Key": "is_memory_buffer",
+                    "Val": "BOOL 1"
                 },
                 {
-                    "Key": "dataSplits",
-                    "Val": "STRING_LIST buf47"
+                    "Key": "is_partition_reserved_memory",
+                    "Val": "BOOL 1"
+                },
+                {
+                    "Key": "stackSize",
+                    "Val": "INT 1024"
+                },
+                {
+                    "Key": "heapSize",
+                    "Val": "INT 553"
+                },
+                {
+                    "Key": "name",
+                    "Val": "STRING sysmem43"
+                },
+                {
+                    "Key": "fabric",
+                    "Val": "STRING me"
+                },
+                {
+                    "Key": "fullSize",
+                    "Val": "INT 1609"
+                },
+                {
+                    "Key": "size",
+                    "Val": "INT 1609"
+                }
+            ]
+        },
+        {
+            "Name": "sysmem44",
+            "attrs": [
+                {
+                    "Key": "is_memory_buffer",
+                    "Val": "BOOL 1"
+                },
+                {
+                    "Key": "is_partition_reserved_memory",
+                    "Val": "BOOL 1"
+                },
+                {
+                    "Key": "stackSize",
+                    "Val": "INT 1024"
+                },
+                {
+                    "Key": "heapSize",
+                    "Val": "INT 6392"
+                },
+                {
+                    "Key": "name",
+                    "Val": "STRING sysmem44"
+                },
+                {
+                    "Key": "fabric",
+                    "Val": "STRING me"
+                },
+                {
+                    "Key": "fullSize",
+                    "Val": "INT 7448"
+                },
+                {
+                    "Key": "size",
+                    "Val": "INT 7448"
+                }
+            ]
+        },
+        {
+            "Name": "sysmem45",
+            "attrs": [
+                {
+                    "Key": "is_memory_buffer",
+                    "Val": "BOOL 1"
+                },
+                {
+                    "Key": "is_partition_reserved_memory",
+                    "Val": "BOOL 1"
+                },
+                {
+                    "Key": "stackSize",
+                    "Val": "INT 1024"
+                },
+                {
+                    "Key": "heapSize",
+                    "Val": "INT 4470"
+                },
+                {
+                    "Key": "name",
+                    "Val": "STRING sysmem45"
+                },
+                {
+                    "Key": "fabric",
+                    "Val": "STRING me"
+                },
+                {
+                    "Key": "fullSize",
+                    "Val": "INT 5526"
+                },
+                {
+                    "Key": "size",
+                    "Val": "INT 5526"
+                }
+            ]
+        },
+        {
+            "Name": "sysmem46",
+            "attrs": [
+                {
+                    "Key": "is_memory_buffer",
+                    "Val": "BOOL 1"
+                },
+                {
+                    "Key": "is_partition_reserved_memory",
+                    "Val": "BOOL 1"
+                },
+                {
+                    "Key": "stackSize",
+                    "Val": "INT 1024"
+                },
+                {
+                    "Key": "heapSize",
+                    "Val": "INT 1840"
+                },
+                {
+                    "Key": "name",
+                    "Val": "STRING sysmem46"
+                },
+                {
+                    "Key": "fabric",
+                    "Val": "STRING me"
+                },
+                {
+                    "Key": "fullSize",
+                    "Val": "INT 2896"
+                },
+                {
+                    "Key": "size",
+                    "Val": "INT 2896"
+                }
+            ]
+        },
+        {
+            "Name": "sysmem47",
+            "attrs": [
+                {
+                    "Key": "is_memory_buffer",
+                    "Val": "BOOL 1"
+                },
+                {
+                    "Key": "is_partition_reserved_memory",
+                    "Val": "BOOL 1"
+                },
+                {
+                    "Key": "stackSize",
+                    "Val": "INT 1024"
+                },
+                {
+                    "Key": "heapSize",
+                    "Val": "INT 553"
+                },
+                {
+                    "Key": "name",
+                    "Val": "STRING sysmem47"
+                },
+                {
+                    "Key": "fabric",
+                    "Val": "STRING me"
+                },
+                {
+                    "Key": "fullSize",
+                    "Val": "INT 1609"
+                },
+                {
+                    "Key": "size",
+                    "Val": "INT 1609"
                 }
             ]
         },
         {
             "Name": "buf48",
-            "attrs": [
-                {
-                    "Key": "is_memory_buffer",
-                    "Val": "BOOL 1"
-                },
-                {
-                    "Key": "is_port_data_memory_buffer",
-                    "Val": "BOOL 1"
-                },
-                {
-                    "Key": "bufferType",
-                    "Val": "STRING lut"
-                },
-                {
-                    "Key": "srcPort",
-                    "Val": "STRING mygraph.fft_inst_angle3.FFTstrproc.m_fftKernels[0]/fft_128_tmp1"
-                },
-                {
-                    "Key": "srcInstance",
-                    "Val": "STRING mygraph.fft_inst_angle3.FFTstrproc.m_fftKernels[0]"
-                },
-                {
-                    "Key": "dstPort",
-                    "Val": "STRING mygraph.fft_inst_angle3.FFTstrproc.m_fftKernels[0]/fft_128_tmp1"
-                },
-                {
-                    "Key": "dstInstance",
-                    "Val": "STRING mygraph.fft_inst_angle3.FFTstrproc.m_fftKernels[0]"
-                },
-                {
-                    "Key": "IsPing",
-                    "Val": "BOOL 1"
-                },
-                {
-                    "Key": "name",
-                    "Val": "STRING fft_128_tmp1"
-                },
-                {
-                    "Key": "fabric",
-                    "Val": "STRING me"
-                },
-                {
-                    "Key": "fullSize",
-                    "Val": "INT 1024"
-                },
-                {
-                    "Key": "size",
-                    "Val": "INT 1024"
-                },
-                {
-                    "Key": "dataSplits",
-                    "Val": "STRING_LIST buf48"
-                }
-            ]
-        },
-        {
-            "Name": "buf49",
-            "attrs": [
-                {
-                    "Key": "is_memory_buffer",
-                    "Val": "BOOL 1"
-                },
-                {
-                    "Key": "is_port_data_memory_buffer",
-                    "Val": "BOOL 1"
-                },
-                {
-                    "Key": "bufferType",
-                    "Val": "STRING lut"
-                },
-                {
-                    "Key": "srcPort",
-                    "Val": "STRING mygraph.fft_inst_angle3.FFTstrproc.m_fftKernels[0]/fft_128_tmp2"
-                },
-                {
-                    "Key": "srcInstance",
-                    "Val": "STRING mygraph.fft_inst_angle3.FFTstrproc.m_fftKernels[0]"
-                },
-                {
-                    "Key": "dstPort",
-                    "Val": "STRING mygraph.fft_inst_angle3.FFTstrproc.m_fftKernels[0]/fft_128_tmp2"
-                },
-                {
-                    "Key": "dstInstance",
-                    "Val": "STRING mygraph.fft_inst_angle3.FFTstrproc.m_fftKernels[0]"
-                },
-                {
-                    "Key": "IsPing",
-                    "Val": "BOOL 1"
-                },
-                {
-                    "Key": "name",
-                    "Val": "STRING fft_128_tmp2"
-                },
-                {
-                    "Key": "fabric",
-                    "Val": "STRING me"
-                },
-                {
-                    "Key": "fullSize",
-                    "Val": "INT 1024"
-                },
-                {
-                    "Key": "size",
-                    "Val": "INT 1024"
-                },
-                {
-                    "Key": "dataSplits",
-                    "Val": "STRING_LIST buf49"
-                }
-            ]
-        },
-        {
-            "Name": "buf50",
-            "attrs": [
-                {
-                    "Key": "is_memory_buffer",
-                    "Val": "BOOL 1"
-                },
-                {
-                    "Key": "is_port_data_memory_buffer",
-                    "Val": "BOOL 1"
-                },
-                {
-                    "Key": "bufferType",
-                    "Val": "STRING lut"
-                },
-                {
-                    "Key": "srcPort",
-                    "Val": "STRING mygraph.fft_inst_angle3.FFTstrproc.m_fftKernels[0]/inBuff"
-                },
-                {
-                    "Key": "srcInstance",
-                    "Val": "STRING mygraph.fft_inst_angle3.FFTstrproc.m_fftKernels[0]"
-                },
-                {
-                    "Key": "dstPort",
-                    "Val": "STRING mygraph.fft_inst_angle3.FFTstrproc.m_fftKernels[0]/inBuff"
-                },
-                {
-                    "Key": "dstInstance",
-                    "Val": "STRING mygraph.fft_inst_angle3.FFTstrproc.m_fftKernels[0]"
-                },
-                {
-                    "Key": "IsPing",
-                    "Val": "BOOL 1"
-                },
-                {
-                    "Key": "name",
-                    "Val": "STRING inBuff"
-                },
-                {
-                    "Key": "fabric",
-                    "Val": "STRING me"
-                },
-                {
-                    "Key": "fullSize",
-                    "Val": "INT 512"
-                },
-                {
-                    "Key": "size",
-                    "Val": "INT 512"
-                },
-                {
-                    "Key": "dataSplits",
-                    "Val": "STRING_LIST buf50"
-                }
-            ]
-        },
-        {
-            "Name": "buf51",
-            "attrs": [
-                {
-                    "Key": "is_memory_buffer",
-                    "Val": "BOOL 1"
-                },
-                {
-                    "Key": "is_port_data_memory_buffer",
-                    "Val": "BOOL 1"
-                },
-                {
-                    "Key": "bufferType",
-                    "Val": "STRING lut"
-                },
-                {
-                    "Key": "srcPort",
-                    "Val": "STRING mygraph.fft_inst_angle3.FFTstrproc.m_fftKernels[0]/outBuff"
-                },
-                {
-                    "Key": "srcInstance",
-                    "Val": "STRING mygraph.fft_inst_angle3.FFTstrproc.m_fftKernels[0]"
-                },
-                {
-                    "Key": "dstPort",
-                    "Val": "STRING mygraph.fft_inst_angle3.FFTstrproc.m_fftKernels[0]/outBuff"
-                },
-                {
-                    "Key": "dstInstance",
-                    "Val": "STRING mygraph.fft_inst_angle3.FFTstrproc.m_fftKernels[0]"
-                },
-                {
-                    "Key": "IsPing",
-                    "Val": "BOOL 1"
-                },
-                {
-                    "Key": "name",
-                    "Val": "STRING outBuff"
-                },
-                {
-                    "Key": "fabric",
-                    "Val": "STRING me"
-                },
-                {
-                    "Key": "fullSize",
-                    "Val": "INT 512"
-                },
-                {
-                    "Key": "size",
-                    "Val": "INT 512"
-                },
-                {
-                    "Key": "dataSplits",
-                    "Val": "STRING_LIST buf51"
-                }
-            ]
-        },
-        {
-            "Name": "buf52",
-            "attrs": [
-                {
-                    "Key": "is_memory_buffer",
-                    "Val": "BOOL 1"
-                },
-                {
-                    "Key": "is_port_data_memory_buffer",
-                    "Val": "BOOL 1"
-                },
-                {
-                    "Key": "bufferType",
-                    "Val": "STRING lut"
-                },
-                {
-                    "Key": "srcPort",
-                    "Val": "STRING mygraph.fft_inst_angle4.FFTstrproc.m_fftKernels[0]/fft_128_tmp1"
-                },
-                {
-                    "Key": "srcInstance",
-                    "Val": "STRING mygraph.fft_inst_angle4.FFTstrproc.m_fftKernels[0]"
-                },
-                {
-                    "Key": "dstPort",
-                    "Val": "STRING mygraph.fft_inst_angle4.FFTstrproc.m_fftKernels[0]/fft_128_tmp1"
-                },
-                {
-                    "Key": "dstInstance",
-                    "Val": "STRING mygraph.fft_inst_angle4.FFTstrproc.m_fftKernels[0]"
-                },
-                {
-                    "Key": "IsPing",
-                    "Val": "BOOL 1"
-                },
-                {
-                    "Key": "name",
-                    "Val": "STRING fft_128_tmp1"
-                },
-                {
-                    "Key": "fabric",
-                    "Val": "STRING me"
-                },
-                {
-                    "Key": "fullSize",
-                    "Val": "INT 1024"
-                },
-                {
-                    "Key": "size",
-                    "Val": "INT 1024"
-                },
-                {
-                    "Key": "dataSplits",
-                    "Val": "STRING_LIST buf52"
-                }
-            ]
-        },
-        {
-            "Name": "buf53",
-            "attrs": [
-                {
-                    "Key": "is_memory_buffer",
-                    "Val": "BOOL 1"
-                },
-                {
-                    "Key": "is_port_data_memory_buffer",
-                    "Val": "BOOL 1"
-                },
-                {
-                    "Key": "bufferType",
-                    "Val": "STRING lut"
-                },
-                {
-                    "Key": "srcPort",
-                    "Val": "STRING mygraph.fft_inst_angle4.FFTstrproc.m_fftKernels[0]/fft_128_tmp2"
-                },
-                {
-                    "Key": "srcInstance",
-                    "Val": "STRING mygraph.fft_inst_angle4.FFTstrproc.m_fftKernels[0]"
-                },
-                {
-                    "Key": "dstPort",
-                    "Val": "STRING mygraph.fft_inst_angle4.FFTstrproc.m_fftKernels[0]/fft_128_tmp2"
-                },
-                {
-                    "Key": "dstInstance",
-                    "Val": "STRING mygraph.fft_inst_angle4.FFTstrproc.m_fftKernels[0]"
-                },
-                {
-                    "Key": "IsPing",
-                    "Val": "BOOL 1"
-                },
-                {
-                    "Key": "name",
-                    "Val": "STRING fft_128_tmp2"
-                },
-                {
-                    "Key": "fabric",
-                    "Val": "STRING me"
-                },
-                {
-                    "Key": "fullSize",
-                    "Val": "INT 1024"
-                },
-                {
-                    "Key": "size",
-                    "Val": "INT 1024"
-                },
-                {
-                    "Key": "dataSplits",
-                    "Val": "STRING_LIST buf53"
-                }
-            ]
-        },
-        {
-            "Name": "buf54",
-            "attrs": [
-                {
-                    "Key": "is_memory_buffer",
-                    "Val": "BOOL 1"
-                },
-                {
-                    "Key": "is_port_data_memory_buffer",
-                    "Val": "BOOL 1"
-                },
-                {
-                    "Key": "bufferType",
-                    "Val": "STRING lut"
-                },
-                {
-                    "Key": "srcPort",
-                    "Val": "STRING mygraph.fft_inst_angle4.FFTstrproc.m_fftKernels[0]/inBuff"
-                },
-                {
-                    "Key": "srcInstance",
-                    "Val": "STRING mygraph.fft_inst_angle4.FFTstrproc.m_fftKernels[0]"
-                },
-                {
-                    "Key": "dstPort",
-                    "Val": "STRING mygraph.fft_inst_angle4.FFTstrproc.m_fftKernels[0]/inBuff"
-                },
-                {
-                    "Key": "dstInstance",
-                    "Val": "STRING mygraph.fft_inst_angle4.FFTstrproc.m_fftKernels[0]"
-                },
-                {
-                    "Key": "IsPing",
-                    "Val": "BOOL 1"
-                },
-                {
-                    "Key": "name",
-                    "Val": "STRING inBuff"
-                },
-                {
-                    "Key": "fabric",
-                    "Val": "STRING me"
-                },
-                {
-                    "Key": "fullSize",
-                    "Val": "INT 512"
-                },
-                {
-                    "Key": "size",
-                    "Val": "INT 512"
-                },
-                {
-                    "Key": "dataSplits",
-                    "Val": "STRING_LIST buf54"
-                }
-            ]
-        },
-        {
-            "Name": "buf55",
-            "attrs": [
-                {
-                    "Key": "is_memory_buffer",
-                    "Val": "BOOL 1"
-                },
-                {
-                    "Key": "is_port_data_memory_buffer",
-                    "Val": "BOOL 1"
-                },
-                {
-                    "Key": "bufferType",
-                    "Val": "STRING lut"
-                },
-                {
-                    "Key": "srcPort",
-                    "Val": "STRING mygraph.fft_inst_angle4.FFTstrproc.m_fftKernels[0]/outBuff"
-                },
-                {
-                    "Key": "srcInstance",
-                    "Val": "STRING mygraph.fft_inst_angle4.FFTstrproc.m_fftKernels[0]"
-                },
-                {
-                    "Key": "dstPort",
-                    "Val": "STRING mygraph.fft_inst_angle4.FFTstrproc.m_fftKernels[0]/outBuff"
-                },
-                {
-                    "Key": "dstInstance",
-                    "Val": "STRING mygraph.fft_inst_angle4.FFTstrproc.m_fftKernels[0]"
-                },
-                {
-                    "Key": "IsPing",
-                    "Val": "BOOL 1"
-                },
-                {
-                    "Key": "name",
-                    "Val": "STRING outBuff"
-                },
-                {
-                    "Key": "fabric",
-                    "Val": "STRING me"
-                },
-                {
-                    "Key": "fullSize",
-                    "Val": "INT 512"
-                },
-                {
-                    "Key": "size",
-                    "Val": "INT 512"
-                },
-                {
-                    "Key": "dataSplits",
-                    "Val": "STRING_LIST buf55"
-                }
-            ]
-        },
-        {
-            "Name": "buf56",
-            "attrs": [
-                {
-                    "Key": "is_memory_buffer",
-                    "Val": "BOOL 1"
-                },
-                {
-                    "Key": "is_port_data_memory_buffer",
-                    "Val": "BOOL 1"
-                },
-                {
-                    "Key": "bufferType",
-                    "Val": "STRING lut"
-                },
-                {
-                    "Key": "srcPort",
-                    "Val": "STRING mygraph.fft_inst_angle5.FFTstrproc.m_fftKernels[0]/fft_128_tmp1"
-                },
-                {
-                    "Key": "srcInstance",
-                    "Val": "STRING mygraph.fft_inst_angle5.FFTstrproc.m_fftKernels[0]"
-                },
-                {
-                    "Key": "dstPort",
-                    "Val": "STRING mygraph.fft_inst_angle5.FFTstrproc.m_fftKernels[0]/fft_128_tmp1"
-                },
-                {
-                    "Key": "dstInstance",
-                    "Val": "STRING mygraph.fft_inst_angle5.FFTstrproc.m_fftKernels[0]"
-                },
-                {
-                    "Key": "IsPing",
-                    "Val": "BOOL 1"
-                },
-                {
-                    "Key": "name",
-                    "Val": "STRING fft_128_tmp1"
-                },
-                {
-                    "Key": "fabric",
-                    "Val": "STRING me"
-                },
-                {
-                    "Key": "fullSize",
-                    "Val": "INT 1024"
-                },
-                {
-                    "Key": "size",
-                    "Val": "INT 1024"
-                },
-                {
-                    "Key": "dataSplits",
-                    "Val": "STRING_LIST buf56"
-                }
-            ]
-        },
-        {
-            "Name": "buf57",
-            "attrs": [
-                {
-                    "Key": "is_memory_buffer",
-                    "Val": "BOOL 1"
-                },
-                {
-                    "Key": "is_port_data_memory_buffer",
-                    "Val": "BOOL 1"
-                },
-                {
-                    "Key": "bufferType",
-                    "Val": "STRING lut"
-                },
-                {
-                    "Key": "srcPort",
-                    "Val": "STRING mygraph.fft_inst_angle5.FFTstrproc.m_fftKernels[0]/fft_128_tmp2"
-                },
-                {
-                    "Key": "srcInstance",
-                    "Val": "STRING mygraph.fft_inst_angle5.FFTstrproc.m_fftKernels[0]"
-                },
-                {
-                    "Key": "dstPort",
-                    "Val": "STRING mygraph.fft_inst_angle5.FFTstrproc.m_fftKernels[0]/fft_128_tmp2"
-                },
-                {
-                    "Key": "dstInstance",
-                    "Val": "STRING mygraph.fft_inst_angle5.FFTstrproc.m_fftKernels[0]"
-                },
-                {
-                    "Key": "IsPing",
-                    "Val": "BOOL 1"
-                },
-                {
-                    "Key": "name",
-                    "Val": "STRING fft_128_tmp2"
-                },
-                {
-                    "Key": "fabric",
-                    "Val": "STRING me"
-                },
-                {
-                    "Key": "fullSize",
-                    "Val": "INT 1024"
-                },
-                {
-                    "Key": "size",
-                    "Val": "INT 1024"
-                },
-                {
-                    "Key": "dataSplits",
-                    "Val": "STRING_LIST buf57"
-                }
-            ]
-        },
-        {
-            "Name": "buf58",
-            "attrs": [
-                {
-                    "Key": "is_memory_buffer",
-                    "Val": "BOOL 1"
-                },
-                {
-                    "Key": "is_port_data_memory_buffer",
-                    "Val": "BOOL 1"
-                },
-                {
-                    "Key": "bufferType",
-                    "Val": "STRING lut"
-                },
-                {
-                    "Key": "srcPort",
-                    "Val": "STRING mygraph.fft_inst_angle5.FFTstrproc.m_fftKernels[0]/inBuff"
-                },
-                {
-                    "Key": "srcInstance",
-                    "Val": "STRING mygraph.fft_inst_angle5.FFTstrproc.m_fftKernels[0]"
-                },
-                {
-                    "Key": "dstPort",
-                    "Val": "STRING mygraph.fft_inst_angle5.FFTstrproc.m_fftKernels[0]/inBuff"
-                },
-                {
-                    "Key": "dstInstance",
-                    "Val": "STRING mygraph.fft_inst_angle5.FFTstrproc.m_fftKernels[0]"
-                },
-                {
-                    "Key": "IsPing",
-                    "Val": "BOOL 1"
-                },
-                {
-                    "Key": "name",
-                    "Val": "STRING inBuff"
-                },
-                {
-                    "Key": "fabric",
-                    "Val": "STRING me"
-                },
-                {
-                    "Key": "fullSize",
-                    "Val": "INT 512"
-                },
-                {
-                    "Key": "size",
-                    "Val": "INT 512"
-                },
-                {
-                    "Key": "dataSplits",
-                    "Val": "STRING_LIST buf58"
-                }
-            ]
-        },
-        {
-            "Name": "buf59",
-            "attrs": [
-                {
-                    "Key": "is_memory_buffer",
-                    "Val": "BOOL 1"
-                },
-                {
-                    "Key": "is_port_data_memory_buffer",
-                    "Val": "BOOL 1"
-                },
-                {
-                    "Key": "bufferType",
-                    "Val": "STRING lut"
-                },
-                {
-                    "Key": "srcPort",
-                    "Val": "STRING mygraph.fft_inst_angle5.FFTstrproc.m_fftKernels[0]/outBuff"
-                },
-                {
-                    "Key": "srcInstance",
-                    "Val": "STRING mygraph.fft_inst_angle5.FFTstrproc.m_fftKernels[0]"
-                },
-                {
-                    "Key": "dstPort",
-                    "Val": "STRING mygraph.fft_inst_angle5.FFTstrproc.m_fftKernels[0]/outBuff"
-                },
-                {
-                    "Key": "dstInstance",
-                    "Val": "STRING mygraph.fft_inst_angle5.FFTstrproc.m_fftKernels[0]"
-                },
-                {
-                    "Key": "IsPing",
-                    "Val": "BOOL 1"
-                },
-                {
-                    "Key": "name",
-                    "Val": "STRING outBuff"
-                },
-                {
-                    "Key": "fabric",
-                    "Val": "STRING me"
-                },
-                {
-                    "Key": "fullSize",
-                    "Val": "INT 512"
-                },
-                {
-                    "Key": "size",
-                    "Val": "INT 512"
-                },
-                {
-                    "Key": "dataSplits",
-                    "Val": "STRING_LIST buf59"
-                }
-            ]
-        },
-        {
-            "Name": "buf60",
-            "attrs": [
-                {
-                    "Key": "is_memory_buffer",
-                    "Val": "BOOL 1"
-                },
-                {
-                    "Key": "is_port_data_memory_buffer",
-                    "Val": "BOOL 1"
-                },
-                {
-                    "Key": "bufferType",
-                    "Val": "STRING lut"
-                },
-                {
-                    "Key": "srcPort",
-                    "Val": "STRING mygraph.fft_inst_angle6.FFTstrproc.m_fftKernels[0]/fft_128_tmp1"
-                },
-                {
-                    "Key": "srcInstance",
-                    "Val": "STRING mygraph.fft_inst_angle6.FFTstrproc.m_fftKernels[0]"
-                },
-                {
-                    "Key": "dstPort",
-                    "Val": "STRING mygraph.fft_inst_angle6.FFTstrproc.m_fftKernels[0]/fft_128_tmp1"
-                },
-                {
-                    "Key": "dstInstance",
-                    "Val": "STRING mygraph.fft_inst_angle6.FFTstrproc.m_fftKernels[0]"
-                },
-                {
-                    "Key": "IsPing",
-                    "Val": "BOOL 1"
-                },
-                {
-                    "Key": "name",
-                    "Val": "STRING fft_128_tmp1"
-                },
-                {
-                    "Key": "fabric",
-                    "Val": "STRING me"
-                },
-                {
-                    "Key": "fullSize",
-                    "Val": "INT 1024"
-                },
-                {
-                    "Key": "size",
-                    "Val": "INT 1024"
-                },
-                {
-                    "Key": "dataSplits",
-                    "Val": "STRING_LIST buf60"
-                }
-            ]
-        },
-        {
-            "Name": "buf61",
-            "attrs": [
-                {
-                    "Key": "is_memory_buffer",
-                    "Val": "BOOL 1"
-                },
-                {
-                    "Key": "is_port_data_memory_buffer",
-                    "Val": "BOOL 1"
-                },
-                {
-                    "Key": "bufferType",
-                    "Val": "STRING lut"
-                },
-                {
-                    "Key": "srcPort",
-                    "Val": "STRING mygraph.fft_inst_angle6.FFTstrproc.m_fftKernels[0]/fft_128_tmp2"
-                },
-                {
-                    "Key": "srcInstance",
-                    "Val": "STRING mygraph.fft_inst_angle6.FFTstrproc.m_fftKernels[0]"
-                },
-                {
-                    "Key": "dstPort",
-                    "Val": "STRING mygraph.fft_inst_angle6.FFTstrproc.m_fftKernels[0]/fft_128_tmp2"
-                },
-                {
-                    "Key": "dstInstance",
-                    "Val": "STRING mygraph.fft_inst_angle6.FFTstrproc.m_fftKernels[0]"
-                },
-                {
-                    "Key": "IsPing",
-                    "Val": "BOOL 1"
-                },
-                {
-                    "Key": "name",
-                    "Val": "STRING fft_128_tmp2"
-                },
-                {
-                    "Key": "fabric",
-                    "Val": "STRING me"
-                },
-                {
-                    "Key": "fullSize",
-                    "Val": "INT 1024"
-                },
-                {
-                    "Key": "size",
-                    "Val": "INT 1024"
-                },
-                {
-                    "Key": "dataSplits",
-                    "Val": "STRING_LIST buf61"
-                }
-            ]
-        },
-        {
-            "Name": "buf62",
-            "attrs": [
-                {
-                    "Key": "is_memory_buffer",
-                    "Val": "BOOL 1"
-                },
-                {
-                    "Key": "is_port_data_memory_buffer",
-                    "Val": "BOOL 1"
-                },
-                {
-                    "Key": "bufferType",
-                    "Val": "STRING lut"
-                },
-                {
-                    "Key": "srcPort",
-                    "Val": "STRING mygraph.fft_inst_angle6.FFTstrproc.m_fftKernels[0]/inBuff"
-                },
-                {
-                    "Key": "srcInstance",
-                    "Val": "STRING mygraph.fft_inst_angle6.FFTstrproc.m_fftKernels[0]"
-                },
-                {
-                    "Key": "dstPort",
-                    "Val": "STRING mygraph.fft_inst_angle6.FFTstrproc.m_fftKernels[0]/inBuff"
-                },
-                {
-                    "Key": "dstInstance",
-                    "Val": "STRING mygraph.fft_inst_angle6.FFTstrproc.m_fftKernels[0]"
-                },
-                {
-                    "Key": "IsPing",
-                    "Val": "BOOL 1"
-                },
-                {
-                    "Key": "name",
-                    "Val": "STRING inBuff"
-                },
-                {
-                    "Key": "fabric",
-                    "Val": "STRING me"
-                },
-                {
-                    "Key": "fullSize",
-                    "Val": "INT 512"
-                },
-                {
-                    "Key": "size",
-                    "Val": "INT 512"
-                },
-                {
-                    "Key": "dataSplits",
-                    "Val": "STRING_LIST buf62"
-                }
-            ]
-        },
-        {
-            "Name": "buf63",
-            "attrs": [
-                {
-                    "Key": "is_memory_buffer",
-                    "Val": "BOOL 1"
-                },
-                {
-                    "Key": "is_port_data_memory_buffer",
-                    "Val": "BOOL 1"
-                },
-                {
-                    "Key": "bufferType",
-                    "Val": "STRING lut"
-                },
-                {
-                    "Key": "srcPort",
-                    "Val": "STRING mygraph.fft_inst_angle6.FFTstrproc.m_fftKernels[0]/outBuff"
-                },
-                {
-                    "Key": "srcInstance",
-                    "Val": "STRING mygraph.fft_inst_angle6.FFTstrproc.m_fftKernels[0]"
-                },
-                {
-                    "Key": "dstPort",
-                    "Val": "STRING mygraph.fft_inst_angle6.FFTstrproc.m_fftKernels[0]/outBuff"
-                },
-                {
-                    "Key": "dstInstance",
-                    "Val": "STRING mygraph.fft_inst_angle6.FFTstrproc.m_fftKernels[0]"
-                },
-                {
-                    "Key": "IsPing",
-                    "Val": "BOOL 1"
-                },
-                {
-                    "Key": "name",
-                    "Val": "STRING outBuff"
-                },
-                {
-                    "Key": "fabric",
-                    "Val": "STRING me"
-                },
-                {
-                    "Key": "fullSize",
-                    "Val": "INT 512"
-                },
-                {
-                    "Key": "size",
-                    "Val": "INT 512"
-                },
-                {
-                    "Key": "dataSplits",
-                    "Val": "STRING_LIST buf63"
-                }
-            ]
-        },
-        {
-            "Name": "buf64",
-            "attrs": [
-                {
-                    "Key": "is_memory_buffer",
-                    "Val": "BOOL 1"
-                },
-                {
-                    "Key": "is_port_data_memory_buffer",
-                    "Val": "BOOL 1"
-                },
-                {
-                    "Key": "bufferType",
-                    "Val": "STRING lut"
-                },
-                {
-                    "Key": "srcPort",
-                    "Val": "STRING mygraph.fft_inst_angle7.FFTstrproc.m_fftKernels[0]/fft_128_tmp1"
-                },
-                {
-                    "Key": "srcInstance",
-                    "Val": "STRING mygraph.fft_inst_angle7.FFTstrproc.m_fftKernels[0]"
-                },
-                {
-                    "Key": "dstPort",
-                    "Val": "STRING mygraph.fft_inst_angle7.FFTstrproc.m_fftKernels[0]/fft_128_tmp1"
-                },
-                {
-                    "Key": "dstInstance",
-                    "Val": "STRING mygraph.fft_inst_angle7.FFTstrproc.m_fftKernels[0]"
-                },
-                {
-                    "Key": "IsPing",
-                    "Val": "BOOL 1"
-                },
-                {
-                    "Key": "name",
-                    "Val": "STRING fft_128_tmp1"
-                },
-                {
-                    "Key": "fabric",
-                    "Val": "STRING me"
-                },
-                {
-                    "Key": "fullSize",
-                    "Val": "INT 1024"
-                },
-                {
-                    "Key": "size",
-                    "Val": "INT 1024"
-                },
-                {
-                    "Key": "dataSplits",
-                    "Val": "STRING_LIST buf64"
-                }
-            ]
-        },
-        {
-            "Name": "buf65",
-            "attrs": [
-                {
-                    "Key": "is_memory_buffer",
-                    "Val": "BOOL 1"
-                },
-                {
-                    "Key": "is_port_data_memory_buffer",
-                    "Val": "BOOL 1"
-                },
-                {
-                    "Key": "bufferType",
-                    "Val": "STRING lut"
-                },
-                {
-                    "Key": "srcPort",
-                    "Val": "STRING mygraph.fft_inst_angle7.FFTstrproc.m_fftKernels[0]/fft_128_tmp2"
-                },
-                {
-                    "Key": "srcInstance",
-                    "Val": "STRING mygraph.fft_inst_angle7.FFTstrproc.m_fftKernels[0]"
-                },
-                {
-                    "Key": "dstPort",
-                    "Val": "STRING mygraph.fft_inst_angle7.FFTstrproc.m_fftKernels[0]/fft_128_tmp2"
-                },
-                {
-                    "Key": "dstInstance",
-                    "Val": "STRING mygraph.fft_inst_angle7.FFTstrproc.m_fftKernels[0]"
-                },
-                {
-                    "Key": "IsPing",
-                    "Val": "BOOL 1"
-                },
-                {
-                    "Key": "name",
-                    "Val": "STRING fft_128_tmp2"
-                },
-                {
-                    "Key": "fabric",
-                    "Val": "STRING me"
-                },
-                {
-                    "Key": "fullSize",
-                    "Val": "INT 1024"
-                },
-                {
-                    "Key": "size",
-                    "Val": "INT 1024"
-                },
-                {
-                    "Key": "dataSplits",
-                    "Val": "STRING_LIST buf65"
-                }
-            ]
-        },
-        {
-            "Name": "buf66",
-            "attrs": [
-                {
-                    "Key": "is_memory_buffer",
-                    "Val": "BOOL 1"
-                },
-                {
-                    "Key": "is_port_data_memory_buffer",
-                    "Val": "BOOL 1"
-                },
-                {
-                    "Key": "bufferType",
-                    "Val": "STRING lut"
-                },
-                {
-                    "Key": "srcPort",
-                    "Val": "STRING mygraph.fft_inst_angle7.FFTstrproc.m_fftKernels[0]/inBuff"
-                },
-                {
-                    "Key": "srcInstance",
-                    "Val": "STRING mygraph.fft_inst_angle7.FFTstrproc.m_fftKernels[0]"
-                },
-                {
-                    "Key": "dstPort",
-                    "Val": "STRING mygraph.fft_inst_angle7.FFTstrproc.m_fftKernels[0]/inBuff"
-                },
-                {
-                    "Key": "dstInstance",
-                    "Val": "STRING mygraph.fft_inst_angle7.FFTstrproc.m_fftKernels[0]"
-                },
-                {
-                    "Key": "IsPing",
-                    "Val": "BOOL 1"
-                },
-                {
-                    "Key": "name",
-                    "Val": "STRING inBuff"
-                },
-                {
-                    "Key": "fabric",
-                    "Val": "STRING me"
-                },
-                {
-                    "Key": "fullSize",
-                    "Val": "INT 512"
-                },
-                {
-                    "Key": "size",
-                    "Val": "INT 512"
-                },
-                {
-                    "Key": "dataSplits",
-                    "Val": "STRING_LIST buf66"
-                }
-            ]
-        },
-        {
-            "Name": "buf67",
-            "attrs": [
-                {
-                    "Key": "is_memory_buffer",
-                    "Val": "BOOL 1"
-                },
-                {
-                    "Key": "is_port_data_memory_buffer",
-                    "Val": "BOOL 1"
-                },
-                {
-                    "Key": "bufferType",
-                    "Val": "STRING lut"
-                },
-                {
-                    "Key": "srcPort",
-                    "Val": "STRING mygraph.fft_inst_angle7.FFTstrproc.m_fftKernels[0]/outBuff"
-                },
-                {
-                    "Key": "srcInstance",
-                    "Val": "STRING mygraph.fft_inst_angle7.FFTstrproc.m_fftKernels[0]"
-                },
-                {
-                    "Key": "dstPort",
-                    "Val": "STRING mygraph.fft_inst_angle7.FFTstrproc.m_fftKernels[0]/outBuff"
-                },
-                {
-                    "Key": "dstInstance",
-                    "Val": "STRING mygraph.fft_inst_angle7.FFTstrproc.m_fftKernels[0]"
-                },
-                {
-                    "Key": "IsPing",
-                    "Val": "BOOL 1"
-                },
-                {
-                    "Key": "name",
-                    "Val": "STRING outBuff"
-                },
-                {
-                    "Key": "fabric",
-                    "Val": "STRING me"
-                },
-                {
-                    "Key": "fullSize",
-                    "Val": "INT 512"
-                },
-                {
-                    "Key": "size",
-                    "Val": "INT 512"
-                },
-                {
-                    "Key": "dataSplits",
-                    "Val": "STRING_LIST buf67"
-                }
-            ]
-        },
-        {
-            "Name": "sysmem68",
-            "attrs": [
-                {
-                    "Key": "is_memory_buffer",
-                    "Val": "BOOL 1"
-                },
-                {
-                    "Key": "is_partition_reserved_memory",
-                    "Val": "BOOL 1"
-                },
-                {
-                    "Key": "stackSize",
-                    "Val": "INT 1024"
-                },
-                {
-                    "Key": "heapSize",
-                    "Val": "INT 6392"
-                },
-                {
-                    "Key": "name",
-                    "Val": "STRING sysmem68"
-                },
-                {
-                    "Key": "fabric",
-                    "Val": "STRING me"
-                },
-                {
-                    "Key": "fullSize",
-                    "Val": "INT 7448"
-                },
-                {
-                    "Key": "size",
-                    "Val": "INT 7448"
-                }
-            ]
-        },
-        {
-            "Name": "sysmem69",
-            "attrs": [
-                {
-                    "Key": "is_memory_buffer",
-                    "Val": "BOOL 1"
-                },
-                {
-                    "Key": "is_partition_reserved_memory",
-                    "Val": "BOOL 1"
-                },
-                {
-                    "Key": "stackSize",
-                    "Val": "INT 1024"
-                },
-                {
-                    "Key": "heapSize",
-                    "Val": "INT 4470"
-                },
-                {
-                    "Key": "name",
-                    "Val": "STRING sysmem69"
-                },
-                {
-                    "Key": "fabric",
-                    "Val": "STRING me"
-                },
-                {
-                    "Key": "fullSize",
-                    "Val": "INT 5526"
-                },
-                {
-                    "Key": "size",
-                    "Val": "INT 5526"
-                }
-            ]
-        },
-        {
-            "Name": "sysmem70",
-            "attrs": [
-                {
-                    "Key": "is_memory_buffer",
-                    "Val": "BOOL 1"
-                },
-                {
-                    "Key": "is_partition_reserved_memory",
-                    "Val": "BOOL 1"
-                },
-                {
-                    "Key": "stackSize",
-                    "Val": "INT 1024"
-                },
-                {
-                    "Key": "heapSize",
-                    "Val": "INT 1840"
-                },
-                {
-                    "Key": "name",
-                    "Val": "STRING sysmem70"
-                },
-                {
-                    "Key": "fabric",
-                    "Val": "STRING me"
-                },
-                {
-                    "Key": "fullSize",
-                    "Val": "INT 2896"
-                },
-                {
-                    "Key": "size",
-                    "Val": "INT 2896"
-                }
-            ]
-        },
-        {
-            "Name": "sysmem71",
-            "attrs": [
-                {
-                    "Key": "is_memory_buffer",
-                    "Val": "BOOL 1"
-                },
-                {
-                    "Key": "is_partition_reserved_memory",
-                    "Val": "BOOL 1"
-                },
-                {
-                    "Key": "stackSize",
-                    "Val": "INT 1024"
-                },
-                {
-                    "Key": "heapSize",
-                    "Val": "INT 553"
-                },
-                {
-                    "Key": "name",
-                    "Val": "STRING sysmem71"
-                },
-                {
-                    "Key": "fabric",
-                    "Val": "STRING me"
-                },
-                {
-                    "Key": "fullSize",
-                    "Val": "INT 1609"
-                },
-                {
-                    "Key": "size",
-                    "Val": "INT 1609"
-                }
-            ]
-        },
-        {
-            "Name": "sysmem72",
-            "attrs": [
-                {
-                    "Key": "is_memory_buffer",
-                    "Val": "BOOL 1"
-                },
-                {
-                    "Key": "is_partition_reserved_memory",
-                    "Val": "BOOL 1"
-                },
-                {
-                    "Key": "stackSize",
-                    "Val": "INT 1024"
-                },
-                {
-                    "Key": "heapSize",
-                    "Val": "INT 6392"
-                },
-                {
-                    "Key": "name",
-                    "Val": "STRING sysmem72"
-                },
-                {
-                    "Key": "fabric",
-                    "Val": "STRING me"
-                },
-                {
-                    "Key": "fullSize",
-                    "Val": "INT 7448"
-                },
-                {
-                    "Key": "size",
-                    "Val": "INT 7448"
-                }
-            ]
-        },
-        {
-            "Name": "sysmem73",
-            "attrs": [
-                {
-                    "Key": "is_memory_buffer",
-                    "Val": "BOOL 1"
-                },
-                {
-                    "Key": "is_partition_reserved_memory",
-                    "Val": "BOOL 1"
-                },
-                {
-                    "Key": "stackSize",
-                    "Val": "INT 1024"
-                },
-                {
-                    "Key": "heapSize",
-                    "Val": "INT 4470"
-                },
-                {
-                    "Key": "name",
-                    "Val": "STRING sysmem73"
-                },
-                {
-                    "Key": "fabric",
-                    "Val": "STRING me"
-                },
-                {
-                    "Key": "fullSize",
-                    "Val": "INT 5526"
-                },
-                {
-                    "Key": "size",
-                    "Val": "INT 5526"
-                }
-            ]
-        },
-        {
-            "Name": "sysmem74",
-            "attrs": [
-                {
-                    "Key": "is_memory_buffer",
-                    "Val": "BOOL 1"
-                },
-                {
-                    "Key": "is_partition_reserved_memory",
-                    "Val": "BOOL 1"
-                },
-                {
-                    "Key": "stackSize",
-                    "Val": "INT 1024"
-                },
-                {
-                    "Key": "heapSize",
-                    "Val": "INT 1840"
-                },
-                {
-                    "Key": "name",
-                    "Val": "STRING sysmem74"
-                },
-                {
-                    "Key": "fabric",
-                    "Val": "STRING me"
-                },
-                {
-                    "Key": "fullSize",
-                    "Val": "INT 2896"
-                },
-                {
-                    "Key": "size",
-                    "Val": "INT 2896"
-                }
-            ]
-        },
-        {
-            "Name": "sysmem75",
-            "attrs": [
-                {
-                    "Key": "is_memory_buffer",
-                    "Val": "BOOL 1"
-                },
-                {
-                    "Key": "is_partition_reserved_memory",
-                    "Val": "BOOL 1"
-                },
-                {
-                    "Key": "stackSize",
-                    "Val": "INT 1024"
-                },
-                {
-                    "Key": "heapSize",
-                    "Val": "INT 553"
-                },
-                {
-                    "Key": "name",
-                    "Val": "STRING sysmem75"
-                },
-                {
-                    "Key": "fabric",
-                    "Val": "STRING me"
-                },
-                {
-                    "Key": "fullSize",
-                    "Val": "INT 1609"
-                },
-                {
-                    "Key": "size",
-                    "Val": "INT 1609"
-                }
-            ]
-        },
-        {
-            "Name": "sysmem76",
-            "attrs": [
-                {
-                    "Key": "is_memory_buffer",
-                    "Val": "BOOL 1"
-                },
-                {
-                    "Key": "is_partition_reserved_memory",
-                    "Val": "BOOL 1"
-                },
-                {
-                    "Key": "stackSize",
-                    "Val": "INT 1024"
-                },
-                {
-                    "Key": "heapSize",
-                    "Val": "INT 6392"
-                },
-                {
-                    "Key": "name",
-                    "Val": "STRING sysmem76"
-                },
-                {
-                    "Key": "fabric",
-                    "Val": "STRING me"
-                },
-                {
-                    "Key": "fullSize",
-                    "Val": "INT 7448"
-                },
-                {
-                    "Key": "size",
-                    "Val": "INT 7448"
-                }
-            ]
-        },
-        {
-            "Name": "sysmem77",
-            "attrs": [
-                {
-                    "Key": "is_memory_buffer",
-                    "Val": "BOOL 1"
-                },
-                {
-                    "Key": "is_partition_reserved_memory",
-                    "Val": "BOOL 1"
-                },
-                {
-                    "Key": "stackSize",
-                    "Val": "INT 1024"
-                },
-                {
-                    "Key": "heapSize",
-                    "Val": "INT 4470"
-                },
-                {
-                    "Key": "name",
-                    "Val": "STRING sysmem77"
-                },
-                {
-                    "Key": "fabric",
-                    "Val": "STRING me"
-                },
-                {
-                    "Key": "fullSize",
-                    "Val": "INT 5526"
-                },
-                {
-                    "Key": "size",
-                    "Val": "INT 5526"
-                }
-            ]
-        },
-        {
-            "Name": "sysmem78",
-            "attrs": [
-                {
-                    "Key": "is_memory_buffer",
-                    "Val": "BOOL 1"
-                },
-                {
-                    "Key": "is_partition_reserved_memory",
-                    "Val": "BOOL 1"
-                },
-                {
-                    "Key": "stackSize",
-                    "Val": "INT 1024"
-                },
-                {
-                    "Key": "heapSize",
-                    "Val": "INT 1840"
-                },
-                {
-                    "Key": "name",
-                    "Val": "STRING sysmem78"
-                },
-                {
-                    "Key": "fabric",
-                    "Val": "STRING me"
-                },
-                {
-                    "Key": "fullSize",
-                    "Val": "INT 2896"
-                },
-                {
-                    "Key": "size",
-                    "Val": "INT 2896"
-                }
-            ]
-        },
-        {
-            "Name": "sysmem79",
-            "attrs": [
-                {
-                    "Key": "is_memory_buffer",
-                    "Val": "BOOL 1"
-                },
-                {
-                    "Key": "is_partition_reserved_memory",
-                    "Val": "BOOL 1"
-                },
-                {
-                    "Key": "stackSize",
-                    "Val": "INT 1024"
-                },
-                {
-                    "Key": "heapSize",
-                    "Val": "INT 553"
-                },
-                {
-                    "Key": "name",
-                    "Val": "STRING sysmem79"
-                },
-                {
-                    "Key": "fabric",
-                    "Val": "STRING me"
-                },
-                {
-                    "Key": "fullSize",
-                    "Val": "INT 1609"
-                },
-                {
-                    "Key": "size",
-                    "Val": "INT 1609"
-                }
-            ]
-        },
-        {
-            "Name": "sysmem80",
-            "attrs": [
-                {
-                    "Key": "is_memory_buffer",
-                    "Val": "BOOL 1"
-                },
-                {
-                    "Key": "is_partition_reserved_memory",
-                    "Val": "BOOL 1"
-                },
-                {
-                    "Key": "stackSize",
-                    "Val": "INT 1024"
-                },
-                {
-                    "Key": "heapSize",
-                    "Val": "INT 2170"
-                },
-                {
-                    "Key": "name",
-                    "Val": "STRING sysmem80"
-                },
-                {
-                    "Key": "fabric",
-                    "Val": "STRING me"
-                },
-                {
-                    "Key": "fullSize",
-                    "Val": "INT 3226"
-                },
-                {
-                    "Key": "size",
-                    "Val": "INT 3226"
-                }
-            ]
-        },
-        {
-            "Name": "sysmem81",
-            "attrs": [
-                {
-                    "Key": "is_memory_buffer",
-                    "Val": "BOOL 1"
-                },
-                {
-                    "Key": "is_partition_reserved_memory",
-                    "Val": "BOOL 1"
-                },
-                {
-                    "Key": "stackSize",
-                    "Val": "INT 1024"
-                },
-                {
-                    "Key": "heapSize",
-                    "Val": "INT 2170"
-                },
-                {
-                    "Key": "name",
-                    "Val": "STRING sysmem81"
-                },
-                {
-                    "Key": "fabric",
-                    "Val": "STRING me"
-                },
-                {
-                    "Key": "fullSize",
-                    "Val": "INT 3226"
-                },
-                {
-                    "Key": "size",
-                    "Val": "INT 3226"
-                }
-            ]
-        },
-        {
-            "Name": "sysmem82",
-            "attrs": [
-                {
-                    "Key": "is_memory_buffer",
-                    "Val": "BOOL 1"
-                },
-                {
-                    "Key": "is_partition_reserved_memory",
-                    "Val": "BOOL 1"
-                },
-                {
-                    "Key": "stackSize",
-                    "Val": "INT 1024"
-                },
-                {
-                    "Key": "heapSize",
-                    "Val": "INT 2170"
-                },
-                {
-                    "Key": "name",
-                    "Val": "STRING sysmem82"
-                },
-                {
-                    "Key": "fabric",
-                    "Val": "STRING me"
-                },
-                {
-                    "Key": "fullSize",
-                    "Val": "INT 3226"
-                },
-                {
-                    "Key": "size",
-                    "Val": "INT 3226"
-                }
-            ]
-        },
-        {
-            "Name": "sysmem83",
-            "attrs": [
-                {
-                    "Key": "is_memory_buffer",
-                    "Val": "BOOL 1"
-                },
-                {
-                    "Key": "is_partition_reserved_memory",
-                    "Val": "BOOL 1"
-                },
-                {
-                    "Key": "stackSize",
-                    "Val": "INT 1024"
-                },
-                {
-                    "Key": "heapSize",
-                    "Val": "INT 2170"
-                },
-                {
-                    "Key": "name",
-                    "Val": "STRING sysmem83"
-                },
-                {
-                    "Key": "fabric",
-                    "Val": "STRING me"
-                },
-                {
-                    "Key": "fullSize",
-                    "Val": "INT 3226"
-                },
-                {
-                    "Key": "size",
-                    "Val": "INT 3226"
-                }
-            ]
-        },
-        {
-            "Name": "sysmem84",
-            "attrs": [
-                {
-                    "Key": "is_memory_buffer",
-                    "Val": "BOOL 1"
-                },
-                {
-                    "Key": "is_partition_reserved_memory",
-                    "Val": "BOOL 1"
-                },
-                {
-                    "Key": "stackSize",
-                    "Val": "INT 1024"
-                },
-                {
-                    "Key": "heapSize",
-                    "Val": "INT 2170"
-                },
-                {
-                    "Key": "name",
-                    "Val": "STRING sysmem84"
-                },
-                {
-                    "Key": "fabric",
-                    "Val": "STRING me"
-                },
-                {
-                    "Key": "fullSize",
-                    "Val": "INT 3226"
-                },
-                {
-                    "Key": "size",
-                    "Val": "INT 3226"
-                }
-            ]
-        },
-        {
-            "Name": "sysmem85",
-            "attrs": [
-                {
-                    "Key": "is_memory_buffer",
-                    "Val": "BOOL 1"
-                },
-                {
-                    "Key": "is_partition_reserved_memory",
-                    "Val": "BOOL 1"
-                },
-                {
-                    "Key": "stackSize",
-                    "Val": "INT 1024"
-                },
-                {
-                    "Key": "heapSize",
-                    "Val": "INT 2170"
-                },
-                {
-                    "Key": "name",
-                    "Val": "STRING sysmem85"
-                },
-                {
-                    "Key": "fabric",
-                    "Val": "STRING me"
-                },
-                {
-                    "Key": "fullSize",
-                    "Val": "INT 3226"
-                },
-                {
-                    "Key": "size",
-                    "Val": "INT 3226"
-                }
-            ]
-        },
-        {
-            "Name": "sysmem86",
-            "attrs": [
-                {
-                    "Key": "is_memory_buffer",
-                    "Val": "BOOL 1"
-                },
-                {
-                    "Key": "is_partition_reserved_memory",
-                    "Val": "BOOL 1"
-                },
-                {
-                    "Key": "stackSize",
-                    "Val": "INT 1024"
-                },
-                {
-                    "Key": "heapSize",
-                    "Val": "INT 2170"
-                },
-                {
-                    "Key": "name",
-                    "Val": "STRING sysmem86"
-                },
-                {
-                    "Key": "fabric",
-                    "Val": "STRING me"
-                },
-                {
-                    "Key": "fullSize",
-                    "Val": "INT 3226"
-                },
-                {
-                    "Key": "size",
-                    "Val": "INT 3226"
-                }
-            ]
-        },
-        {
-            "Name": "sysmem87",
-            "attrs": [
-                {
-                    "Key": "is_memory_buffer",
-                    "Val": "BOOL 1"
-                },
-                {
-                    "Key": "is_partition_reserved_memory",
-                    "Val": "BOOL 1"
-                },
-                {
-                    "Key": "stackSize",
-                    "Val": "INT 1024"
-                },
-                {
-                    "Key": "heapSize",
-                    "Val": "INT 2170"
-                },
-                {
-                    "Key": "name",
-                    "Val": "STRING sysmem87"
-                },
-                {
-                    "Key": "fabric",
-                    "Val": "STRING me"
-                },
-                {
-                    "Key": "fullSize",
-                    "Val": "INT 3226"
-                },
-                {
-                    "Key": "size",
-                    "Val": "INT 3226"
-                }
-            ]
-        },
-        {
-            "Name": "buf88",
             "attrs": [
                 {
                     "Key": "is_memory_buffer",
@@ -5246,12 +2894,12 @@
                 },
                 {
                     "Key": "dataSplits",
-                    "Val": "STRING_LIST buf88"
+                    "Val": "STRING_LIST buf48"
                 }
             ]
         },
         {
-            "Name": "buf89",
+            "Name": "buf49",
             "attrs": [
                 {
                     "Key": "is_memory_buffer",
@@ -5303,12 +2951,12 @@
                 },
                 {
                     "Key": "dataSplits",
-                    "Val": "STRING_LIST buf89"
+                    "Val": "STRING_LIST buf49"
                 }
             ]
         },
         {
-            "Name": "buf90",
+            "Name": "buf50",
             "attrs": [
                 {
                     "Key": "is_memory_buffer",
@@ -5360,12 +3008,12 @@
                 },
                 {
                     "Key": "dataSplits",
-                    "Val": "STRING_LIST buf90"
+                    "Val": "STRING_LIST buf50"
                 }
             ]
         },
         {
-            "Name": "buf91",
+            "Name": "buf51",
             "attrs": [
                 {
                     "Key": "is_memory_buffer",
@@ -5417,12 +3065,12 @@
                 },
                 {
                     "Key": "dataSplits",
-                    "Val": "STRING_LIST buf91"
+                    "Val": "STRING_LIST buf51"
                 }
             ]
         },
         {
-            "Name": "buf92",
+            "Name": "buf52",
             "attrs": [
                 {
                     "Key": "is_memory_buffer",
@@ -5474,12 +3122,12 @@
                 },
                 {
                     "Key": "dataSplits",
-                    "Val": "STRING_LIST buf92"
+                    "Val": "STRING_LIST buf52"
                 }
             ]
         },
         {
-            "Name": "buf93",
+            "Name": "buf53",
             "attrs": [
                 {
                     "Key": "is_memory_buffer",
@@ -5531,12 +3179,12 @@
                 },
                 {
                     "Key": "dataSplits",
-                    "Val": "STRING_LIST buf93"
+                    "Val": "STRING_LIST buf53"
                 }
             ]
         },
         {
-            "Name": "buf94",
+            "Name": "buf54",
             "attrs": [
                 {
                     "Key": "is_memory_buffer",
@@ -5588,12 +3236,12 @@
                 },
                 {
                     "Key": "dataSplits",
-                    "Val": "STRING_LIST buf94"
+                    "Val": "STRING_LIST buf54"
                 }
             ]
         },
         {
-            "Name": "buf95",
+            "Name": "buf55",
             "attrs": [
                 {
                     "Key": "is_memory_buffer",
@@ -5645,12 +3293,12 @@
                 },
                 {
                     "Key": "dataSplits",
-                    "Val": "STRING_LIST buf95"
+                    "Val": "STRING_LIST buf55"
                 }
             ]
         },
         {
-            "Name": "buf96",
+            "Name": "buf56",
             "attrs": [
                 {
                     "Key": "is_memory_buffer",
@@ -5702,12 +3350,12 @@
                 },
                 {
                     "Key": "dataSplits",
-                    "Val": "STRING_LIST buf96"
+                    "Val": "STRING_LIST buf56"
                 }
             ]
         },
         {
-            "Name": "buf97",
+            "Name": "buf57",
             "attrs": [
                 {
                     "Key": "is_memory_buffer",
@@ -5759,12 +3407,12 @@
                 },
                 {
                     "Key": "dataSplits",
-                    "Val": "STRING_LIST buf97"
+                    "Val": "STRING_LIST buf57"
                 }
             ]
         },
         {
-            "Name": "buf98",
+            "Name": "buf58",
             "attrs": [
                 {
                     "Key": "is_memory_buffer",
@@ -5816,12 +3464,12 @@
                 },
                 {
                     "Key": "dataSplits",
-                    "Val": "STRING_LIST buf98"
+                    "Val": "STRING_LIST buf58"
                 }
             ]
         },
         {
-            "Name": "buf99",
+            "Name": "buf59",
             "attrs": [
                 {
                     "Key": "is_memory_buffer",
@@ -5873,12 +3521,12 @@
                 },
                 {
                     "Key": "dataSplits",
-                    "Val": "STRING_LIST buf99"
+                    "Val": "STRING_LIST buf59"
                 }
             ]
         },
         {
-            "Name": "buf100",
+            "Name": "buf60",
             "attrs": [
                 {
                     "Key": "is_memory_buffer",
@@ -5930,12 +3578,12 @@
                 },
                 {
                     "Key": "dataSplits",
-                    "Val": "STRING_LIST buf100"
+                    "Val": "STRING_LIST buf60"
                 }
             ]
         },
         {
-            "Name": "buf101",
+            "Name": "buf61",
             "attrs": [
                 {
                     "Key": "is_memory_buffer",
@@ -5987,12 +3635,12 @@
                 },
                 {
                     "Key": "dataSplits",
-                    "Val": "STRING_LIST buf101"
+                    "Val": "STRING_LIST buf61"
                 }
             ]
         },
         {
-            "Name": "buf102",
+            "Name": "buf62",
             "attrs": [
                 {
                     "Key": "is_memory_buffer",
@@ -6044,7 +3692,7 @@
                 },
                 {
                     "Key": "dataSplits",
-                    "Val": "STRING_LIST buf102"
+                    "Val": "STRING_LIST buf62"
                 }
             ]
         },
@@ -6065,7 +3713,7 @@
                 },
                 {
                     "Key": "reservedMem",
-                    "Val": "STRING sysmem68"
+                    "Val": "STRING sysmem36"
                 }
             ]
         },
@@ -6086,7 +3734,7 @@
                 },
                 {
                     "Key": "reservedMem",
-                    "Val": "STRING sysmem69"
+                    "Val": "STRING sysmem37"
                 }
             ]
         },
@@ -6107,7 +3755,7 @@
                 },
                 {
                     "Key": "reservedMem",
-                    "Val": "STRING sysmem70"
+                    "Val": "STRING sysmem38"
                 }
             ]
         },
@@ -6128,7 +3776,7 @@
                 },
                 {
                     "Key": "reservedMem",
-                    "Val": "STRING sysmem71"
+                    "Val": "STRING sysmem39"
                 }
             ]
         },
@@ -6149,7 +3797,7 @@
                 },
                 {
                     "Key": "reservedMem",
-                    "Val": "STRING sysmem72"
+                    "Val": "STRING sysmem40"
                 }
             ]
         },
@@ -6170,7 +3818,7 @@
                 },
                 {
                     "Key": "reservedMem",
-                    "Val": "STRING sysmem73"
+                    "Val": "STRING sysmem41"
                 }
             ]
         },
@@ -6191,7 +3839,7 @@
                 },
                 {
                     "Key": "reservedMem",
-                    "Val": "STRING sysmem74"
+                    "Val": "STRING sysmem42"
                 }
             ]
         },
@@ -6212,7 +3860,7 @@
                 },
                 {
                     "Key": "reservedMem",
-                    "Val": "STRING sysmem75"
+                    "Val": "STRING sysmem43"
                 }
             ]
         },
@@ -6233,7 +3881,7 @@
                 },
                 {
                     "Key": "reservedMem",
-                    "Val": "STRING sysmem76"
+                    "Val": "STRING sysmem44"
                 }
             ]
         },
@@ -6254,7 +3902,7 @@
                 },
                 {
                     "Key": "reservedMem",
-                    "Val": "STRING sysmem77"
+                    "Val": "STRING sysmem45"
                 }
             ]
         },
@@ -6275,7 +3923,7 @@
                 },
                 {
                     "Key": "reservedMem",
-                    "Val": "STRING sysmem78"
+                    "Val": "STRING sysmem46"
                 }
             ]
         },
@@ -6296,175 +3944,7 @@
                 },
                 {
                     "Key": "reservedMem",
-                    "Val": "STRING sysmem79"
-                }
-            ]
-        },
-        {
-            "Name": "PT12",
-            "attrs": [
-                {
-                    "Key": "is_partition",
-                    "Val": "BOOL 1"
-                },
-                {
-                    "Key": "color",
-                    "Val": "STRING deeppink"
-                },
-                {
-                    "Key": "weight",
-                    "Val": "DOUBLE 0.699900"
-                },
-                {
-                    "Key": "reservedMem",
-                    "Val": "STRING sysmem80"
-                }
-            ]
-        },
-        {
-            "Name": "PT13",
-            "attrs": [
-                {
-                    "Key": "is_partition",
-                    "Val": "BOOL 1"
-                },
-                {
-                    "Key": "color",
-                    "Val": "STRING firebrick1"
-                },
-                {
-                    "Key": "weight",
-                    "Val": "DOUBLE 0.699900"
-                },
-                {
-                    "Key": "reservedMem",
-                    "Val": "STRING sysmem81"
-                }
-            ]
-        },
-        {
-            "Name": "PT14",
-            "attrs": [
-                {
-                    "Key": "is_partition",
-                    "Val": "BOOL 1"
-                },
-                {
-                    "Key": "color",
-                    "Val": "STRING lightsteelblue"
-                },
-                {
-                    "Key": "weight",
-                    "Val": "DOUBLE 0.699900"
-                },
-                {
-                    "Key": "reservedMem",
-                    "Val": "STRING sysmem82"
-                }
-            ]
-        },
-        {
-            "Name": "PT15",
-            "attrs": [
-                {
-                    "Key": "is_partition",
-                    "Val": "BOOL 1"
-                },
-                {
-                    "Key": "color",
-                    "Val": "STRING orchid1"
-                },
-                {
-                    "Key": "weight",
-                    "Val": "DOUBLE 0.699900"
-                },
-                {
-                    "Key": "reservedMem",
-                    "Val": "STRING sysmem83"
-                }
-            ]
-        },
-        {
-            "Name": "PT16",
-            "attrs": [
-                {
-                    "Key": "is_partition",
-                    "Val": "BOOL 1"
-                },
-                {
-                    "Key": "color",
-                    "Val": "STRING bisque"
-                },
-                {
-                    "Key": "weight",
-                    "Val": "DOUBLE 0.699900"
-                },
-                {
-                    "Key": "reservedMem",
-                    "Val": "STRING sysmem84"
-                }
-            ]
-        },
-        {
-            "Name": "PT17",
-            "attrs": [
-                {
-                    "Key": "is_partition",
-                    "Val": "BOOL 1"
-                },
-                {
-                    "Key": "color",
-                    "Val": "STRING chocolate1"
-                },
-                {
-                    "Key": "weight",
-                    "Val": "DOUBLE 0.699900"
-                },
-                {
-                    "Key": "reservedMem",
-                    "Val": "STRING sysmem85"
-                }
-            ]
-        },
-        {
-            "Name": "PT18",
-            "attrs": [
-                {
-                    "Key": "is_partition",
-                    "Val": "BOOL 1"
-                },
-                {
-                    "Key": "color",
-                    "Val": "STRING darkkhaki"
-                },
-                {
-                    "Key": "weight",
-                    "Val": "DOUBLE 0.699900"
-                },
-                {
-                    "Key": "reservedMem",
-                    "Val": "STRING sysmem86"
-                }
-            ]
-        },
-        {
-            "Name": "PT19",
-            "attrs": [
-                {
-                    "Key": "is_partition",
-                    "Val": "BOOL 1"
-                },
-                {
-                    "Key": "color",
-                    "Val": "STRING darkolivegreen1"
-                },
-                {
-                    "Key": "weight",
-                    "Val": "DOUBLE 0.699900"
-                },
-                {
-                    "Key": "reservedMem",
-                    "Val": "STRING sysmem87"
+                    "Val": "STRING sysmem47"
                 }
             ]
         },
@@ -7084,599 +4564,7 @@
             ]
         },
         {
-            "Name": "net15",
-            "attrs": [
-                {
-                    "Key": "is_edge",
-                    "Val": "BOOL 1"
-                },
-                {
-                    "Key": "srcInstance",
-                    "Val": "STRING mygraph_tempin3"
-                },
-                {
-                    "Key": "srcPort",
-                    "Val": "STRING po0"
-                },
-                {
-                    "Key": "dstInstance",
-                    "Val": "STRING mygraph.fft_inst_angle0.FFTstrproc.m_fftKernels[0]"
-                },
-                {
-                    "Key": "dstPort",
-                    "Val": "STRING pi0"
-                },
-                {
-                    "Key": "numLocks",
-                    "Val": "INT 0"
-                },
-                {
-                    "Key": "edgeType",
-                    "Val": "STRING stream"
-                },
-                {
-                    "Key": "ephemeral",
-                    "Val": "BOOL 0"
-                }
-            ]
-        },
-        {
-            "Name": "net16",
-            "attrs": [
-                {
-                    "Key": "is_edge",
-                    "Val": "BOOL 1"
-                },
-                {
-                    "Key": "srcInstance",
-                    "Val": "STRING mygraph.fft_inst_angle0.FFTstrproc.m_fftKernels[0]"
-                },
-                {
-                    "Key": "srcPort",
-                    "Val": "STRING po0"
-                },
-                {
-                    "Key": "dstInstance",
-                    "Val": "STRING mygraph_tempout3"
-                },
-                {
-                    "Key": "dstPort",
-                    "Val": "STRING pi0"
-                },
-                {
-                    "Key": "numLocks",
-                    "Val": "INT 0"
-                },
-                {
-                    "Key": "edgeType",
-                    "Val": "STRING stream"
-                },
-                {
-                    "Key": "ephemeral",
-                    "Val": "BOOL 0"
-                }
-            ]
-        },
-        {
-            "Name": "net17",
-            "attrs": [
-                {
-                    "Key": "is_edge",
-                    "Val": "BOOL 1"
-                },
-                {
-                    "Key": "srcInstance",
-                    "Val": "STRING mygraph_tempin4"
-                },
-                {
-                    "Key": "srcPort",
-                    "Val": "STRING po0"
-                },
-                {
-                    "Key": "dstInstance",
-                    "Val": "STRING mygraph.fft_inst_angle1.FFTstrproc.m_fftKernels[0]"
-                },
-                {
-                    "Key": "dstPort",
-                    "Val": "STRING pi0"
-                },
-                {
-                    "Key": "numLocks",
-                    "Val": "INT 0"
-                },
-                {
-                    "Key": "edgeType",
-                    "Val": "STRING stream"
-                },
-                {
-                    "Key": "ephemeral",
-                    "Val": "BOOL 0"
-                }
-            ]
-        },
-        {
-            "Name": "net18",
-            "attrs": [
-                {
-                    "Key": "is_edge",
-                    "Val": "BOOL 1"
-                },
-                {
-                    "Key": "srcInstance",
-                    "Val": "STRING mygraph.fft_inst_angle1.FFTstrproc.m_fftKernels[0]"
-                },
-                {
-                    "Key": "srcPort",
-                    "Val": "STRING po0"
-                },
-                {
-                    "Key": "dstInstance",
-                    "Val": "STRING mygraph_tempout4"
-                },
-                {
-                    "Key": "dstPort",
-                    "Val": "STRING pi0"
-                },
-                {
-                    "Key": "numLocks",
-                    "Val": "INT 0"
-                },
-                {
-                    "Key": "edgeType",
-                    "Val": "STRING stream"
-                },
-                {
-                    "Key": "ephemeral",
-                    "Val": "BOOL 0"
-                }
-            ]
-        },
-        {
-            "Name": "net19",
-            "attrs": [
-                {
-                    "Key": "is_edge",
-                    "Val": "BOOL 1"
-                },
-                {
-                    "Key": "srcInstance",
-                    "Val": "STRING mygraph_tempin5"
-                },
-                {
-                    "Key": "srcPort",
-                    "Val": "STRING po0"
-                },
-                {
-                    "Key": "dstInstance",
-                    "Val": "STRING mygraph.fft_inst_angle2.FFTstrproc.m_fftKernels[0]"
-                },
-                {
-                    "Key": "dstPort",
-                    "Val": "STRING pi0"
-                },
-                {
-                    "Key": "numLocks",
-                    "Val": "INT 0"
-                },
-                {
-                    "Key": "edgeType",
-                    "Val": "STRING stream"
-                },
-                {
-                    "Key": "ephemeral",
-                    "Val": "BOOL 0"
-                }
-            ]
-        },
-        {
-            "Name": "net20",
-            "attrs": [
-                {
-                    "Key": "is_edge",
-                    "Val": "BOOL 1"
-                },
-                {
-                    "Key": "srcInstance",
-                    "Val": "STRING mygraph.fft_inst_angle2.FFTstrproc.m_fftKernels[0]"
-                },
-                {
-                    "Key": "srcPort",
-                    "Val": "STRING po0"
-                },
-                {
-                    "Key": "dstInstance",
-                    "Val": "STRING mygraph_tempout5"
-                },
-                {
-                    "Key": "dstPort",
-                    "Val": "STRING pi0"
-                },
-                {
-                    "Key": "numLocks",
-                    "Val": "INT 0"
-                },
-                {
-                    "Key": "edgeType",
-                    "Val": "STRING stream"
-                },
-                {
-                    "Key": "ephemeral",
-                    "Val": "BOOL 0"
-                }
-            ]
-        },
-        {
-            "Name": "net21",
-            "attrs": [
-                {
-                    "Key": "is_edge",
-                    "Val": "BOOL 1"
-                },
-                {
-                    "Key": "srcInstance",
-                    "Val": "STRING mygraph_tempin6"
-                },
-                {
-                    "Key": "srcPort",
-                    "Val": "STRING po0"
-                },
-                {
-                    "Key": "dstInstance",
-                    "Val": "STRING mygraph.fft_inst_angle3.FFTstrproc.m_fftKernels[0]"
-                },
-                {
-                    "Key": "dstPort",
-                    "Val": "STRING pi0"
-                },
-                {
-                    "Key": "numLocks",
-                    "Val": "INT 0"
-                },
-                {
-                    "Key": "edgeType",
-                    "Val": "STRING stream"
-                },
-                {
-                    "Key": "ephemeral",
-                    "Val": "BOOL 0"
-                }
-            ]
-        },
-        {
-            "Name": "net22",
-            "attrs": [
-                {
-                    "Key": "is_edge",
-                    "Val": "BOOL 1"
-                },
-                {
-                    "Key": "srcInstance",
-                    "Val": "STRING mygraph.fft_inst_angle3.FFTstrproc.m_fftKernels[0]"
-                },
-                {
-                    "Key": "srcPort",
-                    "Val": "STRING po0"
-                },
-                {
-                    "Key": "dstInstance",
-                    "Val": "STRING mygraph_tempout6"
-                },
-                {
-                    "Key": "dstPort",
-                    "Val": "STRING pi0"
-                },
-                {
-                    "Key": "numLocks",
-                    "Val": "INT 0"
-                },
-                {
-                    "Key": "edgeType",
-                    "Val": "STRING stream"
-                },
-                {
-                    "Key": "ephemeral",
-                    "Val": "BOOL 0"
-                }
-            ]
-        },
-        {
-            "Name": "net23",
-            "attrs": [
-                {
-                    "Key": "is_edge",
-                    "Val": "BOOL 1"
-                },
-                {
-                    "Key": "srcInstance",
-                    "Val": "STRING mygraph_tempin7"
-                },
-                {
-                    "Key": "srcPort",
-                    "Val": "STRING po0"
-                },
-                {
-                    "Key": "dstInstance",
-                    "Val": "STRING mygraph.fft_inst_angle4.FFTstrproc.m_fftKernels[0]"
-                },
-                {
-                    "Key": "dstPort",
-                    "Val": "STRING pi0"
-                },
-                {
-                    "Key": "numLocks",
-                    "Val": "INT 0"
-                },
-                {
-                    "Key": "edgeType",
-                    "Val": "STRING stream"
-                },
-                {
-                    "Key": "ephemeral",
-                    "Val": "BOOL 0"
-                }
-            ]
-        },
-        {
-            "Name": "net24",
-            "attrs": [
-                {
-                    "Key": "is_edge",
-                    "Val": "BOOL 1"
-                },
-                {
-                    "Key": "srcInstance",
-                    "Val": "STRING mygraph.fft_inst_angle4.FFTstrproc.m_fftKernels[0]"
-                },
-                {
-                    "Key": "srcPort",
-                    "Val": "STRING po0"
-                },
-                {
-                    "Key": "dstInstance",
-                    "Val": "STRING mygraph_tempout7"
-                },
-                {
-                    "Key": "dstPort",
-                    "Val": "STRING pi0"
-                },
-                {
-                    "Key": "numLocks",
-                    "Val": "INT 0"
-                },
-                {
-                    "Key": "edgeType",
-                    "Val": "STRING stream"
-                },
-                {
-                    "Key": "ephemeral",
-                    "Val": "BOOL 0"
-                }
-            ]
-        },
-        {
-            "Name": "net25",
-            "attrs": [
-                {
-                    "Key": "is_edge",
-                    "Val": "BOOL 1"
-                },
-                {
-                    "Key": "srcInstance",
-                    "Val": "STRING mygraph_tempin8"
-                },
-                {
-                    "Key": "srcPort",
-                    "Val": "STRING po0"
-                },
-                {
-                    "Key": "dstInstance",
-                    "Val": "STRING mygraph.fft_inst_angle5.FFTstrproc.m_fftKernels[0]"
-                },
-                {
-                    "Key": "dstPort",
-                    "Val": "STRING pi0"
-                },
-                {
-                    "Key": "numLocks",
-                    "Val": "INT 0"
-                },
-                {
-                    "Key": "edgeType",
-                    "Val": "STRING stream"
-                },
-                {
-                    "Key": "ephemeral",
-                    "Val": "BOOL 0"
-                }
-            ]
-        },
-        {
-            "Name": "net26",
-            "attrs": [
-                {
-                    "Key": "is_edge",
-                    "Val": "BOOL 1"
-                },
-                {
-                    "Key": "srcInstance",
-                    "Val": "STRING mygraph.fft_inst_angle5.FFTstrproc.m_fftKernels[0]"
-                },
-                {
-                    "Key": "srcPort",
-                    "Val": "STRING po0"
-                },
-                {
-                    "Key": "dstInstance",
-                    "Val": "STRING mygraph_tempout8"
-                },
-                {
-                    "Key": "dstPort",
-                    "Val": "STRING pi0"
-                },
-                {
-                    "Key": "numLocks",
-                    "Val": "INT 0"
-                },
-                {
-                    "Key": "edgeType",
-                    "Val": "STRING stream"
-                },
-                {
-                    "Key": "ephemeral",
-                    "Val": "BOOL 0"
-                }
-            ]
-        },
-        {
-            "Name": "net27",
-            "attrs": [
-                {
-                    "Key": "is_edge",
-                    "Val": "BOOL 1"
-                },
-                {
-                    "Key": "srcInstance",
-                    "Val": "STRING mygraph_tempin9"
-                },
-                {
-                    "Key": "srcPort",
-                    "Val": "STRING po0"
-                },
-                {
-                    "Key": "dstInstance",
-                    "Val": "STRING mygraph.fft_inst_angle6.FFTstrproc.m_fftKernels[0]"
-                },
-                {
-                    "Key": "dstPort",
-                    "Val": "STRING pi0"
-                },
-                {
-                    "Key": "numLocks",
-                    "Val": "INT 0"
-                },
-                {
-                    "Key": "edgeType",
-                    "Val": "STRING stream"
-                },
-                {
-                    "Key": "ephemeral",
-                    "Val": "BOOL 0"
-                }
-            ]
-        },
-        {
-            "Name": "net28",
-            "attrs": [
-                {
-                    "Key": "is_edge",
-                    "Val": "BOOL 1"
-                },
-                {
-                    "Key": "srcInstance",
-                    "Val": "STRING mygraph.fft_inst_angle6.FFTstrproc.m_fftKernels[0]"
-                },
-                {
-                    "Key": "srcPort",
-                    "Val": "STRING po0"
-                },
-                {
-                    "Key": "dstInstance",
-                    "Val": "STRING mygraph_tempout9"
-                },
-                {
-                    "Key": "dstPort",
-                    "Val": "STRING pi0"
-                },
-                {
-                    "Key": "numLocks",
-                    "Val": "INT 0"
-                },
-                {
-                    "Key": "edgeType",
-                    "Val": "STRING stream"
-                },
-                {
-                    "Key": "ephemeral",
-                    "Val": "BOOL 0"
-                }
-            ]
-        },
-        {
-            "Name": "net29",
-            "attrs": [
-                {
-                    "Key": "is_edge",
-                    "Val": "BOOL 1"
-                },
-                {
-                    "Key": "srcInstance",
-                    "Val": "STRING mygraph_tempin10"
-                },
-                {
-                    "Key": "srcPort",
-                    "Val": "STRING po0"
-                },
-                {
-                    "Key": "dstInstance",
-                    "Val": "STRING mygraph.fft_inst_angle7.FFTstrproc.m_fftKernels[0]"
-                },
-                {
-                    "Key": "dstPort",
-                    "Val": "STRING pi0"
-                },
-                {
-                    "Key": "numLocks",
-                    "Val": "INT 0"
-                },
-                {
-                    "Key": "edgeType",
-                    "Val": "STRING stream"
-                },
-                {
-                    "Key": "ephemeral",
-                    "Val": "BOOL 0"
-                }
-            ]
-        },
-        {
-            "Name": "net30",
-            "attrs": [
-                {
-                    "Key": "is_edge",
-                    "Val": "BOOL 1"
-                },
-                {
-                    "Key": "srcInstance",
-                    "Val": "STRING mygraph.fft_inst_angle7.FFTstrproc.m_fftKernels[0]"
-                },
-                {
-                    "Key": "srcPort",
-                    "Val": "STRING po0"
-                },
-                {
-                    "Key": "dstInstance",
-                    "Val": "STRING mygraph_tempout10"
-                },
-                {
-                    "Key": "dstPort",
-                    "Val": "STRING pi0"
-                },
-                {
-                    "Key": "numLocks",
-                    "Val": "INT 0"
-                },
-                {
-                    "Key": "edgeType",
-                    "Val": "STRING stream"
-                },
-                {
-                    "Key": "ephemeral",
-                    "Val": "BOOL 0"
-                }
-            ]
-        },
-        {
-            "Name": "self31",
+            "Name": "self15",
             "attrs": [
                 {
                     "Key": "is_edge",
@@ -7717,7 +4605,7 @@
             ]
         },
         {
-            "Name": "self32",
+            "Name": "self16",
             "attrs": [
                 {
                     "Key": "is_edge",
@@ -7758,7 +4646,7 @@
             ]
         },
         {
-            "Name": "self33",
+            "Name": "self17",
             "attrs": [
                 {
                     "Key": "is_edge",
@@ -7799,7 +4687,7 @@
             ]
         },
         {
-            "Name": "self34",
+            "Name": "self18",
             "attrs": [
                 {
                     "Key": "is_edge",
@@ -7840,7 +4728,7 @@
             ]
         },
         {
-            "Name": "self35",
+            "Name": "self19",
             "attrs": [
                 {
                     "Key": "is_edge",
@@ -7881,7 +4769,7 @@
             ]
         },
         {
-            "Name": "self36",
+            "Name": "self20",
             "attrs": [
                 {
                     "Key": "is_edge",
@@ -7922,7 +4810,7 @@
             ]
         },
         {
-            "Name": "self37",
+            "Name": "self21",
             "attrs": [
                 {
                     "Key": "is_edge",
@@ -7963,7 +4851,7 @@
             ]
         },
         {
-            "Name": "self38",
+            "Name": "self22",
             "attrs": [
                 {
                     "Key": "is_edge",
@@ -8004,7 +4892,7 @@
             ]
         },
         {
-            "Name": "self39",
+            "Name": "self23",
             "attrs": [
                 {
                     "Key": "is_edge",
@@ -8045,7 +4933,7 @@
             ]
         },
         {
-            "Name": "self40",
+            "Name": "self24",
             "attrs": [
                 {
                     "Key": "is_edge",
@@ -8086,7 +4974,7 @@
             ]
         },
         {
-            "Name": "self41",
+            "Name": "self25",
             "attrs": [
                 {
                     "Key": "is_edge",
@@ -8127,7 +5015,7 @@
             ]
         },
         {
-            "Name": "self42",
+            "Name": "self26",
             "attrs": [
                 {
                     "Key": "is_edge",
@@ -8168,7 +5056,7 @@
             ]
         },
         {
-            "Name": "self43",
+            "Name": "self27",
             "attrs": [
                 {
                     "Key": "is_edge",
@@ -8209,7 +5097,7 @@
             ]
         },
         {
-            "Name": "self44",
+            "Name": "self28",
             "attrs": [
                 {
                     "Key": "is_edge",
@@ -8250,7 +5138,7 @@
             ]
         },
         {
-            "Name": "self45",
+            "Name": "self29",
             "attrs": [
                 {
                     "Key": "is_edge",
@@ -8291,7 +5179,7 @@
             ]
         },
         {
-            "Name": "self46",
+            "Name": "self30",
             "attrs": [
                 {
                     "Key": "is_edge",
@@ -8332,7 +5220,7 @@
             ]
         },
         {
-            "Name": "self47",
+            "Name": "self31",
             "attrs": [
                 {
                     "Key": "is_edge",
@@ -8373,7 +5261,7 @@
             ]
         },
         {
-            "Name": "self48",
+            "Name": "self32",
             "attrs": [
                 {
                     "Key": "is_edge",
@@ -8414,7 +5302,7 @@
             ]
         },
         {
-            "Name": "self49",
+            "Name": "self33",
             "attrs": [
                 {
                     "Key": "is_edge",
@@ -8455,7 +5343,7 @@
             ]
         },
         {
-            "Name": "self50",
+            "Name": "self34",
             "attrs": [
                 {
                     "Key": "is_edge",
@@ -8496,7 +5384,7 @@
             ]
         },
         {
-            "Name": "self51",
+            "Name": "self35",
             "attrs": [
                 {
                     "Key": "is_edge",
@@ -8537,1318 +5425,6 @@
             ]
         },
         {
-            "Name": "self52",
-            "attrs": [
-                {
-                    "Key": "is_edge",
-                    "Val": "BOOL 1"
-                },
-                {
-                    "Key": "srcInstance",
-                    "Val": "STRING mygraph.fft_inst_angle0.FFTstrproc.m_fftKernels[0]"
-                },
-                {
-                    "Key": "srcPort",
-                    "Val": "STRING fft_128_tmp1"
-                },
-                {
-                    "Key": "dstInstance",
-                    "Val": "STRING mygraph.fft_inst_angle0.FFTstrproc.m_fftKernels[0]"
-                },
-                {
-                    "Key": "dstPort",
-                    "Val": "STRING fft_128_tmp1"
-                },
-                {
-                    "Key": "numLocks",
-                    "Val": "INT 0"
-                },
-                {
-                    "Key": "edgeType",
-                    "Val": "STRING lut"
-                },
-                {
-                    "Key": "dataName",
-                    "Val": "STRING buf36"
-                },
-                {
-                    "Key": "ephemeral",
-                    "Val": "BOOL 1"
-                }
-            ]
-        },
-        {
-            "Name": "self53",
-            "attrs": [
-                {
-                    "Key": "is_edge",
-                    "Val": "BOOL 1"
-                },
-                {
-                    "Key": "srcInstance",
-                    "Val": "STRING mygraph.fft_inst_angle0.FFTstrproc.m_fftKernels[0]"
-                },
-                {
-                    "Key": "srcPort",
-                    "Val": "STRING fft_128_tmp2"
-                },
-                {
-                    "Key": "dstInstance",
-                    "Val": "STRING mygraph.fft_inst_angle0.FFTstrproc.m_fftKernels[0]"
-                },
-                {
-                    "Key": "dstPort",
-                    "Val": "STRING fft_128_tmp2"
-                },
-                {
-                    "Key": "numLocks",
-                    "Val": "INT 0"
-                },
-                {
-                    "Key": "edgeType",
-                    "Val": "STRING lut"
-                },
-                {
-                    "Key": "dataName",
-                    "Val": "STRING buf37"
-                },
-                {
-                    "Key": "ephemeral",
-                    "Val": "BOOL 1"
-                }
-            ]
-        },
-        {
-            "Name": "self54",
-            "attrs": [
-                {
-                    "Key": "is_edge",
-                    "Val": "BOOL 1"
-                },
-                {
-                    "Key": "srcInstance",
-                    "Val": "STRING mygraph.fft_inst_angle0.FFTstrproc.m_fftKernels[0]"
-                },
-                {
-                    "Key": "srcPort",
-                    "Val": "STRING inBuff"
-                },
-                {
-                    "Key": "dstInstance",
-                    "Val": "STRING mygraph.fft_inst_angle0.FFTstrproc.m_fftKernels[0]"
-                },
-                {
-                    "Key": "dstPort",
-                    "Val": "STRING inBuff"
-                },
-                {
-                    "Key": "numLocks",
-                    "Val": "INT 0"
-                },
-                {
-                    "Key": "edgeType",
-                    "Val": "STRING lut"
-                },
-                {
-                    "Key": "dataName",
-                    "Val": "STRING buf38"
-                },
-                {
-                    "Key": "ephemeral",
-                    "Val": "BOOL 1"
-                }
-            ]
-        },
-        {
-            "Name": "self55",
-            "attrs": [
-                {
-                    "Key": "is_edge",
-                    "Val": "BOOL 1"
-                },
-                {
-                    "Key": "srcInstance",
-                    "Val": "STRING mygraph.fft_inst_angle0.FFTstrproc.m_fftKernels[0]"
-                },
-                {
-                    "Key": "srcPort",
-                    "Val": "STRING outBuff"
-                },
-                {
-                    "Key": "dstInstance",
-                    "Val": "STRING mygraph.fft_inst_angle0.FFTstrproc.m_fftKernels[0]"
-                },
-                {
-                    "Key": "dstPort",
-                    "Val": "STRING outBuff"
-                },
-                {
-                    "Key": "numLocks",
-                    "Val": "INT 0"
-                },
-                {
-                    "Key": "edgeType",
-                    "Val": "STRING lut"
-                },
-                {
-                    "Key": "dataName",
-                    "Val": "STRING buf39"
-                },
-                {
-                    "Key": "ephemeral",
-                    "Val": "BOOL 1"
-                }
-            ]
-        },
-        {
-            "Name": "self56",
-            "attrs": [
-                {
-                    "Key": "is_edge",
-                    "Val": "BOOL 1"
-                },
-                {
-                    "Key": "srcInstance",
-                    "Val": "STRING mygraph.fft_inst_angle1.FFTstrproc.m_fftKernels[0]"
-                },
-                {
-                    "Key": "srcPort",
-                    "Val": "STRING fft_128_tmp1"
-                },
-                {
-                    "Key": "dstInstance",
-                    "Val": "STRING mygraph.fft_inst_angle1.FFTstrproc.m_fftKernels[0]"
-                },
-                {
-                    "Key": "dstPort",
-                    "Val": "STRING fft_128_tmp1"
-                },
-                {
-                    "Key": "numLocks",
-                    "Val": "INT 0"
-                },
-                {
-                    "Key": "edgeType",
-                    "Val": "STRING lut"
-                },
-                {
-                    "Key": "dataName",
-                    "Val": "STRING buf40"
-                },
-                {
-                    "Key": "ephemeral",
-                    "Val": "BOOL 1"
-                }
-            ]
-        },
-        {
-            "Name": "self57",
-            "attrs": [
-                {
-                    "Key": "is_edge",
-                    "Val": "BOOL 1"
-                },
-                {
-                    "Key": "srcInstance",
-                    "Val": "STRING mygraph.fft_inst_angle1.FFTstrproc.m_fftKernels[0]"
-                },
-                {
-                    "Key": "srcPort",
-                    "Val": "STRING fft_128_tmp2"
-                },
-                {
-                    "Key": "dstInstance",
-                    "Val": "STRING mygraph.fft_inst_angle1.FFTstrproc.m_fftKernels[0]"
-                },
-                {
-                    "Key": "dstPort",
-                    "Val": "STRING fft_128_tmp2"
-                },
-                {
-                    "Key": "numLocks",
-                    "Val": "INT 0"
-                },
-                {
-                    "Key": "edgeType",
-                    "Val": "STRING lut"
-                },
-                {
-                    "Key": "dataName",
-                    "Val": "STRING buf41"
-                },
-                {
-                    "Key": "ephemeral",
-                    "Val": "BOOL 1"
-                }
-            ]
-        },
-        {
-            "Name": "self58",
-            "attrs": [
-                {
-                    "Key": "is_edge",
-                    "Val": "BOOL 1"
-                },
-                {
-                    "Key": "srcInstance",
-                    "Val": "STRING mygraph.fft_inst_angle1.FFTstrproc.m_fftKernels[0]"
-                },
-                {
-                    "Key": "srcPort",
-                    "Val": "STRING inBuff"
-                },
-                {
-                    "Key": "dstInstance",
-                    "Val": "STRING mygraph.fft_inst_angle1.FFTstrproc.m_fftKernels[0]"
-                },
-                {
-                    "Key": "dstPort",
-                    "Val": "STRING inBuff"
-                },
-                {
-                    "Key": "numLocks",
-                    "Val": "INT 0"
-                },
-                {
-                    "Key": "edgeType",
-                    "Val": "STRING lut"
-                },
-                {
-                    "Key": "dataName",
-                    "Val": "STRING buf42"
-                },
-                {
-                    "Key": "ephemeral",
-                    "Val": "BOOL 1"
-                }
-            ]
-        },
-        {
-            "Name": "self59",
-            "attrs": [
-                {
-                    "Key": "is_edge",
-                    "Val": "BOOL 1"
-                },
-                {
-                    "Key": "srcInstance",
-                    "Val": "STRING mygraph.fft_inst_angle1.FFTstrproc.m_fftKernels[0]"
-                },
-                {
-                    "Key": "srcPort",
-                    "Val": "STRING outBuff"
-                },
-                {
-                    "Key": "dstInstance",
-                    "Val": "STRING mygraph.fft_inst_angle1.FFTstrproc.m_fftKernels[0]"
-                },
-                {
-                    "Key": "dstPort",
-                    "Val": "STRING outBuff"
-                },
-                {
-                    "Key": "numLocks",
-                    "Val": "INT 0"
-                },
-                {
-                    "Key": "edgeType",
-                    "Val": "STRING lut"
-                },
-                {
-                    "Key": "dataName",
-                    "Val": "STRING buf43"
-                },
-                {
-                    "Key": "ephemeral",
-                    "Val": "BOOL 1"
-                }
-            ]
-        },
-        {
-            "Name": "self60",
-            "attrs": [
-                {
-                    "Key": "is_edge",
-                    "Val": "BOOL 1"
-                },
-                {
-                    "Key": "srcInstance",
-                    "Val": "STRING mygraph.fft_inst_angle2.FFTstrproc.m_fftKernels[0]"
-                },
-                {
-                    "Key": "srcPort",
-                    "Val": "STRING fft_128_tmp1"
-                },
-                {
-                    "Key": "dstInstance",
-                    "Val": "STRING mygraph.fft_inst_angle2.FFTstrproc.m_fftKernels[0]"
-                },
-                {
-                    "Key": "dstPort",
-                    "Val": "STRING fft_128_tmp1"
-                },
-                {
-                    "Key": "numLocks",
-                    "Val": "INT 0"
-                },
-                {
-                    "Key": "edgeType",
-                    "Val": "STRING lut"
-                },
-                {
-                    "Key": "dataName",
-                    "Val": "STRING buf44"
-                },
-                {
-                    "Key": "ephemeral",
-                    "Val": "BOOL 1"
-                }
-            ]
-        },
-        {
-            "Name": "self61",
-            "attrs": [
-                {
-                    "Key": "is_edge",
-                    "Val": "BOOL 1"
-                },
-                {
-                    "Key": "srcInstance",
-                    "Val": "STRING mygraph.fft_inst_angle2.FFTstrproc.m_fftKernels[0]"
-                },
-                {
-                    "Key": "srcPort",
-                    "Val": "STRING fft_128_tmp2"
-                },
-                {
-                    "Key": "dstInstance",
-                    "Val": "STRING mygraph.fft_inst_angle2.FFTstrproc.m_fftKernels[0]"
-                },
-                {
-                    "Key": "dstPort",
-                    "Val": "STRING fft_128_tmp2"
-                },
-                {
-                    "Key": "numLocks",
-                    "Val": "INT 0"
-                },
-                {
-                    "Key": "edgeType",
-                    "Val": "STRING lut"
-                },
-                {
-                    "Key": "dataName",
-                    "Val": "STRING buf45"
-                },
-                {
-                    "Key": "ephemeral",
-                    "Val": "BOOL 1"
-                }
-            ]
-        },
-        {
-            "Name": "self62",
-            "attrs": [
-                {
-                    "Key": "is_edge",
-                    "Val": "BOOL 1"
-                },
-                {
-                    "Key": "srcInstance",
-                    "Val": "STRING mygraph.fft_inst_angle2.FFTstrproc.m_fftKernels[0]"
-                },
-                {
-                    "Key": "srcPort",
-                    "Val": "STRING inBuff"
-                },
-                {
-                    "Key": "dstInstance",
-                    "Val": "STRING mygraph.fft_inst_angle2.FFTstrproc.m_fftKernels[0]"
-                },
-                {
-                    "Key": "dstPort",
-                    "Val": "STRING inBuff"
-                },
-                {
-                    "Key": "numLocks",
-                    "Val": "INT 0"
-                },
-                {
-                    "Key": "edgeType",
-                    "Val": "STRING lut"
-                },
-                {
-                    "Key": "dataName",
-                    "Val": "STRING buf46"
-                },
-                {
-                    "Key": "ephemeral",
-                    "Val": "BOOL 1"
-                }
-            ]
-        },
-        {
-            "Name": "self63",
-            "attrs": [
-                {
-                    "Key": "is_edge",
-                    "Val": "BOOL 1"
-                },
-                {
-                    "Key": "srcInstance",
-                    "Val": "STRING mygraph.fft_inst_angle2.FFTstrproc.m_fftKernels[0]"
-                },
-                {
-                    "Key": "srcPort",
-                    "Val": "STRING outBuff"
-                },
-                {
-                    "Key": "dstInstance",
-                    "Val": "STRING mygraph.fft_inst_angle2.FFTstrproc.m_fftKernels[0]"
-                },
-                {
-                    "Key": "dstPort",
-                    "Val": "STRING outBuff"
-                },
-                {
-                    "Key": "numLocks",
-                    "Val": "INT 0"
-                },
-                {
-                    "Key": "edgeType",
-                    "Val": "STRING lut"
-                },
-                {
-                    "Key": "dataName",
-                    "Val": "STRING buf47"
-                },
-                {
-                    "Key": "ephemeral",
-                    "Val": "BOOL 1"
-                }
-            ]
-        },
-        {
-            "Name": "self64",
-            "attrs": [
-                {
-                    "Key": "is_edge",
-                    "Val": "BOOL 1"
-                },
-                {
-                    "Key": "srcInstance",
-                    "Val": "STRING mygraph.fft_inst_angle3.FFTstrproc.m_fftKernels[0]"
-                },
-                {
-                    "Key": "srcPort",
-                    "Val": "STRING fft_128_tmp1"
-                },
-                {
-                    "Key": "dstInstance",
-                    "Val": "STRING mygraph.fft_inst_angle3.FFTstrproc.m_fftKernels[0]"
-                },
-                {
-                    "Key": "dstPort",
-                    "Val": "STRING fft_128_tmp1"
-                },
-                {
-                    "Key": "numLocks",
-                    "Val": "INT 0"
-                },
-                {
-                    "Key": "edgeType",
-                    "Val": "STRING lut"
-                },
-                {
-                    "Key": "dataName",
-                    "Val": "STRING buf48"
-                },
-                {
-                    "Key": "ephemeral",
-                    "Val": "BOOL 1"
-                }
-            ]
-        },
-        {
-            "Name": "self65",
-            "attrs": [
-                {
-                    "Key": "is_edge",
-                    "Val": "BOOL 1"
-                },
-                {
-                    "Key": "srcInstance",
-                    "Val": "STRING mygraph.fft_inst_angle3.FFTstrproc.m_fftKernels[0]"
-                },
-                {
-                    "Key": "srcPort",
-                    "Val": "STRING fft_128_tmp2"
-                },
-                {
-                    "Key": "dstInstance",
-                    "Val": "STRING mygraph.fft_inst_angle3.FFTstrproc.m_fftKernels[0]"
-                },
-                {
-                    "Key": "dstPort",
-                    "Val": "STRING fft_128_tmp2"
-                },
-                {
-                    "Key": "numLocks",
-                    "Val": "INT 0"
-                },
-                {
-                    "Key": "edgeType",
-                    "Val": "STRING lut"
-                },
-                {
-                    "Key": "dataName",
-                    "Val": "STRING buf49"
-                },
-                {
-                    "Key": "ephemeral",
-                    "Val": "BOOL 1"
-                }
-            ]
-        },
-        {
-            "Name": "self66",
-            "attrs": [
-                {
-                    "Key": "is_edge",
-                    "Val": "BOOL 1"
-                },
-                {
-                    "Key": "srcInstance",
-                    "Val": "STRING mygraph.fft_inst_angle3.FFTstrproc.m_fftKernels[0]"
-                },
-                {
-                    "Key": "srcPort",
-                    "Val": "STRING inBuff"
-                },
-                {
-                    "Key": "dstInstance",
-                    "Val": "STRING mygraph.fft_inst_angle3.FFTstrproc.m_fftKernels[0]"
-                },
-                {
-                    "Key": "dstPort",
-                    "Val": "STRING inBuff"
-                },
-                {
-                    "Key": "numLocks",
-                    "Val": "INT 0"
-                },
-                {
-                    "Key": "edgeType",
-                    "Val": "STRING lut"
-                },
-                {
-                    "Key": "dataName",
-                    "Val": "STRING buf50"
-                },
-                {
-                    "Key": "ephemeral",
-                    "Val": "BOOL 1"
-                }
-            ]
-        },
-        {
-            "Name": "self67",
-            "attrs": [
-                {
-                    "Key": "is_edge",
-                    "Val": "BOOL 1"
-                },
-                {
-                    "Key": "srcInstance",
-                    "Val": "STRING mygraph.fft_inst_angle3.FFTstrproc.m_fftKernels[0]"
-                },
-                {
-                    "Key": "srcPort",
-                    "Val": "STRING outBuff"
-                },
-                {
-                    "Key": "dstInstance",
-                    "Val": "STRING mygraph.fft_inst_angle3.FFTstrproc.m_fftKernels[0]"
-                },
-                {
-                    "Key": "dstPort",
-                    "Val": "STRING outBuff"
-                },
-                {
-                    "Key": "numLocks",
-                    "Val": "INT 0"
-                },
-                {
-                    "Key": "edgeType",
-                    "Val": "STRING lut"
-                },
-                {
-                    "Key": "dataName",
-                    "Val": "STRING buf51"
-                },
-                {
-                    "Key": "ephemeral",
-                    "Val": "BOOL 1"
-                }
-            ]
-        },
-        {
-            "Name": "self68",
-            "attrs": [
-                {
-                    "Key": "is_edge",
-                    "Val": "BOOL 1"
-                },
-                {
-                    "Key": "srcInstance",
-                    "Val": "STRING mygraph.fft_inst_angle4.FFTstrproc.m_fftKernels[0]"
-                },
-                {
-                    "Key": "srcPort",
-                    "Val": "STRING fft_128_tmp1"
-                },
-                {
-                    "Key": "dstInstance",
-                    "Val": "STRING mygraph.fft_inst_angle4.FFTstrproc.m_fftKernels[0]"
-                },
-                {
-                    "Key": "dstPort",
-                    "Val": "STRING fft_128_tmp1"
-                },
-                {
-                    "Key": "numLocks",
-                    "Val": "INT 0"
-                },
-                {
-                    "Key": "edgeType",
-                    "Val": "STRING lut"
-                },
-                {
-                    "Key": "dataName",
-                    "Val": "STRING buf52"
-                },
-                {
-                    "Key": "ephemeral",
-                    "Val": "BOOL 1"
-                }
-            ]
-        },
-        {
-            "Name": "self69",
-            "attrs": [
-                {
-                    "Key": "is_edge",
-                    "Val": "BOOL 1"
-                },
-                {
-                    "Key": "srcInstance",
-                    "Val": "STRING mygraph.fft_inst_angle4.FFTstrproc.m_fftKernels[0]"
-                },
-                {
-                    "Key": "srcPort",
-                    "Val": "STRING fft_128_tmp2"
-                },
-                {
-                    "Key": "dstInstance",
-                    "Val": "STRING mygraph.fft_inst_angle4.FFTstrproc.m_fftKernels[0]"
-                },
-                {
-                    "Key": "dstPort",
-                    "Val": "STRING fft_128_tmp2"
-                },
-                {
-                    "Key": "numLocks",
-                    "Val": "INT 0"
-                },
-                {
-                    "Key": "edgeType",
-                    "Val": "STRING lut"
-                },
-                {
-                    "Key": "dataName",
-                    "Val": "STRING buf53"
-                },
-                {
-                    "Key": "ephemeral",
-                    "Val": "BOOL 1"
-                }
-            ]
-        },
-        {
-            "Name": "self70",
-            "attrs": [
-                {
-                    "Key": "is_edge",
-                    "Val": "BOOL 1"
-                },
-                {
-                    "Key": "srcInstance",
-                    "Val": "STRING mygraph.fft_inst_angle4.FFTstrproc.m_fftKernels[0]"
-                },
-                {
-                    "Key": "srcPort",
-                    "Val": "STRING inBuff"
-                },
-                {
-                    "Key": "dstInstance",
-                    "Val": "STRING mygraph.fft_inst_angle4.FFTstrproc.m_fftKernels[0]"
-                },
-                {
-                    "Key": "dstPort",
-                    "Val": "STRING inBuff"
-                },
-                {
-                    "Key": "numLocks",
-                    "Val": "INT 0"
-                },
-                {
-                    "Key": "edgeType",
-                    "Val": "STRING lut"
-                },
-                {
-                    "Key": "dataName",
-                    "Val": "STRING buf54"
-                },
-                {
-                    "Key": "ephemeral",
-                    "Val": "BOOL 1"
-                }
-            ]
-        },
-        {
-            "Name": "self71",
-            "attrs": [
-                {
-                    "Key": "is_edge",
-                    "Val": "BOOL 1"
-                },
-                {
-                    "Key": "srcInstance",
-                    "Val": "STRING mygraph.fft_inst_angle4.FFTstrproc.m_fftKernels[0]"
-                },
-                {
-                    "Key": "srcPort",
-                    "Val": "STRING outBuff"
-                },
-                {
-                    "Key": "dstInstance",
-                    "Val": "STRING mygraph.fft_inst_angle4.FFTstrproc.m_fftKernels[0]"
-                },
-                {
-                    "Key": "dstPort",
-                    "Val": "STRING outBuff"
-                },
-                {
-                    "Key": "numLocks",
-                    "Val": "INT 0"
-                },
-                {
-                    "Key": "edgeType",
-                    "Val": "STRING lut"
-                },
-                {
-                    "Key": "dataName",
-                    "Val": "STRING buf55"
-                },
-                {
-                    "Key": "ephemeral",
-                    "Val": "BOOL 1"
-                }
-            ]
-        },
-        {
-            "Name": "self72",
-            "attrs": [
-                {
-                    "Key": "is_edge",
-                    "Val": "BOOL 1"
-                },
-                {
-                    "Key": "srcInstance",
-                    "Val": "STRING mygraph.fft_inst_angle5.FFTstrproc.m_fftKernels[0]"
-                },
-                {
-                    "Key": "srcPort",
-                    "Val": "STRING fft_128_tmp1"
-                },
-                {
-                    "Key": "dstInstance",
-                    "Val": "STRING mygraph.fft_inst_angle5.FFTstrproc.m_fftKernels[0]"
-                },
-                {
-                    "Key": "dstPort",
-                    "Val": "STRING fft_128_tmp1"
-                },
-                {
-                    "Key": "numLocks",
-                    "Val": "INT 0"
-                },
-                {
-                    "Key": "edgeType",
-                    "Val": "STRING lut"
-                },
-                {
-                    "Key": "dataName",
-                    "Val": "STRING buf56"
-                },
-                {
-                    "Key": "ephemeral",
-                    "Val": "BOOL 1"
-                }
-            ]
-        },
-        {
-            "Name": "self73",
-            "attrs": [
-                {
-                    "Key": "is_edge",
-                    "Val": "BOOL 1"
-                },
-                {
-                    "Key": "srcInstance",
-                    "Val": "STRING mygraph.fft_inst_angle5.FFTstrproc.m_fftKernels[0]"
-                },
-                {
-                    "Key": "srcPort",
-                    "Val": "STRING fft_128_tmp2"
-                },
-                {
-                    "Key": "dstInstance",
-                    "Val": "STRING mygraph.fft_inst_angle5.FFTstrproc.m_fftKernels[0]"
-                },
-                {
-                    "Key": "dstPort",
-                    "Val": "STRING fft_128_tmp2"
-                },
-                {
-                    "Key": "numLocks",
-                    "Val": "INT 0"
-                },
-                {
-                    "Key": "edgeType",
-                    "Val": "STRING lut"
-                },
-                {
-                    "Key": "dataName",
-                    "Val": "STRING buf57"
-                },
-                {
-                    "Key": "ephemeral",
-                    "Val": "BOOL 1"
-                }
-            ]
-        },
-        {
-            "Name": "self74",
-            "attrs": [
-                {
-                    "Key": "is_edge",
-                    "Val": "BOOL 1"
-                },
-                {
-                    "Key": "srcInstance",
-                    "Val": "STRING mygraph.fft_inst_angle5.FFTstrproc.m_fftKernels[0]"
-                },
-                {
-                    "Key": "srcPort",
-                    "Val": "STRING inBuff"
-                },
-                {
-                    "Key": "dstInstance",
-                    "Val": "STRING mygraph.fft_inst_angle5.FFTstrproc.m_fftKernels[0]"
-                },
-                {
-                    "Key": "dstPort",
-                    "Val": "STRING inBuff"
-                },
-                {
-                    "Key": "numLocks",
-                    "Val": "INT 0"
-                },
-                {
-                    "Key": "edgeType",
-                    "Val": "STRING lut"
-                },
-                {
-                    "Key": "dataName",
-                    "Val": "STRING buf58"
-                },
-                {
-                    "Key": "ephemeral",
-                    "Val": "BOOL 1"
-                }
-            ]
-        },
-        {
-            "Name": "self75",
-            "attrs": [
-                {
-                    "Key": "is_edge",
-                    "Val": "BOOL 1"
-                },
-                {
-                    "Key": "srcInstance",
-                    "Val": "STRING mygraph.fft_inst_angle5.FFTstrproc.m_fftKernels[0]"
-                },
-                {
-                    "Key": "srcPort",
-                    "Val": "STRING outBuff"
-                },
-                {
-                    "Key": "dstInstance",
-                    "Val": "STRING mygraph.fft_inst_angle5.FFTstrproc.m_fftKernels[0]"
-                },
-                {
-                    "Key": "dstPort",
-                    "Val": "STRING outBuff"
-                },
-                {
-                    "Key": "numLocks",
-                    "Val": "INT 0"
-                },
-                {
-                    "Key": "edgeType",
-                    "Val": "STRING lut"
-                },
-                {
-                    "Key": "dataName",
-                    "Val": "STRING buf59"
-                },
-                {
-                    "Key": "ephemeral",
-                    "Val": "BOOL 1"
-                }
-            ]
-        },
-        {
-            "Name": "self76",
-            "attrs": [
-                {
-                    "Key": "is_edge",
-                    "Val": "BOOL 1"
-                },
-                {
-                    "Key": "srcInstance",
-                    "Val": "STRING mygraph.fft_inst_angle6.FFTstrproc.m_fftKernels[0]"
-                },
-                {
-                    "Key": "srcPort",
-                    "Val": "STRING fft_128_tmp1"
-                },
-                {
-                    "Key": "dstInstance",
-                    "Val": "STRING mygraph.fft_inst_angle6.FFTstrproc.m_fftKernels[0]"
-                },
-                {
-                    "Key": "dstPort",
-                    "Val": "STRING fft_128_tmp1"
-                },
-                {
-                    "Key": "numLocks",
-                    "Val": "INT 0"
-                },
-                {
-                    "Key": "edgeType",
-                    "Val": "STRING lut"
-                },
-                {
-                    "Key": "dataName",
-                    "Val": "STRING buf60"
-                },
-                {
-                    "Key": "ephemeral",
-                    "Val": "BOOL 1"
-                }
-            ]
-        },
-        {
-            "Name": "self77",
-            "attrs": [
-                {
-                    "Key": "is_edge",
-                    "Val": "BOOL 1"
-                },
-                {
-                    "Key": "srcInstance",
-                    "Val": "STRING mygraph.fft_inst_angle6.FFTstrproc.m_fftKernels[0]"
-                },
-                {
-                    "Key": "srcPort",
-                    "Val": "STRING fft_128_tmp2"
-                },
-                {
-                    "Key": "dstInstance",
-                    "Val": "STRING mygraph.fft_inst_angle6.FFTstrproc.m_fftKernels[0]"
-                },
-                {
-                    "Key": "dstPort",
-                    "Val": "STRING fft_128_tmp2"
-                },
-                {
-                    "Key": "numLocks",
-                    "Val": "INT 0"
-                },
-                {
-                    "Key": "edgeType",
-                    "Val": "STRING lut"
-                },
-                {
-                    "Key": "dataName",
-                    "Val": "STRING buf61"
-                },
-                {
-                    "Key": "ephemeral",
-                    "Val": "BOOL 1"
-                }
-            ]
-        },
-        {
-            "Name": "self78",
-            "attrs": [
-                {
-                    "Key": "is_edge",
-                    "Val": "BOOL 1"
-                },
-                {
-                    "Key": "srcInstance",
-                    "Val": "STRING mygraph.fft_inst_angle6.FFTstrproc.m_fftKernels[0]"
-                },
-                {
-                    "Key": "srcPort",
-                    "Val": "STRING inBuff"
-                },
-                {
-                    "Key": "dstInstance",
-                    "Val": "STRING mygraph.fft_inst_angle6.FFTstrproc.m_fftKernels[0]"
-                },
-                {
-                    "Key": "dstPort",
-                    "Val": "STRING inBuff"
-                },
-                {
-                    "Key": "numLocks",
-                    "Val": "INT 0"
-                },
-                {
-                    "Key": "edgeType",
-                    "Val": "STRING lut"
-                },
-                {
-                    "Key": "dataName",
-                    "Val": "STRING buf62"
-                },
-                {
-                    "Key": "ephemeral",
-                    "Val": "BOOL 1"
-                }
-            ]
-        },
-        {
-            "Name": "self79",
-            "attrs": [
-                {
-                    "Key": "is_edge",
-                    "Val": "BOOL 1"
-                },
-                {
-                    "Key": "srcInstance",
-                    "Val": "STRING mygraph.fft_inst_angle6.FFTstrproc.m_fftKernels[0]"
-                },
-                {
-                    "Key": "srcPort",
-                    "Val": "STRING outBuff"
-                },
-                {
-                    "Key": "dstInstance",
-                    "Val": "STRING mygraph.fft_inst_angle6.FFTstrproc.m_fftKernels[0]"
-                },
-                {
-                    "Key": "dstPort",
-                    "Val": "STRING outBuff"
-                },
-                {
-                    "Key": "numLocks",
-                    "Val": "INT 0"
-                },
-                {
-                    "Key": "edgeType",
-                    "Val": "STRING lut"
-                },
-                {
-                    "Key": "dataName",
-                    "Val": "STRING buf63"
-                },
-                {
-                    "Key": "ephemeral",
-                    "Val": "BOOL 1"
-                }
-            ]
-        },
-        {
-            "Name": "self80",
-            "attrs": [
-                {
-                    "Key": "is_edge",
-                    "Val": "BOOL 1"
-                },
-                {
-                    "Key": "srcInstance",
-                    "Val": "STRING mygraph.fft_inst_angle7.FFTstrproc.m_fftKernels[0]"
-                },
-                {
-                    "Key": "srcPort",
-                    "Val": "STRING fft_128_tmp1"
-                },
-                {
-                    "Key": "dstInstance",
-                    "Val": "STRING mygraph.fft_inst_angle7.FFTstrproc.m_fftKernels[0]"
-                },
-                {
-                    "Key": "dstPort",
-                    "Val": "STRING fft_128_tmp1"
-                },
-                {
-                    "Key": "numLocks",
-                    "Val": "INT 0"
-                },
-                {
-                    "Key": "edgeType",
-                    "Val": "STRING lut"
-                },
-                {
-                    "Key": "dataName",
-                    "Val": "STRING buf64"
-                },
-                {
-                    "Key": "ephemeral",
-                    "Val": "BOOL 1"
-                }
-            ]
-        },
-        {
-            "Name": "self81",
-            "attrs": [
-                {
-                    "Key": "is_edge",
-                    "Val": "BOOL 1"
-                },
-                {
-                    "Key": "srcInstance",
-                    "Val": "STRING mygraph.fft_inst_angle7.FFTstrproc.m_fftKernels[0]"
-                },
-                {
-                    "Key": "srcPort",
-                    "Val": "STRING fft_128_tmp2"
-                },
-                {
-                    "Key": "dstInstance",
-                    "Val": "STRING mygraph.fft_inst_angle7.FFTstrproc.m_fftKernels[0]"
-                },
-                {
-                    "Key": "dstPort",
-                    "Val": "STRING fft_128_tmp2"
-                },
-                {
-                    "Key": "numLocks",
-                    "Val": "INT 0"
-                },
-                {
-                    "Key": "edgeType",
-                    "Val": "STRING lut"
-                },
-                {
-                    "Key": "dataName",
-                    "Val": "STRING buf65"
-                },
-                {
-                    "Key": "ephemeral",
-                    "Val": "BOOL 1"
-                }
-            ]
-        },
-        {
-            "Name": "self82",
-            "attrs": [
-                {
-                    "Key": "is_edge",
-                    "Val": "BOOL 1"
-                },
-                {
-                    "Key": "srcInstance",
-                    "Val": "STRING mygraph.fft_inst_angle7.FFTstrproc.m_fftKernels[0]"
-                },
-                {
-                    "Key": "srcPort",
-                    "Val": "STRING inBuff"
-                },
-                {
-                    "Key": "dstInstance",
-                    "Val": "STRING mygraph.fft_inst_angle7.FFTstrproc.m_fftKernels[0]"
-                },
-                {
-                    "Key": "dstPort",
-                    "Val": "STRING inBuff"
-                },
-                {
-                    "Key": "numLocks",
-                    "Val": "INT 0"
-                },
-                {
-                    "Key": "edgeType",
-                    "Val": "STRING lut"
-                },
-                {
-                    "Key": "dataName",
-                    "Val": "STRING buf66"
-                },
-                {
-                    "Key": "ephemeral",
-                    "Val": "BOOL 1"
-                }
-            ]
-        },
-        {
-            "Name": "self83",
-            "attrs": [
-                {
-                    "Key": "is_edge",
-                    "Val": "BOOL 1"
-                },
-                {
-                    "Key": "srcInstance",
-                    "Val": "STRING mygraph.fft_inst_angle7.FFTstrproc.m_fftKernels[0]"
-                },
-                {
-                    "Key": "srcPort",
-                    "Val": "STRING outBuff"
-                },
-                {
-                    "Key": "dstInstance",
-                    "Val": "STRING mygraph.fft_inst_angle7.FFTstrproc.m_fftKernels[0]"
-                },
-                {
-                    "Key": "dstPort",
-                    "Val": "STRING outBuff"
-                },
-                {
-                    "Key": "numLocks",
-                    "Val": "INT 0"
-                },
-                {
-                    "Key": "edgeType",
-                    "Val": "STRING lut"
-                },
-                {
-                    "Key": "dataName",
-                    "Val": "STRING buf67"
-                },
-                {
-                    "Key": "ephemeral",
-                    "Val": "BOOL 1"
-                }
-            ]
-        },
-        {
             "Name": "D_net0",
             "attrs": [
                 {
@@ -9881,7 +5457,7 @@
                 },
                 {
                     "Key": "dataName",
-                    "Val": "STRING buf88"
+                    "Val": "STRING buf48"
                 },
                 {
                     "Key": "ephemeral",
@@ -9922,7 +5498,7 @@
                 },
                 {
                     "Key": "dataName",
-                    "Val": "STRING buf89"
+                    "Val": "STRING buf49"
                 },
                 {
                     "Key": "ephemeral",
@@ -9963,7 +5539,7 @@
                 },
                 {
                     "Key": "dataName",
-                    "Val": "STRING buf90"
+                    "Val": "STRING buf50"
                 },
                 {
                     "Key": "ephemeral",
@@ -10004,7 +5580,7 @@
                 },
                 {
                     "Key": "dataName",
-                    "Val": "STRING buf91"
+                    "Val": "STRING buf51"
                 },
                 {
                     "Key": "ephemeral",
@@ -10045,7 +5621,7 @@
                 },
                 {
                     "Key": "dataName",
-                    "Val": "STRING buf92"
+                    "Val": "STRING buf52"
                 },
                 {
                     "Key": "ephemeral",
@@ -10086,7 +5662,7 @@
                 },
                 {
                     "Key": "dataName",
-                    "Val": "STRING buf93"
+                    "Val": "STRING buf53"
                 },
                 {
                     "Key": "ephemeral",
@@ -10127,7 +5703,7 @@
                 },
                 {
                     "Key": "dataName",
-                    "Val": "STRING buf94"
+                    "Val": "STRING buf54"
                 },
                 {
                     "Key": "ephemeral",
@@ -10168,7 +5744,7 @@
                 },
                 {
                     "Key": "dataName",
-                    "Val": "STRING buf95"
+                    "Val": "STRING buf55"
                 },
                 {
                     "Key": "ephemeral",
@@ -10209,7 +5785,7 @@
                 },
                 {
                     "Key": "dataName",
-                    "Val": "STRING buf96"
+                    "Val": "STRING buf56"
                 },
                 {
                     "Key": "ephemeral",
@@ -10250,7 +5826,7 @@
                 },
                 {
                     "Key": "dataName",
-                    "Val": "STRING buf97"
+                    "Val": "STRING buf57"
                 },
                 {
                     "Key": "ephemeral",
@@ -10291,7 +5867,7 @@
                 },
                 {
                     "Key": "dataName",
-                    "Val": "STRING buf98"
+                    "Val": "STRING buf58"
                 },
                 {
                     "Key": "ephemeral",
@@ -10332,7 +5908,7 @@
                 },
                 {
                     "Key": "dataName",
-                    "Val": "STRING buf99"
+                    "Val": "STRING buf59"
                 },
                 {
                     "Key": "ephemeral",
@@ -10373,7 +5949,7 @@
                 },
                 {
                     "Key": "dataName",
-                    "Val": "STRING buf100"
+                    "Val": "STRING buf60"
                 },
                 {
                     "Key": "ephemeral",
@@ -10414,7 +5990,7 @@
                 },
                 {
                     "Key": "dataName",
-                    "Val": "STRING buf101"
+                    "Val": "STRING buf61"
                 },
                 {
                     "Key": "ephemeral",
@@ -10455,7 +6031,7 @@
                 },
                 {
                     "Key": "dataName",
-                    "Val": "STRING buf102"
+                    "Val": "STRING buf62"
                 },
                 {
                     "Key": "ephemeral",
@@ -10647,214 +6223,6 @@
         },
         {
             "Name": "unconstraint_fifo14",
-            "attrs": [
-                {
-                    "Key": "size",
-                    "Val": "INT -1"
-                },
-                {
-                    "Key": "record_type",
-                    "Val": "STRING unspecified_fifo"
-                }
-            ]
-        },
-        {
-            "Name": "unconstraint_fifo15",
-            "attrs": [
-                {
-                    "Key": "size",
-                    "Val": "INT -1"
-                },
-                {
-                    "Key": "record_type",
-                    "Val": "STRING unspecified_fifo"
-                }
-            ]
-        },
-        {
-            "Name": "unconstraint_fifo16",
-            "attrs": [
-                {
-                    "Key": "size",
-                    "Val": "INT -1"
-                },
-                {
-                    "Key": "record_type",
-                    "Val": "STRING unspecified_fifo"
-                }
-            ]
-        },
-        {
-            "Name": "unconstraint_fifo17",
-            "attrs": [
-                {
-                    "Key": "size",
-                    "Val": "INT -1"
-                },
-                {
-                    "Key": "record_type",
-                    "Val": "STRING unspecified_fifo"
-                }
-            ]
-        },
-        {
-            "Name": "unconstraint_fifo18",
-            "attrs": [
-                {
-                    "Key": "size",
-                    "Val": "INT -1"
-                },
-                {
-                    "Key": "record_type",
-                    "Val": "STRING unspecified_fifo"
-                }
-            ]
-        },
-        {
-            "Name": "unconstraint_fifo19",
-            "attrs": [
-                {
-                    "Key": "size",
-                    "Val": "INT -1"
-                },
-                {
-                    "Key": "record_type",
-                    "Val": "STRING unspecified_fifo"
-                }
-            ]
-        },
-        {
-            "Name": "unconstraint_fifo20",
-            "attrs": [
-                {
-                    "Key": "size",
-                    "Val": "INT -1"
-                },
-                {
-                    "Key": "record_type",
-                    "Val": "STRING unspecified_fifo"
-                }
-            ]
-        },
-        {
-            "Name": "unconstraint_fifo21",
-            "attrs": [
-                {
-                    "Key": "size",
-                    "Val": "INT -1"
-                },
-                {
-                    "Key": "record_type",
-                    "Val": "STRING unspecified_fifo"
-                }
-            ]
-        },
-        {
-            "Name": "unconstraint_fifo22",
-            "attrs": [
-                {
-                    "Key": "size",
-                    "Val": "INT -1"
-                },
-                {
-                    "Key": "record_type",
-                    "Val": "STRING unspecified_fifo"
-                }
-            ]
-        },
-        {
-            "Name": "unconstraint_fifo23",
-            "attrs": [
-                {
-                    "Key": "size",
-                    "Val": "INT -1"
-                },
-                {
-                    "Key": "record_type",
-                    "Val": "STRING unspecified_fifo"
-                }
-            ]
-        },
-        {
-            "Name": "unconstraint_fifo24",
-            "attrs": [
-                {
-                    "Key": "size",
-                    "Val": "INT -1"
-                },
-                {
-                    "Key": "record_type",
-                    "Val": "STRING unspecified_fifo"
-                }
-            ]
-        },
-        {
-            "Name": "unconstraint_fifo25",
-            "attrs": [
-                {
-                    "Key": "size",
-                    "Val": "INT -1"
-                },
-                {
-                    "Key": "record_type",
-                    "Val": "STRING unspecified_fifo"
-                }
-            ]
-        },
-        {
-            "Name": "unconstraint_fifo26",
-            "attrs": [
-                {
-                    "Key": "size",
-                    "Val": "INT -1"
-                },
-                {
-                    "Key": "record_type",
-                    "Val": "STRING unspecified_fifo"
-                }
-            ]
-        },
-        {
-            "Name": "unconstraint_fifo27",
-            "attrs": [
-                {
-                    "Key": "size",
-                    "Val": "INT -1"
-                },
-                {
-                    "Key": "record_type",
-                    "Val": "STRING unspecified_fifo"
-                }
-            ]
-        },
-        {
-            "Name": "unconstraint_fifo28",
-            "attrs": [
-                {
-                    "Key": "size",
-                    "Val": "INT -1"
-                },
-                {
-                    "Key": "record_type",
-                    "Val": "STRING unspecified_fifo"
-                }
-            ]
-        },
-        {
-            "Name": "unconstraint_fifo29",
-            "attrs": [
-                {
-                    "Key": "size",
-                    "Val": "INT -1"
-                },
-                {
-                    "Key": "record_type",
-                    "Val": "STRING unspecified_fifo"
-                }
-            ]
-        },
-        {
-            "Name": "unconstraint_fifo30",
             "attrs": [
                 {
                     "Key": "size",

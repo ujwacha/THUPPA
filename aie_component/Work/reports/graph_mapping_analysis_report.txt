@@ -13,169 +13,113 @@ Block Mapping Report:
 
 Block:Function Name  CR(x,y)/IO(x)  Schedule  Utilization  Variable Name    Graph Name
 -------------------  -------------  --------  -----------  ---------------  ----------
-i0:PLIO              IO(25)                                tempout0         mygraph   
-i1:PLIO              IO(24)                                tempin0          mygraph   
-i10:PLIO             IO(15)                                tempout5         mygraph   
-i11:PLIO             IO(15)                                tempin5          mygraph   
-i12:PLIO             IO(14)                                tempout6         mygraph   
-i13:PLIO             IO(14)                                tempin6          mygraph   
-i14:PLIO             IO(28)                                tempout7         mygraph   
-i15:PLIO             IO(28)                                tempin7          mygraph   
-i16:PLIO             IO(10)                                tempout8         mygraph   
-i17:PLIO             IO(10)                                tempin8          mygraph   
-i18:PLIO             IO(15)                                tempout9         mygraph   
-i19:PLIO             IO(15)                                tempin9          mygraph   
-i2:PLIO              IO(22)                                tempout1         mygraph   
-i20:PLIO             IO(26)                                tempout10        mygraph   
-i21:PLIO             IO(26)                                tempin10         mygraph   
-i22:fftMain          CR(25,0)              0        0.700  m_fftKernels[3]  mygraph   
-i23:fftMain          CR(25,2)              0        0.700  m_fftKernels[2]  mygraph   
-i24:fftMain          CR(25,1)              0        0.700  m_fftKernels[1]  mygraph   
-i25:fftMain          CR(24,0)              0        0.700  m_fftKernels[0]  mygraph   
-i26:fftMain          CR(22,0)              0        0.700  m_fftKernels[3]  mygraph   
-i27:fftMain          CR(22,2)              0        0.700  m_fftKernels[2]  mygraph   
-i28:fftMain          CR(22,1)              0        0.700  m_fftKernels[1]  mygraph   
-i29:fftMain          CR(21,0)              0        0.700  m_fftKernels[0]  mygraph   
-i3:PLIO              IO(21)                                tempin1          mygraph   
-i30:fftMain          CR(16,0)              0        0.700  m_fftKernels[3]  mygraph   
-i31:fftMain          CR(17,1)              0        0.700  m_fftKernels[2]  mygraph   
-i32:fftMain          CR(18,1)              0        0.700  m_fftKernels[1]  mygraph   
-i33:fftMain          CR(18,0)              0        0.700  m_fftKernels[0]  mygraph   
-i34:fftMain          CR(12,0)              0        0.700  m_fftKernels[0]  mygraph   
-i35:fftMain          CR(20,0)              0        0.700  m_fftKernels[0]  mygraph   
-i36:fftMain          CR(15,0)              0        0.700  m_fftKernels[0]  mygraph   
-i37:fftMain          CR(14,0)              0        0.700  m_fftKernels[0]  mygraph   
-i38:fftMain          CR(28,0)              0        0.700  m_fftKernels[0]  mygraph   
-i39:fftMain          CR(10,0)              0        0.700  m_fftKernels[0]  mygraph   
-i4:PLIO              IO(16)                                tempout2         mygraph   
-i40:fftMain          CR(15,1)              0        0.700  m_fftKernels[0]  mygraph   
-i41:fftMain          CR(26,0)              0        0.700  m_fftKernels[0]  mygraph   
-i5:PLIO              IO(18)                                tempin2          mygraph   
-i6:PLIO              IO(12)                                tempout3         mygraph   
-i7:PLIO              IO(12)                                tempin3          mygraph   
-i8:PLIO              IO(20)                                tempout4         mygraph   
-i9:PLIO              IO(20)                                tempin4          mygraph   
+i0:PLIO              IO(19)                                tempout0         mygraph   
+i1:PLIO              IO(19)                                tempin0          mygraph   
+i10:fftMain          CR(18,0)              0        0.700  m_fftKernels[3]  mygraph   
+i11:fftMain          CR(18,2)              0        0.700  m_fftKernels[2]  mygraph   
+i12:fftMain          CR(18,3)              0        0.700  m_fftKernels[1]  mygraph   
+i13:fftMain          CR(18,1)              0        0.700  m_fftKernels[0]  mygraph   
+i14:fftMain          CR(20,0)              0        0.700  m_fftKernels[3]  mygraph   
+i15:fftMain          CR(20,2)              0        0.700  m_fftKernels[2]  mygraph   
+i16:fftMain          CR(20,3)              0        0.700  m_fftKernels[1]  mygraph   
+i17:fftMain          CR(20,1)              0        0.700  m_fftKernels[0]  mygraph   
+i2:PLIO              IO(18)                                tempout1         mygraph   
+i3:PLIO              IO(18)                                tempin1          mygraph   
+i4:PLIO              IO(20)                                tempout2         mygraph   
+i5:PLIO              IO(20)                                tempin2          mygraph   
+i6:fftMain           CR(19,0)              0        0.700  m_fftKernels[3]  mygraph   
+i7:fftMain           CR(19,2)              0        0.700  m_fftKernels[2]  mygraph   
+i8:fftMain           CR(19,3)              0        0.700  m_fftKernels[1]  mygraph   
+i9:fftMain           CR(19,1)              0        0.700  m_fftKernels[0]  mygraph   
 
 
 ===============================================
 Port Mapping Report:
 ===============================================
 
-PortName                        Dir    PrtType  BufType  Buffer Name                 MG(x,y):b      Addr   Size  Variable Name             Graph Name
-------------------------------  -----  -------  -------  --------------------------  ----------  -------  -----  ------------------------  ----------
-i0_pi0                          in     stream   mem      buf4                        MG(24,0):2  0x08000   8192  tempout0.in[0]            mygraph   
-i0_pi0                          in     stream   mem      buf4d                       MG(24,0):3  0x0e000   8192  tempout0.in[0]            mygraph   
-i1_po0                          out    stream   mem      buf3                        MG(23,0):0  0x00000   8192  tempin0.out[0]            mygraph   
-i1_po0                          out    stream   mem      buf3d                       MG(23,0):1  0x04000   8192  tempin0.out[0]            mygraph   
-i2_pi0                          in     stream   mem      buf9                        MG(22,0):2  0x08000   8192  tempout1.in[0]            mygraph   
-i2_pi0                          in     stream   mem      buf9d                       MG(22,0):3  0x0c000   8192  tempout1.in[0]            mygraph   
-i3_po0                          out    stream   mem      buf8                        MG(21,1):0  0x00000   8192  tempin1.out[0]            mygraph   
-i3_po0                          out    stream   mem      buf8d                       MG(21,1):1  0x04000   8192  tempin1.out[0]            mygraph   
-i4_pi0                          in     stream   mem      buf14                       MG(16,1):1  0x04000   8192  tempout2.in[0]            mygraph   
-i4_pi0                          in     stream   mem      buf14d                      MG(16,1):0  0x00400   8192  tempout2.in[0]            mygraph   
-i5_po0                          out    stream   mem      buf13                       MG(18,0):3  0x0c000   8192  tempin2.out[0]            mygraph   
-i5_po0                          out    stream   mem      buf13d                      MG(18,0):2  0x0a000   8192  tempin2.out[0]            mygraph   
-i22_pi0                         in     buffer   mem      buf2                        MG(25,1):3  0x0c000  16384  m_fftKernels[3].in[0]     mygraph   
-i22_pi0                         in     buffer   mem      buf2d                       MG(25,1):1  0x04000  16384  m_fftKernels[3].in[0]     mygraph   
-i22_po0                         out    buffer   mem      buf4                        MG(24,0):2  0x08000   8192  m_fftKernels[3].out[0]    mygraph   
-i22_po0                         out    buffer   mem      buf4d                       MG(24,0):3  0x0e000   8192  m_fftKernels[3].out[0]    mygraph   
-i22_fft_lut_tw1024_cint16_half  inout  lut      lut      fft_lut_tw1024_cint16_half  MG(25,0):2  0x08000   2048  fft_lut2[3]                         
-i22_fft_lut_tw512_cint16        inout  lut      lut      fft_lut_tw512_cint16        MG(25,0):1  0x04f00   2048  fft_lut3[3]                         
-i22_fft_2048_tmp1               inout  lut      lut      fft_2048_tmp1               MG(24,0):1  0x04000  16384  fft_buf1[3]                         
-i23_pi0                         in     buffer   mem      buf1                        MG(25,2):1  0x04000  16384  m_fftKernels[2].in[0]     mygraph   
-i23_pi0                         in     buffer   mem      buf1d                       MG(25,2):0  0x00000  16384  m_fftKernels[2].in[0]     mygraph   
-i23_po0                         out    buffer   mem      buf2                        MG(25,1):3  0x0c000  16384  m_fftKernels[2].out[0]    mygraph   
-i23_po0                         out    buffer   mem      buf2d                       MG(25,1):1  0x04000  16384  m_fftKernels[2].out[0]    mygraph   
-i23_fft_lut_tw256_cint16        inout  lut      lut      fft_lut_tw256_cint16        MG(25,1):2  0x08000   1024  fft_lut4[2]                         
-i24_pi0                         in     buffer   mem      buf0                        MG(24,1):1  0x04000  16384  m_fftKernels[1].in[0]     mygraph   
-i24_pi0                         in     buffer   mem      buf0d                       MG(24,1):2  0x08000  16384  m_fftKernels[1].in[0]     mygraph   
-i24_po0                         out    buffer   mem      buf1                        MG(25,2):1  0x04000  16384  m_fftKernels[1].out[0]    mygraph   
-i24_po0                         out    buffer   mem      buf1d                       MG(25,2):0  0x00000  16384  m_fftKernels[1].out[0]    mygraph   
-i24_fft_2048_tmp1               inout  lut      lut      fft_2048_tmp1               MG(25,1):0  0x00000  16384  fft_buf1[3]                         
-i25_pi0                         in     buffer   mem      buf3                        MG(23,0):0  0x00000   8192  m_fftKernels[0].in[0]     mygraph   
-i25_pi0                         in     buffer   mem      buf3d                       MG(23,0):1  0x04000   8192  m_fftKernels[0].in[0]     mygraph   
-i25_po0                         out    buffer   mem      buf0                        MG(24,1):1  0x04000  16384  m_fftKernels[0].out[0]    mygraph   
-i25_po0                         out    buffer   mem      buf0d                       MG(24,1):2  0x08000  16384  m_fftKernels[0].out[0]    mygraph   
-i25_fft_2048_tmp1               inout  lut      lut      fft_2048_tmp1               MG(24,1):0  0x00000  16384  fft_buf1[3]                         
-i25_fft_2048_tmp2               inout  lut      lut      fft_2048_tmp2               MG(24,0):0  0x00000  16384  fft_buf2[0]                         
-i26_pi0                         in     buffer   mem      buf7                        MG(22,1):3  0x0c000  16384  m_fftKernels[3].in[0]     mygraph   
-i26_pi0                         in     buffer   mem      buf7d                       MG(22,1):0  0x00000  16384  m_fftKernels[3].in[0]     mygraph   
-i26_po0                         out    buffer   mem      buf9                        MG(22,0):2  0x08000   8192  m_fftKernels[3].out[0]    mygraph   
-i26_po0                         out    buffer   mem      buf9d                       MG(22,0):3  0x0c000   8192  m_fftKernels[3].out[0]    mygraph   
-i26_fft_lut_tw1024_cint16_half  inout  lut      lut      fft_lut_tw1024_cint16_half  MG(22,1):2  0x08000   2048  fft_lut2[3]                         
-i26_fft_lut_tw512_cint16        inout  lut      lut      fft_lut_tw512_cint16        MG(21,0):3  0x0c000   2048  fft_lut3[3]                         
-i26_fft_2048_tmp1               inout  lut      lut      fft_2048_tmp1               MG(22,1):1  0x04000  16384  fft_buf1[3]                         
-i27_pi0                         in     buffer   mem      buf6                        MG(22,2):1  0x04000  16384  m_fftKernels[2].in[0]     mygraph   
-i27_pi0                         in     buffer   mem      buf6d                       MG(22,2):3  0x0c000  16384  m_fftKernels[2].in[0]     mygraph   
-i27_po0                         out    buffer   mem      buf7                        MG(22,1):3  0x0c000  16384  m_fftKernels[2].out[0]    mygraph   
-i27_po0                         out    buffer   mem      buf7d                       MG(22,1):0  0x00000  16384  m_fftKernels[2].out[0]    mygraph   
-i27_fft_lut_tw256_cint16        inout  lut      lut      fft_lut_tw256_cint16        MG(21,2):0  0x00000   1024  fft_lut4[2]                         
-i28_pi0                         in     buffer   mem      buf5                        MG(21,1):2  0x08000  16384  m_fftKernels[1].in[0]     mygraph   
-i28_pi0                         in     buffer   mem      buf5d                       MG(21,1):3  0x0c000  16384  m_fftKernels[1].in[0]     mygraph   
-i28_po0                         out    buffer   mem      buf6                        MG(22,2):1  0x04000  16384  m_fftKernels[1].out[0]    mygraph   
-i28_po0                         out    buffer   mem      buf6d                       MG(22,2):3  0x0c000  16384  m_fftKernels[1].out[0]    mygraph   
-i28_fft_2048_tmp1               inout  lut      lut      fft_2048_tmp1               MG(22,0):1  0x04000  16384  fft_buf1[3]                         
-i29_pi0                         in     buffer   mem      buf8                        MG(21,1):0  0x00000   8192  m_fftKernels[0].in[0]     mygraph   
-i29_pi0                         in     buffer   mem      buf8d                       MG(21,1):1  0x04000   8192  m_fftKernels[0].in[0]     mygraph   
-i29_po0                         out    buffer   mem      buf5                        MG(21,1):2  0x08000  16384  m_fftKernels[0].out[0]    mygraph   
-i29_po0                         out    buffer   mem      buf5d                       MG(21,1):3  0x0c000  16384  m_fftKernels[0].out[0]    mygraph   
-i29_fft_2048_tmp1               inout  lut      lut      fft_2048_tmp1               MG(21,0):2  0x08000  16384  fft_buf1[3]                         
-i29_fft_2048_tmp2               inout  lut      lut      fft_2048_tmp2               MG(21,0):1  0x04000  16384  fft_buf2[0]                         
-i30_pi0                         in     buffer   mem      buf12                       MG(16,1):3  0x0c000  16384  m_fftKernels[3].in[0]     mygraph   
-i30_pi0                         in     buffer   mem      buf12d                      MG(16,1):2  0x08000  16384  m_fftKernels[3].in[0]     mygraph   
-i30_po0                         out    buffer   mem      buf14                       MG(16,1):1  0x04000   8192  m_fftKernels[3].out[0]    mygraph   
-i30_po0                         out    buffer   mem      buf14d                      MG(16,1):0  0x00400   8192  m_fftKernels[3].out[0]    mygraph   
-i30_fft_lut_tw1024_cint16_half  inout  lut      lut      fft_lut_tw1024_cint16_half  MG(16,0):3  0x0c000   2048  fft_lut2[3]                         
-i30_fft_lut_tw512_cint16        inout  lut      lut      fft_lut_tw512_cint16        MG(16,0):1  0x04000   2048  fft_lut3[3]                         
-i30_fft_2048_tmp1               inout  lut      lut      fft_2048_tmp1               MG(16,0):2  0x08000  16384  fft_buf1[3]                         
-i31_pi0                         in     buffer   mem      buf11                       MG(17,1):1  0x04000  16384  m_fftKernels[2].in[0]     mygraph   
-i31_pi0                         in     buffer   mem      buf11d                      MG(17,1):2  0x08000  16384  m_fftKernels[2].in[0]     mygraph   
-i31_po0                         out    buffer   mem      buf12                       MG(16,1):3  0x0c000  16384  m_fftKernels[2].out[0]    mygraph   
-i31_po0                         out    buffer   mem      buf12d                      MG(16,1):2  0x08000  16384  m_fftKernels[2].out[0]    mygraph   
-i31_fft_lut_tw256_cint16        inout  lut      lut      fft_lut_tw256_cint16        MG(17,2):0  0x00000   1024  fft_lut4[2]                         
-i32_pi0                         in     buffer   mem      buf10                       MG(18,0):1  0x04000  16384  m_fftKernels[1].in[0]     mygraph   
-i32_pi0                         in     buffer   mem      buf10d                      MG(18,0):0  0x00000  16384  m_fftKernels[1].in[0]     mygraph   
-i32_po0                         out    buffer   mem      buf11                       MG(17,1):1  0x04000  16384  m_fftKernels[1].out[0]    mygraph   
-i32_po0                         out    buffer   mem      buf11d                      MG(17,1):2  0x08000  16384  m_fftKernels[1].out[0]    mygraph   
-i32_fft_2048_tmp1               inout  lut      lut      fft_2048_tmp1               MG(17,1):0  0x00000  16384  fft_buf1[3]                         
-i33_pi0                         in     buffer   mem      buf13                       MG(18,0):3  0x0c000   8192  m_fftKernels[0].in[0]     mygraph   
-i33_pi0                         in     buffer   mem      buf13d                      MG(18,0):2  0x0a000   8192  m_fftKernels[0].in[0]     mygraph   
-i33_po0                         out    buffer   mem      buf10                       MG(18,0):1  0x04000  16384  m_fftKernels[0].out[0]    mygraph   
-i33_po0                         out    buffer   mem      buf10d                      MG(18,0):0  0x00000  16384  m_fftKernels[0].out[0]    mygraph   
-i33_fft_2048_tmp1               inout  lut      lut      fft_2048_tmp1               MG(17,0):2  0x08000  16384  fft_buf1[3]                         
-i33_fft_2048_tmp2               inout  lut      lut      fft_2048_tmp2               MG(18,1):0  0x00000  16384  fft_buf2[0]                         
-i34_fft_128_tmp1                inout  lut      lut      fft_128_tmp1                MG(12,0):0  0x03c00   1024  fft_buf1[0]                         
-i34_fft_128_tmp2                inout  lut      lut      fft_128_tmp2                MG(12,0):3  0x0ca80   1024  fft_buf2[0]                         
-i34_inBuff                      inout  lut      lut      inBuff                      MG(12,0):2  0x0be00    512  m_fftKernels[0].param[0]            
-i34_outBuff                     inout  lut      lut      outBuff                     MG(12,0):0  0x00000    512  m_fftKernels[0].param[1]            
-i35_fft_128_tmp1                inout  lut      lut      fft_128_tmp1                MG(20,0):0  0x03c00   1024  fft_buf1[0]                         
-i35_fft_128_tmp2                inout  lut      lut      fft_128_tmp2                MG(20,0):3  0x0ca80   1024  fft_buf2[0]                         
-i35_inBuff                      inout  lut      lut      inBuff                      MG(20,0):2  0x0be00    512  m_fftKernels[0].param[0]            
-i35_outBuff                     inout  lut      lut      outBuff                     MG(20,0):0  0x00000    512  m_fftKernels[0].param[1]            
-i36_fft_128_tmp1                inout  lut      lut      fft_128_tmp1                MG(15,0):2  0x08000   1024  fft_buf1[0]                         
-i36_fft_128_tmp2                inout  lut      lut      fft_128_tmp2                MG(15,0):1  0x04000   1024  fft_buf2[0]                         
-i36_inBuff                      inout  lut      lut      inBuff                      MG(15,0):0  0x00000    512  m_fftKernels[0].param[0]            
-i36_outBuff                     inout  lut      lut      outBuff                     MG(15,0):0  0x00200    512  m_fftKernels[0].param[1]            
-i37_fft_128_tmp1                inout  lut      lut      fft_128_tmp1                MG(14,0):0  0x03c00   1024  fft_buf1[0]                         
-i37_fft_128_tmp2                inout  lut      lut      fft_128_tmp2                MG(14,0):3  0x0ca80   1024  fft_buf2[0]                         
-i37_inBuff                      inout  lut      lut      inBuff                      MG(14,0):2  0x0be00    512  m_fftKernels[0].param[0]            
-i37_outBuff                     inout  lut      lut      outBuff                     MG(14,0):0  0x00000    512  m_fftKernels[0].param[1]            
-i38_fft_128_tmp1                inout  lut      lut      fft_128_tmp1                MG(28,0):0  0x03c00   1024  fft_buf1[0]                         
-i38_fft_128_tmp2                inout  lut      lut      fft_128_tmp2                MG(28,0):3  0x0ca80   1024  fft_buf2[0]                         
-i38_inBuff                      inout  lut      lut      inBuff                      MG(28,0):2  0x0be00    512  m_fftKernels[0].param[0]            
-i38_outBuff                     inout  lut      lut      outBuff                     MG(28,0):0  0x00000    512  m_fftKernels[0].param[1]            
-i39_fft_128_tmp1                inout  lut      lut      fft_128_tmp1                MG(10,0):0  0x03c00   1024  fft_buf1[0]                         
-i39_fft_128_tmp2                inout  lut      lut      fft_128_tmp2                MG(10,0):3  0x0ca80   1024  fft_buf2[0]                         
-i39_inBuff                      inout  lut      lut      inBuff                      MG(10,0):2  0x0be00    512  m_fftKernels[0].param[0]            
-i39_outBuff                     inout  lut      lut      outBuff                     MG(10,0):0  0x00000    512  m_fftKernels[0].param[1]            
-i40_fft_128_tmp1                inout  lut      lut      fft_128_tmp1                MG(15,1):2  0x08000   1024  fft_buf1[0]                         
-i40_fft_128_tmp2                inout  lut      lut      fft_128_tmp2                MG(15,1):1  0x04000   1024  fft_buf2[0]                         
-i40_inBuff                      inout  lut      lut      inBuff                      MG(15,1):0  0x00000    512  m_fftKernels[0].param[0]            
-i40_outBuff                     inout  lut      lut      outBuff                     MG(15,1):0  0x00200    512  m_fftKernels[0].param[1]            
-i41_fft_128_tmp1                inout  lut      lut      fft_128_tmp1                MG(26,0):0  0x03c00   1024  fft_buf1[0]                         
-i41_fft_128_tmp2                inout  lut      lut      fft_128_tmp2                MG(26,0):3  0x0ca80   1024  fft_buf2[0]                         
-i41_inBuff                      inout  lut      lut      inBuff                      MG(26,0):2  0x0be00    512  m_fftKernels[0].param[0]            
-i41_outBuff                     inout  lut      lut      outBuff                     MG(26,0):0  0x00000    512  m_fftKernels[0].param[1]            
+PortName                        Dir    PrtType  BufType  Buffer Name                 MG(x,y):b      Addr   Size  Variable Name           Graph Name
+------------------------------  -----  -------  -------  --------------------------  ----------  -------  -----  ----------------------  ----------
+i0_pi0                          in     stream   mem      buf4                        MG(19,1):0  0x00000   8192  tempout0.in[0]          mygraph   
+i0_pi0                          in     stream   mem      buf4d                       MG(19,1):3  0x0e000   8192  tempout0.in[0]          mygraph   
+i1_po0                          out    stream   mem      buf3                        MG(19,1):3  0x0c000   8192  tempin0.out[0]          mygraph   
+i1_po0                          out    stream   mem      buf3d                       MG(19,1):0  0x02000   8192  tempin0.out[0]          mygraph   
+i2_pi0                          in     stream   mem      buf9                        MG(18,1):0  0x00000   8192  tempout1.in[0]          mygraph   
+i2_pi0                          in     stream   mem      buf9d                       MG(18,1):3  0x0e000   8192  tempout1.in[0]          mygraph   
+i3_po0                          out    stream   mem      buf8                        MG(18,1):3  0x0c000   8192  tempin1.out[0]          mygraph   
+i3_po0                          out    stream   mem      buf8d                       MG(18,1):0  0x02000   8192  tempin1.out[0]          mygraph   
+i4_pi0                          in     stream   mem      buf14                       MG(20,1):0  0x00000   8192  tempout2.in[0]          mygraph   
+i4_pi0                          in     stream   mem      buf14d                      MG(20,1):3  0x0e000   8192  tempout2.in[0]          mygraph   
+i5_po0                          out    stream   mem      buf13                       MG(20,1):3  0x0c000   8192  tempin2.out[0]          mygraph   
+i5_po0                          out    stream   mem      buf13d                      MG(20,1):0  0x02000   8192  tempin2.out[0]          mygraph   
+i6_pi0                          in     buffer   mem      buf2                        MG(19,1):2  0x08000  16384  m_fftKernels[3].in[0]   mygraph   
+i6_pi0                          in     buffer   mem      buf2d                       MG(19,1):1  0x04000  16384  m_fftKernels[3].in[0]   mygraph   
+i6_po0                          out    buffer   mem      buf4                        MG(19,1):0  0x00000   8192  m_fftKernels[3].out[0]  mygraph   
+i6_po0                          out    buffer   mem      buf4d                       MG(19,1):3  0x0e000   8192  m_fftKernels[3].out[0]  mygraph   
+i6_fft_lut_tw1024_cint16_half   inout  lut      lut      fft_lut_tw1024_cint16_half  MG(19,0):1  0x04000   2048  fft_lut2[3]                       
+i6_fft_lut_tw512_cint16         inout  lut      lut      fft_lut_tw512_cint16        MG(19,0):2  0x08000   2048  fft_lut3[3]                       
+i6_fft_2048_tmp1                inout  lut      lut      fft_2048_tmp1               MG(19,0):3  0x0c000  16384  fft_buf1[3]                       
+i7_pi0                          in     buffer   mem      buf1                        MG(19,3):1  0x04000  16384  m_fftKernels[2].in[0]   mygraph   
+i7_pi0                          in     buffer   mem      buf1d                       MG(19,3):2  0x08000  16384  m_fftKernels[2].in[0]   mygraph   
+i7_po0                          out    buffer   mem      buf2                        MG(19,1):2  0x08000  16384  m_fftKernels[2].out[0]  mygraph   
+i7_po0                          out    buffer   mem      buf2d                       MG(19,1):1  0x04000  16384  m_fftKernels[2].out[0]  mygraph   
+i7_fft_lut_tw256_cint16         inout  lut      lut      fft_lut_tw256_cint16        MG(19,2):0  0x00000   1024  fft_lut4[2]                       
+i8_pi0                          in     buffer   mem      buf0                        MG(19,2):1  0x04000  16384  m_fftKernels[1].in[0]   mygraph   
+i8_pi0                          in     buffer   mem      buf0d                       MG(19,2):2  0x08000  16384  m_fftKernels[1].in[0]   mygraph   
+i8_po0                          out    buffer   mem      buf1                        MG(19,3):1  0x04000  16384  m_fftKernels[1].out[0]  mygraph   
+i8_po0                          out    buffer   mem      buf1d                       MG(19,3):2  0x08000  16384  m_fftKernels[1].out[0]  mygraph   
+i8_fft_2048_tmp1                inout  lut      lut      fft_2048_tmp1               MG(19,3):3  0x0c000  16384  fft_buf1[3]                       
+i9_pi0                          in     buffer   mem      buf3                        MG(19,1):3  0x0c000   8192  m_fftKernels[0].in[0]   mygraph   
+i9_pi0                          in     buffer   mem      buf3d                       MG(19,1):0  0x02000   8192  m_fftKernels[0].in[0]   mygraph   
+i9_po0                          out    buffer   mem      buf0                        MG(19,2):1  0x04000  16384  m_fftKernels[0].out[0]  mygraph   
+i9_po0                          out    buffer   mem      buf0d                       MG(19,2):2  0x08000  16384  m_fftKernels[0].out[0]  mygraph   
+i9_fft_2048_tmp1                inout  lut      lut      fft_2048_tmp1               MG(19,2):3  0x0c000  16384  fft_buf1[3]                       
+i9_fft_2048_tmp2                inout  lut      lut      fft_2048_tmp2               MG(19,0):0  0x00000  16384  fft_buf2[0]                       
+i10_pi0                         in     buffer   mem      buf7                        MG(18,1):2  0x08000  16384  m_fftKernels[3].in[0]   mygraph   
+i10_pi0                         in     buffer   mem      buf7d                       MG(18,1):1  0x04000  16384  m_fftKernels[3].in[0]   mygraph   
+i10_po0                         out    buffer   mem      buf9                        MG(18,1):0  0x00000   8192  m_fftKernels[3].out[0]  mygraph   
+i10_po0                         out    buffer   mem      buf9d                       MG(18,1):3  0x0e000   8192  m_fftKernels[3].out[0]  mygraph   
+i10_fft_lut_tw1024_cint16_half  inout  lut      lut      fft_lut_tw1024_cint16_half  MG(18,0):1  0x04000   2048  fft_lut2[3]                       
+i10_fft_lut_tw512_cint16        inout  lut      lut      fft_lut_tw512_cint16        MG(18,0):2  0x08000   2048  fft_lut3[3]                       
+i10_fft_2048_tmp1               inout  lut      lut      fft_2048_tmp1               MG(18,0):3  0x0c000  16384  fft_buf1[3]                       
+i11_pi0                         in     buffer   mem      buf6                        MG(18,3):1  0x04000  16384  m_fftKernels[2].in[0]   mygraph   
+i11_pi0                         in     buffer   mem      buf6d                       MG(18,3):2  0x08000  16384  m_fftKernels[2].in[0]   mygraph   
+i11_po0                         out    buffer   mem      buf7                        MG(18,1):2  0x08000  16384  m_fftKernels[2].out[0]  mygraph   
+i11_po0                         out    buffer   mem      buf7d                       MG(18,1):1  0x04000  16384  m_fftKernels[2].out[0]  mygraph   
+i11_fft_lut_tw256_cint16        inout  lut      lut      fft_lut_tw256_cint16        MG(18,2):0  0x00000   1024  fft_lut4[2]                       
+i12_pi0                         in     buffer   mem      buf5                        MG(18,2):1  0x04000  16384  m_fftKernels[1].in[0]   mygraph   
+i12_pi0                         in     buffer   mem      buf5d                       MG(18,2):2  0x08000  16384  m_fftKernels[1].in[0]   mygraph   
+i12_po0                         out    buffer   mem      buf6                        MG(18,3):1  0x04000  16384  m_fftKernels[1].out[0]  mygraph   
+i12_po0                         out    buffer   mem      buf6d                       MG(18,3):2  0x08000  16384  m_fftKernels[1].out[0]  mygraph   
+i12_fft_2048_tmp1               inout  lut      lut      fft_2048_tmp1               MG(18,3):3  0x0c000  16384  fft_buf1[3]                       
+i13_pi0                         in     buffer   mem      buf8                        MG(18,1):3  0x0c000   8192  m_fftKernels[0].in[0]   mygraph   
+i13_pi0                         in     buffer   mem      buf8d                       MG(18,1):0  0x02000   8192  m_fftKernels[0].in[0]   mygraph   
+i13_po0                         out    buffer   mem      buf5                        MG(18,2):1  0x04000  16384  m_fftKernels[0].out[0]  mygraph   
+i13_po0                         out    buffer   mem      buf5d                       MG(18,2):2  0x08000  16384  m_fftKernels[0].out[0]  mygraph   
+i13_fft_2048_tmp1               inout  lut      lut      fft_2048_tmp1               MG(18,2):3  0x0c000  16384  fft_buf1[3]                       
+i13_fft_2048_tmp2               inout  lut      lut      fft_2048_tmp2               MG(18,0):0  0x00000  16384  fft_buf2[0]                       
+i14_pi0                         in     buffer   mem      buf12                       MG(20,1):2  0x08000  16384  m_fftKernels[3].in[0]   mygraph   
+i14_pi0                         in     buffer   mem      buf12d                      MG(20,1):1  0x04000  16384  m_fftKernels[3].in[0]   mygraph   
+i14_po0                         out    buffer   mem      buf14                       MG(20,1):0  0x00000   8192  m_fftKernels[3].out[0]  mygraph   
+i14_po0                         out    buffer   mem      buf14d                      MG(20,1):3  0x0e000   8192  m_fftKernels[3].out[0]  mygraph   
+i14_fft_lut_tw1024_cint16_half  inout  lut      lut      fft_lut_tw1024_cint16_half  MG(20,0):1  0x04000   2048  fft_lut2[3]                       
+i14_fft_lut_tw512_cint16        inout  lut      lut      fft_lut_tw512_cint16        MG(20,0):2  0x08000   2048  fft_lut3[3]                       
+i14_fft_2048_tmp1               inout  lut      lut      fft_2048_tmp1               MG(20,0):3  0x0c000  16384  fft_buf1[3]                       
+i15_pi0                         in     buffer   mem      buf11                       MG(20,3):1  0x04000  16384  m_fftKernels[2].in[0]   mygraph   
+i15_pi0                         in     buffer   mem      buf11d                      MG(20,3):2  0x08000  16384  m_fftKernels[2].in[0]   mygraph   
+i15_po0                         out    buffer   mem      buf12                       MG(20,1):2  0x08000  16384  m_fftKernels[2].out[0]  mygraph   
+i15_po0                         out    buffer   mem      buf12d                      MG(20,1):1  0x04000  16384  m_fftKernels[2].out[0]  mygraph   
+i15_fft_lut_tw256_cint16        inout  lut      lut      fft_lut_tw256_cint16        MG(20,2):0  0x00000   1024  fft_lut4[2]                       
+i16_pi0                         in     buffer   mem      buf10                       MG(20,2):1  0x04000  16384  m_fftKernels[1].in[0]   mygraph   
+i16_pi0                         in     buffer   mem      buf10d                      MG(20,2):2  0x08000  16384  m_fftKernels[1].in[0]   mygraph   
+i16_po0                         out    buffer   mem      buf11                       MG(20,3):1  0x04000  16384  m_fftKernels[1].out[0]  mygraph   
+i16_po0                         out    buffer   mem      buf11d                      MG(20,3):2  0x08000  16384  m_fftKernels[1].out[0]  mygraph   
+i16_fft_2048_tmp1               inout  lut      lut      fft_2048_tmp1               MG(20,3):3  0x0c000  16384  fft_buf1[3]                       
+i17_pi0                         in     buffer   mem      buf13                       MG(20,1):3  0x0c000   8192  m_fftKernels[0].in[0]   mygraph   
+i17_pi0                         in     buffer   mem      buf13d                      MG(20,1):0  0x02000   8192  m_fftKernels[0].in[0]   mygraph   
+i17_po0                         out    buffer   mem      buf10                       MG(20,2):1  0x04000  16384  m_fftKernels[0].out[0]  mygraph   
+i17_po0                         out    buffer   mem      buf10d                      MG(20,2):2  0x08000  16384  m_fftKernels[0].out[0]  mygraph   
+i17_fft_2048_tmp1               inout  lut      lut      fft_2048_tmp1               MG(20,2):3  0x0c000  16384  fft_buf1[3]                       
+i17_fft_2048_tmp2               inout  lut      lut      fft_2048_tmp2               MG(20,0):0  0x00000  16384  fft_buf2[0]                       
 
 
 ===============================================
@@ -184,137 +128,97 @@ Memory Bank Report:
 
 MG(x,y):b   Buffer Name                    Addr   Size  Accessing Block  CR(x,y)/IO(x)
 ----------  --------------------------  -------  -----  ---------------  -------------
-MG(10,0):0  outBuff                     0x00000    512  i39:fftMain      CR(10,0)     
-MG(10,0):0  fft_128_tmp1                0x03c00   1024  i39:fftMain      CR(10,0)     
-MG(10,0):1  sysmem85                    0x05080   3226  main             CR(10,0)     
-MG(10,0):2  inBuff                      0x0be00    512  i39:fftMain      CR(10,0)     
-MG(10,0):3  fft_128_tmp2                0x0ca80   1024  i39:fftMain      CR(10,0)     
-MG(12,0):0  outBuff                     0x00000    512  i34:fftMain      CR(12,0)     
-MG(12,0):0  fft_128_tmp1                0x03c00   1024  i34:fftMain      CR(12,0)     
-MG(12,0):1  sysmem80                    0x05080   3226  main             CR(12,0)     
-MG(12,0):2  inBuff                      0x0be00    512  i34:fftMain      CR(12,0)     
-MG(12,0):3  fft_128_tmp2                0x0ca80   1024  i34:fftMain      CR(12,0)     
-MG(14,0):0  outBuff                     0x00000    512  i37:fftMain      CR(14,0)     
-MG(14,0):0  fft_128_tmp1                0x03c00   1024  i37:fftMain      CR(14,0)     
-MG(14,0):1  sysmem83                    0x05080   3226  main             CR(14,0)     
-MG(14,0):2  inBuff                      0x0be00    512  i37:fftMain      CR(14,0)     
-MG(14,0):3  fft_128_tmp2                0x0ca80   1024  i37:fftMain      CR(14,0)     
-MG(15,0):0  inBuff                      0x00000    512  i36:fftMain      CR(15,0)     
-MG(15,0):0  outBuff                     0x00200    512  i36:fftMain      CR(15,0)     
-MG(15,0):1  fft_128_tmp2                0x04000   1024  i36:fftMain      CR(15,0)     
-MG(15,0):2  fft_128_tmp1                0x08000   1024  i36:fftMain      CR(15,0)     
-MG(15,0):3  sysmem82                    0x0c000   3226  main             CR(15,0)     
-MG(15,1):0  inBuff                      0x00000    512  i40:fftMain      CR(15,1)     
-MG(15,1):0  outBuff                     0x00200    512  i40:fftMain      CR(15,1)     
-MG(15,1):1  fft_128_tmp2                0x04000   1024  i40:fftMain      CR(15,1)     
-MG(15,1):2  fft_128_tmp1                0x08000   1024  i40:fftMain      CR(15,1)     
-MG(15,1):3  sysmem86                    0x0c000   3226  main             CR(15,1)     
-MG(16,0):0  sysmem76                    0x00000   7448  main             CR(16,0)     
-MG(16,0):1  fft_lut_tw512_cint16        0x04000   2048  i30:fftMain      CR(16,0)     
-MG(16,0):2  fft_2048_tmp1               0x08000  16384  i30:fftMain      CR(16,0)     
-MG(16,0):3  fft_lut_tw1024_cint16_half  0x0c000   2048  i30:fftMain      CR(16,0)     
-MG(16,1):0  buf14d                      0x00400   8192  i4               IO(16)       
-MG(16,1):0  buf14d                      0x00400   8192  i30:fftMain      CR(16,0)     
-MG(16,1):1  buf14                       0x04000   8192  i4               IO(16)       
-MG(16,1):1  buf14                       0x04000   8192  i30:fftMain      CR(16,0)     
-MG(16,1):2  buf12d                      0x08000  16384  i31:fftMain      CR(17,1)     
-MG(16,1):2  buf12d                      0x08000  16384  i30:fftMain      CR(16,0)     
-MG(16,1):3  buf12                       0x0c000  16384  i30:fftMain      CR(16,0)     
-MG(16,1):3  buf12                       0x0c000  16384  i31:fftMain      CR(17,1)     
-MG(17,0):0  sysmem79                    0x01ce0   1609  main             CR(18,0)     
-MG(17,0):1  sysmem77                    0x04000   5526  main             CR(17,1)     
-MG(17,0):2  fft_2048_tmp1               0x08000  16384  i33:fftMain      CR(18,0)     
-MG(17,1):0  fft_2048_tmp1               0x00000  16384  i32:fftMain      CR(18,1)     
-MG(17,1):1  buf11                       0x04000  16384  i32:fftMain      CR(18,1)     
-MG(17,1):1  buf11                       0x04000  16384  i31:fftMain      CR(17,1)     
-MG(17,1):2  buf11d                      0x08000  16384  i32:fftMain      CR(18,1)     
-MG(17,1):2  buf11d                      0x08000  16384  i31:fftMain      CR(17,1)     
-MG(17,2):0  fft_lut_tw256_cint16        0x00000   1024  i31:fftMain      CR(17,1)     
-MG(18,0):0  buf10d                      0x00000  16384  i33:fftMain      CR(18,0)     
-MG(18,0):0  buf10d                      0x00000  16384  i32:fftMain      CR(18,1)     
-MG(18,0):1  buf10                       0x04000  16384  i33:fftMain      CR(18,0)     
-MG(18,0):1  buf10                       0x04000  16384  i32:fftMain      CR(18,1)     
-MG(18,0):2  sysmem78                    0x08000   2896  main             CR(18,1)     
-MG(18,0):2  buf13d                      0x0a000   8192  i33:fftMain      CR(18,0)     
-MG(18,0):2  buf13d                      0x0a000   8192  i5               IO(18)       
-MG(18,0):3  buf13                       0x0c000   8192  i33:fftMain      CR(18,0)     
-MG(18,0):3  buf13                       0x0c000   8192  i5               IO(18)       
-MG(18,1):0  fft_2048_tmp2               0x00000  16384  i33:fftMain      CR(18,0)     
-MG(20,0):0  outBuff                     0x00000    512  i35:fftMain      CR(20,0)     
-MG(20,0):0  fft_128_tmp1                0x03c00   1024  i35:fftMain      CR(20,0)     
-MG(20,0):1  sysmem81                    0x05080   3226  main             CR(20,0)     
-MG(20,0):2  inBuff                      0x0be00    512  i35:fftMain      CR(20,0)     
-MG(20,0):3  fft_128_tmp2                0x0ca80   1024  i35:fftMain      CR(20,0)     
-MG(21,0):0  sysmem72                    0x00000   7448  main             CR(22,0)     
-MG(21,0):1  fft_2048_tmp2               0x04000  16384  i29:fftMain      CR(21,0)     
-MG(21,0):2  fft_2048_tmp1               0x08000  16384  i29:fftMain      CR(21,0)     
-MG(21,0):3  fft_lut_tw512_cint16        0x0c000   2048  i26:fftMain      CR(22,0)     
-MG(21,1):0  buf8                        0x00000   8192  i3               IO(21)       
-MG(21,1):0  buf8                        0x00000   8192  i29:fftMain      CR(21,0)     
-MG(21,1):0  sysmem75                    0x02000   1609  main             CR(21,0)     
-MG(21,1):1  buf8d                       0x04000   8192  i3               IO(21)       
-MG(21,1):1  buf8d                       0x04000   8192  i29:fftMain      CR(21,0)     
-MG(21,1):2  buf5                        0x08000  16384  i29:fftMain      CR(21,0)     
-MG(21,1):2  buf5                        0x08000  16384  i28:fftMain      CR(22,1)     
-MG(21,1):3  buf5d                       0x0c000  16384  i28:fftMain      CR(22,1)     
-MG(21,1):3  buf5d                       0x0c000  16384  i29:fftMain      CR(21,0)     
-MG(21,2):0  fft_lut_tw256_cint16        0x00000   1024  i27:fftMain      CR(22,2)     
-MG(22,0):0  sysmem74                    0x00000   2896  main             CR(22,1)     
-MG(22,0):1  fft_2048_tmp1               0x04000  16384  i28:fftMain      CR(22,1)     
-MG(22,0):2  buf9                        0x08000   8192  i2               IO(22)       
-MG(22,0):2  buf9                        0x08000   8192  i26:fftMain      CR(22,0)     
-MG(22,0):3  buf9d                       0x0c000   8192  i2               IO(22)       
-MG(22,0):3  buf9d                       0x0c000   8192  i26:fftMain      CR(22,0)     
-MG(22,1):0  buf7d                       0x00000  16384  i27:fftMain      CR(22,2)     
-MG(22,1):0  buf7d                       0x00000  16384  i26:fftMain      CR(22,0)     
-MG(22,1):1  fft_2048_tmp1               0x04000  16384  i26:fftMain      CR(22,0)     
-MG(22,1):2  fft_lut_tw1024_cint16_half  0x08000   2048  i26:fftMain      CR(22,0)     
-MG(22,1):3  buf7                        0x0c000  16384  i26:fftMain      CR(22,0)     
-MG(22,1):3  buf7                        0x0c000  16384  i27:fftMain      CR(22,2)     
-MG(22,2):0  sysmem73                    0x00000   5526  main             CR(22,2)     
-MG(22,2):1  buf6                        0x04000  16384  i28:fftMain      CR(22,1)     
-MG(22,2):1  buf6                        0x04000  16384  i27:fftMain      CR(22,2)     
-MG(22,2):3  buf6d                       0x0c000  16384  i28:fftMain      CR(22,1)     
-MG(22,2):3  buf6d                       0x0c000  16384  i27:fftMain      CR(22,2)     
-MG(23,0):0  buf3                        0x00000   8192  i25:fftMain      CR(24,0)     
-MG(23,0):0  buf3                        0x00000   8192  i1               IO(24)       
-MG(23,0):1  buf3d                       0x04000   8192  i1               IO(24)       
-MG(23,0):1  buf3d                       0x04000   8192  i25:fftMain      CR(24,0)     
-MG(24,0):0  fft_2048_tmp2               0x00000  16384  i25:fftMain      CR(24,0)     
-MG(24,0):1  fft_2048_tmp1               0x04000  16384  i22:fftMain      CR(25,0)     
-MG(24,0):2  buf4                        0x08000   8192  i22:fftMain      CR(25,0)     
-MG(24,0):2  buf4                        0x08000   8192  i0               IO(25)       
-MG(24,0):3  sysmem71                    0x0c000   1609  main             CR(24,0)     
-MG(24,0):3  buf4d                       0x0e000   8192  i22:fftMain      CR(25,0)     
-MG(24,0):3  buf4d                       0x0e000   8192  i0               IO(25)       
-MG(24,1):0  fft_2048_tmp1               0x00000  16384  i25:fftMain      CR(24,0)     
-MG(24,1):1  buf0                        0x04000  16384  i25:fftMain      CR(24,0)     
-MG(24,1):1  buf0                        0x04000  16384  i24:fftMain      CR(25,1)     
-MG(24,1):2  buf0d                       0x08000  16384  i24:fftMain      CR(25,1)     
-MG(24,1):2  buf0d                       0x08000  16384  i25:fftMain      CR(24,0)     
-MG(25,0):0  sysmem68                    0x022e0   7448  main             CR(25,0)     
-MG(25,0):1  fft_lut_tw512_cint16        0x04f00   2048  i22:fftMain      CR(25,0)     
-MG(25,0):2  fft_lut_tw1024_cint16_half  0x08000   2048  i22:fftMain      CR(25,0)     
-MG(25,0):3  sysmem70                    0x0c000   2896  main             CR(25,1)     
-MG(25,1):0  fft_2048_tmp1               0x00000  16384  i24:fftMain      CR(25,1)     
-MG(25,1):1  buf2d                       0x04000  16384  i22:fftMain      CR(25,0)     
-MG(25,1):1  buf2d                       0x04000  16384  i23:fftMain      CR(25,2)     
-MG(25,1):2  fft_lut_tw256_cint16        0x08000   1024  i23:fftMain      CR(25,2)     
-MG(25,1):3  buf2                        0x0c000  16384  i23:fftMain      CR(25,2)     
-MG(25,1):3  buf2                        0x0c000  16384  i22:fftMain      CR(25,0)     
-MG(25,2):0  buf1d                       0x00000  16384  i24:fftMain      CR(25,1)     
-MG(25,2):0  buf1d                       0x00000  16384  i23:fftMain      CR(25,2)     
-MG(25,2):1  buf1                        0x04000  16384  i24:fftMain      CR(25,1)     
-MG(25,2):1  buf1                        0x04000  16384  i23:fftMain      CR(25,2)     
-MG(25,3):0  sysmem69                    0x00000   5526  main             CR(25,2)     
-MG(26,0):0  outBuff                     0x00000    512  i41:fftMain      CR(26,0)     
-MG(26,0):0  fft_128_tmp1                0x03c00   1024  i41:fftMain      CR(26,0)     
-MG(26,0):1  sysmem87                    0x05080   3226  main             CR(26,0)     
-MG(26,0):2  inBuff                      0x0be00    512  i41:fftMain      CR(26,0)     
-MG(26,0):3  fft_128_tmp2                0x0ca80   1024  i41:fftMain      CR(26,0)     
-MG(28,0):0  outBuff                     0x00000    512  i38:fftMain      CR(28,0)     
-MG(28,0):0  fft_128_tmp1                0x03c00   1024  i38:fftMain      CR(28,0)     
-MG(28,0):1  sysmem84                    0x05080   3226  main             CR(28,0)     
-MG(28,0):2  inBuff                      0x0be00    512  i38:fftMain      CR(28,0)     
-MG(28,0):3  fft_128_tmp2                0x0ca80   1024  i38:fftMain      CR(28,0)     
+MG(18,0):0  fft_2048_tmp2               0x00000  16384  i13:fftMain      CR(18,1)     
+MG(18,0):1  fft_lut_tw1024_cint16_half  0x04000   2048  i10:fftMain      CR(18,0)     
+MG(18,0):1  sysmem39                    0x079a0   1609  main             CR(18,1)     
+MG(18,0):2  fft_lut_tw512_cint16        0x08000   2048  i10:fftMain      CR(18,0)     
+MG(18,0):2  sysmem36                    0x08800   7448  main             CR(18,0)     
+MG(18,0):3  fft_2048_tmp1               0x0c000  16384  i10:fftMain      CR(18,0)     
+MG(18,1):0  buf9                        0x00000   8192  i2               IO(18)       
+MG(18,1):0  buf9                        0x00000   8192  i10:fftMain      CR(18,0)     
+MG(18,1):0  buf8d                       0x02000   8192  i3               IO(18)       
+MG(18,1):0  buf8d                       0x02000   8192  i13:fftMain      CR(18,1)     
+MG(18,1):1  buf7d                       0x04000  16384  i11:fftMain      CR(18,2)     
+MG(18,1):1  buf7d                       0x04000  16384  i10:fftMain      CR(18,0)     
+MG(18,1):2  buf7                        0x08000  16384  i11:fftMain      CR(18,2)     
+MG(18,1):2  buf7                        0x08000  16384  i10:fftMain      CR(18,0)     
+MG(18,1):3  buf8                        0x0c000   8192  i3               IO(18)       
+MG(18,1):3  buf8                        0x0c000   8192  i13:fftMain      CR(18,1)     
+MG(18,1):3  buf9d                       0x0e000   8192  i10:fftMain      CR(18,0)     
+MG(18,1):3  buf9d                       0x0e000   8192  i2               IO(18)       
+MG(18,2):0  fft_lut_tw256_cint16        0x00000   1024  i11:fftMain      CR(18,2)     
+MG(18,2):0  sysmem38                    0x00400   2896  main             CR(18,3)     
+MG(18,2):1  buf5                        0x04000  16384  i13:fftMain      CR(18,1)     
+MG(18,2):1  buf5                        0x04000  16384  i12:fftMain      CR(18,3)     
+MG(18,2):2  buf5d                       0x08000  16384  i12:fftMain      CR(18,3)     
+MG(18,2):2  buf5d                       0x08000  16384  i13:fftMain      CR(18,1)     
+MG(18,2):3  fft_2048_tmp1               0x0c000  16384  i13:fftMain      CR(18,1)     
+MG(18,3):0  sysmem37                    0x00000   5526  main             CR(18,2)     
+MG(18,3):1  buf6                        0x04000  16384  i12:fftMain      CR(18,3)     
+MG(18,3):1  buf6                        0x04000  16384  i11:fftMain      CR(18,2)     
+MG(18,3):2  buf6d                       0x08000  16384  i11:fftMain      CR(18,2)     
+MG(18,3):2  buf6d                       0x08000  16384  i12:fftMain      CR(18,3)     
+MG(18,3):3  fft_2048_tmp1               0x0c000  16384  i12:fftMain      CR(18,3)     
+MG(19,0):0  fft_2048_tmp2               0x00000  16384  i9:fftMain       CR(19,1)     
+MG(19,0):1  fft_lut_tw1024_cint16_half  0x04000   2048  i6:fftMain       CR(19,0)     
+MG(19,0):1  sysmem47                    0x079a0   1609  main             CR(19,1)     
+MG(19,0):2  fft_lut_tw512_cint16        0x08000   2048  i6:fftMain       CR(19,0)     
+MG(19,0):2  sysmem44                    0x08800   7448  main             CR(19,0)     
+MG(19,0):3  fft_2048_tmp1               0x0c000  16384  i6:fftMain       CR(19,0)     
+MG(19,1):0  buf4                        0x00000   8192  i6:fftMain       CR(19,0)     
+MG(19,1):0  buf4                        0x00000   8192  i0               IO(19)       
+MG(19,1):0  buf3d                       0x02000   8192  i1               IO(19)       
+MG(19,1):0  buf3d                       0x02000   8192  i9:fftMain       CR(19,1)     
+MG(19,1):1  buf2d                       0x04000  16384  i7:fftMain       CR(19,2)     
+MG(19,1):1  buf2d                       0x04000  16384  i6:fftMain       CR(19,0)     
+MG(19,1):2  buf2                        0x08000  16384  i6:fftMain       CR(19,0)     
+MG(19,1):2  buf2                        0x08000  16384  i7:fftMain       CR(19,2)     
+MG(19,1):3  buf3                        0x0c000   8192  i1               IO(19)       
+MG(19,1):3  buf3                        0x0c000   8192  i9:fftMain       CR(19,1)     
+MG(19,1):3  buf4d                       0x0e000   8192  i6:fftMain       CR(19,0)     
+MG(19,1):3  buf4d                       0x0e000   8192  i0               IO(19)       
+MG(19,2):0  fft_lut_tw256_cint16        0x00000   1024  i7:fftMain       CR(19,2)     
+MG(19,2):0  sysmem46                    0x00400   2896  main             CR(19,3)     
+MG(19,2):1  buf0                        0x04000  16384  i8:fftMain       CR(19,3)     
+MG(19,2):1  buf0                        0x04000  16384  i9:fftMain       CR(19,1)     
+MG(19,2):2  buf0d                       0x08000  16384  i9:fftMain       CR(19,1)     
+MG(19,2):2  buf0d                       0x08000  16384  i8:fftMain       CR(19,3)     
+MG(19,2):3  fft_2048_tmp1               0x0c000  16384  i9:fftMain       CR(19,1)     
+MG(19,3):0  sysmem45                    0x00000   5526  main             CR(19,2)     
+MG(19,3):1  buf1                        0x04000  16384  i8:fftMain       CR(19,3)     
+MG(19,3):1  buf1                        0x04000  16384  i7:fftMain       CR(19,2)     
+MG(19,3):2  buf1d                       0x08000  16384  i7:fftMain       CR(19,2)     
+MG(19,3):2  buf1d                       0x08000  16384  i8:fftMain       CR(19,3)     
+MG(19,3):3  fft_2048_tmp1               0x0c000  16384  i8:fftMain       CR(19,3)     
+MG(20,0):0  fft_2048_tmp2               0x00000  16384  i17:fftMain      CR(20,1)     
+MG(20,0):1  fft_lut_tw1024_cint16_half  0x04000   2048  i14:fftMain      CR(20,0)     
+MG(20,0):1  sysmem43                    0x079a0   1609  main             CR(20,1)     
+MG(20,0):2  fft_lut_tw512_cint16        0x08000   2048  i14:fftMain      CR(20,0)     
+MG(20,0):2  sysmem40                    0x08800   7448  main             CR(20,0)     
+MG(20,0):3  fft_2048_tmp1               0x0c000  16384  i14:fftMain      CR(20,0)     
+MG(20,1):0  buf14                       0x00000   8192  i4               IO(20)       
+MG(20,1):0  buf14                       0x00000   8192  i14:fftMain      CR(20,0)     
+MG(20,1):0  buf13d                      0x02000   8192  i17:fftMain      CR(20,1)     
+MG(20,1):0  buf13d                      0x02000   8192  i5               IO(20)       
+MG(20,1):1  buf12d                      0x04000  16384  i14:fftMain      CR(20,0)     
+MG(20,1):1  buf12d                      0x04000  16384  i15:fftMain      CR(20,2)     
+MG(20,1):2  buf12                       0x08000  16384  i14:fftMain      CR(20,0)     
+MG(20,1):2  buf12                       0x08000  16384  i15:fftMain      CR(20,2)     
+MG(20,1):3  buf13                       0x0c000   8192  i17:fftMain      CR(20,1)     
+MG(20,1):3  buf13                       0x0c000   8192  i5               IO(20)       
+MG(20,1):3  buf14d                      0x0e000   8192  i4               IO(20)       
+MG(20,1):3  buf14d                      0x0e000   8192  i14:fftMain      CR(20,0)     
+MG(20,2):0  fft_lut_tw256_cint16        0x00000   1024  i15:fftMain      CR(20,2)     
+MG(20,2):0  sysmem42                    0x00400   2896  main             CR(20,3)     
+MG(20,2):1  buf10                       0x04000  16384  i16:fftMain      CR(20,3)     
+MG(20,2):1  buf10                       0x04000  16384  i17:fftMain      CR(20,1)     
+MG(20,2):2  buf10d                      0x08000  16384  i16:fftMain      CR(20,3)     
+MG(20,2):2  buf10d                      0x08000  16384  i17:fftMain      CR(20,1)     
+MG(20,2):3  fft_2048_tmp1               0x0c000  16384  i17:fftMain      CR(20,1)     
+MG(20,3):0  sysmem41                    0x00000   5526  main             CR(20,2)     
+MG(20,3):1  buf11                       0x04000  16384  i15:fftMain      CR(20,2)     
+MG(20,3):1  buf11                       0x04000  16384  i16:fftMain      CR(20,3)     
+MG(20,3):2  buf11d                      0x08000  16384  i15:fftMain      CR(20,2)     
+MG(20,3):2  buf11d                      0x08000  16384  i16:fftMain      CR(20,3)     
+MG(20,3):3  fft_2048_tmp1               0x0c000  16384  i16:fftMain      CR(20,3)     
 

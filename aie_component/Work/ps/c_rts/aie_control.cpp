@@ -50,148 +50,48 @@ XAie_InstDeclare(DevInst, &ConfigPtr);   // Declare global device instance
 	}
 
 	int driverStatus = AieRC::XAIE_OK;
-	driverStatus |= XAie_EventBroadcast(&DevInst, XAie_TileLoc(10, 0), XAIE_PL_MOD, 7, XAIE_EVENT_BROADCAST_A_8_PL);
-	driverStatus |= XAie_EventBroadcastBlockDir(&DevInst, XAie_TileLoc(10, 0), XAIE_PL_MOD, XAIE_EVENT_SWITCH_A, 7, XAIE_EVENT_BROADCAST_SOUTH | XAIE_EVENT_BROADCAST_WEST | XAIE_EVENT_BROADCAST_EAST);
-	driverStatus |= XAie_EventBroadcastBlockDir(&DevInst, XAie_TileLoc(10, 0), XAIE_PL_MOD, XAIE_EVENT_SWITCH_A, 8, XAIE_EVENT_BROADCAST_SOUTH | XAIE_EVENT_BROADCAST_WEST | XAIE_EVENT_BROADCAST_NORTH);
-	driverStatus |= XAie_EventBroadcastBlockDir(&DevInst, XAie_TileLoc(10, 0), XAIE_PL_MOD, XAIE_EVENT_SWITCH_B, 8, XAIE_EVENT_BROADCAST_SOUTH | XAIE_EVENT_BROADCAST_WEST | XAIE_EVENT_BROADCAST_NORTH);
-	driverStatus |= XAie_EventBroadcastBlockDir(&DevInst, XAie_TileLoc(10, 1), XAIE_MEM_MOD, XAIE_EVENT_SWITCH_A, 7, XAIE_EVENT_BROADCAST_SOUTH | XAIE_EVENT_BROADCAST_WEST | XAIE_EVENT_BROADCAST_EAST);
-	driverStatus |= XAie_EventBroadcastBlockDir(&DevInst, XAie_TileLoc(10, 2), XAIE_MEM_MOD, XAIE_EVENT_SWITCH_A, 7, XAIE_EVENT_BROADCAST_SOUTH | XAIE_EVENT_BROADCAST_WEST | XAIE_EVENT_BROADCAST_EAST);
-	driverStatus |= XAie_EventBroadcast(&DevInst, XAie_TileLoc(12, 0), XAIE_PL_MOD, 7, XAIE_EVENT_BROADCAST_A_8_PL);
-	driverStatus |= XAie_EventBroadcastBlockDir(&DevInst, XAie_TileLoc(12, 0), XAIE_PL_MOD, XAIE_EVENT_SWITCH_A, 7, XAIE_EVENT_BROADCAST_SOUTH | XAIE_EVENT_BROADCAST_WEST | XAIE_EVENT_BROADCAST_EAST);
-	driverStatus |= XAie_EventBroadcastBlockDir(&DevInst, XAie_TileLoc(12, 0), XAIE_PL_MOD, XAIE_EVENT_SWITCH_A, 8, XAIE_EVENT_BROADCAST_SOUTH | XAIE_EVENT_BROADCAST_WEST | XAIE_EVENT_BROADCAST_NORTH);
-	driverStatus |= XAie_EventBroadcastBlockDir(&DevInst, XAie_TileLoc(12, 0), XAIE_PL_MOD, XAIE_EVENT_SWITCH_B, 8, XAIE_EVENT_BROADCAST_SOUTH | XAIE_EVENT_BROADCAST_WEST | XAIE_EVENT_BROADCAST_NORTH);
-	driverStatus |= XAie_EventBroadcastBlockDir(&DevInst, XAie_TileLoc(12, 1), XAIE_MEM_MOD, XAIE_EVENT_SWITCH_A, 7, XAIE_EVENT_BROADCAST_SOUTH | XAIE_EVENT_BROADCAST_WEST | XAIE_EVENT_BROADCAST_EAST);
-	driverStatus |= XAie_EventBroadcastBlockDir(&DevInst, XAie_TileLoc(12, 2), XAIE_MEM_MOD, XAIE_EVENT_SWITCH_A, 7, XAIE_EVENT_BROADCAST_SOUTH | XAIE_EVENT_BROADCAST_WEST | XAIE_EVENT_BROADCAST_EAST);
-	driverStatus |= XAie_EventBroadcast(&DevInst, XAie_TileLoc(14, 0), XAIE_PL_MOD, 7, XAIE_EVENT_BROADCAST_A_8_PL);
-	driverStatus |= XAie_EventBroadcastBlockDir(&DevInst, XAie_TileLoc(14, 0), XAIE_PL_MOD, XAIE_EVENT_SWITCH_A, 7, XAIE_EVENT_BROADCAST_SOUTH | XAIE_EVENT_BROADCAST_WEST | XAIE_EVENT_BROADCAST_EAST);
-	driverStatus |= XAie_EventBroadcastBlockDir(&DevInst, XAie_TileLoc(14, 0), XAIE_PL_MOD, XAIE_EVENT_SWITCH_A, 8, XAIE_EVENT_BROADCAST_SOUTH | XAIE_EVENT_BROADCAST_WEST | XAIE_EVENT_BROADCAST_NORTH);
-	driverStatus |= XAie_EventBroadcastBlockDir(&DevInst, XAie_TileLoc(14, 0), XAIE_PL_MOD, XAIE_EVENT_SWITCH_B, 8, XAIE_EVENT_BROADCAST_SOUTH | XAIE_EVENT_BROADCAST_WEST | XAIE_EVENT_BROADCAST_NORTH);
-	driverStatus |= XAie_EventBroadcastBlockDir(&DevInst, XAie_TileLoc(14, 1), XAIE_MEM_MOD, XAIE_EVENT_SWITCH_A, 7, XAIE_EVENT_BROADCAST_SOUTH | XAIE_EVENT_BROADCAST_WEST | XAIE_EVENT_BROADCAST_EAST);
-	driverStatus |= XAie_EventBroadcastBlockDir(&DevInst, XAie_TileLoc(14, 2), XAIE_MEM_MOD, XAIE_EVENT_SWITCH_A, 7, XAIE_EVENT_BROADCAST_SOUTH | XAIE_EVENT_BROADCAST_WEST | XAIE_EVENT_BROADCAST_EAST);
-	driverStatus |= XAie_EventBroadcast(&DevInst, XAie_TileLoc(15, 0), XAIE_PL_MOD, 7, XAIE_EVENT_BROADCAST_A_8_PL);
-	driverStatus |= XAie_EventBroadcastBlockDir(&DevInst, XAie_TileLoc(15, 0), XAIE_PL_MOD, XAIE_EVENT_SWITCH_A, 7, XAIE_EVENT_BROADCAST_SOUTH | XAIE_EVENT_BROADCAST_WEST | XAIE_EVENT_BROADCAST_EAST);
-	driverStatus |= XAie_EventBroadcastBlockDir(&DevInst, XAie_TileLoc(15, 0), XAIE_PL_MOD, XAIE_EVENT_SWITCH_A, 8, XAIE_EVENT_BROADCAST_SOUTH | XAIE_EVENT_BROADCAST_WEST | XAIE_EVENT_BROADCAST_NORTH);
-	driverStatus |= XAie_EventBroadcastBlockDir(&DevInst, XAie_TileLoc(15, 0), XAIE_PL_MOD, XAIE_EVENT_SWITCH_B, 8, XAIE_EVENT_BROADCAST_SOUTH | XAIE_EVENT_BROADCAST_WEST | XAIE_EVENT_BROADCAST_NORTH);
-	driverStatus |= XAie_EventBroadcastBlockDir(&DevInst, XAie_TileLoc(15, 1), XAIE_MEM_MOD, XAIE_EVENT_SWITCH_A, 7, XAIE_EVENT_BROADCAST_SOUTH | XAIE_EVENT_BROADCAST_WEST | XAIE_EVENT_BROADCAST_EAST);
-	driverStatus |= XAie_EventBroadcastBlockDir(&DevInst, XAie_TileLoc(15, 2), XAIE_MEM_MOD, XAIE_EVENT_SWITCH_A, 7, XAIE_EVENT_BROADCAST_SOUTH | XAIE_EVENT_BROADCAST_WEST | XAIE_EVENT_BROADCAST_EAST);
-	driverStatus |= XAie_EventBroadcast(&DevInst, XAie_TileLoc(16, 0), XAIE_PL_MOD, 7, XAIE_EVENT_BROADCAST_A_8_PL);
-	driverStatus |= XAie_EventBroadcastBlockDir(&DevInst, XAie_TileLoc(16, 0), XAIE_PL_MOD, XAIE_EVENT_SWITCH_A, 7, XAIE_EVENT_BROADCAST_SOUTH | XAIE_EVENT_BROADCAST_WEST | XAIE_EVENT_BROADCAST_EAST);
-	driverStatus |= XAie_EventBroadcastBlockDir(&DevInst, XAie_TileLoc(16, 0), XAIE_PL_MOD, XAIE_EVENT_SWITCH_A, 8, XAIE_EVENT_BROADCAST_SOUTH | XAIE_EVENT_BROADCAST_WEST | XAIE_EVENT_BROADCAST_NORTH);
-	driverStatus |= XAie_EventBroadcastBlockDir(&DevInst, XAie_TileLoc(16, 0), XAIE_PL_MOD, XAIE_EVENT_SWITCH_B, 8, XAIE_EVENT_BROADCAST_SOUTH | XAIE_EVENT_BROADCAST_WEST | XAIE_EVENT_BROADCAST_NORTH);
-	driverStatus |= XAie_EventBroadcastBlockDir(&DevInst, XAie_TileLoc(16, 1), XAIE_MEM_MOD, XAIE_EVENT_SWITCH_A, 7, XAIE_EVENT_BROADCAST_SOUTH | XAIE_EVENT_BROADCAST_WEST | XAIE_EVENT_BROADCAST_EAST);
-	driverStatus |= XAie_EventBroadcastBlockDir(&DevInst, XAie_TileLoc(16, 2), XAIE_MEM_MOD, XAIE_EVENT_SWITCH_A, 7, XAIE_EVENT_BROADCAST_SOUTH | XAIE_EVENT_BROADCAST_WEST | XAIE_EVENT_BROADCAST_EAST);
-	driverStatus |= XAie_EventBroadcast(&DevInst, XAie_TileLoc(17, 0), XAIE_PL_MOD, 7, XAIE_EVENT_BROADCAST_A_8_PL);
-	driverStatus |= XAie_EventBroadcastBlockDir(&DevInst, XAie_TileLoc(17, 0), XAIE_PL_MOD, XAIE_EVENT_SWITCH_A, 7, XAIE_EVENT_BROADCAST_SOUTH | XAIE_EVENT_BROADCAST_WEST | XAIE_EVENT_BROADCAST_EAST);
-	driverStatus |= XAie_EventBroadcastBlockDir(&DevInst, XAie_TileLoc(17, 0), XAIE_PL_MOD, XAIE_EVENT_SWITCH_A, 8, XAIE_EVENT_BROADCAST_SOUTH | XAIE_EVENT_BROADCAST_WEST | XAIE_EVENT_BROADCAST_NORTH);
-	driverStatus |= XAie_EventBroadcastBlockDir(&DevInst, XAie_TileLoc(17, 0), XAIE_PL_MOD, XAIE_EVENT_SWITCH_B, 8, XAIE_EVENT_BROADCAST_SOUTH | XAIE_EVENT_BROADCAST_WEST | XAIE_EVENT_BROADCAST_NORTH);
 	driverStatus |= XAie_EventBroadcast(&DevInst, XAie_TileLoc(18, 0), XAIE_PL_MOD, 7, XAIE_EVENT_BROADCAST_A_8_PL);
 	driverStatus |= XAie_EventBroadcastBlockDir(&DevInst, XAie_TileLoc(18, 0), XAIE_PL_MOD, XAIE_EVENT_SWITCH_A, 7, XAIE_EVENT_BROADCAST_SOUTH | XAIE_EVENT_BROADCAST_WEST | XAIE_EVENT_BROADCAST_EAST);
 	driverStatus |= XAie_EventBroadcastBlockDir(&DevInst, XAie_TileLoc(18, 0), XAIE_PL_MOD, XAIE_EVENT_SWITCH_A, 8, XAIE_EVENT_BROADCAST_SOUTH | XAIE_EVENT_BROADCAST_WEST | XAIE_EVENT_BROADCAST_NORTH);
 	driverStatus |= XAie_EventBroadcastBlockDir(&DevInst, XAie_TileLoc(18, 0), XAIE_PL_MOD, XAIE_EVENT_SWITCH_B, 8, XAIE_EVENT_BROADCAST_SOUTH | XAIE_EVENT_BROADCAST_WEST | XAIE_EVENT_BROADCAST_NORTH);
 	driverStatus |= XAie_EventBroadcastBlockDir(&DevInst, XAie_TileLoc(18, 1), XAIE_MEM_MOD, XAIE_EVENT_SWITCH_A, 7, XAIE_EVENT_BROADCAST_SOUTH | XAIE_EVENT_BROADCAST_WEST | XAIE_EVENT_BROADCAST_EAST);
 	driverStatus |= XAie_EventBroadcastBlockDir(&DevInst, XAie_TileLoc(18, 2), XAIE_MEM_MOD, XAIE_EVENT_SWITCH_A, 7, XAIE_EVENT_BROADCAST_SOUTH | XAIE_EVENT_BROADCAST_WEST | XAIE_EVENT_BROADCAST_EAST);
+	driverStatus |= XAie_EventBroadcast(&DevInst, XAie_TileLoc(19, 0), XAIE_PL_MOD, 7, XAIE_EVENT_BROADCAST_A_8_PL);
+	driverStatus |= XAie_EventBroadcastBlockDir(&DevInst, XAie_TileLoc(19, 0), XAIE_PL_MOD, XAIE_EVENT_SWITCH_A, 7, XAIE_EVENT_BROADCAST_SOUTH | XAIE_EVENT_BROADCAST_WEST | XAIE_EVENT_BROADCAST_EAST);
+	driverStatus |= XAie_EventBroadcastBlockDir(&DevInst, XAie_TileLoc(19, 0), XAIE_PL_MOD, XAIE_EVENT_SWITCH_A, 8, XAIE_EVENT_BROADCAST_SOUTH | XAIE_EVENT_BROADCAST_WEST | XAIE_EVENT_BROADCAST_NORTH);
+	driverStatus |= XAie_EventBroadcastBlockDir(&DevInst, XAie_TileLoc(19, 0), XAIE_PL_MOD, XAIE_EVENT_SWITCH_B, 8, XAIE_EVENT_BROADCAST_SOUTH | XAIE_EVENT_BROADCAST_WEST | XAIE_EVENT_BROADCAST_NORTH);
+	driverStatus |= XAie_EventBroadcastBlockDir(&DevInst, XAie_TileLoc(19, 1), XAIE_MEM_MOD, XAIE_EVENT_SWITCH_A, 7, XAIE_EVENT_BROADCAST_SOUTH | XAIE_EVENT_BROADCAST_WEST | XAIE_EVENT_BROADCAST_EAST);
+	driverStatus |= XAie_EventBroadcastBlockDir(&DevInst, XAie_TileLoc(19, 2), XAIE_MEM_MOD, XAIE_EVENT_SWITCH_A, 7, XAIE_EVENT_BROADCAST_SOUTH | XAIE_EVENT_BROADCAST_WEST | XAIE_EVENT_BROADCAST_EAST);
 	driverStatus |= XAie_EventBroadcast(&DevInst, XAie_TileLoc(20, 0), XAIE_PL_MOD, 7, XAIE_EVENT_BROADCAST_A_8_PL);
 	driverStatus |= XAie_EventBroadcastBlockDir(&DevInst, XAie_TileLoc(20, 0), XAIE_PL_MOD, XAIE_EVENT_SWITCH_A, 7, XAIE_EVENT_BROADCAST_SOUTH | XAIE_EVENT_BROADCAST_WEST | XAIE_EVENT_BROADCAST_EAST);
 	driverStatus |= XAie_EventBroadcastBlockDir(&DevInst, XAie_TileLoc(20, 0), XAIE_PL_MOD, XAIE_EVENT_SWITCH_A, 8, XAIE_EVENT_BROADCAST_SOUTH | XAIE_EVENT_BROADCAST_WEST | XAIE_EVENT_BROADCAST_NORTH);
 	driverStatus |= XAie_EventBroadcastBlockDir(&DevInst, XAie_TileLoc(20, 0), XAIE_PL_MOD, XAIE_EVENT_SWITCH_B, 8, XAIE_EVENT_BROADCAST_SOUTH | XAIE_EVENT_BROADCAST_WEST | XAIE_EVENT_BROADCAST_NORTH);
 	driverStatus |= XAie_EventBroadcastBlockDir(&DevInst, XAie_TileLoc(20, 1), XAIE_MEM_MOD, XAIE_EVENT_SWITCH_A, 7, XAIE_EVENT_BROADCAST_SOUTH | XAIE_EVENT_BROADCAST_WEST | XAIE_EVENT_BROADCAST_EAST);
 	driverStatus |= XAie_EventBroadcastBlockDir(&DevInst, XAie_TileLoc(20, 2), XAIE_MEM_MOD, XAIE_EVENT_SWITCH_A, 7, XAIE_EVENT_BROADCAST_SOUTH | XAIE_EVENT_BROADCAST_WEST | XAIE_EVENT_BROADCAST_EAST);
-	driverStatus |= XAie_EventBroadcast(&DevInst, XAie_TileLoc(21, 0), XAIE_PL_MOD, 7, XAIE_EVENT_BROADCAST_A_8_PL);
-	driverStatus |= XAie_EventBroadcastBlockDir(&DevInst, XAie_TileLoc(21, 0), XAIE_PL_MOD, XAIE_EVENT_SWITCH_A, 7, XAIE_EVENT_BROADCAST_SOUTH | XAIE_EVENT_BROADCAST_WEST | XAIE_EVENT_BROADCAST_EAST);
-	driverStatus |= XAie_EventBroadcastBlockDir(&DevInst, XAie_TileLoc(21, 0), XAIE_PL_MOD, XAIE_EVENT_SWITCH_A, 8, XAIE_EVENT_BROADCAST_SOUTH | XAIE_EVENT_BROADCAST_WEST | XAIE_EVENT_BROADCAST_NORTH);
-	driverStatus |= XAie_EventBroadcastBlockDir(&DevInst, XAie_TileLoc(21, 0), XAIE_PL_MOD, XAIE_EVENT_SWITCH_B, 8, XAIE_EVENT_BROADCAST_SOUTH | XAIE_EVENT_BROADCAST_WEST | XAIE_EVENT_BROADCAST_NORTH);
-	driverStatus |= XAie_EventBroadcastBlockDir(&DevInst, XAie_TileLoc(21, 1), XAIE_MEM_MOD, XAIE_EVENT_SWITCH_A, 7, XAIE_EVENT_BROADCAST_SOUTH | XAIE_EVENT_BROADCAST_WEST | XAIE_EVENT_BROADCAST_EAST);
-	driverStatus |= XAie_EventBroadcastBlockDir(&DevInst, XAie_TileLoc(21, 2), XAIE_MEM_MOD, XAIE_EVENT_SWITCH_A, 7, XAIE_EVENT_BROADCAST_SOUTH | XAIE_EVENT_BROADCAST_WEST | XAIE_EVENT_BROADCAST_EAST);
-	driverStatus |= XAie_EventBroadcast(&DevInst, XAie_TileLoc(22, 0), XAIE_PL_MOD, 7, XAIE_EVENT_BROADCAST_A_8_PL);
-	driverStatus |= XAie_EventBroadcastBlockDir(&DevInst, XAie_TileLoc(22, 0), XAIE_PL_MOD, XAIE_EVENT_SWITCH_A, 7, XAIE_EVENT_BROADCAST_SOUTH | XAIE_EVENT_BROADCAST_WEST | XAIE_EVENT_BROADCAST_EAST);
-	driverStatus |= XAie_EventBroadcastBlockDir(&DevInst, XAie_TileLoc(22, 0), XAIE_PL_MOD, XAIE_EVENT_SWITCH_A, 8, XAIE_EVENT_BROADCAST_SOUTH | XAIE_EVENT_BROADCAST_WEST | XAIE_EVENT_BROADCAST_NORTH);
-	driverStatus |= XAie_EventBroadcastBlockDir(&DevInst, XAie_TileLoc(22, 0), XAIE_PL_MOD, XAIE_EVENT_SWITCH_B, 8, XAIE_EVENT_BROADCAST_SOUTH | XAIE_EVENT_BROADCAST_WEST | XAIE_EVENT_BROADCAST_NORTH);
-	driverStatus |= XAie_EventBroadcastBlockDir(&DevInst, XAie_TileLoc(22, 1), XAIE_MEM_MOD, XAIE_EVENT_SWITCH_A, 7, XAIE_EVENT_BROADCAST_SOUTH | XAIE_EVENT_BROADCAST_WEST | XAIE_EVENT_BROADCAST_EAST);
-	driverStatus |= XAie_EventBroadcastBlockDir(&DevInst, XAie_TileLoc(22, 2), XAIE_MEM_MOD, XAIE_EVENT_SWITCH_A, 7, XAIE_EVENT_BROADCAST_SOUTH | XAIE_EVENT_BROADCAST_WEST | XAIE_EVENT_BROADCAST_EAST);
-	driverStatus |= XAie_EventBroadcast(&DevInst, XAie_TileLoc(23, 0), XAIE_PL_MOD, 7, XAIE_EVENT_BROADCAST_A_8_PL);
-	driverStatus |= XAie_EventBroadcastBlockDir(&DevInst, XAie_TileLoc(23, 0), XAIE_PL_MOD, XAIE_EVENT_SWITCH_A, 7, XAIE_EVENT_BROADCAST_SOUTH | XAIE_EVENT_BROADCAST_WEST | XAIE_EVENT_BROADCAST_EAST);
-	driverStatus |= XAie_EventBroadcastBlockDir(&DevInst, XAie_TileLoc(23, 0), XAIE_PL_MOD, XAIE_EVENT_SWITCH_A, 8, XAIE_EVENT_BROADCAST_SOUTH | XAIE_EVENT_BROADCAST_WEST | XAIE_EVENT_BROADCAST_NORTH);
-	driverStatus |= XAie_EventBroadcastBlockDir(&DevInst, XAie_TileLoc(23, 0), XAIE_PL_MOD, XAIE_EVENT_SWITCH_B, 8, XAIE_EVENT_BROADCAST_SOUTH | XAIE_EVENT_BROADCAST_WEST | XAIE_EVENT_BROADCAST_NORTH);
-	driverStatus |= XAie_EventBroadcastBlockDir(&DevInst, XAie_TileLoc(23, 1), XAIE_MEM_MOD, XAIE_EVENT_SWITCH_A, 7, XAIE_EVENT_BROADCAST_SOUTH | XAIE_EVENT_BROADCAST_WEST | XAIE_EVENT_BROADCAST_EAST);
-	driverStatus |= XAie_EventBroadcastBlockDir(&DevInst, XAie_TileLoc(23, 2), XAIE_MEM_MOD, XAIE_EVENT_SWITCH_A, 7, XAIE_EVENT_BROADCAST_SOUTH | XAIE_EVENT_BROADCAST_WEST | XAIE_EVENT_BROADCAST_EAST);
-	driverStatus |= XAie_EventBroadcast(&DevInst, XAie_TileLoc(24, 0), XAIE_PL_MOD, 7, XAIE_EVENT_BROADCAST_A_8_PL);
-	driverStatus |= XAie_EventBroadcastBlockDir(&DevInst, XAie_TileLoc(24, 0), XAIE_PL_MOD, XAIE_EVENT_SWITCH_A, 7, XAIE_EVENT_BROADCAST_SOUTH | XAIE_EVENT_BROADCAST_WEST | XAIE_EVENT_BROADCAST_EAST);
-	driverStatus |= XAie_EventBroadcastBlockDir(&DevInst, XAie_TileLoc(24, 0), XAIE_PL_MOD, XAIE_EVENT_SWITCH_A, 8, XAIE_EVENT_BROADCAST_SOUTH | XAIE_EVENT_BROADCAST_WEST | XAIE_EVENT_BROADCAST_NORTH);
-	driverStatus |= XAie_EventBroadcastBlockDir(&DevInst, XAie_TileLoc(24, 0), XAIE_PL_MOD, XAIE_EVENT_SWITCH_B, 8, XAIE_EVENT_BROADCAST_SOUTH | XAIE_EVENT_BROADCAST_WEST | XAIE_EVENT_BROADCAST_NORTH);
-	driverStatus |= XAie_EventBroadcastBlockDir(&DevInst, XAie_TileLoc(24, 1), XAIE_MEM_MOD, XAIE_EVENT_SWITCH_A, 7, XAIE_EVENT_BROADCAST_SOUTH | XAIE_EVENT_BROADCAST_WEST | XAIE_EVENT_BROADCAST_EAST);
-	driverStatus |= XAie_EventBroadcastBlockDir(&DevInst, XAie_TileLoc(24, 2), XAIE_MEM_MOD, XAIE_EVENT_SWITCH_A, 7, XAIE_EVENT_BROADCAST_SOUTH | XAIE_EVENT_BROADCAST_WEST | XAIE_EVENT_BROADCAST_EAST);
-	driverStatus |= XAie_EventBroadcast(&DevInst, XAie_TileLoc(25, 0), XAIE_PL_MOD, 7, XAIE_EVENT_BROADCAST_A_8_PL);
-	driverStatus |= XAie_EventBroadcastBlockDir(&DevInst, XAie_TileLoc(25, 0), XAIE_PL_MOD, XAIE_EVENT_SWITCH_A, 7, XAIE_EVENT_BROADCAST_SOUTH | XAIE_EVENT_BROADCAST_WEST | XAIE_EVENT_BROADCAST_EAST);
-	driverStatus |= XAie_EventBroadcastBlockDir(&DevInst, XAie_TileLoc(25, 0), XAIE_PL_MOD, XAIE_EVENT_SWITCH_A, 8, XAIE_EVENT_BROADCAST_SOUTH | XAIE_EVENT_BROADCAST_WEST | XAIE_EVENT_BROADCAST_NORTH);
-	driverStatus |= XAie_EventBroadcastBlockDir(&DevInst, XAie_TileLoc(25, 0), XAIE_PL_MOD, XAIE_EVENT_SWITCH_B, 8, XAIE_EVENT_BROADCAST_SOUTH | XAIE_EVENT_BROADCAST_WEST | XAIE_EVENT_BROADCAST_NORTH);
-	driverStatus |= XAie_EventBroadcast(&DevInst, XAie_TileLoc(26, 0), XAIE_PL_MOD, 7, XAIE_EVENT_BROADCAST_A_8_PL);
-	driverStatus |= XAie_EventBroadcastBlockDir(&DevInst, XAie_TileLoc(26, 0), XAIE_PL_MOD, XAIE_EVENT_SWITCH_A, 7, XAIE_EVENT_BROADCAST_SOUTH | XAIE_EVENT_BROADCAST_WEST | XAIE_EVENT_BROADCAST_EAST);
-	driverStatus |= XAie_EventBroadcastBlockDir(&DevInst, XAie_TileLoc(26, 0), XAIE_PL_MOD, XAIE_EVENT_SWITCH_A, 8, XAIE_EVENT_BROADCAST_SOUTH | XAIE_EVENT_BROADCAST_WEST | XAIE_EVENT_BROADCAST_NORTH);
-	driverStatus |= XAie_EventBroadcastBlockDir(&DevInst, XAie_TileLoc(26, 0), XAIE_PL_MOD, XAIE_EVENT_SWITCH_B, 8, XAIE_EVENT_BROADCAST_SOUTH | XAIE_EVENT_BROADCAST_WEST | XAIE_EVENT_BROADCAST_NORTH);
-	driverStatus |= XAie_EventBroadcastBlockDir(&DevInst, XAie_TileLoc(26, 1), XAIE_MEM_MOD, XAIE_EVENT_SWITCH_A, 7, XAIE_EVENT_BROADCAST_SOUTH | XAIE_EVENT_BROADCAST_WEST | XAIE_EVENT_BROADCAST_EAST);
-	driverStatus |= XAie_EventBroadcastBlockDir(&DevInst, XAie_TileLoc(26, 2), XAIE_MEM_MOD, XAIE_EVENT_SWITCH_A, 7, XAIE_EVENT_BROADCAST_SOUTH | XAIE_EVENT_BROADCAST_WEST | XAIE_EVENT_BROADCAST_EAST);
-	driverStatus |= XAie_EventBroadcast(&DevInst, XAie_TileLoc(28, 0), XAIE_PL_MOD, 7, XAIE_EVENT_BROADCAST_A_8_PL);
-	driverStatus |= XAie_EventBroadcastBlockDir(&DevInst, XAie_TileLoc(28, 0), XAIE_PL_MOD, XAIE_EVENT_SWITCH_A, 7, XAIE_EVENT_BROADCAST_SOUTH | XAIE_EVENT_BROADCAST_WEST | XAIE_EVENT_BROADCAST_EAST);
-	driverStatus |= XAie_EventBroadcastBlockDir(&DevInst, XAie_TileLoc(28, 0), XAIE_PL_MOD, XAIE_EVENT_SWITCH_A, 8, XAIE_EVENT_BROADCAST_SOUTH | XAIE_EVENT_BROADCAST_WEST | XAIE_EVENT_BROADCAST_NORTH);
-	driverStatus |= XAie_EventBroadcastBlockDir(&DevInst, XAie_TileLoc(28, 0), XAIE_PL_MOD, XAIE_EVENT_SWITCH_B, 8, XAIE_EVENT_BROADCAST_SOUTH | XAIE_EVENT_BROADCAST_WEST | XAIE_EVENT_BROADCAST_NORTH);
-	driverStatus |= XAie_EventBroadcastBlockDir(&DevInst, XAie_TileLoc(28, 1), XAIE_MEM_MOD, XAIE_EVENT_SWITCH_A, 7, XAIE_EVENT_BROADCAST_SOUTH | XAIE_EVENT_BROADCAST_WEST | XAIE_EVENT_BROADCAST_EAST);
-	driverStatus |= XAie_EventBroadcastBlockDir(&DevInst, XAie_TileLoc(28, 2), XAIE_MEM_MOD, XAIE_EVENT_SWITCH_A, 7, XAIE_EVENT_BROADCAST_SOUTH | XAIE_EVENT_BROADCAST_WEST | XAIE_EVENT_BROADCAST_EAST);
-	driverStatus |= XAie_EventBroadcastBlockDir(&DevInst, XAie_TileLoc(10, 3), XAIE_CORE_MOD, XAIE_EVENT_SWITCH_A, 7, XAIE_EVENT_BROADCAST_SOUTH | XAIE_EVENT_BROADCAST_WEST | XAIE_EVENT_BROADCAST_EAST);
-	driverStatus |= XAie_EventBroadcastBlockDir(&DevInst, XAie_TileLoc(10, 3), XAIE_MEM_MOD, XAIE_EVENT_SWITCH_A, 7, XAIE_EVENT_BROADCAST_ALL);
-	driverStatus |= XAie_EventBroadcastBlockDir(&DevInst, XAie_TileLoc(12, 3), XAIE_CORE_MOD, XAIE_EVENT_SWITCH_A, 7, XAIE_EVENT_BROADCAST_SOUTH | XAIE_EVENT_BROADCAST_WEST | XAIE_EVENT_BROADCAST_EAST);
-	driverStatus |= XAie_EventBroadcastBlockDir(&DevInst, XAie_TileLoc(12, 3), XAIE_MEM_MOD, XAIE_EVENT_SWITCH_A, 7, XAIE_EVENT_BROADCAST_ALL);
-	driverStatus |= XAie_EventBroadcastBlockDir(&DevInst, XAie_TileLoc(14, 3), XAIE_CORE_MOD, XAIE_EVENT_SWITCH_A, 7, XAIE_EVENT_BROADCAST_SOUTH | XAIE_EVENT_BROADCAST_WEST | XAIE_EVENT_BROADCAST_EAST);
-	driverStatus |= XAie_EventBroadcastBlockDir(&DevInst, XAie_TileLoc(14, 3), XAIE_MEM_MOD, XAIE_EVENT_SWITCH_A, 7, XAIE_EVENT_BROADCAST_ALL);
-	driverStatus |= XAie_EventBroadcastBlockDir(&DevInst, XAie_TileLoc(15, 3), XAIE_CORE_MOD, XAIE_EVENT_SWITCH_A, 7, XAIE_EVENT_BROADCAST_SOUTH | XAIE_EVENT_BROADCAST_WEST | XAIE_EVENT_BROADCAST_EAST);
-	driverStatus |= XAie_EventBroadcastBlockDir(&DevInst, XAie_TileLoc(15, 3), XAIE_MEM_MOD, XAIE_EVENT_SWITCH_A, 7, XAIE_EVENT_BROADCAST_ALL);
-	driverStatus |= XAie_EventBroadcastBlockDir(&DevInst, XAie_TileLoc(15, 4), XAIE_CORE_MOD, XAIE_EVENT_SWITCH_A, 7, XAIE_EVENT_BROADCAST_SOUTH | XAIE_EVENT_BROADCAST_WEST | XAIE_EVENT_BROADCAST_EAST);
-	driverStatus |= XAie_EventBroadcastBlockDir(&DevInst, XAie_TileLoc(15, 4), XAIE_MEM_MOD, XAIE_EVENT_SWITCH_A, 7, XAIE_EVENT_BROADCAST_ALL);
-	driverStatus |= XAie_EventBroadcastBlockDir(&DevInst, XAie_TileLoc(16, 3), XAIE_CORE_MOD, XAIE_EVENT_SWITCH_A, 7, XAIE_EVENT_BROADCAST_SOUTH | XAIE_EVENT_BROADCAST_WEST | XAIE_EVENT_BROADCAST_EAST);
-	driverStatus |= XAie_EventBroadcastBlockDir(&DevInst, XAie_TileLoc(16, 3), XAIE_MEM_MOD, XAIE_EVENT_SWITCH_A, 7, XAIE_EVENT_BROADCAST_ALL);
-	driverStatus |= XAie_EventBroadcastBlockDir(&DevInst, XAie_TileLoc(16, 4), XAIE_CORE_MOD, XAIE_EVENT_SWITCH_A, 7, XAIE_EVENT_BROADCAST_SOUTH | XAIE_EVENT_BROADCAST_WEST | XAIE_EVENT_BROADCAST_EAST);
-	driverStatus |= XAie_EventBroadcastBlockDir(&DevInst, XAie_TileLoc(16, 4), XAIE_MEM_MOD, XAIE_EVENT_SWITCH_A, 7, XAIE_EVENT_BROADCAST_ALL);
-	driverStatus |= XAie_EventBroadcastBlockDir(&DevInst, XAie_TileLoc(17, 3), XAIE_CORE_MOD, XAIE_EVENT_SWITCH_A, 7, XAIE_EVENT_BROADCAST_SOUTH | XAIE_EVENT_BROADCAST_WEST | XAIE_EVENT_BROADCAST_EAST);
-	driverStatus |= XAie_EventBroadcastBlockDir(&DevInst, XAie_TileLoc(17, 3), XAIE_MEM_MOD, XAIE_EVENT_SWITCH_A, 7, XAIE_EVENT_BROADCAST_ALL);
-	driverStatus |= XAie_EventBroadcastBlockDir(&DevInst, XAie_TileLoc(17, 4), XAIE_CORE_MOD, XAIE_EVENT_SWITCH_A, 7, XAIE_EVENT_BROADCAST_SOUTH | XAIE_EVENT_BROADCAST_WEST | XAIE_EVENT_BROADCAST_EAST);
-	driverStatus |= XAie_EventBroadcastBlockDir(&DevInst, XAie_TileLoc(17, 4), XAIE_MEM_MOD, XAIE_EVENT_SWITCH_A, 7, XAIE_EVENT_BROADCAST_ALL);
-	driverStatus |= XAie_EventBroadcastBlockDir(&DevInst, XAie_TileLoc(17, 5), XAIE_CORE_MOD, XAIE_EVENT_SWITCH_A, 7, XAIE_EVENT_BROADCAST_SOUTH | XAIE_EVENT_BROADCAST_WEST | XAIE_EVENT_BROADCAST_EAST);
-	driverStatus |= XAie_EventBroadcastBlockDir(&DevInst, XAie_TileLoc(17, 5), XAIE_MEM_MOD, XAIE_EVENT_SWITCH_A, 7, XAIE_EVENT_BROADCAST_ALL);
 	driverStatus |= XAie_EventBroadcastBlockDir(&DevInst, XAie_TileLoc(18, 3), XAIE_CORE_MOD, XAIE_EVENT_SWITCH_A, 7, XAIE_EVENT_BROADCAST_SOUTH | XAIE_EVENT_BROADCAST_WEST | XAIE_EVENT_BROADCAST_EAST);
 	driverStatus |= XAie_EventBroadcastBlockDir(&DevInst, XAie_TileLoc(18, 3), XAIE_MEM_MOD, XAIE_EVENT_SWITCH_A, 7, XAIE_EVENT_BROADCAST_ALL);
 	driverStatus |= XAie_EventBroadcastBlockDir(&DevInst, XAie_TileLoc(18, 4), XAIE_CORE_MOD, XAIE_EVENT_SWITCH_A, 7, XAIE_EVENT_BROADCAST_SOUTH | XAIE_EVENT_BROADCAST_WEST | XAIE_EVENT_BROADCAST_EAST);
 	driverStatus |= XAie_EventBroadcastBlockDir(&DevInst, XAie_TileLoc(18, 4), XAIE_MEM_MOD, XAIE_EVENT_SWITCH_A, 7, XAIE_EVENT_BROADCAST_ALL);
+	driverStatus |= XAie_EventBroadcastBlockDir(&DevInst, XAie_TileLoc(18, 5), XAIE_CORE_MOD, XAIE_EVENT_SWITCH_A, 7, XAIE_EVENT_BROADCAST_SOUTH | XAIE_EVENT_BROADCAST_WEST | XAIE_EVENT_BROADCAST_EAST);
+	driverStatus |= XAie_EventBroadcastBlockDir(&DevInst, XAie_TileLoc(18, 5), XAIE_MEM_MOD, XAIE_EVENT_SWITCH_A, 7, XAIE_EVENT_BROADCAST_ALL);
+	driverStatus |= XAie_EventBroadcastBlockDir(&DevInst, XAie_TileLoc(18, 6), XAIE_CORE_MOD, XAIE_EVENT_SWITCH_A, 7, XAIE_EVENT_BROADCAST_SOUTH | XAIE_EVENT_BROADCAST_WEST | XAIE_EVENT_BROADCAST_EAST);
+	driverStatus |= XAie_EventBroadcastBlockDir(&DevInst, XAie_TileLoc(18, 6), XAIE_MEM_MOD, XAIE_EVENT_SWITCH_A, 7, XAIE_EVENT_BROADCAST_ALL);
+	driverStatus |= XAie_EventBroadcastBlockDir(&DevInst, XAie_TileLoc(19, 3), XAIE_CORE_MOD, XAIE_EVENT_SWITCH_A, 7, XAIE_EVENT_BROADCAST_SOUTH | XAIE_EVENT_BROADCAST_WEST | XAIE_EVENT_BROADCAST_EAST);
+	driverStatus |= XAie_EventBroadcastBlockDir(&DevInst, XAie_TileLoc(19, 3), XAIE_MEM_MOD, XAIE_EVENT_SWITCH_A, 7, XAIE_EVENT_BROADCAST_ALL);
+	driverStatus |= XAie_EventBroadcastBlockDir(&DevInst, XAie_TileLoc(19, 4), XAIE_CORE_MOD, XAIE_EVENT_SWITCH_A, 7, XAIE_EVENT_BROADCAST_SOUTH | XAIE_EVENT_BROADCAST_WEST | XAIE_EVENT_BROADCAST_EAST);
+	driverStatus |= XAie_EventBroadcastBlockDir(&DevInst, XAie_TileLoc(19, 4), XAIE_MEM_MOD, XAIE_EVENT_SWITCH_A, 7, XAIE_EVENT_BROADCAST_ALL);
+	driverStatus |= XAie_EventBroadcastBlockDir(&DevInst, XAie_TileLoc(19, 5), XAIE_CORE_MOD, XAIE_EVENT_SWITCH_A, 7, XAIE_EVENT_BROADCAST_SOUTH | XAIE_EVENT_BROADCAST_WEST | XAIE_EVENT_BROADCAST_EAST);
+	driverStatus |= XAie_EventBroadcastBlockDir(&DevInst, XAie_TileLoc(19, 5), XAIE_MEM_MOD, XAIE_EVENT_SWITCH_A, 7, XAIE_EVENT_BROADCAST_ALL);
+	driverStatus |= XAie_EventBroadcastBlockDir(&DevInst, XAie_TileLoc(19, 6), XAIE_CORE_MOD, XAIE_EVENT_SWITCH_A, 7, XAIE_EVENT_BROADCAST_SOUTH | XAIE_EVENT_BROADCAST_WEST | XAIE_EVENT_BROADCAST_EAST);
+	driverStatus |= XAie_EventBroadcastBlockDir(&DevInst, XAie_TileLoc(19, 6), XAIE_MEM_MOD, XAIE_EVENT_SWITCH_A, 7, XAIE_EVENT_BROADCAST_ALL);
 	driverStatus |= XAie_EventBroadcastBlockDir(&DevInst, XAie_TileLoc(20, 3), XAIE_CORE_MOD, XAIE_EVENT_SWITCH_A, 7, XAIE_EVENT_BROADCAST_SOUTH | XAIE_EVENT_BROADCAST_WEST | XAIE_EVENT_BROADCAST_EAST);
 	driverStatus |= XAie_EventBroadcastBlockDir(&DevInst, XAie_TileLoc(20, 3), XAIE_MEM_MOD, XAIE_EVENT_SWITCH_A, 7, XAIE_EVENT_BROADCAST_ALL);
-	driverStatus |= XAie_EventBroadcastBlockDir(&DevInst, XAie_TileLoc(21, 3), XAIE_CORE_MOD, XAIE_EVENT_SWITCH_A, 7, XAIE_EVENT_BROADCAST_SOUTH | XAIE_EVENT_BROADCAST_WEST | XAIE_EVENT_BROADCAST_EAST);
-	driverStatus |= XAie_EventBroadcastBlockDir(&DevInst, XAie_TileLoc(21, 3), XAIE_MEM_MOD, XAIE_EVENT_SWITCH_A, 7, XAIE_EVENT_BROADCAST_ALL);
-	driverStatus |= XAie_EventBroadcastBlockDir(&DevInst, XAie_TileLoc(21, 4), XAIE_CORE_MOD, XAIE_EVENT_SWITCH_A, 7, XAIE_EVENT_BROADCAST_SOUTH | XAIE_EVENT_BROADCAST_WEST | XAIE_EVENT_BROADCAST_EAST);
-	driverStatus |= XAie_EventBroadcastBlockDir(&DevInst, XAie_TileLoc(21, 4), XAIE_MEM_MOD, XAIE_EVENT_SWITCH_A, 7, XAIE_EVENT_BROADCAST_ALL);
-	driverStatus |= XAie_EventBroadcastBlockDir(&DevInst, XAie_TileLoc(21, 5), XAIE_CORE_MOD, XAIE_EVENT_SWITCH_A, 7, XAIE_EVENT_BROADCAST_SOUTH | XAIE_EVENT_BROADCAST_WEST | XAIE_EVENT_BROADCAST_EAST);
-	driverStatus |= XAie_EventBroadcastBlockDir(&DevInst, XAie_TileLoc(21, 5), XAIE_MEM_MOD, XAIE_EVENT_SWITCH_A, 7, XAIE_EVENT_BROADCAST_ALL);
-	driverStatus |= XAie_EventBroadcastBlockDir(&DevInst, XAie_TileLoc(22, 3), XAIE_CORE_MOD, XAIE_EVENT_SWITCH_A, 7, XAIE_EVENT_BROADCAST_SOUTH | XAIE_EVENT_BROADCAST_WEST | XAIE_EVENT_BROADCAST_EAST);
-	driverStatus |= XAie_EventBroadcastBlockDir(&DevInst, XAie_TileLoc(22, 3), XAIE_MEM_MOD, XAIE_EVENT_SWITCH_A, 7, XAIE_EVENT_BROADCAST_ALL);
-	driverStatus |= XAie_EventBroadcastBlockDir(&DevInst, XAie_TileLoc(22, 4), XAIE_CORE_MOD, XAIE_EVENT_SWITCH_A, 7, XAIE_EVENT_BROADCAST_SOUTH | XAIE_EVENT_BROADCAST_WEST | XAIE_EVENT_BROADCAST_EAST);
-	driverStatus |= XAie_EventBroadcastBlockDir(&DevInst, XAie_TileLoc(22, 4), XAIE_MEM_MOD, XAIE_EVENT_SWITCH_A, 7, XAIE_EVENT_BROADCAST_ALL);
-	driverStatus |= XAie_EventBroadcastBlockDir(&DevInst, XAie_TileLoc(22, 5), XAIE_CORE_MOD, XAIE_EVENT_SWITCH_A, 7, XAIE_EVENT_BROADCAST_SOUTH | XAIE_EVENT_BROADCAST_WEST | XAIE_EVENT_BROADCAST_EAST);
-	driverStatus |= XAie_EventBroadcastBlockDir(&DevInst, XAie_TileLoc(22, 5), XAIE_MEM_MOD, XAIE_EVENT_SWITCH_A, 7, XAIE_EVENT_BROADCAST_ALL);
-	driverStatus |= XAie_EventBroadcastBlockDir(&DevInst, XAie_TileLoc(23, 3), XAIE_CORE_MOD, XAIE_EVENT_SWITCH_A, 7, XAIE_EVENT_BROADCAST_SOUTH | XAIE_EVENT_BROADCAST_WEST | XAIE_EVENT_BROADCAST_EAST);
-	driverStatus |= XAie_EventBroadcastBlockDir(&DevInst, XAie_TileLoc(23, 3), XAIE_MEM_MOD, XAIE_EVENT_SWITCH_A, 7, XAIE_EVENT_BROADCAST_ALL);
-	driverStatus |= XAie_EventBroadcastBlockDir(&DevInst, XAie_TileLoc(24, 3), XAIE_CORE_MOD, XAIE_EVENT_SWITCH_A, 7, XAIE_EVENT_BROADCAST_SOUTH | XAIE_EVENT_BROADCAST_WEST | XAIE_EVENT_BROADCAST_EAST);
-	driverStatus |= XAie_EventBroadcastBlockDir(&DevInst, XAie_TileLoc(24, 3), XAIE_MEM_MOD, XAIE_EVENT_SWITCH_A, 7, XAIE_EVENT_BROADCAST_ALL);
-	driverStatus |= XAie_EventBroadcastBlockDir(&DevInst, XAie_TileLoc(24, 4), XAIE_CORE_MOD, XAIE_EVENT_SWITCH_A, 7, XAIE_EVENT_BROADCAST_SOUTH | XAIE_EVENT_BROADCAST_WEST | XAIE_EVENT_BROADCAST_EAST);
-	driverStatus |= XAie_EventBroadcastBlockDir(&DevInst, XAie_TileLoc(24, 4), XAIE_MEM_MOD, XAIE_EVENT_SWITCH_A, 7, XAIE_EVENT_BROADCAST_ALL);
-	driverStatus |= XAie_EventBroadcastBlockDir(&DevInst, XAie_TileLoc(25, 3), XAIE_CORE_MOD, XAIE_EVENT_SWITCH_A, 7, XAIE_EVENT_BROADCAST_SOUTH | XAIE_EVENT_BROADCAST_WEST | XAIE_EVENT_BROADCAST_EAST);
-	driverStatus |= XAie_EventBroadcastBlockDir(&DevInst, XAie_TileLoc(25, 3), XAIE_MEM_MOD, XAIE_EVENT_SWITCH_A, 7, XAIE_EVENT_BROADCAST_ALL);
-	driverStatus |= XAie_EventBroadcastBlockDir(&DevInst, XAie_TileLoc(25, 4), XAIE_CORE_MOD, XAIE_EVENT_SWITCH_A, 7, XAIE_EVENT_BROADCAST_SOUTH | XAIE_EVENT_BROADCAST_WEST | XAIE_EVENT_BROADCAST_EAST);
-	driverStatus |= XAie_EventBroadcastBlockDir(&DevInst, XAie_TileLoc(25, 4), XAIE_MEM_MOD, XAIE_EVENT_SWITCH_A, 7, XAIE_EVENT_BROADCAST_ALL);
-	driverStatus |= XAie_EventBroadcastBlockDir(&DevInst, XAie_TileLoc(25, 5), XAIE_CORE_MOD, XAIE_EVENT_SWITCH_A, 7, XAIE_EVENT_BROADCAST_SOUTH | XAIE_EVENT_BROADCAST_WEST | XAIE_EVENT_BROADCAST_EAST);
-	driverStatus |= XAie_EventBroadcastBlockDir(&DevInst, XAie_TileLoc(25, 5), XAIE_MEM_MOD, XAIE_EVENT_SWITCH_A, 7, XAIE_EVENT_BROADCAST_ALL);
-	driverStatus |= XAie_EventBroadcastBlockDir(&DevInst, XAie_TileLoc(25, 6), XAIE_CORE_MOD, XAIE_EVENT_SWITCH_A, 7, XAIE_EVENT_BROADCAST_SOUTH | XAIE_EVENT_BROADCAST_WEST | XAIE_EVENT_BROADCAST_EAST);
-	driverStatus |= XAie_EventBroadcastBlockDir(&DevInst, XAie_TileLoc(25, 6), XAIE_MEM_MOD, XAIE_EVENT_SWITCH_A, 7, XAIE_EVENT_BROADCAST_ALL);
-	driverStatus |= XAie_EventBroadcastBlockDir(&DevInst, XAie_TileLoc(26, 3), XAIE_CORE_MOD, XAIE_EVENT_SWITCH_A, 7, XAIE_EVENT_BROADCAST_SOUTH | XAIE_EVENT_BROADCAST_WEST | XAIE_EVENT_BROADCAST_EAST);
-	driverStatus |= XAie_EventBroadcastBlockDir(&DevInst, XAie_TileLoc(26, 3), XAIE_MEM_MOD, XAIE_EVENT_SWITCH_A, 7, XAIE_EVENT_BROADCAST_ALL);
-	driverStatus |= XAie_EventBroadcastBlockDir(&DevInst, XAie_TileLoc(28, 3), XAIE_CORE_MOD, XAIE_EVENT_SWITCH_A, 7, XAIE_EVENT_BROADCAST_SOUTH | XAIE_EVENT_BROADCAST_WEST | XAIE_EVENT_BROADCAST_EAST);
-	driverStatus |= XAie_EventBroadcastBlockDir(&DevInst, XAie_TileLoc(28, 3), XAIE_MEM_MOD, XAIE_EVENT_SWITCH_A, 7, XAIE_EVENT_BROADCAST_ALL);
+	driverStatus |= XAie_EventBroadcastBlockDir(&DevInst, XAie_TileLoc(20, 4), XAIE_CORE_MOD, XAIE_EVENT_SWITCH_A, 7, XAIE_EVENT_BROADCAST_SOUTH | XAIE_EVENT_BROADCAST_WEST | XAIE_EVENT_BROADCAST_EAST);
+	driverStatus |= XAie_EventBroadcastBlockDir(&DevInst, XAie_TileLoc(20, 4), XAIE_MEM_MOD, XAIE_EVENT_SWITCH_A, 7, XAIE_EVENT_BROADCAST_ALL);
+	driverStatus |= XAie_EventBroadcastBlockDir(&DevInst, XAie_TileLoc(20, 5), XAIE_CORE_MOD, XAIE_EVENT_SWITCH_A, 7, XAIE_EVENT_BROADCAST_SOUTH | XAIE_EVENT_BROADCAST_WEST | XAIE_EVENT_BROADCAST_EAST);
+	driverStatus |= XAie_EventBroadcastBlockDir(&DevInst, XAie_TileLoc(20, 5), XAIE_MEM_MOD, XAIE_EVENT_SWITCH_A, 7, XAIE_EVENT_BROADCAST_ALL);
+	driverStatus |= XAie_EventBroadcastBlockDir(&DevInst, XAie_TileLoc(20, 6), XAIE_CORE_MOD, XAIE_EVENT_SWITCH_A, 7, XAIE_EVENT_BROADCAST_SOUTH | XAIE_EVENT_BROADCAST_WEST | XAIE_EVENT_BROADCAST_EAST);
+	driverStatus |= XAie_EventBroadcastBlockDir(&DevInst, XAie_TileLoc(20, 6), XAIE_MEM_MOD, XAIE_EVENT_SWITCH_A, 7, XAIE_EVENT_BROADCAST_ALL);
 	driverStatus |= XAie_EventBroadcast(&DevInst, XAie_TileLoc(0, 0), XAIE_PL_MOD, 8, XAIE_EVENT_BROADCAST_A_8_PL);
 	return (driverStatus == AieRC::XAIE_OK) ? adf::return_code::ok : adf::aie_driver_error;
   }
@@ -202,41 +102,6 @@ XAie_InstDeclare(DevInst, &ConfigPtr);   // Declare global device instance
 
 	std::string work_dir = (work_path.empty() ?  "/home/utsav/major_project/repos/THUPPA/aie_component/Work" : work_path);
 	std::cout<<"Loading elfs of graph mygraph..."<<std::endl;
-	if(XAie_LoadElf(&DevInst, XAie_TileLoc(10, 3), (work_dir + "/aie/10_0/Release/10_0").c_str(), XAIE_ENABLE)!=XAIE_OK)
-	{
-		std::cerr << "ERROR: Failed to load elf for core(10,0)" << std::endl;
-		return false;
-	}
-	if(XAie_LoadElf(&DevInst, XAie_TileLoc(12, 3), (work_dir + "/aie/12_0/Release/12_0").c_str(), XAIE_ENABLE)!=XAIE_OK)
-	{
-		std::cerr << "ERROR: Failed to load elf for core(12,0)" << std::endl;
-		return false;
-	}
-	if(XAie_LoadElf(&DevInst, XAie_TileLoc(14, 3), (work_dir + "/aie/14_0/Release/14_0").c_str(), XAIE_ENABLE)!=XAIE_OK)
-	{
-		std::cerr << "ERROR: Failed to load elf for core(14,0)" << std::endl;
-		return false;
-	}
-	if(XAie_LoadElf(&DevInst, XAie_TileLoc(15, 3), (work_dir + "/aie/15_0/Release/15_0").c_str(), XAIE_ENABLE)!=XAIE_OK)
-	{
-		std::cerr << "ERROR: Failed to load elf for core(15,0)" << std::endl;
-		return false;
-	}
-	if(XAie_LoadElf(&DevInst, XAie_TileLoc(15, 4), (work_dir + "/aie/15_1/Release/15_1").c_str(), XAIE_ENABLE)!=XAIE_OK)
-	{
-		std::cerr << "ERROR: Failed to load elf for core(15,1)" << std::endl;
-		return false;
-	}
-	if(XAie_LoadElf(&DevInst, XAie_TileLoc(16, 3), (work_dir + "/aie/16_0/Release/16_0").c_str(), XAIE_ENABLE)!=XAIE_OK)
-	{
-		std::cerr << "ERROR: Failed to load elf for core(16,0)" << std::endl;
-		return false;
-	}
-	if(XAie_LoadElf(&DevInst, XAie_TileLoc(17, 4), (work_dir + "/aie/17_1/Release/17_1").c_str(), XAIE_ENABLE)!=XAIE_OK)
-	{
-		std::cerr << "ERROR: Failed to load elf for core(17,1)" << std::endl;
-		return false;
-	}
 	if(XAie_LoadElf(&DevInst, XAie_TileLoc(18, 3), (work_dir + "/aie/18_0/Release/18_0").c_str(), XAIE_ENABLE)!=XAIE_OK)
 	{
 		std::cerr << "ERROR: Failed to load elf for core(18,0)" << std::endl;
@@ -247,59 +112,54 @@ XAie_InstDeclare(DevInst, &ConfigPtr);   // Declare global device instance
 		std::cerr << "ERROR: Failed to load elf for core(18,1)" << std::endl;
 		return false;
 	}
+	if(XAie_LoadElf(&DevInst, XAie_TileLoc(18, 5), (work_dir + "/aie/18_2/Release/18_2").c_str(), XAIE_ENABLE)!=XAIE_OK)
+	{
+		std::cerr << "ERROR: Failed to load elf for core(18,2)" << std::endl;
+		return false;
+	}
+	if(XAie_LoadElf(&DevInst, XAie_TileLoc(18, 6), (work_dir + "/aie/18_3/Release/18_3").c_str(), XAIE_ENABLE)!=XAIE_OK)
+	{
+		std::cerr << "ERROR: Failed to load elf for core(18,3)" << std::endl;
+		return false;
+	}
+	if(XAie_LoadElf(&DevInst, XAie_TileLoc(19, 3), (work_dir + "/aie/19_0/Release/19_0").c_str(), XAIE_ENABLE)!=XAIE_OK)
+	{
+		std::cerr << "ERROR: Failed to load elf for core(19,0)" << std::endl;
+		return false;
+	}
+	if(XAie_LoadElf(&DevInst, XAie_TileLoc(19, 4), (work_dir + "/aie/19_1/Release/19_1").c_str(), XAIE_ENABLE)!=XAIE_OK)
+	{
+		std::cerr << "ERROR: Failed to load elf for core(19,1)" << std::endl;
+		return false;
+	}
+	if(XAie_LoadElf(&DevInst, XAie_TileLoc(19, 5), (work_dir + "/aie/19_2/Release/19_2").c_str(), XAIE_ENABLE)!=XAIE_OK)
+	{
+		std::cerr << "ERROR: Failed to load elf for core(19,2)" << std::endl;
+		return false;
+	}
+	if(XAie_LoadElf(&DevInst, XAie_TileLoc(19, 6), (work_dir + "/aie/19_3/Release/19_3").c_str(), XAIE_ENABLE)!=XAIE_OK)
+	{
+		std::cerr << "ERROR: Failed to load elf for core(19,3)" << std::endl;
+		return false;
+	}
 	if(XAie_LoadElf(&DevInst, XAie_TileLoc(20, 3), (work_dir + "/aie/20_0/Release/20_0").c_str(), XAIE_ENABLE)!=XAIE_OK)
 	{
 		std::cerr << "ERROR: Failed to load elf for core(20,0)" << std::endl;
 		return false;
 	}
-	if(XAie_LoadElf(&DevInst, XAie_TileLoc(21, 3), (work_dir + "/aie/21_0/Release/21_0").c_str(), XAIE_ENABLE)!=XAIE_OK)
+	if(XAie_LoadElf(&DevInst, XAie_TileLoc(20, 4), (work_dir + "/aie/20_1/Release/20_1").c_str(), XAIE_ENABLE)!=XAIE_OK)
 	{
-		std::cerr << "ERROR: Failed to load elf for core(21,0)" << std::endl;
+		std::cerr << "ERROR: Failed to load elf for core(20,1)" << std::endl;
 		return false;
 	}
-	if(XAie_LoadElf(&DevInst, XAie_TileLoc(22, 3), (work_dir + "/aie/22_0/Release/22_0").c_str(), XAIE_ENABLE)!=XAIE_OK)
+	if(XAie_LoadElf(&DevInst, XAie_TileLoc(20, 5), (work_dir + "/aie/20_2/Release/20_2").c_str(), XAIE_ENABLE)!=XAIE_OK)
 	{
-		std::cerr << "ERROR: Failed to load elf for core(22,0)" << std::endl;
+		std::cerr << "ERROR: Failed to load elf for core(20,2)" << std::endl;
 		return false;
 	}
-	if(XAie_LoadElf(&DevInst, XAie_TileLoc(22, 4), (work_dir + "/aie/22_1/Release/22_1").c_str(), XAIE_ENABLE)!=XAIE_OK)
+	if(XAie_LoadElf(&DevInst, XAie_TileLoc(20, 6), (work_dir + "/aie/20_3/Release/20_3").c_str(), XAIE_ENABLE)!=XAIE_OK)
 	{
-		std::cerr << "ERROR: Failed to load elf for core(22,1)" << std::endl;
-		return false;
-	}
-	if(XAie_LoadElf(&DevInst, XAie_TileLoc(22, 5), (work_dir + "/aie/22_2/Release/22_2").c_str(), XAIE_ENABLE)!=XAIE_OK)
-	{
-		std::cerr << "ERROR: Failed to load elf for core(22,2)" << std::endl;
-		return false;
-	}
-	if(XAie_LoadElf(&DevInst, XAie_TileLoc(24, 3), (work_dir + "/aie/24_0/Release/24_0").c_str(), XAIE_ENABLE)!=XAIE_OK)
-	{
-		std::cerr << "ERROR: Failed to load elf for core(24,0)" << std::endl;
-		return false;
-	}
-	if(XAie_LoadElf(&DevInst, XAie_TileLoc(25, 3), (work_dir + "/aie/25_0/Release/25_0").c_str(), XAIE_ENABLE)!=XAIE_OK)
-	{
-		std::cerr << "ERROR: Failed to load elf for core(25,0)" << std::endl;
-		return false;
-	}
-	if(XAie_LoadElf(&DevInst, XAie_TileLoc(25, 4), (work_dir + "/aie/25_1/Release/25_1").c_str(), XAIE_ENABLE)!=XAIE_OK)
-	{
-		std::cerr << "ERROR: Failed to load elf for core(25,1)" << std::endl;
-		return false;
-	}
-	if(XAie_LoadElf(&DevInst, XAie_TileLoc(25, 5), (work_dir + "/aie/25_2/Release/25_2").c_str(), XAIE_ENABLE)!=XAIE_OK)
-	{
-		std::cerr << "ERROR: Failed to load elf for core(25,2)" << std::endl;
-		return false;
-	}
-	if(XAie_LoadElf(&DevInst, XAie_TileLoc(26, 3), (work_dir + "/aie/26_0/Release/26_0").c_str(), XAIE_ENABLE)!=XAIE_OK)
-	{
-		std::cerr << "ERROR: Failed to load elf for core(26,0)" << std::endl;
-		return false;
-	}
-	if(XAie_LoadElf(&DevInst, XAie_TileLoc(28, 3), (work_dir + "/aie/28_0/Release/28_0").c_str(), XAIE_ENABLE)!=XAIE_OK)
-	{
-		std::cerr << "ERROR: Failed to load elf for core(28,0)" << std::endl;
+		std::cerr << "ERROR: Failed to load elf for core(20,3)" << std::endl;
 		return false;
 	}
 	#endif
@@ -317,678 +177,366 @@ XAie_InstDeclare(DevInst, &ConfigPtr);   // Declare global device instance
     #ifdef __PS_INIT_AIE__
 
 	std::string work_dir = (work_path.empty() ?  "/home/utsav/major_project/repos/THUPPA/aie_component/Work" : work_path);
-	// S_AIE_OUT_ch0_C10_R0 M_SOUTH_ch3_C10_R0 net26
+	// S_MEMTILE_NORTH_ch3_C18_R0 M_MEMTILE_SOUTH_ch3_C18_R0 net9
 
-	driverStatus |= XAie_StrmConnCctEnable(&DevInst, XAie_TileLoc(10, 3), CORE, 0, SOUTH, 3);
+	driverStatus |= XAie_StrmConnCctEnable(&DevInst, XAie_TileLoc(18, 1), NORTH, 3, SOUTH, 3);
 
-	// S_AIE_OUT_ch0_C12_R0 M_SOUTH_ch3_C12_R0 net16
+	// S_MEMTILE_NORTH_ch3_C18_R1 M_MEMTILE_SOUTH_ch3_C18_R1 net9
 
-	driverStatus |= XAie_StrmConnCctEnable(&DevInst, XAie_TileLoc(12, 3), CORE, 0, SOUTH, 3);
+	driverStatus |= XAie_StrmConnCctEnable(&DevInst, XAie_TileLoc(18, 2), NORTH, 3, SOUTH, 3);
 
-	// S_AIE_OUT_ch0_C14_R0 M_SOUTH_ch3_C14_R0 net22
+	// S_MEMTILE_NORTH_ch3_C19_R0 M_MEMTILE_SOUTH_ch3_C19_R0 net4
 
-	driverStatus |= XAie_StrmConnCctEnable(&DevInst, XAie_TileLoc(14, 3), CORE, 0, SOUTH, 3);
+	driverStatus |= XAie_StrmConnCctEnable(&DevInst, XAie_TileLoc(19, 1), NORTH, 3, SOUTH, 3);
 
-	// S_AIE_OUT_ch0_C15_R0 M_SOUTH_ch2_C15_R0 net20
+	// S_MEMTILE_NORTH_ch3_C19_R1 M_MEMTILE_SOUTH_ch3_C19_R1 net4
 
-	driverStatus |= XAie_StrmConnCctEnable(&DevInst, XAie_TileLoc(15, 3), CORE, 0, SOUTH, 2);
+	driverStatus |= XAie_StrmConnCctEnable(&DevInst, XAie_TileLoc(19, 2), NORTH, 3, SOUTH, 3);
 
-	// S_AIE_OUT_ch0_C15_R1 M_SOUTH_ch3_C15_R1 net28
-
-	driverStatus |= XAie_StrmConnCctEnable(&DevInst, XAie_TileLoc(15, 4), CORE, 0, SOUTH, 3);
-
-	// S_AIE_OUT_ch0_C20_R0 M_SOUTH_ch3_C20_R0 net18
-
-	driverStatus |= XAie_StrmConnCctEnable(&DevInst, XAie_TileLoc(20, 3), CORE, 0, SOUTH, 3);
-
-	// S_AIE_OUT_ch0_C26_R0 M_SOUTH_ch3_C26_R0 net30
-
-	driverStatus |= XAie_StrmConnCctEnable(&DevInst, XAie_TileLoc(26, 3), CORE, 0, SOUTH, 3);
-
-	// S_AIE_OUT_ch0_C28_R0 M_SOUTH_ch3_C28_R0 net24
-
-	driverStatus |= XAie_StrmConnCctEnable(&DevInst, XAie_TileLoc(28, 3), CORE, 0, SOUTH, 3);
-
-	// S_MEMTILE_NORTH_ch2_C15_R0 M_MEMTILE_SOUTH_ch2_C15_R0 net20
-
-	driverStatus |= XAie_StrmConnCctEnable(&DevInst, XAie_TileLoc(15, 1), NORTH, 2, SOUTH, 2);
-
-	// S_MEMTILE_NORTH_ch2_C15_R1 M_MEMTILE_SOUTH_ch2_C15_R1 net20
-
-	driverStatus |= XAie_StrmConnCctEnable(&DevInst, XAie_TileLoc(15, 2), NORTH, 2, SOUTH, 2);
-
-	// S_MEMTILE_NORTH_ch3_C10_R0 M_MEMTILE_SOUTH_ch3_C10_R0 net26
-
-	driverStatus |= XAie_StrmConnCctEnable(&DevInst, XAie_TileLoc(10, 1), NORTH, 3, SOUTH, 3);
-
-	// S_MEMTILE_NORTH_ch3_C10_R1 M_MEMTILE_SOUTH_ch3_C10_R1 net26
-
-	driverStatus |= XAie_StrmConnCctEnable(&DevInst, XAie_TileLoc(10, 2), NORTH, 3, SOUTH, 3);
-
-	// S_MEMTILE_NORTH_ch3_C12_R0 M_MEMTILE_SOUTH_ch3_C12_R0 net16
-
-	driverStatus |= XAie_StrmConnCctEnable(&DevInst, XAie_TileLoc(12, 1), NORTH, 3, SOUTH, 3);
-
-	// S_MEMTILE_NORTH_ch3_C12_R1 M_MEMTILE_SOUTH_ch3_C12_R1 net16
-
-	driverStatus |= XAie_StrmConnCctEnable(&DevInst, XAie_TileLoc(12, 2), NORTH, 3, SOUTH, 3);
-
-	// S_MEMTILE_NORTH_ch3_C14_R0 M_MEMTILE_SOUTH_ch3_C14_R0 net22
-
-	driverStatus |= XAie_StrmConnCctEnable(&DevInst, XAie_TileLoc(14, 1), NORTH, 3, SOUTH, 3);
-
-	// S_MEMTILE_NORTH_ch3_C14_R1 M_MEMTILE_SOUTH_ch3_C14_R1 net22
-
-	driverStatus |= XAie_StrmConnCctEnable(&DevInst, XAie_TileLoc(14, 2), NORTH, 3, SOUTH, 3);
-
-	// S_MEMTILE_NORTH_ch3_C15_R0 M_MEMTILE_SOUTH_ch3_C15_R0 net28
-
-	driverStatus |= XAie_StrmConnCctEnable(&DevInst, XAie_TileLoc(15, 1), NORTH, 3, SOUTH, 3);
-
-	// S_MEMTILE_NORTH_ch3_C15_R1 M_MEMTILE_SOUTH_ch3_C15_R1 net28
-
-	driverStatus |= XAie_StrmConnCctEnable(&DevInst, XAie_TileLoc(15, 2), NORTH, 3, SOUTH, 3);
-
-	// S_MEMTILE_NORTH_ch3_C16_R0 M_MEMTILE_SOUTH_ch3_C16_R0 net14
-
-	driverStatus |= XAie_StrmConnCctEnable(&DevInst, XAie_TileLoc(16, 1), NORTH, 3, SOUTH, 3);
-
-	// S_MEMTILE_NORTH_ch3_C16_R1 M_MEMTILE_SOUTH_ch3_C16_R1 net14
-
-	driverStatus |= XAie_StrmConnCctEnable(&DevInst, XAie_TileLoc(16, 2), NORTH, 3, SOUTH, 3);
-
-	// S_MEMTILE_NORTH_ch3_C20_R0 M_MEMTILE_SOUTH_ch3_C20_R0 net18
+	// S_MEMTILE_NORTH_ch3_C20_R0 M_MEMTILE_SOUTH_ch3_C20_R0 net14
 
 	driverStatus |= XAie_StrmConnCctEnable(&DevInst, XAie_TileLoc(20, 1), NORTH, 3, SOUTH, 3);
 
-	// S_MEMTILE_NORTH_ch3_C20_R1 M_MEMTILE_SOUTH_ch3_C20_R1 net18
+	// S_MEMTILE_NORTH_ch3_C20_R1 M_MEMTILE_SOUTH_ch3_C20_R1 net14
 
 	driverStatus |= XAie_StrmConnCctEnable(&DevInst, XAie_TileLoc(20, 2), NORTH, 3, SOUTH, 3);
 
-	// S_MEMTILE_NORTH_ch3_C22_R0 M_MEMTILE_SOUTH_ch3_C22_R0 net9
-
-	driverStatus |= XAie_StrmConnCctEnable(&DevInst, XAie_TileLoc(22, 1), NORTH, 3, SOUTH, 3);
-
-	// S_MEMTILE_NORTH_ch3_C22_R1 M_MEMTILE_SOUTH_ch3_C22_R1 net9
-
-	driverStatus |= XAie_StrmConnCctEnable(&DevInst, XAie_TileLoc(22, 2), NORTH, 3, SOUTH, 3);
-
-	// S_MEMTILE_NORTH_ch3_C24_R0 M_MEMTILE_SOUTH_ch3_C24_R0 net4
-
-	driverStatus |= XAie_StrmConnCctEnable(&DevInst, XAie_TileLoc(24, 1), NORTH, 3, SOUTH, 3);
-
-	// S_MEMTILE_NORTH_ch3_C24_R1 M_MEMTILE_SOUTH_ch3_C24_R1 net4
-
-	driverStatus |= XAie_StrmConnCctEnable(&DevInst, XAie_TileLoc(24, 2), NORTH, 3, SOUTH, 3);
-
-	// S_MEMTILE_NORTH_ch3_C26_R0 M_MEMTILE_SOUTH_ch3_C26_R0 net30
-
-	driverStatus |= XAie_StrmConnCctEnable(&DevInst, XAie_TileLoc(26, 1), NORTH, 3, SOUTH, 3);
-
-	// S_MEMTILE_NORTH_ch3_C26_R1 M_MEMTILE_SOUTH_ch3_C26_R1 net30
-
-	driverStatus |= XAie_StrmConnCctEnable(&DevInst, XAie_TileLoc(26, 2), NORTH, 3, SOUTH, 3);
-
-	// S_MEMTILE_NORTH_ch3_C28_R0 M_MEMTILE_SOUTH_ch3_C28_R0 net24
-
-	driverStatus |= XAie_StrmConnCctEnable(&DevInst, XAie_TileLoc(28, 1), NORTH, 3, SOUTH, 3);
-
-	// S_MEMTILE_NORTH_ch3_C28_R1 M_MEMTILE_SOUTH_ch3_C28_R1 net24
-
-	driverStatus |= XAie_StrmConnCctEnable(&DevInst, XAie_TileLoc(28, 2), NORTH, 3, SOUTH, 3);
-
-	// S_MEMTILE_SOUTH_ch4_C15_R0 M_MEMTILE_NORTH_ch4_C15_R0 net19
-
-	driverStatus |= XAie_StrmConnCctEnable(&DevInst, XAie_TileLoc(15, 1), SOUTH, 4, NORTH, 4);
-
-	// S_MEMTILE_SOUTH_ch4_C15_R1 M_MEMTILE_NORTH_ch4_C15_R1 net19
-
-	driverStatus |= XAie_StrmConnCctEnable(&DevInst, XAie_TileLoc(15, 2), SOUTH, 4, NORTH, 4);
-
-	// S_MEMTILE_SOUTH_ch5_C10_R0 M_MEMTILE_NORTH_ch5_C10_R0 net25
-
-	driverStatus |= XAie_StrmConnCctEnable(&DevInst, XAie_TileLoc(10, 1), SOUTH, 5, NORTH, 5);
-
-	// S_MEMTILE_SOUTH_ch5_C10_R1 M_MEMTILE_NORTH_ch5_C10_R1 net25
-
-	driverStatus |= XAie_StrmConnCctEnable(&DevInst, XAie_TileLoc(10, 2), SOUTH, 5, NORTH, 5);
-
-	// S_MEMTILE_SOUTH_ch5_C12_R0 M_MEMTILE_NORTH_ch5_C12_R0 net15
-
-	driverStatus |= XAie_StrmConnCctEnable(&DevInst, XAie_TileLoc(12, 1), SOUTH, 5, NORTH, 5);
-
-	// S_MEMTILE_SOUTH_ch5_C12_R1 M_MEMTILE_NORTH_ch5_C12_R1 net15
-
-	driverStatus |= XAie_StrmConnCctEnable(&DevInst, XAie_TileLoc(12, 2), SOUTH, 5, NORTH, 5);
-
-	// S_MEMTILE_SOUTH_ch5_C14_R0 M_MEMTILE_NORTH_ch5_C14_R0 net21
-
-	driverStatus |= XAie_StrmConnCctEnable(&DevInst, XAie_TileLoc(14, 1), SOUTH, 5, NORTH, 5);
-
-	// S_MEMTILE_SOUTH_ch5_C14_R1 M_MEMTILE_NORTH_ch5_C14_R1 net21
-
-	driverStatus |= XAie_StrmConnCctEnable(&DevInst, XAie_TileLoc(14, 2), SOUTH, 5, NORTH, 5);
-
-	// S_MEMTILE_SOUTH_ch5_C15_R0 M_MEMTILE_NORTH_ch5_C15_R0 net27
-
-	driverStatus |= XAie_StrmConnCctEnable(&DevInst, XAie_TileLoc(15, 1), SOUTH, 5, NORTH, 5);
-
-	// S_MEMTILE_SOUTH_ch5_C15_R1 M_MEMTILE_NORTH_ch5_C15_R1 net27
-
-	driverStatus |= XAie_StrmConnCctEnable(&DevInst, XAie_TileLoc(15, 2), SOUTH, 5, NORTH, 5);
-
-	// S_MEMTILE_SOUTH_ch5_C18_R0 M_MEMTILE_NORTH_ch5_C18_R0 net13
+	// S_MEMTILE_SOUTH_ch5_C18_R0 M_MEMTILE_NORTH_ch5_C18_R0 net8
 
 	driverStatus |= XAie_StrmConnCctEnable(&DevInst, XAie_TileLoc(18, 1), SOUTH, 5, NORTH, 5);
 
-	// S_MEMTILE_SOUTH_ch5_C18_R1 M_MEMTILE_NORTH_ch5_C18_R1 net13
+	// S_MEMTILE_SOUTH_ch5_C18_R1 M_MEMTILE_NORTH_ch5_C18_R1 net8
 
 	driverStatus |= XAie_StrmConnCctEnable(&DevInst, XAie_TileLoc(18, 2), SOUTH, 5, NORTH, 5);
 
-	// S_MEMTILE_SOUTH_ch5_C20_R0 M_MEMTILE_NORTH_ch5_C20_R0 net17
+	// S_MEMTILE_SOUTH_ch5_C19_R0 M_MEMTILE_NORTH_ch5_C19_R0 net3
+
+	driverStatus |= XAie_StrmConnCctEnable(&DevInst, XAie_TileLoc(19, 1), SOUTH, 5, NORTH, 5);
+
+	// S_MEMTILE_SOUTH_ch5_C19_R1 M_MEMTILE_NORTH_ch5_C19_R1 net3
+
+	driverStatus |= XAie_StrmConnCctEnable(&DevInst, XAie_TileLoc(19, 2), SOUTH, 5, NORTH, 5);
+
+	// S_MEMTILE_SOUTH_ch5_C20_R0 M_MEMTILE_NORTH_ch5_C20_R0 net13
 
 	driverStatus |= XAie_StrmConnCctEnable(&DevInst, XAie_TileLoc(20, 1), SOUTH, 5, NORTH, 5);
 
-	// S_MEMTILE_SOUTH_ch5_C20_R1 M_MEMTILE_NORTH_ch5_C20_R1 net17
+	// S_MEMTILE_SOUTH_ch5_C20_R1 M_MEMTILE_NORTH_ch5_C20_R1 net13
 
 	driverStatus |= XAie_StrmConnCctEnable(&DevInst, XAie_TileLoc(20, 2), SOUTH, 5, NORTH, 5);
 
-	// S_MEMTILE_SOUTH_ch5_C21_R0 M_MEMTILE_NORTH_ch5_C21_R0 net8
+	// S_MM2S_DMA_ch0_C18_R1 M_SOUTH_ch3_C18_R1 net9
 
-	driverStatus |= XAie_StrmConnCctEnable(&DevInst, XAie_TileLoc(21, 1), SOUTH, 5, NORTH, 5);
+	driverStatus |= XAie_StrmConnCctEnable(&DevInst, XAie_TileLoc(18, 4), DMA, 0, SOUTH, 3);
 
-	// S_MEMTILE_SOUTH_ch5_C21_R1 M_MEMTILE_NORTH_ch5_C21_R1 net8
+	// S_MM2S_DMA_ch0_C19_R1 M_SOUTH_ch3_C19_R1 net4
 
-	driverStatus |= XAie_StrmConnCctEnable(&DevInst, XAie_TileLoc(21, 2), SOUTH, 5, NORTH, 5);
+	driverStatus |= XAie_StrmConnCctEnable(&DevInst, XAie_TileLoc(19, 4), DMA, 0, SOUTH, 3);
 
-	// S_MEMTILE_SOUTH_ch5_C23_R0 M_MEMTILE_NORTH_ch5_C23_R0 net3
+	// S_MM2S_DMA_ch0_C20_R1 M_SOUTH_ch3_C20_R1 net14
 
-	driverStatus |= XAie_StrmConnCctEnable(&DevInst, XAie_TileLoc(23, 1), SOUTH, 5, NORTH, 5);
+	driverStatus |= XAie_StrmConnCctEnable(&DevInst, XAie_TileLoc(20, 4), DMA, 0, SOUTH, 3);
 
-	// S_MEMTILE_SOUTH_ch5_C23_R1 M_MEMTILE_NORTH_ch5_C23_R1 net3
+	// S_NORTH_ch3_C18_R0 M_SOUTH_ch3_C18_R0 net9
 
-	driverStatus |= XAie_StrmConnCctEnable(&DevInst, XAie_TileLoc(23, 2), SOUTH, 5, NORTH, 5);
+	driverStatus |= XAie_StrmConnCctEnable(&DevInst, XAie_TileLoc(18, 3), NORTH, 3, SOUTH, 3);
 
-	// S_MEMTILE_SOUTH_ch5_C26_R0 M_MEMTILE_NORTH_ch5_C26_R0 net29
+	// S_NORTH_ch3_C19_R0 M_SOUTH_ch3_C19_R0 net4
 
-	driverStatus |= XAie_StrmConnCctEnable(&DevInst, XAie_TileLoc(26, 1), SOUTH, 5, NORTH, 5);
+	driverStatus |= XAie_StrmConnCctEnable(&DevInst, XAie_TileLoc(19, 3), NORTH, 3, SOUTH, 3);
 
-	// S_MEMTILE_SOUTH_ch5_C26_R1 M_MEMTILE_NORTH_ch5_C26_R1 net29
+	// S_NORTH_ch3_C20_R0 M_SOUTH_ch3_C20_R0 net14
 
-	driverStatus |= XAie_StrmConnCctEnable(&DevInst, XAie_TileLoc(26, 2), SOUTH, 5, NORTH, 5);
+	driverStatus |= XAie_StrmConnCctEnable(&DevInst, XAie_TileLoc(20, 3), NORTH, 3, SOUTH, 3);
 
-	// S_MEMTILE_SOUTH_ch5_C28_R0 M_MEMTILE_NORTH_ch5_C28_R0 net23
+	// S_SHIM_NORTH_ch3_C18 M_SHIM_SOUTH_ch0_C18 net9
 
-	driverStatus |= XAie_StrmConnCctEnable(&DevInst, XAie_TileLoc(28, 1), SOUTH, 5, NORTH, 5);
+	driverStatus |= XAie_StrmConnCctEnable(&DevInst, XAie_TileLoc(18, 0), NORTH, 3, SOUTH, 0);
 
-	// S_MEMTILE_SOUTH_ch5_C28_R1 M_MEMTILE_NORTH_ch5_C28_R1 net23
+	// S_SHIM_NORTH_ch3_C19 M_SHIM_SOUTH_ch0_C19 net4
 
-	driverStatus |= XAie_StrmConnCctEnable(&DevInst, XAie_TileLoc(28, 2), SOUTH, 5, NORTH, 5);
+	driverStatus |= XAie_StrmConnCctEnable(&DevInst, XAie_TileLoc(19, 0), NORTH, 3, SOUTH, 0);
 
-	// S_MM2S_DMA_ch0_C16_R1 M_SOUTH_ch3_C16_R1 net14
-
-	driverStatus |= XAie_StrmConnCctEnable(&DevInst, XAie_TileLoc(16, 4), DMA, 0, SOUTH, 3);
-
-	// S_MM2S_DMA_ch0_C22_R0 M_SOUTH_ch3_C22_R0 net9
-
-	driverStatus |= XAie_StrmConnCctEnable(&DevInst, XAie_TileLoc(22, 3), DMA, 0, SOUTH, 3);
-
-	// S_MM2S_DMA_ch0_C24_R0 M_SOUTH_ch3_C24_R0 net4
-
-	driverStatus |= XAie_StrmConnCctEnable(&DevInst, XAie_TileLoc(24, 3), DMA, 0, SOUTH, 3);
-
-	// S_NORTH_ch3_C15_R0 M_SOUTH_ch3_C15_R0 net28
-
-	driverStatus |= XAie_StrmConnCctEnable(&DevInst, XAie_TileLoc(15, 3), NORTH, 3, SOUTH, 3);
-
-	// S_NORTH_ch3_C16_R0 M_SOUTH_ch3_C16_R0 net14
-
-	driverStatus |= XAie_StrmConnCctEnable(&DevInst, XAie_TileLoc(16, 3), NORTH, 3, SOUTH, 3);
-
-	// S_SHIM_EAST_ch3_C23 M_SHIM_NORTH_ch5_C23 net3
-
-	driverStatus |= XAie_StrmConnCctEnable(&DevInst, XAie_TileLoc(23, 0), EAST, 3, NORTH, 5);
-
-	// S_SHIM_NORTH_ch2_C15 M_SHIM_SOUTH_ch2_C15 net20
-
-	driverStatus |= XAie_StrmConnCctEnable(&DevInst, XAie_TileLoc(15, 0), NORTH, 2, SOUTH, 2);
-
-	// S_SHIM_NORTH_ch3_C10 M_SHIM_SOUTH_ch0_C10 net26
-
-	driverStatus |= XAie_StrmConnCctEnable(&DevInst, XAie_TileLoc(10, 0), NORTH, 3, SOUTH, 0);
-
-	// S_SHIM_NORTH_ch3_C12 M_SHIM_SOUTH_ch0_C12 net16
-
-	driverStatus |= XAie_StrmConnCctEnable(&DevInst, XAie_TileLoc(12, 0), NORTH, 3, SOUTH, 0);
-
-	// S_SHIM_NORTH_ch3_C14 M_SHIM_SOUTH_ch0_C14 net22
-
-	driverStatus |= XAie_StrmConnCctEnable(&DevInst, XAie_TileLoc(14, 0), NORTH, 3, SOUTH, 0);
-
-	// S_SHIM_NORTH_ch3_C15 M_SHIM_SOUTH_ch4_C15 net28
-
-	driverStatus |= XAie_StrmConnCctEnable(&DevInst, XAie_TileLoc(15, 0), NORTH, 3, SOUTH, 4);
-
-	// S_SHIM_NORTH_ch3_C16 M_SHIM_SOUTH_ch0_C16 net14
-
-	driverStatus |= XAie_StrmConnCctEnable(&DevInst, XAie_TileLoc(16, 0), NORTH, 3, SOUTH, 0);
-
-	// S_SHIM_NORTH_ch3_C20 M_SHIM_SOUTH_ch0_C20 net18
+	// S_SHIM_NORTH_ch3_C20 M_SHIM_SOUTH_ch0_C20 net14
 
 	driverStatus |= XAie_StrmConnCctEnable(&DevInst, XAie_TileLoc(20, 0), NORTH, 3, SOUTH, 0);
 
-	// S_SHIM_NORTH_ch3_C22 M_SHIM_SOUTH_ch0_C22 net9
-
-	driverStatus |= XAie_StrmConnCctEnable(&DevInst, XAie_TileLoc(22, 0), NORTH, 3, SOUTH, 0);
-
-	// S_SHIM_NORTH_ch3_C24 M_SHIM_EAST_ch3_C24 net4
-
-	driverStatus |= XAie_StrmConnCctEnable(&DevInst, XAie_TileLoc(24, 0), NORTH, 3, EAST, 3);
-
-	// S_SHIM_NORTH_ch3_C26 M_SHIM_SOUTH_ch0_C26 net30
-
-	driverStatus |= XAie_StrmConnCctEnable(&DevInst, XAie_TileLoc(26, 0), NORTH, 3, SOUTH, 0);
-
-	// S_SHIM_NORTH_ch3_C28 M_SHIM_SOUTH_ch0_C28 net24
-
-	driverStatus |= XAie_StrmConnCctEnable(&DevInst, XAie_TileLoc(28, 0), NORTH, 3, SOUTH, 0);
-
-	// S_SHIM_SOUTH_ch0_C10 M_SHIM_NORTH_ch5_C10 net25
-
-	driverStatus |= XAie_StrmConnCctEnable(&DevInst, XAie_TileLoc(10, 0), SOUTH, 0, NORTH, 5);
-
-	// S_SHIM_SOUTH_ch0_C12 M_SHIM_NORTH_ch5_C12 net15
-
-	driverStatus |= XAie_StrmConnCctEnable(&DevInst, XAie_TileLoc(12, 0), SOUTH, 0, NORTH, 5);
-
-	// S_SHIM_SOUTH_ch0_C14 M_SHIM_NORTH_ch5_C14 net21
-
-	driverStatus |= XAie_StrmConnCctEnable(&DevInst, XAie_TileLoc(14, 0), SOUTH, 0, NORTH, 5);
-
-	// S_SHIM_SOUTH_ch0_C15 M_SHIM_NORTH_ch4_C15 net19
-
-	driverStatus |= XAie_StrmConnCctEnable(&DevInst, XAie_TileLoc(15, 0), SOUTH, 0, NORTH, 4);
-
-	// S_SHIM_SOUTH_ch0_C18 M_SHIM_NORTH_ch5_C18 net13
+	// S_SHIM_SOUTH_ch0_C18 M_SHIM_NORTH_ch5_C18 net8
 
 	driverStatus |= XAie_StrmConnCctEnable(&DevInst, XAie_TileLoc(18, 0), SOUTH, 0, NORTH, 5);
 
-	// S_SHIM_SOUTH_ch0_C20 M_SHIM_NORTH_ch5_C20 net17
+	// S_SHIM_SOUTH_ch0_C19 M_SHIM_NORTH_ch5_C19 net3
+
+	driverStatus |= XAie_StrmConnCctEnable(&DevInst, XAie_TileLoc(19, 0), SOUTH, 0, NORTH, 5);
+
+	// S_SHIM_SOUTH_ch0_C20 M_SHIM_NORTH_ch5_C20 net13
 
 	driverStatus |= XAie_StrmConnCctEnable(&DevInst, XAie_TileLoc(20, 0), SOUTH, 0, NORTH, 5);
 
-	// S_SHIM_SOUTH_ch0_C21 M_SHIM_NORTH_ch5_C21 net8
+	// S_SOUTH_ch5_C18_R0 M_NORTH_ch5_C18_R0 net8
 
-	driverStatus |= XAie_StrmConnCctEnable(&DevInst, XAie_TileLoc(21, 0), SOUTH, 0, NORTH, 5);
+	driverStatus |= XAie_StrmConnCctEnable(&DevInst, XAie_TileLoc(18, 3), SOUTH, 5, NORTH, 5);
 
-	// S_SHIM_SOUTH_ch0_C24 M_SHIM_WEST_ch3_C24 net3
+	// S_SOUTH_ch5_C18_R1 M_S2MM_DMA_ch0_C18_R1 net8
 
-	driverStatus |= XAie_StrmConnCctEnable(&DevInst, XAie_TileLoc(24, 0), SOUTH, 0, WEST, 3);
+	driverStatus |= XAie_StrmConnCctEnable(&DevInst, XAie_TileLoc(18, 4), SOUTH, 5, DMA, 0);
 
-	// S_SHIM_SOUTH_ch0_C26 M_SHIM_NORTH_ch5_C26 net29
+	// S_SOUTH_ch5_C19_R0 M_NORTH_ch5_C19_R0 net3
 
-	driverStatus |= XAie_StrmConnCctEnable(&DevInst, XAie_TileLoc(26, 0), SOUTH, 0, NORTH, 5);
+	driverStatus |= XAie_StrmConnCctEnable(&DevInst, XAie_TileLoc(19, 3), SOUTH, 5, NORTH, 5);
 
-	// S_SHIM_SOUTH_ch0_C28 M_SHIM_NORTH_ch5_C28 net23
+	// S_SOUTH_ch5_C19_R1 M_S2MM_DMA_ch0_C19_R1 net3
 
-	driverStatus |= XAie_StrmConnCctEnable(&DevInst, XAie_TileLoc(28, 0), SOUTH, 0, NORTH, 5);
+	driverStatus |= XAie_StrmConnCctEnable(&DevInst, XAie_TileLoc(19, 4), SOUTH, 5, DMA, 0);
 
-	// S_SHIM_SOUTH_ch4_C15 M_SHIM_NORTH_ch5_C15 net27
+	// S_SOUTH_ch5_C20_R0 M_NORTH_ch5_C20_R0 net13
 
-	driverStatus |= XAie_StrmConnCctEnable(&DevInst, XAie_TileLoc(15, 0), SOUTH, 4, NORTH, 5);
+	driverStatus |= XAie_StrmConnCctEnable(&DevInst, XAie_TileLoc(20, 3), SOUTH, 5, NORTH, 5);
 
-	// S_SHIM_WEST_ch3_C25 M_SHIM_SOUTH_ch0_C25 net4
+	// S_SOUTH_ch5_C20_R1 M_S2MM_DMA_ch0_C20_R1 net13
 
-	driverStatus |= XAie_StrmConnCctEnable(&DevInst, XAie_TileLoc(25, 0), WEST, 3, SOUTH, 0);
-
-	// S_SOUTH_ch4_C15_R0 M_AIE_IN_ch0_C15_R0 net19
-
-	driverStatus |= XAie_StrmConnCctEnable(&DevInst, XAie_TileLoc(15, 3), SOUTH, 4, CORE, 0);
-
-	// S_SOUTH_ch5_C10_R0 M_AIE_IN_ch0_C10_R0 net25
-
-	driverStatus |= XAie_StrmConnCctEnable(&DevInst, XAie_TileLoc(10, 3), SOUTH, 5, CORE, 0);
-
-	// S_SOUTH_ch5_C12_R0 M_AIE_IN_ch0_C12_R0 net15
-
-	driverStatus |= XAie_StrmConnCctEnable(&DevInst, XAie_TileLoc(12, 3), SOUTH, 5, CORE, 0);
-
-	// S_SOUTH_ch5_C14_R0 M_AIE_IN_ch0_C14_R0 net21
-
-	driverStatus |= XAie_StrmConnCctEnable(&DevInst, XAie_TileLoc(14, 3), SOUTH, 5, CORE, 0);
-
-	// S_SOUTH_ch5_C15_R0 M_NORTH_ch5_C15_R0 net27
-
-	driverStatus |= XAie_StrmConnCctEnable(&DevInst, XAie_TileLoc(15, 3), SOUTH, 5, NORTH, 5);
-
-	// S_SOUTH_ch5_C15_R1 M_AIE_IN_ch0_C15_R1 net27
-
-	driverStatus |= XAie_StrmConnCctEnable(&DevInst, XAie_TileLoc(15, 4), SOUTH, 5, CORE, 0);
-
-	// S_SOUTH_ch5_C18_R0 M_S2MM_DMA_ch0_C18_R0 net13
-
-	driverStatus |= XAie_StrmConnCctEnable(&DevInst, XAie_TileLoc(18, 3), SOUTH, 5, DMA, 0);
-
-	// S_SOUTH_ch5_C20_R0 M_AIE_IN_ch0_C20_R0 net17
-
-	driverStatus |= XAie_StrmConnCctEnable(&DevInst, XAie_TileLoc(20, 3), SOUTH, 5, CORE, 0);
-
-	// S_SOUTH_ch5_C21_R0 M_NORTH_ch5_C21_R0 net8
-
-	driverStatus |= XAie_StrmConnCctEnable(&DevInst, XAie_TileLoc(21, 3), SOUTH, 5, NORTH, 5);
-
-	// S_SOUTH_ch5_C21_R1 M_S2MM_DMA_ch0_C21_R1 net8
-
-	driverStatus |= XAie_StrmConnCctEnable(&DevInst, XAie_TileLoc(21, 4), SOUTH, 5, DMA, 0);
-
-	// S_SOUTH_ch5_C23_R0 M_S2MM_DMA_ch0_C23_R0 net3
-
-	driverStatus |= XAie_StrmConnCctEnable(&DevInst, XAie_TileLoc(23, 3), SOUTH, 5, DMA, 0);
-
-	// S_SOUTH_ch5_C26_R0 M_AIE_IN_ch0_C26_R0 net29
-
-	driverStatus |= XAie_StrmConnCctEnable(&DevInst, XAie_TileLoc(26, 3), SOUTH, 5, CORE, 0);
-
-	// S_SOUTH_ch5_C28_R0 M_AIE_IN_ch0_C28_R0 net23
-
-	driverStatus |= XAie_StrmConnCctEnable(&DevInst, XAie_TileLoc(28, 3), SOUTH, 5, CORE, 0);
+	driverStatus |= XAie_StrmConnCctEnable(&DevInst, XAie_TileLoc(20, 4), SOUTH, 5, DMA, 0);
 
 
 	std::cout<<"Resetting cores of graph mygraph..."<<std::endl;
-	driverStatus |= XAie_CoreReset(&DevInst, XAie_TileLoc(10, 3));
-	driverStatus |= XAie_CoreUnreset(&DevInst, XAie_TileLoc(10, 3));
-	driverStatus |= XAie_CoreReset(&DevInst, XAie_TileLoc(12, 3));
-	driverStatus |= XAie_CoreUnreset(&DevInst, XAie_TileLoc(12, 3));
-	driverStatus |= XAie_CoreReset(&DevInst, XAie_TileLoc(14, 3));
-	driverStatus |= XAie_CoreUnreset(&DevInst, XAie_TileLoc(14, 3));
-	driverStatus |= XAie_CoreReset(&DevInst, XAie_TileLoc(15, 3));
-	driverStatus |= XAie_CoreUnreset(&DevInst, XAie_TileLoc(15, 3));
-	driverStatus |= XAie_CoreReset(&DevInst, XAie_TileLoc(15, 4));
-	driverStatus |= XAie_CoreUnreset(&DevInst, XAie_TileLoc(15, 4));
-	driverStatus |= XAie_CoreReset(&DevInst, XAie_TileLoc(16, 3));
-	driverStatus |= XAie_CoreUnreset(&DevInst, XAie_TileLoc(16, 3));
-	driverStatus |= XAie_CoreReset(&DevInst, XAie_TileLoc(17, 4));
-	driverStatus |= XAie_CoreUnreset(&DevInst, XAie_TileLoc(17, 4));
 	driverStatus |= XAie_CoreReset(&DevInst, XAie_TileLoc(18, 3));
 	driverStatus |= XAie_CoreUnreset(&DevInst, XAie_TileLoc(18, 3));
 	driverStatus |= XAie_CoreReset(&DevInst, XAie_TileLoc(18, 4));
 	driverStatus |= XAie_CoreUnreset(&DevInst, XAie_TileLoc(18, 4));
+	driverStatus |= XAie_CoreReset(&DevInst, XAie_TileLoc(18, 5));
+	driverStatus |= XAie_CoreUnreset(&DevInst, XAie_TileLoc(18, 5));
+	driverStatus |= XAie_CoreReset(&DevInst, XAie_TileLoc(18, 6));
+	driverStatus |= XAie_CoreUnreset(&DevInst, XAie_TileLoc(18, 6));
+	driverStatus |= XAie_CoreReset(&DevInst, XAie_TileLoc(19, 3));
+	driverStatus |= XAie_CoreUnreset(&DevInst, XAie_TileLoc(19, 3));
+	driverStatus |= XAie_CoreReset(&DevInst, XAie_TileLoc(19, 4));
+	driverStatus |= XAie_CoreUnreset(&DevInst, XAie_TileLoc(19, 4));
+	driverStatus |= XAie_CoreReset(&DevInst, XAie_TileLoc(19, 5));
+	driverStatus |= XAie_CoreUnreset(&DevInst, XAie_TileLoc(19, 5));
+	driverStatus |= XAie_CoreReset(&DevInst, XAie_TileLoc(19, 6));
+	driverStatus |= XAie_CoreUnreset(&DevInst, XAie_TileLoc(19, 6));
 	driverStatus |= XAie_CoreReset(&DevInst, XAie_TileLoc(20, 3));
 	driverStatus |= XAie_CoreUnreset(&DevInst, XAie_TileLoc(20, 3));
-	driverStatus |= XAie_CoreReset(&DevInst, XAie_TileLoc(21, 3));
-	driverStatus |= XAie_CoreUnreset(&DevInst, XAie_TileLoc(21, 3));
-	driverStatus |= XAie_CoreReset(&DevInst, XAie_TileLoc(22, 3));
-	driverStatus |= XAie_CoreUnreset(&DevInst, XAie_TileLoc(22, 3));
-	driverStatus |= XAie_CoreReset(&DevInst, XAie_TileLoc(22, 4));
-	driverStatus |= XAie_CoreUnreset(&DevInst, XAie_TileLoc(22, 4));
-	driverStatus |= XAie_CoreReset(&DevInst, XAie_TileLoc(22, 5));
-	driverStatus |= XAie_CoreUnreset(&DevInst, XAie_TileLoc(22, 5));
-	driverStatus |= XAie_CoreReset(&DevInst, XAie_TileLoc(24, 3));
-	driverStatus |= XAie_CoreUnreset(&DevInst, XAie_TileLoc(24, 3));
-	driverStatus |= XAie_CoreReset(&DevInst, XAie_TileLoc(25, 3));
-	driverStatus |= XAie_CoreUnreset(&DevInst, XAie_TileLoc(25, 3));
-	driverStatus |= XAie_CoreReset(&DevInst, XAie_TileLoc(25, 4));
-	driverStatus |= XAie_CoreUnreset(&DevInst, XAie_TileLoc(25, 4));
-	driverStatus |= XAie_CoreReset(&DevInst, XAie_TileLoc(25, 5));
-	driverStatus |= XAie_CoreUnreset(&DevInst, XAie_TileLoc(25, 5));
-	driverStatus |= XAie_CoreReset(&DevInst, XAie_TileLoc(26, 3));
-	driverStatus |= XAie_CoreUnreset(&DevInst, XAie_TileLoc(26, 3));
-	driverStatus |= XAie_CoreReset(&DevInst, XAie_TileLoc(28, 3));
-	driverStatus |= XAie_CoreUnreset(&DevInst, XAie_TileLoc(28, 3));
+	driverStatus |= XAie_CoreReset(&DevInst, XAie_TileLoc(20, 4));
+	driverStatus |= XAie_CoreUnreset(&DevInst, XAie_TileLoc(20, 4));
+	driverStatus |= XAie_CoreReset(&DevInst, XAie_TileLoc(20, 5));
+	driverStatus |= XAie_CoreUnreset(&DevInst, XAie_TileLoc(20, 5));
+	driverStatus |= XAie_CoreReset(&DevInst, XAie_TileLoc(20, 6));
+	driverStatus |= XAie_CoreUnreset(&DevInst, XAie_TileLoc(20, 6));
 
 	std::cout<<"Configuring DMAs of graph mygraph..."<<std::endl;
 
-	//Setting lock initial value for mygraph.fft_inst_range0.FFTwinproc.m_fftKernels[0].in[0]
-	driverStatus |= XAie_LockSetValue(&DevInst, XAie_TileLoc(23, 3), XAie_LockInit(0, 2));
-
-	//Setting buffer buf3 of mygraph.fft_inst_range0.FFTwinproc.m_fftKernels[0].in[0]
-	{
-		XAie_DmaDesc DmaInst;
-		driverStatus |= XAie_DmaDescInit(&DevInst, &DmaInst, XAie_TileLoc(23, 3));
-		driverStatus |= XAie_DmaSetAddrLen(&DmaInst, 0x0, 8192);
-		driverStatus |= XAie_DmaSetLock(&DmaInst, XAie_LockInit(0, -1), XAie_LockInit(1, 1));
-		driverStatus |= XAie_DmaSetNextBd(&DmaInst, 1, XAIE_ENABLE);
-		driverStatus |= XAie_DmaEnableBd(&DmaInst);
-		driverStatus |= XAie_DmaWriteBd(&DevInst, &DmaInst, XAie_TileLoc(23, 3), 0);
-	}
-
-	//Setting buffer buf3d of mygraph.fft_inst_range0.FFTwinproc.m_fftKernels[0].in[0]
-	{
-		XAie_DmaDesc DmaInst;
-		driverStatus |= XAie_DmaDescInit(&DevInst, &DmaInst, XAie_TileLoc(23, 3));
-		driverStatus |= XAie_DmaSetAddrLen(&DmaInst, 0x4000, 8192);
-		driverStatus |= XAie_DmaSetLock(&DmaInst, XAie_LockInit(0, -1), XAie_LockInit(1, 1));
-		driverStatus |= XAie_DmaSetNextBd(&DmaInst, 0, XAIE_ENABLE);
-		driverStatus |= XAie_DmaEnableBd(&DmaInst);
-		driverStatus |= XAie_DmaWriteBd(&DevInst, &DmaInst, XAie_TileLoc(23, 3), 1);
-	}
-	{
-		driverStatus |= XAie_DmaChannelSetStartQueue(&DevInst, XAie_TileLoc(23, 3), 0, DMA_S2MM, 0, 1, XAIE_DISABLE);
-	}
-
 	//Setting lock initial value for mygraph.fft_inst_range1.FFTwinproc.m_fftKernels[0].in[0]
-	driverStatus |= XAie_LockSetValue(&DevInst, XAie_TileLoc(21, 4), XAie_LockInit(2, 2));
+	driverStatus |= XAie_LockSetValue(&DevInst, XAie_TileLoc(18, 4), XAie_LockInit(4, 2));
 
 	//Setting buffer buf8 of mygraph.fft_inst_range1.FFTwinproc.m_fftKernels[0].in[0]
 	{
 		XAie_DmaDesc DmaInst;
-		driverStatus |= XAie_DmaDescInit(&DevInst, &DmaInst, XAie_TileLoc(21, 4));
-		driverStatus |= XAie_DmaSetAddrLen(&DmaInst, 0x0, 8192);
-		driverStatus |= XAie_DmaSetLock(&DmaInst, XAie_LockInit(2, -1), XAie_LockInit(3, 1));
-		driverStatus |= XAie_DmaSetNextBd(&DmaInst, 1, XAIE_ENABLE);
+		driverStatus |= XAie_DmaDescInit(&DevInst, &DmaInst, XAie_TileLoc(18, 4));
+		driverStatus |= XAie_DmaSetAddrLen(&DmaInst, 0xc000, 8192);
+		driverStatus |= XAie_DmaSetLock(&DmaInst, XAie_LockInit(4, -1), XAie_LockInit(5, 1));
+		driverStatus |= XAie_DmaSetNextBd(&DmaInst, 3, XAIE_ENABLE);
 		driverStatus |= XAie_DmaEnableBd(&DmaInst);
-		driverStatus |= XAie_DmaWriteBd(&DevInst, &DmaInst, XAie_TileLoc(21, 4), 0);
+		driverStatus |= XAie_DmaWriteBd(&DevInst, &DmaInst, XAie_TileLoc(18, 4), 2);
 	}
 
 	//Setting buffer buf8d of mygraph.fft_inst_range1.FFTwinproc.m_fftKernels[0].in[0]
 	{
 		XAie_DmaDesc DmaInst;
-		driverStatus |= XAie_DmaDescInit(&DevInst, &DmaInst, XAie_TileLoc(21, 4));
-		driverStatus |= XAie_DmaSetAddrLen(&DmaInst, 0x4000, 8192);
-		driverStatus |= XAie_DmaSetLock(&DmaInst, XAie_LockInit(2, -1), XAie_LockInit(3, 1));
-		driverStatus |= XAie_DmaSetNextBd(&DmaInst, 0, XAIE_ENABLE);
+		driverStatus |= XAie_DmaDescInit(&DevInst, &DmaInst, XAie_TileLoc(18, 4));
+		driverStatus |= XAie_DmaSetAddrLen(&DmaInst, 0x2000, 8192);
+		driverStatus |= XAie_DmaSetLock(&DmaInst, XAie_LockInit(4, -1), XAie_LockInit(5, 1));
+		driverStatus |= XAie_DmaSetNextBd(&DmaInst, 2, XAIE_ENABLE);
 		driverStatus |= XAie_DmaEnableBd(&DmaInst);
-		driverStatus |= XAie_DmaWriteBd(&DevInst, &DmaInst, XAie_TileLoc(21, 4), 1);
+		driverStatus |= XAie_DmaWriteBd(&DevInst, &DmaInst, XAie_TileLoc(18, 4), 3);
 	}
 	{
-		driverStatus |= XAie_DmaChannelSetStartQueue(&DevInst, XAie_TileLoc(21, 4), 0, DMA_S2MM, 0, 1, XAIE_DISABLE);
+		driverStatus |= XAie_DmaChannelSetStartQueue(&DevInst, XAie_TileLoc(18, 4), 0, DMA_S2MM, 2, 1, XAIE_DISABLE);
 	}
 
 	//Setting lock initial value for mygraph.fft_inst_range2.FFTwinproc.m_fftKernels[0].in[0]
-	driverStatus |= XAie_LockSetValue(&DevInst, XAie_TileLoc(18, 3), XAie_LockInit(2, 2));
+	driverStatus |= XAie_LockSetValue(&DevInst, XAie_TileLoc(20, 4), XAie_LockInit(4, 2));
 
 	//Setting buffer buf13 of mygraph.fft_inst_range2.FFTwinproc.m_fftKernels[0].in[0]
 	{
 		XAie_DmaDesc DmaInst;
-		driverStatus |= XAie_DmaDescInit(&DevInst, &DmaInst, XAie_TileLoc(18, 3));
+		driverStatus |= XAie_DmaDescInit(&DevInst, &DmaInst, XAie_TileLoc(20, 4));
 		driverStatus |= XAie_DmaSetAddrLen(&DmaInst, 0xc000, 8192);
-		driverStatus |= XAie_DmaSetLock(&DmaInst, XAie_LockInit(2, -1), XAie_LockInit(3, 1));
-		driverStatus |= XAie_DmaSetNextBd(&DmaInst, 1, XAIE_ENABLE);
+		driverStatus |= XAie_DmaSetLock(&DmaInst, XAie_LockInit(4, -1), XAie_LockInit(5, 1));
+		driverStatus |= XAie_DmaSetNextBd(&DmaInst, 3, XAIE_ENABLE);
 		driverStatus |= XAie_DmaEnableBd(&DmaInst);
-		driverStatus |= XAie_DmaWriteBd(&DevInst, &DmaInst, XAie_TileLoc(18, 3), 0);
+		driverStatus |= XAie_DmaWriteBd(&DevInst, &DmaInst, XAie_TileLoc(20, 4), 2);
 	}
 
 	//Setting buffer buf13d of mygraph.fft_inst_range2.FFTwinproc.m_fftKernels[0].in[0]
 	{
 		XAie_DmaDesc DmaInst;
-		driverStatus |= XAie_DmaDescInit(&DevInst, &DmaInst, XAie_TileLoc(18, 3));
-		driverStatus |= XAie_DmaSetAddrLen(&DmaInst, 0xa000, 8192);
-		driverStatus |= XAie_DmaSetLock(&DmaInst, XAie_LockInit(2, -1), XAie_LockInit(3, 1));
-		driverStatus |= XAie_DmaSetNextBd(&DmaInst, 0, XAIE_ENABLE);
+		driverStatus |= XAie_DmaDescInit(&DevInst, &DmaInst, XAie_TileLoc(20, 4));
+		driverStatus |= XAie_DmaSetAddrLen(&DmaInst, 0x2000, 8192);
+		driverStatus |= XAie_DmaSetLock(&DmaInst, XAie_LockInit(4, -1), XAie_LockInit(5, 1));
+		driverStatus |= XAie_DmaSetNextBd(&DmaInst, 2, XAIE_ENABLE);
 		driverStatus |= XAie_DmaEnableBd(&DmaInst);
-		driverStatus |= XAie_DmaWriteBd(&DevInst, &DmaInst, XAie_TileLoc(18, 3), 1);
+		driverStatus |= XAie_DmaWriteBd(&DevInst, &DmaInst, XAie_TileLoc(20, 4), 3);
 	}
 	{
-		driverStatus |= XAie_DmaChannelSetStartQueue(&DevInst, XAie_TileLoc(18, 3), 0, DMA_S2MM, 0, 1, XAIE_DISABLE);
+		driverStatus |= XAie_DmaChannelSetStartQueue(&DevInst, XAie_TileLoc(20, 4), 0, DMA_S2MM, 2, 1, XAIE_DISABLE);
 	}
 
-	//Setting lock initial value for mygraph.fft_inst_range0.FFTwinproc.m_fftKernels[3].out[0]
-	driverStatus |= XAie_LockSetValue(&DevInst, XAie_TileLoc(24, 3), XAie_LockInit(0, 2));
+	//Setting lock initial value for mygraph.fft_inst_range0.FFTwinproc.m_fftKernels[0].in[0]
+	driverStatus |= XAie_LockSetValue(&DevInst, XAie_TileLoc(19, 4), XAie_LockInit(4, 2));
 
-	//Setting buffer buf4 of mygraph.fft_inst_range0.FFTwinproc.m_fftKernels[3].out[0]
+	//Setting buffer buf3 of mygraph.fft_inst_range0.FFTwinproc.m_fftKernels[0].in[0]
 	{
 		XAie_DmaDesc DmaInst;
-		driverStatus |= XAie_DmaDescInit(&DevInst, &DmaInst, XAie_TileLoc(24, 3));
-		driverStatus |= XAie_DmaSetAddrLen(&DmaInst, 0x8000, 8192);
-		driverStatus |= XAie_DmaSetLock(&DmaInst, XAie_LockInit(1, -1), XAie_LockInit(0, 1));
-		driverStatus |= XAie_DmaSetNextBd(&DmaInst, 1, XAIE_ENABLE);
+		driverStatus |= XAie_DmaDescInit(&DevInst, &DmaInst, XAie_TileLoc(19, 4));
+		driverStatus |= XAie_DmaSetAddrLen(&DmaInst, 0xc000, 8192);
+		driverStatus |= XAie_DmaSetLock(&DmaInst, XAie_LockInit(4, -1), XAie_LockInit(5, 1));
+		driverStatus |= XAie_DmaSetNextBd(&DmaInst, 3, XAIE_ENABLE);
 		driverStatus |= XAie_DmaEnableBd(&DmaInst);
-		driverStatus |= XAie_DmaWriteBd(&DevInst, &DmaInst, XAie_TileLoc(24, 3), 0);
+		driverStatus |= XAie_DmaWriteBd(&DevInst, &DmaInst, XAie_TileLoc(19, 4), 2);
 	}
 
-	//Setting buffer buf4d of mygraph.fft_inst_range0.FFTwinproc.m_fftKernels[3].out[0]
+	//Setting buffer buf3d of mygraph.fft_inst_range0.FFTwinproc.m_fftKernels[0].in[0]
 	{
 		XAie_DmaDesc DmaInst;
-		driverStatus |= XAie_DmaDescInit(&DevInst, &DmaInst, XAie_TileLoc(24, 3));
-		driverStatus |= XAie_DmaSetAddrLen(&DmaInst, 0xe000, 8192);
-		driverStatus |= XAie_DmaSetLock(&DmaInst, XAie_LockInit(1, -1), XAie_LockInit(0, 1));
-		driverStatus |= XAie_DmaSetNextBd(&DmaInst, 0, XAIE_ENABLE);
+		driverStatus |= XAie_DmaDescInit(&DevInst, &DmaInst, XAie_TileLoc(19, 4));
+		driverStatus |= XAie_DmaSetAddrLen(&DmaInst, 0x2000, 8192);
+		driverStatus |= XAie_DmaSetLock(&DmaInst, XAie_LockInit(4, -1), XAie_LockInit(5, 1));
+		driverStatus |= XAie_DmaSetNextBd(&DmaInst, 2, XAIE_ENABLE);
 		driverStatus |= XAie_DmaEnableBd(&DmaInst);
-		driverStatus |= XAie_DmaWriteBd(&DevInst, &DmaInst, XAie_TileLoc(24, 3), 1);
+		driverStatus |= XAie_DmaWriteBd(&DevInst, &DmaInst, XAie_TileLoc(19, 4), 3);
 	}
 	{
-		driverStatus |= XAie_DmaChannelSetStartQueue(&DevInst, XAie_TileLoc(24, 3), 0, DMA_MM2S, 0, 1, XAIE_DISABLE);
+		driverStatus |= XAie_DmaChannelSetStartQueue(&DevInst, XAie_TileLoc(19, 4), 0, DMA_S2MM, 2, 1, XAIE_DISABLE);
 	}
 
 	//Setting lock initial value for mygraph.fft_inst_range1.FFTwinproc.m_fftKernels[3].out[0]
-	driverStatus |= XAie_LockSetValue(&DevInst, XAie_TileLoc(22, 3), XAie_LockInit(0, 2));
+	driverStatus |= XAie_LockSetValue(&DevInst, XAie_TileLoc(18, 4), XAie_LockInit(2, 2));
 
 	//Setting buffer buf9 of mygraph.fft_inst_range1.FFTwinproc.m_fftKernels[3].out[0]
 	{
 		XAie_DmaDesc DmaInst;
-		driverStatus |= XAie_DmaDescInit(&DevInst, &DmaInst, XAie_TileLoc(22, 3));
-		driverStatus |= XAie_DmaSetAddrLen(&DmaInst, 0x8000, 8192);
-		driverStatus |= XAie_DmaSetLock(&DmaInst, XAie_LockInit(1, -1), XAie_LockInit(0, 1));
+		driverStatus |= XAie_DmaDescInit(&DevInst, &DmaInst, XAie_TileLoc(18, 4));
+		driverStatus |= XAie_DmaSetAddrLen(&DmaInst, 0x0, 8192);
+		driverStatus |= XAie_DmaSetLock(&DmaInst, XAie_LockInit(3, -1), XAie_LockInit(2, 1));
 		driverStatus |= XAie_DmaSetNextBd(&DmaInst, 1, XAIE_ENABLE);
 		driverStatus |= XAie_DmaEnableBd(&DmaInst);
-		driverStatus |= XAie_DmaWriteBd(&DevInst, &DmaInst, XAie_TileLoc(22, 3), 0);
+		driverStatus |= XAie_DmaWriteBd(&DevInst, &DmaInst, XAie_TileLoc(18, 4), 0);
 	}
 
 	//Setting buffer buf9d of mygraph.fft_inst_range1.FFTwinproc.m_fftKernels[3].out[0]
 	{
 		XAie_DmaDesc DmaInst;
-		driverStatus |= XAie_DmaDescInit(&DevInst, &DmaInst, XAie_TileLoc(22, 3));
-		driverStatus |= XAie_DmaSetAddrLen(&DmaInst, 0xc000, 8192);
-		driverStatus |= XAie_DmaSetLock(&DmaInst, XAie_LockInit(1, -1), XAie_LockInit(0, 1));
+		driverStatus |= XAie_DmaDescInit(&DevInst, &DmaInst, XAie_TileLoc(18, 4));
+		driverStatus |= XAie_DmaSetAddrLen(&DmaInst, 0xe000, 8192);
+		driverStatus |= XAie_DmaSetLock(&DmaInst, XAie_LockInit(3, -1), XAie_LockInit(2, 1));
 		driverStatus |= XAie_DmaSetNextBd(&DmaInst, 0, XAIE_ENABLE);
 		driverStatus |= XAie_DmaEnableBd(&DmaInst);
-		driverStatus |= XAie_DmaWriteBd(&DevInst, &DmaInst, XAie_TileLoc(22, 3), 1);
+		driverStatus |= XAie_DmaWriteBd(&DevInst, &DmaInst, XAie_TileLoc(18, 4), 1);
 	}
 	{
-		driverStatus |= XAie_DmaChannelSetStartQueue(&DevInst, XAie_TileLoc(22, 3), 0, DMA_MM2S, 0, 1, XAIE_DISABLE);
+		driverStatus |= XAie_DmaChannelSetStartQueue(&DevInst, XAie_TileLoc(18, 4), 0, DMA_MM2S, 0, 1, XAIE_DISABLE);
 	}
 
 	//Setting lock initial value for mygraph.fft_inst_range2.FFTwinproc.m_fftKernels[3].out[0]
-	driverStatus |= XAie_LockSetValue(&DevInst, XAie_TileLoc(16, 4), XAie_LockInit(2, 2));
+	driverStatus |= XAie_LockSetValue(&DevInst, XAie_TileLoc(20, 4), XAie_LockInit(2, 2));
 
 	//Setting buffer buf14 of mygraph.fft_inst_range2.FFTwinproc.m_fftKernels[3].out[0]
 	{
 		XAie_DmaDesc DmaInst;
-		driverStatus |= XAie_DmaDescInit(&DevInst, &DmaInst, XAie_TileLoc(16, 4));
-		driverStatus |= XAie_DmaSetAddrLen(&DmaInst, 0x4000, 8192);
+		driverStatus |= XAie_DmaDescInit(&DevInst, &DmaInst, XAie_TileLoc(20, 4));
+		driverStatus |= XAie_DmaSetAddrLen(&DmaInst, 0x0, 8192);
 		driverStatus |= XAie_DmaSetLock(&DmaInst, XAie_LockInit(3, -1), XAie_LockInit(2, 1));
 		driverStatus |= XAie_DmaSetNextBd(&DmaInst, 1, XAIE_ENABLE);
 		driverStatus |= XAie_DmaEnableBd(&DmaInst);
-		driverStatus |= XAie_DmaWriteBd(&DevInst, &DmaInst, XAie_TileLoc(16, 4), 0);
+		driverStatus |= XAie_DmaWriteBd(&DevInst, &DmaInst, XAie_TileLoc(20, 4), 0);
 	}
 
 	//Setting buffer buf14d of mygraph.fft_inst_range2.FFTwinproc.m_fftKernels[3].out[0]
 	{
 		XAie_DmaDesc DmaInst;
-		driverStatus |= XAie_DmaDescInit(&DevInst, &DmaInst, XAie_TileLoc(16, 4));
-		driverStatus |= XAie_DmaSetAddrLen(&DmaInst, 0x400, 8192);
+		driverStatus |= XAie_DmaDescInit(&DevInst, &DmaInst, XAie_TileLoc(20, 4));
+		driverStatus |= XAie_DmaSetAddrLen(&DmaInst, 0xe000, 8192);
 		driverStatus |= XAie_DmaSetLock(&DmaInst, XAie_LockInit(3, -1), XAie_LockInit(2, 1));
 		driverStatus |= XAie_DmaSetNextBd(&DmaInst, 0, XAIE_ENABLE);
 		driverStatus |= XAie_DmaEnableBd(&DmaInst);
-		driverStatus |= XAie_DmaWriteBd(&DevInst, &DmaInst, XAie_TileLoc(16, 4), 1);
+		driverStatus |= XAie_DmaWriteBd(&DevInst, &DmaInst, XAie_TileLoc(20, 4), 1);
 	}
 	{
-		driverStatus |= XAie_DmaChannelSetStartQueue(&DevInst, XAie_TileLoc(16, 4), 0, DMA_MM2S, 0, 1, XAIE_DISABLE);
+		driverStatus |= XAie_DmaChannelSetStartQueue(&DevInst, XAie_TileLoc(20, 4), 0, DMA_MM2S, 0, 1, XAIE_DISABLE);
 	}
 
-	//Setting lock initial value for mygraph.fft_inst_range0.FFTwinproc.m_fftKernels[3].in[0]
-	driverStatus |= XAie_LockSetValue(&DevInst, XAie_TileLoc(25, 4), XAie_LockInit(0, 2));
+	//Setting lock initial value for mygraph.fft_inst_range0.FFTwinproc.m_fftKernels[3].out[0]
+	driverStatus |= XAie_LockSetValue(&DevInst, XAie_TileLoc(19, 4), XAie_LockInit(2, 2));
 
-	//Setting lock initial value for mygraph.fft_inst_range0.FFTwinproc.m_fftKernels[2].in[0]
-	driverStatus |= XAie_LockSetValue(&DevInst, XAie_TileLoc(25, 5), XAie_LockInit(0, 2));
+	//Setting buffer buf4 of mygraph.fft_inst_range0.FFTwinproc.m_fftKernels[3].out[0]
+	{
+		XAie_DmaDesc DmaInst;
+		driverStatus |= XAie_DmaDescInit(&DevInst, &DmaInst, XAie_TileLoc(19, 4));
+		driverStatus |= XAie_DmaSetAddrLen(&DmaInst, 0x0, 8192);
+		driverStatus |= XAie_DmaSetLock(&DmaInst, XAie_LockInit(3, -1), XAie_LockInit(2, 1));
+		driverStatus |= XAie_DmaSetNextBd(&DmaInst, 1, XAIE_ENABLE);
+		driverStatus |= XAie_DmaEnableBd(&DmaInst);
+		driverStatus |= XAie_DmaWriteBd(&DevInst, &DmaInst, XAie_TileLoc(19, 4), 0);
+	}
 
-	//Setting lock initial value for mygraph.fft_inst_range0.FFTwinproc.m_fftKernels[1].in[0]
-	driverStatus |= XAie_LockSetValue(&DevInst, XAie_TileLoc(24, 4), XAie_LockInit(0, 2));
+	//Setting buffer buf4d of mygraph.fft_inst_range0.FFTwinproc.m_fftKernels[3].out[0]
+	{
+		XAie_DmaDesc DmaInst;
+		driverStatus |= XAie_DmaDescInit(&DevInst, &DmaInst, XAie_TileLoc(19, 4));
+		driverStatus |= XAie_DmaSetAddrLen(&DmaInst, 0xe000, 8192);
+		driverStatus |= XAie_DmaSetLock(&DmaInst, XAie_LockInit(3, -1), XAie_LockInit(2, 1));
+		driverStatus |= XAie_DmaSetNextBd(&DmaInst, 0, XAIE_ENABLE);
+		driverStatus |= XAie_DmaEnableBd(&DmaInst);
+		driverStatus |= XAie_DmaWriteBd(&DevInst, &DmaInst, XAie_TileLoc(19, 4), 1);
+	}
+	{
+		driverStatus |= XAie_DmaChannelSetStartQueue(&DevInst, XAie_TileLoc(19, 4), 0, DMA_MM2S, 0, 1, XAIE_DISABLE);
+	}
 
 	//Setting lock initial value for mygraph.fft_inst_range1.FFTwinproc.m_fftKernels[3].in[0]
-	driverStatus |= XAie_LockSetValue(&DevInst, XAie_TileLoc(22, 4), XAie_LockInit(0, 2));
+	driverStatus |= XAie_LockSetValue(&DevInst, XAie_TileLoc(18, 4), XAie_LockInit(0, 2));
 
 	//Setting lock initial value for mygraph.fft_inst_range1.FFTwinproc.m_fftKernels[2].in[0]
-	driverStatus |= XAie_LockSetValue(&DevInst, XAie_TileLoc(22, 5), XAie_LockInit(0, 2));
+	driverStatus |= XAie_LockSetValue(&DevInst, XAie_TileLoc(18, 6), XAie_LockInit(0, 2));
 
 	//Setting lock initial value for mygraph.fft_inst_range1.FFTwinproc.m_fftKernels[1].in[0]
-	driverStatus |= XAie_LockSetValue(&DevInst, XAie_TileLoc(21, 4), XAie_LockInit(0, 2));
+	driverStatus |= XAie_LockSetValue(&DevInst, XAie_TileLoc(18, 5), XAie_LockInit(0, 2));
 
 	//Setting lock initial value for mygraph.fft_inst_range2.FFTwinproc.m_fftKernels[3].in[0]
-	driverStatus |= XAie_LockSetValue(&DevInst, XAie_TileLoc(16, 4), XAie_LockInit(0, 2));
+	driverStatus |= XAie_LockSetValue(&DevInst, XAie_TileLoc(20, 4), XAie_LockInit(0, 2));
 
 	//Setting lock initial value for mygraph.fft_inst_range2.FFTwinproc.m_fftKernels[2].in[0]
-	driverStatus |= XAie_LockSetValue(&DevInst, XAie_TileLoc(17, 4), XAie_LockInit(0, 2));
+	driverStatus |= XAie_LockSetValue(&DevInst, XAie_TileLoc(20, 6), XAie_LockInit(0, 2));
 
 	//Setting lock initial value for mygraph.fft_inst_range2.FFTwinproc.m_fftKernels[1].in[0]
-	driverStatus |= XAie_LockSetValue(&DevInst, XAie_TileLoc(18, 3), XAie_LockInit(0, 2));
+	driverStatus |= XAie_LockSetValue(&DevInst, XAie_TileLoc(20, 5), XAie_LockInit(0, 2));
+
+	//Setting lock initial value for mygraph.fft_inst_range0.FFTwinproc.m_fftKernels[3].in[0]
+	driverStatus |= XAie_LockSetValue(&DevInst, XAie_TileLoc(19, 4), XAie_LockInit(0, 2));
+
+	//Setting lock initial value for mygraph.fft_inst_range0.FFTwinproc.m_fftKernels[2].in[0]
+	driverStatus |= XAie_LockSetValue(&DevInst, XAie_TileLoc(19, 6), XAie_LockInit(0, 2));
+
+	//Setting lock initial value for mygraph.fft_inst_range0.FFTwinproc.m_fftKernels[1].in[0]
+	driverStatus |= XAie_LockSetValue(&DevInst, XAie_TileLoc(19, 5), XAie_LockInit(0, 2));
 
 	std::cout<<"Configuring PL-Interface for graph mygraph..."<<std::endl;
-	driverStatus |= XAie_AieToPlIntfEnable (&DevInst, XAie_TileLoc(25, 0), 0, PLIF_WIDTH_128);
+	driverStatus |= XAie_AieToPlIntfEnable (&DevInst, XAie_TileLoc(19, 0), 0, PLIF_WIDTH_128);
 
-	driverStatus |= XAie_PlIfBliBypassDisable(&DevInst, XAie_TileLoc(24, 0), 0);
-	driverStatus |= XAie_PlIfBliBypassDisable(&DevInst, XAie_TileLoc(24, 0), 1);
-	driverStatus |= XAie_PlToAieIntfEnable (&DevInst, XAie_TileLoc(24, 0), 0, PLIF_WIDTH_128);
-	driverStatus |= XAie_AieToPlIntfEnable (&DevInst, XAie_TileLoc(22, 0), 0, PLIF_WIDTH_128);
-
-	driverStatus |= XAie_PlIfBliBypassDisable(&DevInst, XAie_TileLoc(21, 0), 0);
-	driverStatus |= XAie_PlIfBliBypassDisable(&DevInst, XAie_TileLoc(21, 0), 1);
-	driverStatus |= XAie_PlToAieIntfEnable (&DevInst, XAie_TileLoc(21, 0), 0, PLIF_WIDTH_128);
-	driverStatus |= XAie_AieToPlIntfEnable (&DevInst, XAie_TileLoc(16, 0), 0, PLIF_WIDTH_128);
+	driverStatus |= XAie_PlIfBliBypassDisable(&DevInst, XAie_TileLoc(19, 0), 0);
+	driverStatus |= XAie_PlIfBliBypassDisable(&DevInst, XAie_TileLoc(19, 0), 1);
+	driverStatus |= XAie_PlToAieIntfEnable (&DevInst, XAie_TileLoc(19, 0), 0, PLIF_WIDTH_128);
+	driverStatus |= XAie_AieToPlIntfEnable (&DevInst, XAie_TileLoc(18, 0), 0, PLIF_WIDTH_128);
 
 	driverStatus |= XAie_PlIfBliBypassDisable(&DevInst, XAie_TileLoc(18, 0), 0);
 	driverStatus |= XAie_PlIfBliBypassDisable(&DevInst, XAie_TileLoc(18, 0), 1);
 	driverStatus |= XAie_PlToAieIntfEnable (&DevInst, XAie_TileLoc(18, 0), 0, PLIF_WIDTH_128);
-	driverStatus |= XAie_AieToPlIntfEnable (&DevInst, XAie_TileLoc(12, 0), 0, PLIF_WIDTH_128);
-
-	driverStatus |= XAie_PlIfBliBypassDisable(&DevInst, XAie_TileLoc(12, 0), 0);
-	driverStatus |= XAie_PlIfBliBypassDisable(&DevInst, XAie_TileLoc(12, 0), 1);
-	driverStatus |= XAie_PlToAieIntfEnable (&DevInst, XAie_TileLoc(12, 0), 0, PLIF_WIDTH_128);
 	driverStatus |= XAie_AieToPlIntfEnable (&DevInst, XAie_TileLoc(20, 0), 0, PLIF_WIDTH_128);
 
 	driverStatus |= XAie_PlIfBliBypassDisable(&DevInst, XAie_TileLoc(20, 0), 0);
 	driverStatus |= XAie_PlIfBliBypassDisable(&DevInst, XAie_TileLoc(20, 0), 1);
 	driverStatus |= XAie_PlToAieIntfEnable (&DevInst, XAie_TileLoc(20, 0), 0, PLIF_WIDTH_128);
-	driverStatus |= XAie_AieToPlIntfEnable (&DevInst, XAie_TileLoc(15, 0), 2, PLIF_WIDTH_128);
-
-	driverStatus |= XAie_PlIfBliBypassDisable(&DevInst, XAie_TileLoc(15, 0), 0);
-	driverStatus |= XAie_PlIfBliBypassDisable(&DevInst, XAie_TileLoc(15, 0), 1);
-	driverStatus |= XAie_PlToAieIntfEnable (&DevInst, XAie_TileLoc(15, 0), 0, PLIF_WIDTH_128);
-	driverStatus |= XAie_AieToPlIntfEnable (&DevInst, XAie_TileLoc(14, 0), 0, PLIF_WIDTH_128);
-
-	driverStatus |= XAie_PlIfBliBypassDisable(&DevInst, XAie_TileLoc(14, 0), 0);
-	driverStatus |= XAie_PlIfBliBypassDisable(&DevInst, XAie_TileLoc(14, 0), 1);
-	driverStatus |= XAie_PlToAieIntfEnable (&DevInst, XAie_TileLoc(14, 0), 0, PLIF_WIDTH_128);
-	driverStatus |= XAie_AieToPlIntfEnable (&DevInst, XAie_TileLoc(28, 0), 0, PLIF_WIDTH_128);
-
-	driverStatus |= XAie_PlIfBliBypassDisable(&DevInst, XAie_TileLoc(28, 0), 0);
-	driverStatus |= XAie_PlIfBliBypassDisable(&DevInst, XAie_TileLoc(28, 0), 1);
-	driverStatus |= XAie_PlToAieIntfEnable (&DevInst, XAie_TileLoc(28, 0), 0, PLIF_WIDTH_128);
-	driverStatus |= XAie_AieToPlIntfEnable (&DevInst, XAie_TileLoc(10, 0), 0, PLIF_WIDTH_128);
-
-	driverStatus |= XAie_PlIfBliBypassDisable(&DevInst, XAie_TileLoc(10, 0), 0);
-	driverStatus |= XAie_PlIfBliBypassDisable(&DevInst, XAie_TileLoc(10, 0), 1);
-	driverStatus |= XAie_PlToAieIntfEnable (&DevInst, XAie_TileLoc(10, 0), 0, PLIF_WIDTH_128);
-	driverStatus |= XAie_AieToPlIntfEnable (&DevInst, XAie_TileLoc(15, 0), 4, PLIF_WIDTH_128);
-
-	driverStatus |= XAie_PlIfBliBypassDisable(&DevInst, XAie_TileLoc(15, 0), 4);
-	driverStatus |= XAie_PlIfBliBypassDisable(&DevInst, XAie_TileLoc(15, 0), 5);
-	driverStatus |= XAie_PlToAieIntfEnable (&DevInst, XAie_TileLoc(15, 0), 4, PLIF_WIDTH_128);
-	driverStatus |= XAie_AieToPlIntfEnable (&DevInst, XAie_TileLoc(26, 0), 0, PLIF_WIDTH_128);
-
-	driverStatus |= XAie_PlIfBliBypassDisable(&DevInst, XAie_TileLoc(26, 0), 0);
-	driverStatus |= XAie_PlIfBliBypassDisable(&DevInst, XAie_TileLoc(26, 0), 1);
-	driverStatus |= XAie_PlToAieIntfEnable (&DevInst, XAie_TileLoc(26, 0), 0, PLIF_WIDTH_128);
 
     #endif
 	if(driverStatus != AieRC::XAIE_OK)
@@ -1002,52 +550,36 @@ XAie_InstDeclare(DevInst, &ConfigPtr);   // Declare global device instance
  void mygraph_core_debug_halt()
   {
 	printf("Putting core(s) of graph mygraph on halt state for debugging...\n");
-	XAie_CoreDebugHalt(&DevInst, XAie_TileLoc(10, 3));
-	XAie_CoreDebugHalt(&DevInst, XAie_TileLoc(12, 3));
-	XAie_CoreDebugHalt(&DevInst, XAie_TileLoc(14, 3));
-	XAie_CoreDebugHalt(&DevInst, XAie_TileLoc(15, 3));
-	XAie_CoreDebugHalt(&DevInst, XAie_TileLoc(15, 4));
-	XAie_CoreDebugHalt(&DevInst, XAie_TileLoc(16, 3));
-	XAie_CoreDebugHalt(&DevInst, XAie_TileLoc(17, 4));
 	XAie_CoreDebugHalt(&DevInst, XAie_TileLoc(18, 3));
 	XAie_CoreDebugHalt(&DevInst, XAie_TileLoc(18, 4));
+	XAie_CoreDebugHalt(&DevInst, XAie_TileLoc(18, 5));
+	XAie_CoreDebugHalt(&DevInst, XAie_TileLoc(18, 6));
+	XAie_CoreDebugHalt(&DevInst, XAie_TileLoc(19, 3));
+	XAie_CoreDebugHalt(&DevInst, XAie_TileLoc(19, 4));
+	XAie_CoreDebugHalt(&DevInst, XAie_TileLoc(19, 5));
+	XAie_CoreDebugHalt(&DevInst, XAie_TileLoc(19, 6));
 	XAie_CoreDebugHalt(&DevInst, XAie_TileLoc(20, 3));
-	XAie_CoreDebugHalt(&DevInst, XAie_TileLoc(21, 3));
-	XAie_CoreDebugHalt(&DevInst, XAie_TileLoc(22, 3));
-	XAie_CoreDebugHalt(&DevInst, XAie_TileLoc(22, 4));
-	XAie_CoreDebugHalt(&DevInst, XAie_TileLoc(22, 5));
-	XAie_CoreDebugHalt(&DevInst, XAie_TileLoc(24, 3));
-	XAie_CoreDebugHalt(&DevInst, XAie_TileLoc(25, 3));
-	XAie_CoreDebugHalt(&DevInst, XAie_TileLoc(25, 4));
-	XAie_CoreDebugHalt(&DevInst, XAie_TileLoc(25, 5));
-	XAie_CoreDebugHalt(&DevInst, XAie_TileLoc(26, 3));
-	XAie_CoreDebugHalt(&DevInst, XAie_TileLoc(28, 3));
+	XAie_CoreDebugHalt(&DevInst, XAie_TileLoc(20, 4));
+	XAie_CoreDebugHalt(&DevInst, XAie_TileLoc(20, 5));
+	XAie_CoreDebugHalt(&DevInst, XAie_TileLoc(20, 6));
 	return;
   }
 
   void mygraph_core_enable()
   {
 	printf("Enabling core(s) of graph mygraph...\n");
-	XAie_CoreEnable(&DevInst, XAie_TileLoc(10,3 ));
-	XAie_CoreEnable(&DevInst, XAie_TileLoc(12,3 ));
-	XAie_CoreEnable(&DevInst, XAie_TileLoc(14,3 ));
-	XAie_CoreEnable(&DevInst, XAie_TileLoc(15,3 ));
-	XAie_CoreEnable(&DevInst, XAie_TileLoc(15,4 ));
-	XAie_CoreEnable(&DevInst, XAie_TileLoc(16,3 ));
-	XAie_CoreEnable(&DevInst, XAie_TileLoc(17,4 ));
 	XAie_CoreEnable(&DevInst, XAie_TileLoc(18,3 ));
 	XAie_CoreEnable(&DevInst, XAie_TileLoc(18,4 ));
+	XAie_CoreEnable(&DevInst, XAie_TileLoc(18,5 ));
+	XAie_CoreEnable(&DevInst, XAie_TileLoc(18,6 ));
+	XAie_CoreEnable(&DevInst, XAie_TileLoc(19,3 ));
+	XAie_CoreEnable(&DevInst, XAie_TileLoc(19,4 ));
+	XAie_CoreEnable(&DevInst, XAie_TileLoc(19,5 ));
+	XAie_CoreEnable(&DevInst, XAie_TileLoc(19,6 ));
 	XAie_CoreEnable(&DevInst, XAie_TileLoc(20,3 ));
-	XAie_CoreEnable(&DevInst, XAie_TileLoc(21,3 ));
-	XAie_CoreEnable(&DevInst, XAie_TileLoc(22,3 ));
-	XAie_CoreEnable(&DevInst, XAie_TileLoc(22,4 ));
-	XAie_CoreEnable(&DevInst, XAie_TileLoc(22,5 ));
-	XAie_CoreEnable(&DevInst, XAie_TileLoc(24,3 ));
-	XAie_CoreEnable(&DevInst, XAie_TileLoc(25,3 ));
-	XAie_CoreEnable(&DevInst, XAie_TileLoc(25,4 ));
-	XAie_CoreEnable(&DevInst, XAie_TileLoc(25,5 ));
-	XAie_CoreEnable(&DevInst, XAie_TileLoc(26,3 ));
-	XAie_CoreEnable(&DevInst, XAie_TileLoc(28,3 ));
+	XAie_CoreEnable(&DevInst, XAie_TileLoc(20,4 ));
+	XAie_CoreEnable(&DevInst, XAie_TileLoc(20,5 ));
+	XAie_CoreEnable(&DevInst, XAie_TileLoc(20,6 ));
 	return;
   }
 
@@ -1055,7 +587,7 @@ XAie_InstDeclare(DevInst, &ConfigPtr);   // Declare global device instance
 
   adf::GraphConfig GraphConfigurations[] = {
   //{id, name, graphLoadElfFunc, graphInitFunc, graphDebugHalt, coreColumns, coreRows, iterMemColumns, iterMemRows, iterMemAddrs, triggered, plKernelInstanceNames, plAxiLiteModes, plDriverStartFuncs, plDriverCheckIPDoneFuncs}
-    {0, "mygraph", &mygraph_load_elf, &mygraph_init, &mygraph_core_debug_halt, {10, 12, 14, 15, 15, 16, 17, 18, 18, 20, 21, 22, 22, 22, 24, 25, 25, 25, 26, 28}, {0, 0, 0, 0, 1, 0, 1, 0, 1, 0, 0, 0, 1, 2, 0, 0, 1, 2, 0, 0}, {10, 12, 14, 15, 15, 16, 17, 17, 18, 20, 21, 21, 22, 22, 24, 25, 25, 25, 26, 28}, {0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 1, 0, 0, 2, 0, 0, 0, 3, 0, 0}, {0x5084, 0x5084, 0x5084, 0xc004, 0xc004, 0x4, 0x4004, 0x1ce4, 0x8004, 0x5084, 0x2004, 0x4, 0x4, 0x4, 0xc004, 0x22e4, 0xc004, 0x4, 0x5084, 0x5084}, {0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0}, {}, {}, {}, {},  }, 
+    {0, "mygraph", &mygraph_load_elf, &mygraph_init, &mygraph_core_debug_halt, {18, 18, 18, 18, 19, 19, 19, 19, 20, 20, 20, 20}, {0, 1, 2, 3, 0, 1, 2, 3, 0, 1, 2, 3}, {18, 18, 18, 18, 19, 19, 19, 19, 20, 20, 20, 20}, {0, 0, 3, 2, 0, 0, 3, 2, 0, 0, 3, 2}, {0x8804, 0x79a4, 0x4, 0x404, 0x8804, 0x79a4, 0x4, 0x404, 0x8804, 0x79a4, 0x4, 0x404}, {0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0}, {}, {}, {}, {},  }, 
   };
   const int NUM_GRAPH = 1;
 
@@ -1063,30 +595,14 @@ XAie_InstDeclare(DevInst, &ConfigPtr);   // Declare global device instance
 
   adf::PLIOConfig PLIOConfigurations[] = {
   //{id, name, loginal_name, shim_column, slaveOrMaster, streamId}
-    {0, "mygraph.tempout0", "mygraph_tempout0", 25, 1, 0},
-    {1, "mygraph.tempin0", "mygraph_tempin0", 24, 0, 0},
-    {2, "mygraph.tempout1", "mygraph_tempout1", 22, 1, 0},
-    {3, "mygraph.tempin1", "mygraph_tempin1", 21, 0, 0},
-    {4, "mygraph.tempout2", "mygraph_tempout2", 16, 1, 0},
-    {5, "mygraph.tempin2", "mygraph_tempin2", 18, 0, 0},
-    {6, "mygraph.tempout3", "mygraph_tempout3", 12, 1, 0},
-    {7, "mygraph.tempin3", "mygraph_tempin3", 12, 0, 0},
-    {8, "mygraph.tempout4", "mygraph_tempout4", 20, 1, 0},
-    {9, "mygraph.tempin4", "mygraph_tempin4", 20, 0, 0},
-    {10, "mygraph.tempout5", "mygraph_tempout5", 15, 1, 2},
-    {11, "mygraph.tempin5", "mygraph_tempin5", 15, 0, 0},
-    {12, "mygraph.tempout6", "mygraph_tempout6", 14, 1, 0},
-    {13, "mygraph.tempin6", "mygraph_tempin6", 14, 0, 0},
-    {14, "mygraph.tempout7", "mygraph_tempout7", 28, 1, 0},
-    {15, "mygraph.tempin7", "mygraph_tempin7", 28, 0, 0},
-    {16, "mygraph.tempout8", "mygraph_tempout8", 10, 1, 0},
-    {17, "mygraph.tempin8", "mygraph_tempin8", 10, 0, 0},
-    {18, "mygraph.tempout9", "mygraph_tempout9", 15, 1, 4},
-    {19, "mygraph.tempin9", "mygraph_tempin9", 15, 0, 4},
-    {20, "mygraph.tempout10", "mygraph_tempout10", 26, 1, 0},
-    {21, "mygraph.tempin10", "mygraph_tempin10", 26, 0, 0},
+    {0, "mygraph.tempout0", "mygraph_tempout0", 19, 1, 0},
+    {1, "mygraph.tempin0", "mygraph_tempin0", 19, 0, 0},
+    {2, "mygraph.tempout1", "mygraph_tempout1", 18, 1, 0},
+    {3, "mygraph.tempin1", "mygraph_tempin1", 18, 0, 0},
+    {4, "mygraph.tempout2", "mygraph_tempout2", 20, 1, 0},
+    {5, "mygraph.tempin2", "mygraph_tempin2", 20, 0, 0},
   };
-  const int NUM_PLIO = 22;
+  const int NUM_PLIO = 6;
 
 
 /************************** AIE driver and ADF API initializer *****************************/
@@ -1162,8 +678,8 @@ XAie_InstDeclare(DevInst, &ConfigPtr);   // Declare global device instance
 
   void requestTiles()
   {
-    XAie_LocType locs[68] = {XAie_TileLoc(10, 3), XAie_TileLoc(12, 3), XAie_TileLoc(14, 3), XAie_TileLoc(15, 3), XAie_TileLoc(15, 4), XAie_TileLoc(16, 3), XAie_TileLoc(16, 4), XAie_TileLoc(17, 3), XAie_TileLoc(17, 4), XAie_TileLoc(17, 5), XAie_TileLoc(18, 3), XAie_TileLoc(18, 4), XAie_TileLoc(20, 3), XAie_TileLoc(21, 3), XAie_TileLoc(21, 4), XAie_TileLoc(21, 5), XAie_TileLoc(22, 3), XAie_TileLoc(22, 4), XAie_TileLoc(22, 5), XAie_TileLoc(23, 3), XAie_TileLoc(24, 3), XAie_TileLoc(24, 4), XAie_TileLoc(25, 3), XAie_TileLoc(25, 4), XAie_TileLoc(25, 5), XAie_TileLoc(25, 6), XAie_TileLoc(26, 3), XAie_TileLoc(28, 3), XAie_TileLoc(10, 0), XAie_TileLoc(12, 0), XAie_TileLoc(14, 0), XAie_TileLoc(15, 0), XAie_TileLoc(16, 0), XAie_TileLoc(18, 0), XAie_TileLoc(20, 0), XAie_TileLoc(21, 0), XAie_TileLoc(22, 0), XAie_TileLoc(23, 0), XAie_TileLoc(24, 0), XAie_TileLoc(25, 0), XAie_TileLoc(26, 0), XAie_TileLoc(28, 0), XAie_TileLoc(10, 1), XAie_TileLoc(10, 2), XAie_TileLoc(12, 1), XAie_TileLoc(12, 2), XAie_TileLoc(14, 1), XAie_TileLoc(14, 2), XAie_TileLoc(15, 1), XAie_TileLoc(15, 2), XAie_TileLoc(16, 1), XAie_TileLoc(16, 2), XAie_TileLoc(18, 1), XAie_TileLoc(18, 2), XAie_TileLoc(20, 1), XAie_TileLoc(20, 2), XAie_TileLoc(21, 1), XAie_TileLoc(21, 2), XAie_TileLoc(22, 1), XAie_TileLoc(22, 2), XAie_TileLoc(23, 1), XAie_TileLoc(23, 2), XAie_TileLoc(24, 1), XAie_TileLoc(24, 2), XAie_TileLoc(26, 1), XAie_TileLoc(26, 2), XAie_TileLoc(28, 1), XAie_TileLoc(28, 2)};
-    XAie_PmRequestTiles(&DevInst, locs, 68);
+    XAie_LocType locs[21] = {XAie_TileLoc(18, 3), XAie_TileLoc(18, 4), XAie_TileLoc(18, 5), XAie_TileLoc(18, 6), XAie_TileLoc(19, 3), XAie_TileLoc(19, 4), XAie_TileLoc(19, 5), XAie_TileLoc(19, 6), XAie_TileLoc(20, 3), XAie_TileLoc(20, 4), XAie_TileLoc(20, 5), XAie_TileLoc(20, 6), XAie_TileLoc(18, 0), XAie_TileLoc(19, 0), XAie_TileLoc(20, 0), XAie_TileLoc(18, 1), XAie_TileLoc(18, 2), XAie_TileLoc(19, 1), XAie_TileLoc(19, 2), XAie_TileLoc(20, 1), XAie_TileLoc(20, 2)};
+    XAie_PmRequestTiles(&DevInst, locs, 21);
   }
 
 

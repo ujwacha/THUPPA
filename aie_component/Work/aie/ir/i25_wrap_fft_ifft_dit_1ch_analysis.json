@@ -718,11 +718,6 @@
             "SoftFloat": false
         },
         {
-            "FunctionName": "aie::detail::fft_dit_stage<4u, 256u, cint32, cint32, cint16>::run(cint32 const*, cint16 const*, cint16 const*, cint16 const*, unsigned int, unsigned int, unsigned int, bool, cint32*)",
-            "StackSize": 9306,
-            "SoftFloat": false
-        },
-        {
             "FunctionName": "void xf::dsp::aie::fft::dit_1ch::opt_int_stage<cint16, cint32, cint32, cint16, 0, 2, 2048, 11, 0, 4, 1, 12, 4096>(cint16*, cint32*, cint32**, cint16**, unsigned int&, bool&)",
             "StackSize": 9419,
             "SoftFloat": false
@@ -733,8 +728,8 @@
             "SoftFloat": false
         },
         {
-            "FunctionName": "aie::vector<cint32, 8u>::vector()",
-            "StackSize": 8,
+            "FunctionName": "aie::detail::broadcast_bits_common_impl<32u, cint16, 16u>::run(cint16 const&)",
+            "StackSize": 468,
             "SoftFloat": false
         },
         {
@@ -1053,8 +1048,8 @@
             "SoftFloat": false
         },
         {
-            "FunctionName": "aie::detail::broadcast_bits_common_impl<32u, cint16, 16u>::run(cint16 const&)",
-            "StackSize": 468,
+            "FunctionName": "aie::vector<cint32, 8u>::vector()",
+            "StackSize": 8,
             "SoftFloat": false
         },
         {
@@ -1483,11 +1478,6 @@
             "SoftFloat": false
         },
         {
-            "FunctionName": "aie::detail::fft_dit_common<256u, 0u, 4u, cint32, cint32, cint16>::block_size(unsigned int)",
-            "StackSize": 9,
-            "SoftFloat": false
-        },
-        {
             "FunctionName": "void aie::fft_dit_r4_stage<256u, cint32, cint32, cint16>(cint32 const*, cint16 const*, cint16 const*, cint16 const*, unsigned int, unsigned int, unsigned int, bool, cint32*) requires (aie::arch::is<aie::arch::ArchGeneration, aie::arch::ArchGeneration requires ((std::is_same_v<256u, aie::arch::ArchGeneration>)&&...)>)((aie::arch::ArchGeneration)1, (aie::arch::ArchGeneration)2)",
             "StackSize": 9343,
             "SoftFloat": false
@@ -1495,6 +1485,16 @@
         {
             "FunctionName": "aie::detail::fft_dit<256u, 0u, 4u, cint32, cint32, cint16>::dit(aie::detail::fft_dit<256u, 0u, 4u, cint32, cint32, cint16>::input_data const&)",
             "StackSize": 8869,
+            "SoftFloat": false
+        },
+        {
+            "FunctionName": "aie::detail::fft_dit_common<256u, 0u, 4u, cint32, cint32, cint16>::block_size(unsigned int)",
+            "StackSize": 9,
+            "SoftFloat": false
+        },
+        {
+            "FunctionName": "aie::detail::fft_dit_stage<4u, 256u, cint32, cint32, cint16>::run(cint32 const*, cint16 const*, cint16 const*, cint16 const*, unsigned int, unsigned int, unsigned int, bool, cint32*)",
+            "StackSize": 9306,
             "SoftFloat": false
         },
         {
