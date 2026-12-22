@@ -1,0 +1,3 @@
+relativeroot=/home/light/MajorProject/TrapezoidAlgorithm/PairProcessorComponent/sim
+original_argv=--mode hls --csim --config hls_config.cfg --work_dir build 
+

@@ -1,0 +1,159 @@
+<ENTRY>
+{
+ "thisFile": "/home/light/MajorProject/TrapezoidAlgorithm/PairProcessorComponent/sim/build/build.hlsrun_csim_summary",
+ "connectId": "",
+ "serverToken": "",
+ "timestamp": "0"
+}
+</ENTRY>
+<ENTRY>
+{
+ "type": "ET_CmdStep",
+ "dateTimestamp": "Tue Dec 22 14:14:26 2026",
+ "timestampMillis": "1797928166143",
+ "buildStep": {
+  "cmdId": "57dc36e7-bee6-4a20-a246-f52414628b0e",
+  "name": "vitis-run",
+  "logFile": "/home/light/MajorProject/TrapezoidAlgorithm/PairProcessorComponent/sim/build/logs/build.steps.log",
+  "commandLine": "/home/light/FPGA/2026.1/Vitis/bin/unwrapped/lnx64.o/vitis-run  --mode hls --csim --config hls_config.cfg --work_dir build ",
+  "args": [
+   "--mode",
+   "hls",
+   "--csim",
+   "--config",
+   "hls_config.cfg",
+   "--work_dir",
+   "build"
+  ],
+  "iniFiles": [],
+  "cwd": "/home/light/MajorProject/TrapezoidAlgorithm/PairProcessorComponent/sim"
+ }
+}
+</ENTRY>
+<ENTRY>
+{
+ "type": "ET_Status",
+ "dateTimestamp": "Tue Dec 22 14:14:26 2026",
+ "timestampMillis": "1797928166144",
+ "status": {
+  "cmdId": "57dc36e7-bee6-4a20-a246-f52414628b0e",
+  "state": "CS_RUNNING"
+ }
+}
+</ENTRY>
+<ENTRY>
+{
+ "type": "ET_FlowMetaData",
+ "dateTimestamp": "Tue Dec 22 14:14:31 2026",
+ "timestampMillis": "1797928171300",
+ "buildSummary": {
+  "hardwarePlatform": "",
+  "hardwareDsa": "",
+  "platformDirectory": "",
+  "runtime": "",
+  "systemConfig": "",
+  "flow": "BF_RUN",
+  "target": "TT_HLS_C_SIM",
+  "kernels": [
+   {
+    "base": {
+     "type": "KERNEL",
+     "name": "kernel",
+     "file": "",
+     "reports": [],
+     "uuid": ""
+    },
+    "sources": [
+     "/home/light/MajorProject/TrapezoidAlgorithm/PairProcessorComponent/src/main.h",
+     "/home/light/MajorProject/TrapezoidAlgorithm/PairProcessorComponent/src/main.cpp",
+     "/home/light/MajorProject/TrapezoidAlgorithm/PairProcessorComponent/src/processing.cpp",
+     "/home/light/MajorProject/TrapezoidAlgorithm/PairProcessorComponent/src/cost_processors.cpp"
+    ],
+    "psSources": [],
+    "cuNames": [],
+    "type": "HLS",
+    "frequency": 0,
+    "freqUnits": ""
+   }
+  ],
+  "toolVersion": "2026.1"
+ }
+}
+</ENTRY>
+<ENTRY>
+{
+ "type": "ET_SubCmdStep",
+ "dateTimestamp": "Tue Dec 22 14:14:31 2026",
+ "timestampMillis": "1797928171301",
+ "buildStep": {
+  "cmdId": "344255c0-35c3-436e-9ffc-3f89a0060343",
+  "name": "",
+  "logFile": "/home/light/MajorProject/TrapezoidAlgorithm/PairProcessorComponent/sim/build/hls/hls.log",
+  "commandLine": "",
+  "args": [],
+  "iniFiles": [],
+  "cwd": "/home/light/MajorProject/TrapezoidAlgorithm/PairProcessorComponent/sim"
+ }
+}
+</ENTRY>
+<ENTRY>
+{
+ "type": "ET_Status",
+ "dateTimestamp": "Tue Dec 22 14:14:31 2026",
+ "timestampMillis": "1797928171302",
+ "status": {
+  "cmdId": "344255c0-35c3-436e-9ffc-3f89a0060343",
+  "state": "CS_RUNNING"
+ }
+}
+</ENTRY>
+<ENTRY>
+{
+ "type": "ET_Status",
+ "dateTimestamp": "Tue Dec 22 14:15:19 2026",
+ "timestampMillis": "1797928219900",
+ "status": {
+  "cmdId": "344255c0-35c3-436e-9ffc-3f89a0060343",
+  "state": "CS_PASSED"
+ }
+}
+</ENTRY>
+<ENTRY>
+{
+ "type": "ET_Status",
+ "dateTimestamp": "Tue Dec 22 14:15:20 2026",
+ "timestampMillis": "1797928220077",
+ "status": {
+  "cmdId": "57dc36e7-bee6-4a20-a246-f52414628b0e",
+  "state": "CS_PASSED"
+ }
+}
+</ENTRY>
+<ENTRY>
+{
+ "type": "ET_Report",
+ "dateTimestamp": "Tue Dec 22 14:15:20 2026",
+ "timestampMillis": "1797928220078",
+ "report": {
+  "path": "",
+  "name": "",
+  "fileType": "HTML",
+  "reportType": "GLOBAL_RULECHECK_GUIDANCE",
+  "cmdId": ""
+ }
+}
+</ENTRY>
+<ENTRY>
+{
+ "type": "ET_Report",
+ "dateTimestamp": "Tue Dec 22 14:15:20 2026",
+ "timestampMillis": "1797928220078",
+ "report": {
+  "path": "",
+  "name": "",
+  "fileType": "BINARY_PROTOBUF",
+  "reportType": "GLOBAL_RULECHECK_GUIDANCE",
+  "cmdId": ""
+ }
+}
+</ENTRY>
