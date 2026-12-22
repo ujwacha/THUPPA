@@ -1,0 +1,21 @@
+_reserved DMb 0x0 0x40000
+
+_entry_point _main_no_exit_init
+_symbol      _main _after _main_no_exit_init
+_symbol      _main_no_exit_init 0x0
+_symbol buf11 0x74000
+_symbol buf11d 0x78000
+_symbol buf12 0x5c000
+_symbol buf12d 0x58000
+_symbol _ZL20fft_lut_tw256_cint16 0x60000
+_symbol _ZL11sync_buffer  0x44000  //synchronization buffer 
+_stack DM_stack 0x44020  0x400 //stack for core 
+//space for synopsys compiler  at  0x44420  0x1176//heap for core  
+_reserved DMb 0x40000 0x4000
+
+_reserved DMb 0x45596 0x12a6a
+
+_reserved DMb 0x60400 0x13c00
+
+_reserved DMb 0x7c000 0x4000
+_reserved DMb 0x80000 0x80000 // And everything else the core can't see

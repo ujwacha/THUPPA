@@ -1,0 +1,574 @@
+{
+    "inputs": [
+        {
+            "type": "plio",
+            "dataFile": "data/temp_input0.txt",
+            "dataWidth": "128",
+            "frequency": 0.0,
+            "hex": false,
+            "logicalName": "mygraph_tempin0",
+            "direction": "input",
+            "index": 0,
+            "ports": [
+                {
+                    "portName": "in[0]",
+                    "qualifiedName": "mygraph.fft_inst_range0.FFTwinproc.m_fftKernels[0]",
+                    "graphName": "mygraph",
+                    "graphType": "my_graph",
+                    "type": "iobuffer",
+                    "elementType": "cint16",
+                    "direction": "in",
+                    "blockSize": 8192,
+                    "addressingMode": "linear",
+                    "margin": 0,
+                    "isSync": true
+                }
+            ],
+            "qualifiedGraphPortAliasNames": [
+                "mygraph.fft_inst_range0.in[0]"
+            ]
+        },
+        {
+            "type": "plio",
+            "dataFile": "data/temp_input1.txt",
+            "dataWidth": "128",
+            "frequency": 0.0,
+            "hex": false,
+            "logicalName": "mygraph_tempin1",
+            "direction": "input",
+            "index": 1,
+            "ports": [
+                {
+                    "portName": "in[0]",
+                    "qualifiedName": "mygraph.fft_inst_range1.FFTwinproc.m_fftKernels[0]",
+                    "graphName": "mygraph",
+                    "graphType": "my_graph",
+                    "type": "iobuffer",
+                    "elementType": "cint16",
+                    "direction": "in",
+                    "blockSize": 8192,
+                    "addressingMode": "linear",
+                    "margin": 0,
+                    "isSync": true
+                }
+            ],
+            "qualifiedGraphPortAliasNames": [
+                "mygraph.fft_inst_range1.in[0]"
+            ]
+        },
+        {
+            "type": "plio",
+            "dataFile": "data/temp_input2.txt",
+            "dataWidth": "128",
+            "frequency": 0.0,
+            "hex": false,
+            "logicalName": "mygraph_tempin2",
+            "direction": "input",
+            "index": 2,
+            "ports": [
+                {
+                    "portName": "in[0]",
+                    "qualifiedName": "mygraph.fft_inst_range2.FFTwinproc.m_fftKernels[0]",
+                    "graphName": "mygraph",
+                    "graphType": "my_graph",
+                    "type": "iobuffer",
+                    "elementType": "cint16",
+                    "direction": "in",
+                    "blockSize": 8192,
+                    "addressingMode": "linear",
+                    "margin": 0,
+                    "isSync": true
+                }
+            ],
+            "qualifiedGraphPortAliasNames": [
+                "mygraph.fft_inst_range2.in[0]"
+            ]
+        },
+        {
+            "type": "plio",
+            "dataFile": "data/temp_input3.txt",
+            "dataWidth": "128",
+            "frequency": 0.0,
+            "hex": false,
+            "logicalName": "mygraph_tempin3",
+            "direction": "input",
+            "index": 3,
+            "ports": [
+                {
+                    "portName": "in[0]",
+                    "qualifiedName": "mygraph.fft_inst_angle0.FFTstrproc.m_fftKernels[0]",
+                    "graphName": "mygraph",
+                    "graphType": "my_graph",
+                    "type": "stream",
+                    "elementType": "cint16",
+                    "direction": "in",
+                    "blockSize": 0
+                }
+            ],
+            "qualifiedGraphPortAliasNames": [
+                "mygraph.fft_inst_angle0.in[0]"
+            ]
+        },
+        {
+            "type": "plio",
+            "dataFile": "data/temp_input4.txt",
+            "dataWidth": "128",
+            "frequency": 0.0,
+            "hex": false,
+            "logicalName": "mygraph_tempin4",
+            "direction": "input",
+            "index": 4,
+            "ports": [
+                {
+                    "portName": "in[0]",
+                    "qualifiedName": "mygraph.fft_inst_angle1.FFTstrproc.m_fftKernels[0]",
+                    "graphName": "mygraph",
+                    "graphType": "my_graph",
+                    "type": "stream",
+                    "elementType": "cint16",
+                    "direction": "in",
+                    "blockSize": 0
+                }
+            ],
+            "qualifiedGraphPortAliasNames": [
+                "mygraph.fft_inst_angle1.in[0]"
+            ]
+        },
+        {
+            "type": "plio",
+            "dataFile": "data/temp_input5.txt",
+            "dataWidth": "128",
+            "frequency": 0.0,
+            "hex": false,
+            "logicalName": "mygraph_tempin5",
+            "direction": "input",
+            "index": 5,
+            "ports": [
+                {
+                    "portName": "in[0]",
+                    "qualifiedName": "mygraph.fft_inst_angle2.FFTstrproc.m_fftKernels[0]",
+                    "graphName": "mygraph",
+                    "graphType": "my_graph",
+                    "type": "stream",
+                    "elementType": "cint16",
+                    "direction": "in",
+                    "blockSize": 0
+                }
+            ],
+            "qualifiedGraphPortAliasNames": [
+                "mygraph.fft_inst_angle2.in[0]"
+            ]
+        },
+        {
+            "type": "plio",
+            "dataFile": "data/temp_input6.txt",
+            "dataWidth": "128",
+            "frequency": 0.0,
+            "hex": false,
+            "logicalName": "mygraph_tempin6",
+            "direction": "input",
+            "index": 6,
+            "ports": [
+                {
+                    "portName": "in[0]",
+                    "qualifiedName": "mygraph.fft_inst_angle3.FFTstrproc.m_fftKernels[0]",
+                    "graphName": "mygraph",
+                    "graphType": "my_graph",
+                    "type": "stream",
+                    "elementType": "cint16",
+                    "direction": "in",
+                    "blockSize": 0
+                }
+            ],
+            "qualifiedGraphPortAliasNames": [
+                "mygraph.fft_inst_angle3.in[0]"
+            ]
+        },
+        {
+            "type": "plio",
+            "dataFile": "data/temp_input7.txt",
+            "dataWidth": "128",
+            "frequency": 0.0,
+            "hex": false,
+            "logicalName": "mygraph_tempin7",
+            "direction": "input",
+            "index": 7,
+            "ports": [
+                {
+                    "portName": "in[0]",
+                    "qualifiedName": "mygraph.fft_inst_angle4.FFTstrproc.m_fftKernels[0]",
+                    "graphName": "mygraph",
+                    "graphType": "my_graph",
+                    "type": "stream",
+                    "elementType": "cint16",
+                    "direction": "in",
+                    "blockSize": 0
+                }
+            ],
+            "qualifiedGraphPortAliasNames": [
+                "mygraph.fft_inst_angle4.in[0]"
+            ]
+        },
+        {
+            "type": "plio",
+            "dataFile": "data/temp_input8.txt",
+            "dataWidth": "128",
+            "frequency": 0.0,
+            "hex": false,
+            "logicalName": "mygraph_tempin8",
+            "direction": "input",
+            "index": 8,
+            "ports": [
+                {
+                    "portName": "in[0]",
+                    "qualifiedName": "mygraph.fft_inst_angle5.FFTstrproc.m_fftKernels[0]",
+                    "graphName": "mygraph",
+                    "graphType": "my_graph",
+                    "type": "stream",
+                    "elementType": "cint16",
+                    "direction": "in",
+                    "blockSize": 0
+                }
+            ],
+            "qualifiedGraphPortAliasNames": [
+                "mygraph.fft_inst_angle5.in[0]"
+            ]
+        },
+        {
+            "type": "plio",
+            "dataFile": "data/temp_input9.txt",
+            "dataWidth": "128",
+            "frequency": 0.0,
+            "hex": false,
+            "logicalName": "mygraph_tempin9",
+            "direction": "input",
+            "index": 9,
+            "ports": [
+                {
+                    "portName": "in[0]",
+                    "qualifiedName": "mygraph.fft_inst_angle6.FFTstrproc.m_fftKernels[0]",
+                    "graphName": "mygraph",
+                    "graphType": "my_graph",
+                    "type": "stream",
+                    "elementType": "cint16",
+                    "direction": "in",
+                    "blockSize": 0
+                }
+            ],
+            "qualifiedGraphPortAliasNames": [
+                "mygraph.fft_inst_angle6.in[0]"
+            ]
+        },
+        {
+            "type": "plio",
+            "dataFile": "data/temp_input10.txt",
+            "dataWidth": "128",
+            "frequency": 0.0,
+            "hex": false,
+            "logicalName": "mygraph_tempin10",
+            "direction": "input",
+            "index": 10,
+            "ports": [
+                {
+                    "portName": "in[0]",
+                    "qualifiedName": "mygraph.fft_inst_angle7.FFTstrproc.m_fftKernels[0]",
+                    "graphName": "mygraph",
+                    "graphType": "my_graph",
+                    "type": "stream",
+                    "elementType": "cint16",
+                    "direction": "in",
+                    "blockSize": 0
+                }
+            ],
+            "qualifiedGraphPortAliasNames": [
+                "mygraph.fft_inst_angle7.in[0]"
+            ]
+        }
+    ],
+    "outputs": [
+        {
+            "type": "plio",
+            "dataFile": "data/temp_output0.txt",
+            "dataWidth": "128",
+            "frequency": 0.0,
+            "hex": false,
+            "logicalName": "mygraph_tempout0",
+            "direction": "output",
+            "index": 0,
+            "ports": [
+                {
+                    "portName": "out[0]",
+                    "qualifiedName": "mygraph.fft_inst_range0.FFTwinproc.m_fftKernels[3]",
+                    "graphName": "mygraph",
+                    "graphType": "my_graph",
+                    "type": "iobuffer",
+                    "elementType": "cint16",
+                    "direction": "out",
+                    "blockSize": 8192,
+                    "addressingMode": "linear",
+                    "margin": 0,
+                    "isSync": true
+                }
+            ],
+            "qualifiedGraphPortAliasNames": [
+                "mygraph.fft_inst_range0.out[0]"
+            ]
+        },
+        {
+            "type": "plio",
+            "dataFile": "data/temp_output1.txt",
+            "dataWidth": "128",
+            "frequency": 0.0,
+            "hex": false,
+            "logicalName": "mygraph_tempout1",
+            "direction": "output",
+            "index": 1,
+            "ports": [
+                {
+                    "portName": "out[0]",
+                    "qualifiedName": "mygraph.fft_inst_range1.FFTwinproc.m_fftKernels[3]",
+                    "graphName": "mygraph",
+                    "graphType": "my_graph",
+                    "type": "iobuffer",
+                    "elementType": "cint16",
+                    "direction": "out",
+                    "blockSize": 8192,
+                    "addressingMode": "linear",
+                    "margin": 0,
+                    "isSync": true
+                }
+            ],
+            "qualifiedGraphPortAliasNames": [
+                "mygraph.fft_inst_range1.out[0]"
+            ]
+        },
+        {
+            "type": "plio",
+            "dataFile": "data/temp_output2.txt",
+            "dataWidth": "128",
+            "frequency": 0.0,
+            "hex": false,
+            "logicalName": "mygraph_tempout2",
+            "direction": "output",
+            "index": 2,
+            "ports": [
+                {
+                    "portName": "out[0]",
+                    "qualifiedName": "mygraph.fft_inst_range2.FFTwinproc.m_fftKernels[3]",
+                    "graphName": "mygraph",
+                    "graphType": "my_graph",
+                    "type": "iobuffer",
+                    "elementType": "cint16",
+                    "direction": "out",
+                    "blockSize": 8192,
+                    "addressingMode": "linear",
+                    "margin": 0,
+                    "isSync": true
+                }
+            ],
+            "qualifiedGraphPortAliasNames": [
+                "mygraph.fft_inst_range2.out[0]"
+            ]
+        },
+        {
+            "type": "plio",
+            "dataFile": "data/temp_output3.txt",
+            "dataWidth": "128",
+            "frequency": 0.0,
+            "hex": false,
+            "logicalName": "mygraph_tempout3",
+            "direction": "output",
+            "index": 3,
+            "ports": [
+                {
+                    "portName": "out[0]",
+                    "qualifiedName": "mygraph.fft_inst_angle0.FFTstrproc.m_fftKernels[0]",
+                    "graphName": "mygraph",
+                    "graphType": "my_graph",
+                    "type": "stream",
+                    "elementType": "cint16",
+                    "direction": "out",
+                    "blockSize": 0
+                }
+            ],
+            "qualifiedGraphPortAliasNames": [
+                "mygraph.fft_inst_angle0.out[0]"
+            ]
+        },
+        {
+            "type": "plio",
+            "dataFile": "data/temp_output4.txt",
+            "dataWidth": "128",
+            "frequency": 0.0,
+            "hex": false,
+            "logicalName": "mygraph_tempout4",
+            "direction": "output",
+            "index": 4,
+            "ports": [
+                {
+                    "portName": "out[0]",
+                    "qualifiedName": "mygraph.fft_inst_angle1.FFTstrproc.m_fftKernels[0]",
+                    "graphName": "mygraph",
+                    "graphType": "my_graph",
+                    "type": "stream",
+                    "elementType": "cint16",
+                    "direction": "out",
+                    "blockSize": 0
+                }
+            ],
+            "qualifiedGraphPortAliasNames": [
+                "mygraph.fft_inst_angle1.out[0]"
+            ]
+        },
+        {
+            "type": "plio",
+            "dataFile": "data/temp_output5.txt",
+            "dataWidth": "128",
+            "frequency": 0.0,
+            "hex": false,
+            "logicalName": "mygraph_tempout5",
+            "direction": "output",
+            "index": 5,
+            "ports": [
+                {
+                    "portName": "out[0]",
+                    "qualifiedName": "mygraph.fft_inst_angle2.FFTstrproc.m_fftKernels[0]",
+                    "graphName": "mygraph",
+                    "graphType": "my_graph",
+                    "type": "stream",
+                    "elementType": "cint16",
+                    "direction": "out",
+                    "blockSize": 0
+                }
+            ],
+            "qualifiedGraphPortAliasNames": [
+                "mygraph.fft_inst_angle2.out[0]"
+            ]
+        },
+        {
+            "type": "plio",
+            "dataFile": "data/temp_output6.txt",
+            "dataWidth": "128",
+            "frequency": 0.0,
+            "hex": false,
+            "logicalName": "mygraph_tempout6",
+            "direction": "output",
+            "index": 6,
+            "ports": [
+                {
+                    "portName": "out[0]",
+                    "qualifiedName": "mygraph.fft_inst_angle3.FFTstrproc.m_fftKernels[0]",
+                    "graphName": "mygraph",
+                    "graphType": "my_graph",
+                    "type": "stream",
+                    "elementType": "cint16",
+                    "direction": "out",
+                    "blockSize": 0
+                }
+            ],
+            "qualifiedGraphPortAliasNames": [
+                "mygraph.fft_inst_angle3.out[0]"
+            ]
+        },
+        {
+            "type": "plio",
+            "dataFile": "data/temp_output7.txt",
+            "dataWidth": "128",
+            "frequency": 0.0,
+            "hex": false,
+            "logicalName": "mygraph_tempout7",
+            "direction": "output",
+            "index": 7,
+            "ports": [
+                {
+                    "portName": "out[0]",
+                    "qualifiedName": "mygraph.fft_inst_angle4.FFTstrproc.m_fftKernels[0]",
+                    "graphName": "mygraph",
+                    "graphType": "my_graph",
+                    "type": "stream",
+                    "elementType": "cint16",
+                    "direction": "out",
+                    "blockSize": 0
+                }
+            ],
+            "qualifiedGraphPortAliasNames": [
+                "mygraph.fft_inst_angle4.out[0]"
+            ]
+        },
+        {
+            "type": "plio",
+            "dataFile": "data/temp_output8.txt",
+            "dataWidth": "128",
+            "frequency": 0.0,
+            "hex": false,
+            "logicalName": "mygraph_tempout8",
+            "direction": "output",
+            "index": 8,
+            "ports": [
+                {
+                    "portName": "out[0]",
+                    "qualifiedName": "mygraph.fft_inst_angle5.FFTstrproc.m_fftKernels[0]",
+                    "graphName": "mygraph",
+                    "graphType": "my_graph",
+                    "type": "stream",
+                    "elementType": "cint16",
+                    "direction": "out",
+                    "blockSize": 0
+                }
+            ],
+            "qualifiedGraphPortAliasNames": [
+                "mygraph.fft_inst_angle5.out[0]"
+            ]
+        },
+        {
+            "type": "plio",
+            "dataFile": "data/temp_output9.txt",
+            "dataWidth": "128",
+            "frequency": 0.0,
+            "hex": false,
+            "logicalName": "mygraph_tempout9",
+            "direction": "output",
+            "index": 9,
+            "ports": [
+                {
+                    "portName": "out[0]",
+                    "qualifiedName": "mygraph.fft_inst_angle6.FFTstrproc.m_fftKernels[0]",
+                    "graphName": "mygraph",
+                    "graphType": "my_graph",
+                    "type": "stream",
+                    "elementType": "cint16",
+                    "direction": "out",
+                    "blockSize": 0
+                }
+            ],
+            "qualifiedGraphPortAliasNames": [
+                "mygraph.fft_inst_angle6.out[0]"
+            ]
+        },
+        {
+            "type": "plio",
+            "dataFile": "data/temp_output10.txt",
+            "dataWidth": "128",
+            "frequency": 0.0,
+            "hex": false,
+            "logicalName": "mygraph_tempout10",
+            "direction": "output",
+            "index": 10,
+            "ports": [
+                {
+                    "portName": "out[0]",
+                    "qualifiedName": "mygraph.fft_inst_angle7.FFTstrproc.m_fftKernels[0]",
+                    "graphName": "mygraph",
+                    "graphType": "my_graph",
+                    "type": "stream",
+                    "elementType": "cint16",
+                    "direction": "out",
+                    "blockSize": 0
+                }
+            ],
+            "qualifiedGraphPortAliasNames": [
+                "mygraph.fft_inst_angle7.out[0]"
+            ]
+        }
+    ]
+}

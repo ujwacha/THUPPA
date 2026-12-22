@@ -3,6 +3,8 @@
 
 #include <ap_int.h>
 #include <hls_stream.h>
+#include "../../common/complex-math.h"
+#include "../../common/hamming.h"
 
 /* -------------------------------------------------------------------------
  * RangeFFTComponent -- top-level HLS kernel boilerplate.
@@ -28,7 +30,7 @@
 constexpr int kRangeFftLen     = 2048;
 constexpr int kCint16PerBeat   = 4;
 constexpr int kBeatsPerSegment = kRangeFftLen / kCint16PerBeat; // 512
-constexpr int kTotalRxElements = 128;
+constexpr int kTotalRxElements = 2;
 
 
 void singlefft(hls::stream<ap_uint<32>>  &in_beat_00,
@@ -44,20 +46,20 @@ void rx(hls::stream<ap_uint<128>> &in_fft_00,
 	hls::stream<ap_uint<32>>  &out_00,
 	hls::stream<ap_uint<32>>  &out_01);
 
-void kernel(hls::stream<ap_uint<32>>  &in_beat_00,
-            hls::stream<ap_uint<32>>  &in_beat_01,
-            hls::stream<ap_uint<32>>  &in_beat_02,
-            hls::stream<ap_uint<128>> &out_fft_00,
-            hls::stream<ap_uint<128>> &out_fft_01,
-            hls::stream<ap_uint<128>> &out_fft_02,
-            hls::stream<ap_uint<128>> &in_fft_00,
-            hls::stream<ap_uint<128>> &in_fft_01,
-            hls::stream<ap_uint<128>> &in_fft_02,
-            hls::stream<ap_uint<32>>  &out_00,
-            hls::stream<ap_uint<32>>  &out_01,
-            hls::stream<ap_uint<32>>  &out_02,
-            hls::stream<ap_uint<32>>  &out_03,
-            hls::stream<ap_uint<32>>  &out_04,
-            hls::stream<ap_uint<32>>  &out_05);
+void range_fft_kernel(hls::stream<ap_uint<32>>  &in_beat_00,
+                      hls::stream<ap_uint<32>>  &in_beat_01,
+                      hls::stream<ap_uint<32>>  &in_beat_02,
+                      hls::stream<ap_uint<128>> &out_fft_00,
+                      hls::stream<ap_uint<128>> &out_fft_01,
+                      hls::stream<ap_uint<128>> &out_fft_02,
+                      hls::stream<ap_uint<128>> &in_fft_00,
+                      hls::stream<ap_uint<128>> &in_fft_01,
+                      hls::stream<ap_uint<128>> &in_fft_02,
+                      hls::stream<ap_uint<32>>  &out_00,
+                      hls::stream<ap_uint<32>>  &out_01,
+                      hls::stream<ap_uint<32>>  &out_02,
+                      hls::stream<ap_uint<32>>  &out_03,
+                      hls::stream<ap_uint<32>>  &out_04,
+                      hls::stream<ap_uint<32>>  &out_05);
 
 #endif /* RANGE_FFT_COMPONENT_MAIN_H */

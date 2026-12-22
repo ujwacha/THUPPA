@@ -7,7 +7,7 @@
  *   2 x 32-bit AXIS inputs          in_u32_00 .. in_u32_01
  *   1 x AXI-MM master (32-bit)      mm
  *   1 x 16-bit AXIS input            valid_in (bit15 direction, [10:0] index)
- *   1 x RequestIn AXIS input        request_in
+ *   1 x packed 32-bit AXIS input    request_in
  *   1 x 32-bit AXIS output          response_out
  *   8 x 128-bit AXIS outputs        out_fft_00 .. out_fft_07 (to AIE FFTs)
  *   8 x 128-bit AXIS inputs         in_fft_00 .. in_fft_07 (from AIE FFTs)
@@ -70,31 +70,32 @@ void writeback(ap_uint<32>* mm,
   }
 }
 
-void kernel(hls::stream<ap_uint<32>> &in_u32_00,
-            hls::stream<ap_uint<32>> &in_u32_01,
-            ap_uint<32> *mm,
-            hls::stream<ap_uint<16>> &valid_in,
-            hls::stream<RequestIn> &request_in,
-            hls::stream<ap_uint<32>> &response_out,
-            hls::stream<ap_uint<128>> &out_fft_00,
-            hls::stream<ap_uint<128>> &out_fft_01,
-            hls::stream<ap_uint<128>> &out_fft_02,
-            hls::stream<ap_uint<128>> &out_fft_03,
-            hls::stream<ap_uint<128>> &out_fft_04,
-            hls::stream<ap_uint<128>> &out_fft_05,
-            hls::stream<ap_uint<128>> &out_fft_06,
-            hls::stream<ap_uint<128>> &out_fft_07,
-            hls::stream<ap_uint<128>> &in_fft_00,
-            hls::stream<ap_uint<128>> &in_fft_01,
-            hls::stream<ap_uint<128>> &in_fft_02,
-            hls::stream<ap_uint<128>> &in_fft_03,
-            hls::stream<ap_uint<128>> &in_fft_04,
-            hls::stream<ap_uint<128>> &in_fft_05,
-            hls::stream<ap_uint<128>> &in_fft_06,
-            hls::stream<ap_uint<128>> &in_fft_07) {
+void angle_fft_kernel(hls::stream<ap_uint<32>> &in_u32_00,
+                      hls::stream<ap_uint<32>> &in_u32_01,
+                      ap_uint<32> *mm,
+                      hls::stream<ap_uint<16>> &valid_in,
+                      hls::stream<ap_uint<32>> &request_in,
+                      hls::stream<ap_uint<32>> &response_out,
+                      hls::stream<ap_uint<128>> &out_fft_00,
+                      hls::stream<ap_uint<128>> &out_fft_01,
+                      hls::stream<ap_uint<128>> &out_fft_02,
+                      hls::stream<ap_uint<128>> &out_fft_03,
+                      hls::stream<ap_uint<128>> &out_fft_04,
+                      hls::stream<ap_uint<128>> &out_fft_05,
+                      hls::stream<ap_uint<128>> &out_fft_06,
+                      hls::stream<ap_uint<128>> &out_fft_07,
+                      hls::stream<ap_uint<128>> &in_fft_00,
+                      hls::stream<ap_uint<128>> &in_fft_01,
+                      hls::stream<ap_uint<128>> &in_fft_02,
+                      hls::stream<ap_uint<128>> &in_fft_03,
+                      hls::stream<ap_uint<128>> &in_fft_04,
+                      hls::stream<ap_uint<128>> &in_fft_05,
+                      hls::stream<ap_uint<128>> &in_fft_06,
+                      hls::stream<ap_uint<128>> &in_fft_07) {
 
   /* --- AXI-MM master for the 32-bit memory-mapped buffer ------------- */
-#pragma HLS INTERFACE m_axi port = mm offset = slave bundle = gmem
+#pragma HLS INTERFACE m_axi port = mm offset = slave bundle = gmem depth = \
+    540672
 #pragma HLS INTERFACE s_axilite port = mm bundle = control
 
   /* --- 32-bit AXIS input streams -------------------------------------- */

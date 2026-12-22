@@ -1,0 +1,86 @@
+InterposerAnalysis Report 
+Port Name : i0_pi0(Variable Name : tempout0.in[0]) straightthru <stream> : Chnl 
+Upsizer, resize width: 128 
+Port Name : i10_pi0(Variable Name : tempout5.in[0]) straightthru <stream> : Chnl 
+Upsizer, resize width: 128 
+Port Name : i11_po0(Variable Name : tempin5.out[0]) straightthru <stream> : Chnl 
+Downsizer, resize width: 128 
+Port Name : i12_pi0(Variable Name : tempout6.in[0]) straightthru <stream> : Chnl 
+Upsizer, resize width: 128 
+Port Name : i13_po0(Variable Name : tempin6.out[0]) straightthru <stream> : Chnl 
+Downsizer, resize width: 128 
+Port Name : i14_pi0(Variable Name : tempout7.in[0]) straightthru <stream> : Chnl 
+Upsizer, resize width: 128 
+Port Name : i15_po0(Variable Name : tempin7.out[0]) straightthru <stream> : Chnl 
+Downsizer, resize width: 128 
+Port Name : i16_pi0(Variable Name : tempout8.in[0]) straightthru <stream> : Chnl 
+Upsizer, resize width: 128 
+Port Name : i17_po0(Variable Name : tempin8.out[0]) straightthru <stream> : Chnl 
+Downsizer, resize width: 128 
+Port Name : i18_pi0(Variable Name : tempout9.in[0]) straightthru <stream> : Chnl 
+Upsizer, resize width: 128 
+Port Name : i19_po0(Variable Name : tempin9.out[0]) straightthru <stream> : Chnl 
+Downsizer, resize width: 128 
+Port Name : i1_po0(Variable Name : tempin0.out[0]) straightthru <stream> : Chnl 
+Downsizer, resize width: 128 
+Port Name : i20_pi0(Variable Name : tempout10.in[0]) straightthru <stream> : Chnl 
+Upsizer, resize width: 128 
+Port Name : i21_po0(Variable Name : tempin10.out[0]) straightthru <stream> : Chnl 
+Downsizer, resize width: 128 
+Port Name : i22_pi0(Variable Name : m_fftKernels[3].in[0]) straightthru <memory> : Lock Buff 
+Port Name : i22_po0(Variable Name : m_fftKernels[3].out[0]) adaptor <memory,stream> : Lock Buff DMA 
+Port Name : i23_pi0(Variable Name : m_fftKernels[2].in[0]) straightthru <memory> : Lock Buff 
+Port Name : i23_po0(Variable Name : m_fftKernels[2].out[0]) straightthru <memory> : Lock Buff 
+Port Name : i24_pi0(Variable Name : m_fftKernels[1].in[0]) straightthru <memory> : Lock Buff 
+Port Name : i24_po0(Variable Name : m_fftKernels[1].out[0]) straightthru <memory> : Lock Buff 
+Port Name : i25_pi0(Variable Name : m_fftKernels[0].in[0]) adaptor <stream,memory> : Lock Buff DMA 
+Port Name : i25_po0(Variable Name : m_fftKernels[0].out[0]) straightthru <memory> : Lock Buff 
+Port Name : i26_pi0(Variable Name : m_fftKernels[3].in[0]) straightthru <memory> : Lock Buff 
+Port Name : i26_po0(Variable Name : m_fftKernels[3].out[0]) adaptor <memory,stream> : Lock Buff DMA 
+Port Name : i27_pi0(Variable Name : m_fftKernels[2].in[0]) straightthru <memory> : Lock Buff 
+Port Name : i27_po0(Variable Name : m_fftKernels[2].out[0]) straightthru <memory> : Lock Buff 
+Port Name : i28_pi0(Variable Name : m_fftKernels[1].in[0]) straightthru <memory> : Lock Buff 
+Port Name : i28_po0(Variable Name : m_fftKernels[1].out[0]) straightthru <memory> : Lock Buff 
+Port Name : i29_pi0(Variable Name : m_fftKernels[0].in[0]) adaptor <stream,memory> : Lock Buff DMA 
+Port Name : i29_po0(Variable Name : m_fftKernels[0].out[0]) straightthru <memory> : Lock Buff 
+Port Name : i2_pi0(Variable Name : tempout1.in[0]) straightthru <stream> : Chnl 
+Upsizer, resize width: 128 
+Port Name : i30_pi0(Variable Name : m_fftKernels[3].in[0]) straightthru <memory> : Lock Buff 
+Port Name : i30_po0(Variable Name : m_fftKernels[3].out[0]) adaptor <memory,stream> : Lock Buff DMA 
+Port Name : i31_pi0(Variable Name : m_fftKernels[2].in[0]) straightthru <memory> : Lock Buff 
+Port Name : i31_po0(Variable Name : m_fftKernels[2].out[0]) straightthru <memory> : Lock Buff 
+Port Name : i32_pi0(Variable Name : m_fftKernels[1].in[0]) straightthru <memory> : Lock Buff 
+Port Name : i32_po0(Variable Name : m_fftKernels[1].out[0]) straightthru <memory> : Lock Buff 
+Port Name : i33_pi0(Variable Name : m_fftKernels[0].in[0]) adaptor <stream,memory> : Lock Buff DMA 
+Port Name : i33_po0(Variable Name : m_fftKernels[0].out[0]) straightthru <memory> : Lock Buff 
+Port Name : i34_pi0(Variable Name : m_fftKernels[0].in[0]) straightthru <stream> : Chnl 
+Port Name : i34_po0(Variable Name : m_fftKernels[0].out[0]) straightthru <stream> : Chnl 
+Port Name : i35_pi0(Variable Name : m_fftKernels[0].in[0]) straightthru <stream> : Chnl 
+Port Name : i35_po0(Variable Name : m_fftKernels[0].out[0]) straightthru <stream> : Chnl 
+Port Name : i36_pi0(Variable Name : m_fftKernels[0].in[0]) straightthru <stream> : Chnl 
+Port Name : i36_po0(Variable Name : m_fftKernels[0].out[0]) straightthru <stream> : Chnl 
+Port Name : i37_pi0(Variable Name : m_fftKernels[0].in[0]) straightthru <stream> : Chnl 
+Port Name : i37_po0(Variable Name : m_fftKernels[0].out[0]) straightthru <stream> : Chnl 
+Port Name : i38_pi0(Variable Name : m_fftKernels[0].in[0]) straightthru <stream> : Chnl 
+Port Name : i38_po0(Variable Name : m_fftKernels[0].out[0]) straightthru <stream> : Chnl 
+Port Name : i39_pi0(Variable Name : m_fftKernels[0].in[0]) straightthru <stream> : Chnl 
+Port Name : i39_po0(Variable Name : m_fftKernels[0].out[0]) straightthru <stream> : Chnl 
+Port Name : i3_po0(Variable Name : tempin1.out[0]) straightthru <stream> : Chnl 
+Downsizer, resize width: 128 
+Port Name : i40_pi0(Variable Name : m_fftKernels[0].in[0]) straightthru <stream> : Chnl 
+Port Name : i40_po0(Variable Name : m_fftKernels[0].out[0]) straightthru <stream> : Chnl 
+Port Name : i41_pi0(Variable Name : m_fftKernels[0].in[0]) straightthru <stream> : Chnl 
+Port Name : i41_po0(Variable Name : m_fftKernels[0].out[0]) straightthru <stream> : Chnl 
+Port Name : i4_pi0(Variable Name : tempout2.in[0]) straightthru <stream> : Chnl 
+Upsizer, resize width: 128 
+Port Name : i5_po0(Variable Name : tempin2.out[0]) straightthru <stream> : Chnl 
+Downsizer, resize width: 128 
+Port Name : i6_pi0(Variable Name : tempout3.in[0]) straightthru <stream> : Chnl 
+Upsizer, resize width: 128 
+Port Name : i7_po0(Variable Name : tempin3.out[0]) straightthru <stream> : Chnl 
+Downsizer, resize width: 128 
+Port Name : i8_pi0(Variable Name : tempout4.in[0]) straightthru <stream> : Chnl 
+Upsizer, resize width: 128 
+Port Name : i9_po0(Variable Name : tempin4.out[0]) straightthru <stream> : Chnl 
+Downsizer, resize width: 128 
+

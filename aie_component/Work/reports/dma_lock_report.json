@@ -1,0 +1,186 @@
+{
+    "S2MM": [
+        {
+            "KernelPort": {
+                "QualifiedGraphName": "mygraph.fft_inst_range0.FFTwinproc",
+                "VariableName": "mygraph.fft_inst_range0.FFTwinproc.m_fftKernels[0].in[0]"
+            },
+            "BufferInfo": [
+                {
+                    "Column": 23,
+                    "Row": 0,
+                    "Channel": 0,
+                    "LockID": 0,
+                    "ControlBuffer": false,
+                    "AB_Mode": false,
+                    "BD": [
+                        0
+                    ]
+                },
+                {
+                    "Column": 23,
+                    "Row": 0,
+                    "Channel": 0,
+                    "LockID": 0,
+                    "ControlBuffer": false,
+                    "AB_Mode": false,
+                    "BD": [
+                        1
+                    ]
+                }
+            ]
+        },
+        {
+            "KernelPort": {
+                "QualifiedGraphName": "mygraph.fft_inst_range1.FFTwinproc",
+                "VariableName": "mygraph.fft_inst_range1.FFTwinproc.m_fftKernels[0].in[0]"
+            },
+            "BufferInfo": [
+                {
+                    "Column": 21,
+                    "Row": 1,
+                    "Channel": 0,
+                    "LockID": 2,
+                    "ControlBuffer": false,
+                    "AB_Mode": false,
+                    "BD": [
+                        0
+                    ]
+                },
+                {
+                    "Column": 21,
+                    "Row": 1,
+                    "Channel": 0,
+                    "LockID": 2,
+                    "ControlBuffer": false,
+                    "AB_Mode": false,
+                    "BD": [
+                        1
+                    ]
+                }
+            ]
+        },
+        {
+            "KernelPort": {
+                "QualifiedGraphName": "mygraph.fft_inst_range2.FFTwinproc",
+                "VariableName": "mygraph.fft_inst_range2.FFTwinproc.m_fftKernels[0].in[0]"
+            },
+            "BufferInfo": [
+                {
+                    "Column": 18,
+                    "Row": 0,
+                    "Channel": 0,
+                    "LockID": 2,
+                    "ControlBuffer": false,
+                    "AB_Mode": false,
+                    "BD": [
+                        0
+                    ]
+                },
+                {
+                    "Column": 18,
+                    "Row": 0,
+                    "Channel": 0,
+                    "LockID": 2,
+                    "ControlBuffer": false,
+                    "AB_Mode": false,
+                    "BD": [
+                        1
+                    ]
+                }
+            ]
+        }
+    ],
+    "MM2S": [
+        {
+            "KernelPort": {
+                "QualifiedGraphName": "mygraph.fft_inst_range0.FFTwinproc",
+                "VariableName": "mygraph.fft_inst_range0.FFTwinproc.m_fftKernels[3].out[0]"
+            },
+            "BufferInfo": [
+                {
+                    "Column": 24,
+                    "Row": 0,
+                    "Channel": 0,
+                    "LockID": 0,
+                    "ControlBuffer": false,
+                    "AB_Mode": false,
+                    "BD": [
+                        0
+                    ]
+                },
+                {
+                    "Column": 24,
+                    "Row": 0,
+                    "Channel": 0,
+                    "LockID": 0,
+                    "ControlBuffer": false,
+                    "AB_Mode": false,
+                    "BD": [
+                        1
+                    ]
+                }
+            ]
+        },
+        {
+            "KernelPort": {
+                "QualifiedGraphName": "mygraph.fft_inst_range1.FFTwinproc",
+                "VariableName": "mygraph.fft_inst_range1.FFTwinproc.m_fftKernels[3].out[0]"
+            },
+            "BufferInfo": [
+                {
+                    "Column": 22,
+                    "Row": 0,
+                    "Channel": 0,
+                    "LockID": 0,
+                    "ControlBuffer": false,
+                    "AB_Mode": false,
+                    "BD": [
+                        0
+                    ]
+                },
+                {
+                    "Column": 22,
+                    "Row": 0,
+                    "Channel": 0,
+                    "LockID": 0,
+                    "ControlBuffer": false,
+                    "AB_Mode": false,
+                    "BD": [
+                        1
+                    ]
+                }
+            ]
+        },
+        {
+            "KernelPort": {
+                "QualifiedGraphName": "mygraph.fft_inst_range2.FFTwinproc",
+                "VariableName": "mygraph.fft_inst_range2.FFTwinproc.m_fftKernels[3].out[0]"
+            },
+            "BufferInfo": [
+                {
+                    "Column": 16,
+                    "Row": 1,
+                    "Channel": 0,
+                    "LockID": 2,
+                    "ControlBuffer": false,
+                    "AB_Mode": false,
+                    "BD": [
+                        0
+                    ]
+                },
+                {
+                    "Column": 16,
+                    "Row": 1,
+                    "Channel": 0,
+                    "LockID": 2,
+                    "ControlBuffer": false,
+                    "AB_Mode": false,
+                    "BD": [
+                        1
+                    ]
+                }
+            ]
+        }
+    ]
+}

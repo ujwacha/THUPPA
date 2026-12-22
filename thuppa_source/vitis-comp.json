@@ -1,0 +1,19 @@
+{
+  "name": "thuppa_source",
+  "type": "HLS",
+  "configuration": {
+    "componentType": "HLS",
+    "configFiles": [
+      "hls_config.cfg"
+    ],
+    "work_dir": "thuppa_source",
+    "csim_args": "",
+    "csynth_args": "",
+    "cosim_args": "",
+    "package_args": "",
+    "impl_args": ""
+  },
+  "useSysrootToolchain": false,
+  "template": "empty_hls_component",
+  "templateFlow": "VITIS"
+}

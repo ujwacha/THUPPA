@@ -1,0 +1,274 @@
+{
+    "ModulePath": "/home/utsav/major_project/repos/THUPPA/aie_component/Work/aie/ir/i25_wrap_fft_ifft_dit_1ch.cpp",
+    "KernelSourcePath": "/home/utsav/amd/2026.1/tps/xf_dsp/L1/src/aie/fft_ifft_dit_1ch.cpp",
+    "UseCases": [
+        {
+            "Index": 0,
+            "KernelFunction": "xf::dsp::aie::fft::dit_1ch::fft_ifft_dit_1ch<cint16, cint32, cint16, 2048, 1, 11, 0, 4, 0, 2048, 0, 0, 0, 4, 1, 0>::fftMain",
+            "InitializationFunction": "",
+            "KernelClassCtor": "xf::dsp::aie::fft::dit_1ch::fft_ifft_dit_1ch<cint16, cint32, cint16, 2048, 1, 11, 0, 4, 0, 2048, 0, 0, 0, 4, 1, 0>::fft_ifft_dit_1ch",
+            "Instances": [
+                "i25",
+                "i29",
+                "i33"
+            ]
+        }
+    ],
+    "AccessRecords": [],
+    "ControlRegsUsage": {
+        "RndRecords": {},
+        "SatRecords": {},
+        "SymSatRecords": {}
+    },
+    "ParameterLoads": {
+        "_GLOBAL__sub_I_i25_wrap_fft_ifft_dit_1ch.cpp": [],
+        "__regcall3__chessintr___Pvoid_add_2d_int___Pvoid___sint___sint_addr_t_addr_t_addr_t": [
+            "may",
+            "may",
+            "may",
+            "may",
+            "may",
+            "may"
+        ],
+        "__regcall3__chessintr_addr_t_addr_t___sint": [
+            "may"
+        ],
+        "__regcall3__chessintr_uint1_t_uint1_t___sint": [
+            "may"
+        ],
+        "__regcall3__chessintr_uint2_t_uint2_t___uint": [
+            "may"
+        ],
+        "__regcall3__chessintr_uint4_t_uint4_t___uint": [
+            "may"
+        ],
+        "__regcall3__chessintr_uint6_t_uint6_t___sint": [
+            "may"
+        ],
+        "__regcall3__chessintr_v16cint16_concat_x_w_v8cint16_v8cint16": [
+            "may",
+            "may"
+        ],
+        "__regcall3__chessintr_v16cint16_shuffle_v16cint16_v16cint16___uint": [
+            "may",
+            "may",
+            "may"
+        ],
+        "__regcall3__chessintr_v16cint16_undef_v16cint16": [],
+        "__regcall3__chessintr_v16int32_broadcast_s32___sint": [
+            "may"
+        ],
+        "__regcall3__chessintr_v16int32_broadcast_to_v16int32___sint": [
+            "may"
+        ],
+        "__regcall3__chessintr_v4cacc64_ext_ch_v8cacc64": [
+            "may"
+        ],
+        "__regcall3__chessintr_v4cacc64_ext_cl_v8cacc64": [
+            "may"
+        ],
+        "__regcall3__chessintr_v4cacc64_undef_v4cacc64": [],
+        "__regcall3__chessintr_v4cacc64_ups_w2b_v4cint32_uint6_t_uint1_t_uint1_t_uint2_t_bool": [
+            "may",
+            "may",
+            "may",
+            "may",
+            "may"
+        ],
+        "__regcall3__chessintr_v4cint32_lsrs_v4cacc64_uint6_t_uint1_t_uint1_t_uint2_t_uint4_t_bool": [
+            "may",
+            "may",
+            "may",
+            "may",
+            "may",
+            "may"
+        ],
+        "__regcall3__chessintr_v4cint32_undef_v4cint32": [],
+        "__regcall3__chessintr_v8cacc64_addmac16_conf_v8cint32_v16cint16_v8cacc64_v8cacc64___sint_uint1_t_uint1_t": [
+            "may",
+            "may",
+            "may",
+            "may",
+            "may",
+            "may",
+            "may"
+        ],
+        "__regcall3__chessintr_v8cacc64_concat_cm_bm_v4cacc64_v4cacc64": [
+            "may",
+            "may"
+        ],
+        "__regcall3__chessintr_v8cacc64_mac16_conf_v16cint16_v16cint16_v8cacc64___sint_uint1_t_uint1_t": [
+            "may",
+            "may",
+            "may",
+            "may",
+            "may",
+            "may"
+        ],
+        "__regcall3__chessintr_v8cacc64_mac16_conf_v8cint32_v16cint16_v8cacc64___sint_uint1_t_uint1_t": [
+            "may",
+            "may",
+            "may",
+            "may",
+            "may",
+            "may"
+        ],
+        "__regcall3__chessintr_v8cacc64_mul16_conf_v8cint32_v16cint16___sint_uint1_t": [
+            "may",
+            "may",
+            "may",
+            "may"
+        ],
+        "__regcall3__chessintr_v8cacc64_undef_v8cacc64": [],
+        "__regcall3__chessintr_v8cacc64_ups_w2c_v8cint16_uint6_t_uint1_t_uint1_t_uint2_t_bool": [
+            "may",
+            "may",
+            "may",
+            "may",
+            "may"
+        ],
+        "__regcall3__chessintr_v8cint16_ext_xh_v16cint16": [
+            "may"
+        ],
+        "__regcall3__chessintr_v8cint16_ext_xl_v16cint16": [
+            "may"
+        ],
+        "__regcall3__chessintr_v8cint16_undef_v8cint16": [],
+        "__regcall3__chessintr_v8cint32_concat_x_w_v4cint32_v4cint32": [
+            "may",
+            "may"
+        ],
+        "__regcall3__chessintr_v8cint32_undef_v8cint32": [],
+        "__regcall3__chessintr_v8cint32_upd_xh_v8cint32_v4cint32": [
+            "may",
+            "may"
+        ],
+        "__regcall3__chessintr_v8cint32_upd_xl_v8cint32_v4cint32": [
+            "may",
+            "may"
+        ],
+        "fft_ifft_dit_1ch<cint16, cint32, cint16, 2048U, 1U, 11U, 0U, 4U, 0U, 2048U, 0U, 0U, 0U, 4U, 1U, 0U>::fftMain": [
+            "may",
+            "sometimes",
+            "sometimes"
+        ],
+        "i25_user": [],
+        "int __regcall3__chessLcopy<int>(int)": [
+            "may"
+        ],
+        "llvm.assume": [
+            "may"
+        ],
+        "llvm.chess.copy.p0": [
+            "may"
+        ],
+        "llvm.chess.copy.p5": [
+            "may"
+        ],
+        "llvm.chess.init.customint.s_struct.ipd.custom_type.addr_ts.i32.p1": [
+            "may",
+            "may",
+            "may",
+            "may",
+            "may",
+            "may",
+            "may"
+        ],
+        "llvm.chess.init.customint.s_struct.ipd.custom_type.uint1_ts.i32.p1": [
+            "may",
+            "may",
+            "may",
+            "may",
+            "may",
+            "may",
+            "may"
+        ],
+        "llvm.chess.init.customint.s_struct.ipd.custom_type.uint2_ts.i32.p1": [
+            "may",
+            "may",
+            "may",
+            "may",
+            "may",
+            "may",
+            "may"
+        ],
+        "llvm.chess.init.customint.s_struct.ipd.custom_type.uint4_ts.i32.p1": [
+            "may",
+            "may",
+            "may",
+            "may",
+            "may",
+            "may",
+            "may"
+        ],
+        "llvm.chess.init.customint.s_struct.ipd.custom_type.uint6_ts.i32.p1": [
+            "may",
+            "may",
+            "may",
+            "may",
+            "may",
+            "may",
+            "may"
+        ],
+        "llvm.chess_error": [
+            "may"
+        ],
+        "llvm.chess_manifest": [
+            "may"
+        ],
+        "llvm.experimental.noalias.scope.decl": [
+            "may"
+        ],
+        "llvm.is.constant.i1": [
+            "may"
+        ],
+        "llvm.lifetime.end.p0": [
+            "may",
+            "may"
+        ],
+        "llvm.lifetime.start.p0": [
+            "may",
+            "may"
+        ],
+        "llvm.memcpy.p0.p0.i32": [
+            "may",
+            "may",
+            "may",
+            "may"
+        ],
+        "llvm.memset.p0.i32": [
+            "may",
+            "may",
+            "may",
+            "may"
+        ],
+        "llvm.noalias.copy.guard.p0.p0": [
+            "may",
+            "may",
+            "may",
+            "may"
+        ],
+        "llvm.noalias.decl.p0.p0.i32": [
+            "may",
+            "may",
+            "may"
+        ],
+        "llvm.noalias.p0.p0.p0.i32": [
+            "may",
+            "may",
+            "may",
+            "may",
+            "may"
+        ],
+        "llvm.noalias.p5.p0.p0.i32": [
+            "may",
+            "may",
+            "may",
+            "may",
+            "may"
+        ],
+        "run": [
+            "sometimes"
+        ]
+    }
+}

@@ -1,0 +1,679 @@
+{
+    "schema_version": {
+        "major": "1",
+        "minor": "0",
+        "patch": "0"
+    },
+    "aie_metadata": {
+        "driver_config": {
+            "hw_gen": 2,
+            "base_address": 2199023255552,
+            "npi_address": 4140892160,
+            "column_shift": 25,
+            "row_shift": 20,
+            "num_rows": 11,
+            "num_columns": 38,
+            "shim_row": 0,
+            "mem_tile_row_start": 1,
+            "mem_tile_num_rows": 2,
+            "aie_tile_row_start": 3,
+            "aie_tile_num_rows": 8
+        },
+        "aiecompiler_options": {
+            "broadcast_enable_core": true,
+            "graph_iterator_event": false,
+            "enable_multi_layer": false
+        },
+        "graphs": {
+            "graph0": {
+                "id": 0,
+                "name": "mygraph",
+                "core_columns": [
+                    10,
+                    12,
+                    14,
+                    15,
+                    15,
+                    16,
+                    17,
+                    18,
+                    18,
+                    20,
+                    21,
+                    22,
+                    22,
+                    22,
+                    24,
+                    25,
+                    25,
+                    25,
+                    26,
+                    28
+                ],
+                "core_rows": [
+                    0,
+                    0,
+                    0,
+                    0,
+                    1,
+                    0,
+                    1,
+                    0,
+                    1,
+                    0,
+                    0,
+                    0,
+                    1,
+                    2,
+                    0,
+                    0,
+                    1,
+                    2,
+                    0,
+                    0
+                ],
+                "iteration_memory_columns": [
+                    10,
+                    12,
+                    14,
+                    15,
+                    15,
+                    16,
+                    17,
+                    17,
+                    18,
+                    20,
+                    21,
+                    21,
+                    22,
+                    22,
+                    24,
+                    25,
+                    25,
+                    25,
+                    26,
+                    28
+                ],
+                "iteration_memory_rows": [
+                    0,
+                    0,
+                    0,
+                    0,
+                    1,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    1,
+                    0,
+                    0,
+                    2,
+                    0,
+                    0,
+                    0,
+                    3,
+                    0,
+                    0
+                ],
+                "iteration_memory_addresses": [
+                    20612,
+                    20612,
+                    20612,
+                    49156,
+                    49156,
+                    4,
+                    16388,
+                    7396,
+                    32772,
+                    20612,
+                    8196,
+                    4,
+                    4,
+                    4,
+                    49156,
+                    8932,
+                    49156,
+                    4,
+                    20612,
+                    20612
+                ],
+                "multirate_triggers": [
+                    false,
+                    false,
+                    false,
+                    false,
+                    false,
+                    false,
+                    false,
+                    false,
+                    false,
+                    false,
+                    false,
+                    false,
+                    false,
+                    false,
+                    false,
+                    false,
+                    false,
+                    false,
+                    false,
+                    false
+                ],
+                "pl_kernel_instance_names": [],
+                "pl_axi_lite_modes": []
+            }
+        },
+        "TileMapping": {
+            "AIEKernelToTileMapping": [
+                {
+                    "graph": "mygraph.fft_inst_range0.FFTwinproc",
+                    "tile": "aie",
+                    "column": 25,
+                    "row": 0,
+                    "schedule": 0,
+                    "function": "fftMain.m_fftKernels[3]"
+                },
+                {
+                    "graph": "mygraph.fft_inst_range0.FFTwinproc",
+                    "tile": "aie",
+                    "column": 25,
+                    "row": 2,
+                    "schedule": 0,
+                    "function": "fftMain.m_fftKernels[2]"
+                },
+                {
+                    "graph": "mygraph.fft_inst_range0.FFTwinproc",
+                    "tile": "aie",
+                    "column": 25,
+                    "row": 1,
+                    "schedule": 0,
+                    "function": "fftMain.m_fftKernels[1]"
+                },
+                {
+                    "graph": "mygraph.fft_inst_range0.FFTwinproc",
+                    "tile": "aie",
+                    "column": 24,
+                    "row": 0,
+                    "schedule": 0,
+                    "function": "fftMain.m_fftKernels[0]"
+                },
+                {
+                    "graph": "mygraph.fft_inst_range1.FFTwinproc",
+                    "tile": "aie",
+                    "column": 22,
+                    "row": 0,
+                    "schedule": 0,
+                    "function": "fftMain.m_fftKernels[3]"
+                },
+                {
+                    "graph": "mygraph.fft_inst_range1.FFTwinproc",
+                    "tile": "aie",
+                    "column": 22,
+                    "row": 2,
+                    "schedule": 0,
+                    "function": "fftMain.m_fftKernels[2]"
+                },
+                {
+                    "graph": "mygraph.fft_inst_range1.FFTwinproc",
+                    "tile": "aie",
+                    "column": 22,
+                    "row": 1,
+                    "schedule": 0,
+                    "function": "fftMain.m_fftKernels[1]"
+                },
+                {
+                    "graph": "mygraph.fft_inst_range1.FFTwinproc",
+                    "tile": "aie",
+                    "column": 21,
+                    "row": 0,
+                    "schedule": 0,
+                    "function": "fftMain.m_fftKernels[0]"
+                },
+                {
+                    "graph": "mygraph.fft_inst_range2.FFTwinproc",
+                    "tile": "aie",
+                    "column": 16,
+                    "row": 0,
+                    "schedule": 0,
+                    "function": "fftMain.m_fftKernels[3]"
+                },
+                {
+                    "graph": "mygraph.fft_inst_range2.FFTwinproc",
+                    "tile": "aie",
+                    "column": 17,
+                    "row": 1,
+                    "schedule": 0,
+                    "function": "fftMain.m_fftKernels[2]"
+                },
+                {
+                    "graph": "mygraph.fft_inst_range2.FFTwinproc",
+                    "tile": "aie",
+                    "column": 18,
+                    "row": 1,
+                    "schedule": 0,
+                    "function": "fftMain.m_fftKernels[1]"
+                },
+                {
+                    "graph": "mygraph.fft_inst_range2.FFTwinproc",
+                    "tile": "aie",
+                    "column": 18,
+                    "row": 0,
+                    "schedule": 0,
+                    "function": "fftMain.m_fftKernels[0]"
+                },
+                {
+                    "graph": "mygraph.fft_inst_angle0.FFTstrproc",
+                    "tile": "aie",
+                    "column": 12,
+                    "row": 0,
+                    "schedule": 0,
+                    "function": "fftMain.m_fftKernels[0]"
+                },
+                {
+                    "graph": "mygraph.fft_inst_angle1.FFTstrproc",
+                    "tile": "aie",
+                    "column": 20,
+                    "row": 0,
+                    "schedule": 0,
+                    "function": "fftMain.m_fftKernels[0]"
+                },
+                {
+                    "graph": "mygraph.fft_inst_angle2.FFTstrproc",
+                    "tile": "aie",
+                    "column": 15,
+                    "row": 0,
+                    "schedule": 0,
+                    "function": "fftMain.m_fftKernels[0]"
+                },
+                {
+                    "graph": "mygraph.fft_inst_angle3.FFTstrproc",
+                    "tile": "aie",
+                    "column": 14,
+                    "row": 0,
+                    "schedule": 0,
+                    "function": "fftMain.m_fftKernels[0]"
+                },
+                {
+                    "graph": "mygraph.fft_inst_angle4.FFTstrproc",
+                    "tile": "aie",
+                    "column": 28,
+                    "row": 0,
+                    "schedule": 0,
+                    "function": "fftMain.m_fftKernels[0]"
+                },
+                {
+                    "graph": "mygraph.fft_inst_angle5.FFTstrproc",
+                    "tile": "aie",
+                    "column": 10,
+                    "row": 0,
+                    "schedule": 0,
+                    "function": "fftMain.m_fftKernels[0]"
+                },
+                {
+                    "graph": "mygraph.fft_inst_angle6.FFTstrproc",
+                    "tile": "aie",
+                    "column": 15,
+                    "row": 1,
+                    "schedule": 0,
+                    "function": "fftMain.m_fftKernels[0]"
+                },
+                {
+                    "graph": "mygraph.fft_inst_angle7.FFTstrproc",
+                    "tile": "aie",
+                    "column": 26,
+                    "row": 0,
+                    "schedule": 0,
+                    "function": "fftMain.m_fftKernels[0]"
+                }
+            ],
+            "SharedBufferToTileMapping": []
+        },
+        "RTPs": {},
+        "GMIOs": {},
+        "ExternalBufferConfigs": [],
+        "SharedBufferConfigs": [],
+        "PLIOs": {
+            "plio0": {
+                "id": 0,
+                "name": "mygraph.tempout0",
+                "logical_name": "mygraph_tempout0",
+                "shim_column": 25,
+                "slaveOrMaster": 1,
+                "stream_id": 0
+            },
+            "plio1": {
+                "id": 1,
+                "name": "mygraph.tempin0",
+                "logical_name": "mygraph_tempin0",
+                "shim_column": 24,
+                "slaveOrMaster": 0,
+                "stream_id": 0
+            },
+            "plio2": {
+                "id": 2,
+                "name": "mygraph.tempout1",
+                "logical_name": "mygraph_tempout1",
+                "shim_column": 22,
+                "slaveOrMaster": 1,
+                "stream_id": 0
+            },
+            "plio3": {
+                "id": 3,
+                "name": "mygraph.tempin1",
+                "logical_name": "mygraph_tempin1",
+                "shim_column": 21,
+                "slaveOrMaster": 0,
+                "stream_id": 0
+            },
+            "plio4": {
+                "id": 4,
+                "name": "mygraph.tempout2",
+                "logical_name": "mygraph_tempout2",
+                "shim_column": 16,
+                "slaveOrMaster": 1,
+                "stream_id": 0
+            },
+            "plio5": {
+                "id": 5,
+                "name": "mygraph.tempin2",
+                "logical_name": "mygraph_tempin2",
+                "shim_column": 18,
+                "slaveOrMaster": 0,
+                "stream_id": 0
+            },
+            "plio6": {
+                "id": 6,
+                "name": "mygraph.tempout3",
+                "logical_name": "mygraph_tempout3",
+                "shim_column": 12,
+                "slaveOrMaster": 1,
+                "stream_id": 0
+            },
+            "plio7": {
+                "id": 7,
+                "name": "mygraph.tempin3",
+                "logical_name": "mygraph_tempin3",
+                "shim_column": 12,
+                "slaveOrMaster": 0,
+                "stream_id": 0
+            },
+            "plio8": {
+                "id": 8,
+                "name": "mygraph.tempout4",
+                "logical_name": "mygraph_tempout4",
+                "shim_column": 20,
+                "slaveOrMaster": 1,
+                "stream_id": 0
+            },
+            "plio9": {
+                "id": 9,
+                "name": "mygraph.tempin4",
+                "logical_name": "mygraph_tempin4",
+                "shim_column": 20,
+                "slaveOrMaster": 0,
+                "stream_id": 0
+            },
+            "plio10": {
+                "id": 10,
+                "name": "mygraph.tempout5",
+                "logical_name": "mygraph_tempout5",
+                "shim_column": 15,
+                "slaveOrMaster": 1,
+                "stream_id": 2
+            },
+            "plio11": {
+                "id": 11,
+                "name": "mygraph.tempin5",
+                "logical_name": "mygraph_tempin5",
+                "shim_column": 15,
+                "slaveOrMaster": 0,
+                "stream_id": 0
+            },
+            "plio12": {
+                "id": 12,
+                "name": "mygraph.tempout6",
+                "logical_name": "mygraph_tempout6",
+                "shim_column": 14,
+                "slaveOrMaster": 1,
+                "stream_id": 0
+            },
+            "plio13": {
+                "id": 13,
+                "name": "mygraph.tempin6",
+                "logical_name": "mygraph_tempin6",
+                "shim_column": 14,
+                "slaveOrMaster": 0,
+                "stream_id": 0
+            },
+            "plio14": {
+                "id": 14,
+                "name": "mygraph.tempout7",
+                "logical_name": "mygraph_tempout7",
+                "shim_column": 28,
+                "slaveOrMaster": 1,
+                "stream_id": 0
+            },
+            "plio15": {
+                "id": 15,
+                "name": "mygraph.tempin7",
+                "logical_name": "mygraph_tempin7",
+                "shim_column": 28,
+                "slaveOrMaster": 0,
+                "stream_id": 0
+            },
+            "plio16": {
+                "id": 16,
+                "name": "mygraph.tempout8",
+                "logical_name": "mygraph_tempout8",
+                "shim_column": 10,
+                "slaveOrMaster": 1,
+                "stream_id": 0
+            },
+            "plio17": {
+                "id": 17,
+                "name": "mygraph.tempin8",
+                "logical_name": "mygraph_tempin8",
+                "shim_column": 10,
+                "slaveOrMaster": 0,
+                "stream_id": 0
+            },
+            "plio18": {
+                "id": 18,
+                "name": "mygraph.tempout9",
+                "logical_name": "mygraph_tempout9",
+                "shim_column": 15,
+                "slaveOrMaster": 1,
+                "stream_id": 4
+            },
+            "plio19": {
+                "id": 19,
+                "name": "mygraph.tempin9",
+                "logical_name": "mygraph_tempin9",
+                "shim_column": 15,
+                "slaveOrMaster": 0,
+                "stream_id": 4
+            },
+            "plio20": {
+                "id": 20,
+                "name": "mygraph.tempout10",
+                "logical_name": "mygraph_tempout10",
+                "shim_column": 26,
+                "slaveOrMaster": 1,
+                "stream_id": 0
+            },
+            "plio21": {
+                "id": 21,
+                "name": "mygraph.tempin10",
+                "logical_name": "mygraph_tempin10",
+                "shim_column": 26,
+                "slaveOrMaster": 0,
+                "stream_id": 0
+            }
+        },
+        "EventGraphs": {
+            "graph0": {
+                "id": 0,
+                "name": "mygraph",
+                "core_columns": [
+                    10,
+                    12,
+                    14,
+                    15,
+                    15,
+                    16,
+                    17,
+                    18,
+                    18,
+                    20,
+                    21,
+                    22,
+                    22,
+                    22,
+                    24,
+                    25,
+                    25,
+                    25,
+                    26,
+                    28
+                ],
+                "core_rows": [
+                    0,
+                    0,
+                    0,
+                    0,
+                    1,
+                    0,
+                    1,
+                    0,
+                    1,
+                    0,
+                    0,
+                    0,
+                    1,
+                    2,
+                    0,
+                    0,
+                    1,
+                    2,
+                    0,
+                    0
+                ],
+                "dma_columns": [
+                    18,
+                    21,
+                    23,
+                    16,
+                    22,
+                    24
+                ],
+                "dma_rows": [
+                    0,
+                    1,
+                    0,
+                    1,
+                    0,
+                    0
+                ]
+            }
+        },
+        "DeviceData": {
+            "AIEBaseAddress": "0x20000000000",
+            "AIEFrequency": 1250
+        },
+        "TraceGMIOs": {},
+        "AIEConfigsForTraceAndProfile": {
+            "GMIOs": {},
+            "PLIOs": {
+                "plio0": {
+                    "logical_name": "mygraph_tempout0",
+                    "data_width": 128
+                },
+                "plio1": {
+                    "logical_name": "mygraph_tempin0",
+                    "data_width": 128
+                },
+                "plio2": {
+                    "logical_name": "mygraph_tempout1",
+                    "data_width": 128
+                },
+                "plio3": {
+                    "logical_name": "mygraph_tempin1",
+                    "data_width": 128
+                },
+                "plio4": {
+                    "logical_name": "mygraph_tempout2",
+                    "data_width": 128
+                },
+                "plio5": {
+                    "logical_name": "mygraph_tempin2",
+                    "data_width": 128
+                },
+                "plio6": {
+                    "logical_name": "mygraph_tempout3",
+                    "data_width": 128
+                },
+                "plio7": {
+                    "logical_name": "mygraph_tempin3",
+                    "data_width": 128
+                },
+                "plio8": {
+                    "logical_name": "mygraph_tempout4",
+                    "data_width": 128
+                },
+                "plio9": {
+                    "logical_name": "mygraph_tempin4",
+                    "data_width": 128
+                },
+                "plio10": {
+                    "logical_name": "mygraph_tempout5",
+                    "data_width": 128
+                },
+                "plio11": {
+                    "logical_name": "mygraph_tempin5",
+                    "data_width": 128
+                },
+                "plio12": {
+                    "logical_name": "mygraph_tempout6",
+                    "data_width": 128
+                },
+                "plio13": {
+                    "logical_name": "mygraph_tempin6",
+                    "data_width": 128
+                },
+                "plio14": {
+                    "logical_name": "mygraph_tempout7",
+                    "data_width": 128
+                },
+                "plio15": {
+                    "logical_name": "mygraph_tempin7",
+                    "data_width": 128
+                },
+                "plio16": {
+                    "logical_name": "mygraph_tempout8",
+                    "data_width": 128
+                },
+                "plio17": {
+                    "logical_name": "mygraph_tempin8",
+                    "data_width": 128
+                },
+                "plio18": {
+                    "logical_name": "mygraph_tempout9",
+                    "data_width": 128
+                },
+                "plio19": {
+                    "logical_name": "mygraph_tempin9",
+                    "data_width": 128
+                },
+                "plio20": {
+                    "logical_name": "mygraph_tempout10",
+                    "data_width": 128
+                },
+                "plio21": {
+                    "logical_name": "mygraph_tempin10",
+                    "data_width": 128
+                }
+            }
+        }
+    }
+}

@@ -1,0 +1,17 @@
+{
+  "AIE": {
+    "ai_engine_0": {
+      "startColumn": 0,
+      "numColumns": 38,
+      "partitions": [
+        {
+          "startColumn": 0,
+          "numColumns": 38,
+          "uuid": "0x7378f43f2805ca17789fbecf59ca96b9",
+          "aie_pl_intf_id": "0x59ca96b9",
+          "namespace": ""
+        }
+      ]
+    }
+  }
+}

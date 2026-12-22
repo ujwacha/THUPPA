@@ -1,0 +1,1134 @@
+{
+  "NodeConstraints": {
+    "mygraph_tempout0": {
+      "shim": {
+        "column": 25,
+        "channel": 0
+      }
+    },
+    "mygraph_tempin0": {
+      "shim": {
+        "column": 24,
+        "channel": 0
+      }
+    },
+    "mygraph_tempout5": {
+      "shim": {
+        "column": 15,
+        "channel": 2
+      }
+    },
+    "mygraph_tempin5": {
+      "shim": {
+        "column": 15,
+        "channel": 0
+      }
+    },
+    "mygraph_tempout6": {
+      "shim": {
+        "column": 14,
+        "channel": 0
+      }
+    },
+    "mygraph_tempin6": {
+      "shim": {
+        "column": 14,
+        "channel": 0
+      }
+    },
+    "mygraph_tempout7": {
+      "shim": {
+        "column": 28,
+        "channel": 0
+      }
+    },
+    "mygraph_tempin7": {
+      "shim": {
+        "column": 28,
+        "channel": 0
+      }
+    },
+    "mygraph_tempout8": {
+      "shim": {
+        "column": 10,
+        "channel": 0
+      }
+    },
+    "mygraph_tempin8": {
+      "shim": {
+        "column": 10,
+        "channel": 0
+      }
+    },
+    "mygraph_tempout9": {
+      "shim": {
+        "column": 15,
+        "channel": 4
+      }
+    },
+    "mygraph_tempin9": {
+      "shim": {
+        "column": 15,
+        "channel": 4
+      }
+    },
+    "mygraph_tempout1": {
+      "shim": {
+        "column": 22,
+        "channel": 0
+      }
+    },
+    "mygraph_tempout10": {
+      "shim": {
+        "column": 26,
+        "channel": 0
+      }
+    },
+    "mygraph_tempin10": {
+      "shim": {
+        "column": 26,
+        "channel": 0
+      }
+    },
+    "mygraph.fft_inst_range0.FFTwinproc.m_fftKernels[3]": {
+      "tile": {
+        "column": 25,
+        "row": 0,
+        "tile_type": "core"
+      },
+      "reserved_memory": {
+        "column": 25,
+        "row": 0,
+        "bankId": 0,
+        "offset": 8928
+      }
+    },
+    "mygraph.fft_inst_range0.FFTwinproc.m_fftKernels[2]": {
+      "tile": {
+        "column": 25,
+        "row": 2,
+        "tile_type": "core"
+      },
+      "reserved_memory": {
+        "column": 25,
+        "row": 3,
+        "bankId": 0,
+        "offset": 0
+      }
+    },
+    "mygraph.fft_inst_range0.FFTwinproc.m_fftKernels[1]": {
+      "tile": {
+        "column": 25,
+        "row": 1,
+        "tile_type": "core"
+      },
+      "reserved_memory": {
+        "column": 25,
+        "row": 0,
+        "bankId": 3,
+        "offset": 0
+      }
+    },
+    "mygraph.fft_inst_range0.FFTwinproc.m_fftKernels[0]": {
+      "tile": {
+        "column": 24,
+        "row": 0,
+        "tile_type": "core"
+      },
+      "reserved_memory": {
+        "column": 24,
+        "row": 0,
+        "bankId": 3,
+        "offset": 0
+      }
+    },
+    "mygraph.fft_inst_range1.FFTwinproc.m_fftKernels[3]": {
+      "tile": {
+        "column": 22,
+        "row": 0,
+        "tile_type": "core"
+      },
+      "reserved_memory": {
+        "column": 21,
+        "row": 0,
+        "bankId": 0,
+        "offset": 0
+      }
+    },
+    "mygraph.fft_inst_range1.FFTwinproc.m_fftKernels[2]": {
+      "tile": {
+        "column": 22,
+        "row": 2,
+        "tile_type": "core"
+      },
+      "reserved_memory": {
+        "column": 22,
+        "row": 2,
+        "bankId": 0,
+        "offset": 0
+      }
+    },
+    "mygraph.fft_inst_range1.FFTwinproc.m_fftKernels[1]": {
+      "tile": {
+        "column": 22,
+        "row": 1,
+        "tile_type": "core"
+      },
+      "reserved_memory": {
+        "column": 22,
+        "row": 0,
+        "bankId": 0,
+        "offset": 0
+      }
+    },
+    "mygraph.fft_inst_range1.FFTwinproc.m_fftKernels[0]": {
+      "tile": {
+        "column": 21,
+        "row": 0,
+        "tile_type": "core"
+      },
+      "reserved_memory": {
+        "column": 21,
+        "row": 1,
+        "bankId": 0,
+        "offset": 8192
+      }
+    },
+    "mygraph_tempin1": {
+      "shim": {
+        "column": 21,
+        "channel": 0
+      }
+    },
+    "mygraph.fft_inst_range2.FFTwinproc.m_fftKernels[3]": {
+      "tile": {
+        "column": 16,
+        "row": 0,
+        "tile_type": "core"
+      },
+      "reserved_memory": {
+        "column": 16,
+        "row": 0,
+        "bankId": 0,
+        "offset": 0
+      }
+    },
+    "mygraph.fft_inst_range2.FFTwinproc.m_fftKernels[2]": {
+      "tile": {
+        "column": 17,
+        "row": 1,
+        "tile_type": "core"
+      },
+      "reserved_memory": {
+        "column": 17,
+        "row": 0,
+        "bankId": 1,
+        "offset": 0
+      }
+    },
+    "mygraph.fft_inst_range2.FFTwinproc.m_fftKernels[1]": {
+      "tile": {
+        "column": 18,
+        "row": 1,
+        "tile_type": "core"
+      },
+      "reserved_memory": {
+        "column": 18,
+        "row": 0,
+        "bankId": 2,
+        "offset": 0
+      }
+    },
+    "mygraph.fft_inst_range2.FFTwinproc.m_fftKernels[0]": {
+      "tile": {
+        "column": 18,
+        "row": 0,
+        "tile_type": "core"
+      },
+      "reserved_memory": {
+        "column": 17,
+        "row": 0,
+        "bankId": 0,
+        "offset": 7392
+      }
+    },
+    "mygraph.fft_inst_angle0.FFTstrproc.m_fftKernels[0]": {
+      "tile": {
+        "column": 12,
+        "row": 0,
+        "tile_type": "core"
+      },
+      "reserved_memory": {
+        "column": 12,
+        "row": 0,
+        "bankId": 1,
+        "offset": 4224
+      }
+    },
+    "mygraph.fft_inst_angle1.FFTstrproc.m_fftKernels[0]": {
+      "tile": {
+        "column": 20,
+        "row": 0,
+        "tile_type": "core"
+      },
+      "reserved_memory": {
+        "column": 20,
+        "row": 0,
+        "bankId": 1,
+        "offset": 4224
+      }
+    },
+    "mygraph.fft_inst_angle2.FFTstrproc.m_fftKernels[0]": {
+      "tile": {
+        "column": 15,
+        "row": 0,
+        "tile_type": "core"
+      },
+      "reserved_memory": {
+        "column": 15,
+        "row": 0,
+        "bankId": 3,
+        "offset": 0
+      }
+    },
+    "mygraph.fft_inst_angle3.FFTstrproc.m_fftKernels[0]": {
+      "tile": {
+        "column": 14,
+        "row": 0,
+        "tile_type": "core"
+      },
+      "reserved_memory": {
+        "column": 14,
+        "row": 0,
+        "bankId": 1,
+        "offset": 4224
+      }
+    },
+    "mygraph.fft_inst_angle4.FFTstrproc.m_fftKernels[0]": {
+      "tile": {
+        "column": 28,
+        "row": 0,
+        "tile_type": "core"
+      },
+      "reserved_memory": {
+        "column": 28,
+        "row": 0,
+        "bankId": 1,
+        "offset": 4224
+      }
+    },
+    "mygraph.fft_inst_angle5.FFTstrproc.m_fftKernels[0]": {
+      "tile": {
+        "column": 10,
+        "row": 0,
+        "tile_type": "core"
+      },
+      "reserved_memory": {
+        "column": 10,
+        "row": 0,
+        "bankId": 1,
+        "offset": 4224
+      }
+    },
+    "mygraph_tempout2": {
+      "shim": {
+        "column": 16,
+        "channel": 0
+      }
+    },
+    "mygraph.fft_inst_angle6.FFTstrproc.m_fftKernels[0]": {
+      "tile": {
+        "column": 15,
+        "row": 1,
+        "tile_type": "core"
+      },
+      "reserved_memory": {
+        "column": 15,
+        "row": 1,
+        "bankId": 3,
+        "offset": 0
+      }
+    },
+    "mygraph.fft_inst_angle7.FFTstrproc.m_fftKernels[0]": {
+      "tile": {
+        "column": 26,
+        "row": 0,
+        "tile_type": "core"
+      },
+      "reserved_memory": {
+        "column": 26,
+        "row": 0,
+        "bankId": 1,
+        "offset": 4224
+      }
+    },
+    "mygraph_tempin2": {
+      "shim": {
+        "column": 18,
+        "channel": 0
+      }
+    },
+    "mygraph_tempout3": {
+      "shim": {
+        "column": 12,
+        "channel": 0
+      }
+    },
+    "mygraph_tempin3": {
+      "shim": {
+        "column": 12,
+        "channel": 0
+      }
+    },
+    "mygraph_tempout4": {
+      "shim": {
+        "column": 20,
+        "channel": 0
+      }
+    },
+    "mygraph_tempin4": {
+      "shim": {
+        "column": 20,
+        "channel": 0
+      }
+    }
+  },
+  "PortConstraints": {
+    "mygraph.fft_inst_range0.FFTwinproc.fft_buf1[3]": {
+      "buffers": [{
+          "column": 24,
+          "row": 0,
+          "bankId": 1,
+          "offset": 0
+        }]
+    },
+    "mygraph.fft_inst_range0.FFTwinproc.fft_lut2[3]": {
+      "buffers": [{
+          "column": 25,
+          "row": 0,
+          "bankId": 2,
+          "offset": 0
+        }]
+    },
+    "mygraph.fft_inst_range0.FFTwinproc.fft_lut3[3]": {
+      "buffers": [{
+          "column": 25,
+          "row": 0,
+          "bankId": 1,
+          "offset": 3840
+        }]
+    },
+    "mygraph.fft_inst_range0.FFTwinproc.m_fftKernels[3].in[0]": {
+      "buffers": [{
+          "column": 25,
+          "row": 1,
+          "bankId": 3,
+          "offset": 0
+        }, {
+          "column": 25,
+          "row": 1,
+          "bankId": 1,
+          "offset": 0
+        }]
+    },
+    "mygraph.fft_inst_range0.FFTwinproc.m_fftKernels[3].out[0]": {
+      "buffers": [{
+          "column": 24,
+          "row": 0,
+          "bankId": 2,
+          "offset": 0
+        }, {
+          "column": 24,
+          "row": 0,
+          "bankId": 3,
+          "offset": 8192
+        }]
+    },
+    "mygraph.fft_inst_range0.FFTwinproc.fft_lut4[2]": {
+      "buffers": [{
+          "column": 25,
+          "row": 1,
+          "bankId": 2,
+          "offset": 0
+        }]
+    },
+    "mygraph.fft_inst_range0.FFTwinproc.m_fftKernels[2].in[0]": {
+      "buffers": [{
+          "column": 25,
+          "row": 2,
+          "bankId": 1,
+          "offset": 0
+        }, {
+          "column": 25,
+          "row": 2,
+          "bankId": 0,
+          "offset": 0
+        }]
+    },
+    "mygraph.fft_inst_range0.FFTwinproc.m_fftKernels[2].out[0]": {
+      "buffers": [{
+          "column": 25,
+          "row": 1,
+          "bankId": 3,
+          "offset": 0
+        }, {
+          "column": 25,
+          "row": 1,
+          "bankId": 1,
+          "offset": 0
+        }]
+    },
+    "mygraph.fft_inst_range0.FFTwinproc.fft_buf1[3]": {
+      "buffers": [{
+          "column": 25,
+          "row": 1,
+          "bankId": 0,
+          "offset": 0
+        }]
+    },
+    "mygraph.fft_inst_range0.FFTwinproc.m_fftKernels[1].in[0]": {
+      "buffers": [{
+          "column": 24,
+          "row": 1,
+          "bankId": 1,
+          "offset": 0
+        }, {
+          "column": 24,
+          "row": 1,
+          "bankId": 2,
+          "offset": 0
+        }]
+    },
+    "mygraph.fft_inst_range0.FFTwinproc.m_fftKernels[1].out[0]": {
+      "buffers": [{
+          "column": 25,
+          "row": 2,
+          "bankId": 1,
+          "offset": 0
+        }, {
+          "column": 25,
+          "row": 2,
+          "bankId": 0,
+          "offset": 0
+        }]
+    },
+    "mygraph.fft_inst_range0.FFTwinproc.fft_buf1[3]": {
+      "buffers": [{
+          "column": 24,
+          "row": 1,
+          "bankId": 0,
+          "offset": 0
+        }]
+    },
+    "mygraph.fft_inst_range0.FFTwinproc.fft_buf2[0]": {
+      "buffers": [{
+          "column": 24,
+          "row": 0,
+          "bankId": 0,
+          "offset": 0
+        }]
+    },
+    "mygraph.fft_inst_range0.FFTwinproc.m_fftKernels[0].in[0]": {
+      "buffers": [{
+          "column": 23,
+          "row": 0,
+          "bankId": 0,
+          "offset": 0
+        }, {
+          "column": 23,
+          "row": 0,
+          "bankId": 1,
+          "offset": 0
+        }]
+    },
+    "mygraph.fft_inst_range0.FFTwinproc.m_fftKernels[0].out[0]": {
+      "buffers": [{
+          "column": 24,
+          "row": 1,
+          "bankId": 1,
+          "offset": 0
+        }, {
+          "column": 24,
+          "row": 1,
+          "bankId": 2,
+          "offset": 0
+        }]
+    },
+    "mygraph.fft_inst_range1.FFTwinproc.fft_buf1[3]": {
+      "buffers": [{
+          "column": 22,
+          "row": 1,
+          "bankId": 1,
+          "offset": 0
+        }]
+    },
+    "mygraph.fft_inst_range1.FFTwinproc.fft_lut2[3]": {
+      "buffers": [{
+          "column": 22,
+          "row": 1,
+          "bankId": 2,
+          "offset": 0
+        }]
+    },
+    "mygraph.fft_inst_range1.FFTwinproc.fft_lut3[3]": {
+      "buffers": [{
+          "column": 21,
+          "row": 0,
+          "bankId": 3,
+          "offset": 0
+        }]
+    },
+    "mygraph.fft_inst_range1.FFTwinproc.m_fftKernels[3].in[0]": {
+      "buffers": [{
+          "column": 22,
+          "row": 1,
+          "bankId": 3,
+          "offset": 0
+        }, {
+          "column": 22,
+          "row": 1,
+          "bankId": 0,
+          "offset": 0
+        }]
+    },
+    "mygraph.fft_inst_range1.FFTwinproc.m_fftKernels[3].out[0]": {
+      "buffers": [{
+          "column": 22,
+          "row": 0,
+          "bankId": 2,
+          "offset": 0
+        }, {
+          "column": 22,
+          "row": 0,
+          "bankId": 3,
+          "offset": 0
+        }]
+    },
+    "mygraph.fft_inst_range1.FFTwinproc.fft_lut4[2]": {
+      "buffers": [{
+          "column": 21,
+          "row": 2,
+          "bankId": 0,
+          "offset": 0
+        }]
+    },
+    "mygraph.fft_inst_range1.FFTwinproc.m_fftKernels[2].in[0]": {
+      "buffers": [{
+          "column": 22,
+          "row": 2,
+          "bankId": 1,
+          "offset": 0
+        }, {
+          "column": 22,
+          "row": 2,
+          "bankId": 3,
+          "offset": 0
+        }]
+    },
+    "mygraph.fft_inst_range1.FFTwinproc.m_fftKernels[2].out[0]": {
+      "buffers": [{
+          "column": 22,
+          "row": 1,
+          "bankId": 3,
+          "offset": 0
+        }, {
+          "column": 22,
+          "row": 1,
+          "bankId": 0,
+          "offset": 0
+        }]
+    },
+    "mygraph.fft_inst_range1.FFTwinproc.fft_buf1[3]": {
+      "buffers": [{
+          "column": 22,
+          "row": 0,
+          "bankId": 1,
+          "offset": 0
+        }]
+    },
+    "mygraph.fft_inst_range1.FFTwinproc.m_fftKernels[1].in[0]": {
+      "buffers": [{
+          "column": 21,
+          "row": 1,
+          "bankId": 2,
+          "offset": 0
+        }, {
+          "column": 21,
+          "row": 1,
+          "bankId": 3,
+          "offset": 0
+        }]
+    },
+    "mygraph.fft_inst_range1.FFTwinproc.m_fftKernels[1].out[0]": {
+      "buffers": [{
+          "column": 22,
+          "row": 2,
+          "bankId": 1,
+          "offset": 0
+        }, {
+          "column": 22,
+          "row": 2,
+          "bankId": 3,
+          "offset": 0
+        }]
+    },
+    "mygraph.fft_inst_range1.FFTwinproc.fft_buf1[3]": {
+      "buffers": [{
+          "column": 21,
+          "row": 0,
+          "bankId": 2,
+          "offset": 0
+        }]
+    },
+    "mygraph.fft_inst_range1.FFTwinproc.fft_buf2[0]": {
+      "buffers": [{
+          "column": 21,
+          "row": 0,
+          "bankId": 1,
+          "offset": 0
+        }]
+    },
+    "mygraph.fft_inst_range1.FFTwinproc.m_fftKernels[0].in[0]": {
+      "buffers": [{
+          "column": 21,
+          "row": 1,
+          "bankId": 0,
+          "offset": 0
+        }, {
+          "column": 21,
+          "row": 1,
+          "bankId": 1,
+          "offset": 0
+        }]
+    },
+    "mygraph.fft_inst_range1.FFTwinproc.m_fftKernels[0].out[0]": {
+      "buffers": [{
+          "column": 21,
+          "row": 1,
+          "bankId": 2,
+          "offset": 0
+        }, {
+          "column": 21,
+          "row": 1,
+          "bankId": 3,
+          "offset": 0
+        }]
+    },
+    "mygraph.fft_inst_range2.FFTwinproc.fft_buf1[3]": {
+      "buffers": [{
+          "column": 16,
+          "row": 0,
+          "bankId": 2,
+          "offset": 0
+        }]
+    },
+    "mygraph.fft_inst_range2.FFTwinproc.fft_lut2[3]": {
+      "buffers": [{
+          "column": 16,
+          "row": 0,
+          "bankId": 3,
+          "offset": 0
+        }]
+    },
+    "mygraph.fft_inst_range2.FFTwinproc.fft_lut3[3]": {
+      "buffers": [{
+          "column": 16,
+          "row": 0,
+          "bankId": 1,
+          "offset": 0
+        }]
+    },
+    "mygraph.fft_inst_range2.FFTwinproc.m_fftKernels[3].in[0]": {
+      "buffers": [{
+          "column": 16,
+          "row": 1,
+          "bankId": 3,
+          "offset": 0
+        }, {
+          "column": 16,
+          "row": 1,
+          "bankId": 2,
+          "offset": 0
+        }]
+    },
+    "mygraph.fft_inst_range2.FFTwinproc.m_fftKernels[3].out[0]": {
+      "buffers": [{
+          "column": 16,
+          "row": 1,
+          "bankId": 1,
+          "offset": 0
+        }, {
+          "column": 16,
+          "row": 1,
+          "bankId": 0,
+          "offset": 1024
+        }]
+    },
+    "mygraph.fft_inst_range2.FFTwinproc.fft_lut4[2]": {
+      "buffers": [{
+          "column": 17,
+          "row": 2,
+          "bankId": 0,
+          "offset": 0
+        }]
+    },
+    "mygraph.fft_inst_range2.FFTwinproc.m_fftKernels[2].in[0]": {
+      "buffers": [{
+          "column": 17,
+          "row": 1,
+          "bankId": 1,
+          "offset": 0
+        }, {
+          "column": 17,
+          "row": 1,
+          "bankId": 2,
+          "offset": 0
+        }]
+    },
+    "mygraph.fft_inst_range2.FFTwinproc.m_fftKernels[2].out[0]": {
+      "buffers": [{
+          "column": 16,
+          "row": 1,
+          "bankId": 3,
+          "offset": 0
+        }, {
+          "column": 16,
+          "row": 1,
+          "bankId": 2,
+          "offset": 0
+        }]
+    },
+    "mygraph.fft_inst_range2.FFTwinproc.fft_buf1[3]": {
+      "buffers": [{
+          "column": 17,
+          "row": 1,
+          "bankId": 0,
+          "offset": 0
+        }]
+    },
+    "mygraph.fft_inst_range2.FFTwinproc.m_fftKernels[1].in[0]": {
+      "buffers": [{
+          "column": 18,
+          "row": 0,
+          "bankId": 1,
+          "offset": 0
+        }, {
+          "column": 18,
+          "row": 0,
+          "bankId": 0,
+          "offset": 0
+        }]
+    },
+    "mygraph.fft_inst_range2.FFTwinproc.m_fftKernels[1].out[0]": {
+      "buffers": [{
+          "column": 17,
+          "row": 1,
+          "bankId": 1,
+          "offset": 0
+        }, {
+          "column": 17,
+          "row": 1,
+          "bankId": 2,
+          "offset": 0
+        }]
+    },
+    "mygraph.fft_inst_range2.FFTwinproc.fft_buf1[3]": {
+      "buffers": [{
+          "column": 17,
+          "row": 0,
+          "bankId": 2,
+          "offset": 0
+        }]
+    },
+    "mygraph.fft_inst_range2.FFTwinproc.fft_buf2[0]": {
+      "buffers": [{
+          "column": 18,
+          "row": 1,
+          "bankId": 0,
+          "offset": 0
+        }]
+    },
+    "mygraph.fft_inst_range2.FFTwinproc.m_fftKernels[0].in[0]": {
+      "buffers": [{
+          "column": 18,
+          "row": 0,
+          "bankId": 3,
+          "offset": 0
+        }, {
+          "column": 18,
+          "row": 0,
+          "bankId": 2,
+          "offset": 8192
+        }]
+    },
+    "mygraph.fft_inst_range2.FFTwinproc.m_fftKernels[0].out[0]": {
+      "buffers": [{
+          "column": 18,
+          "row": 0,
+          "bankId": 1,
+          "offset": 0
+        }, {
+          "column": 18,
+          "row": 0,
+          "bankId": 0,
+          "offset": 0
+        }]
+    },
+    "mygraph.fft_inst_angle0.FFTstrproc.fft_buf1[0]": {
+      "buffers": [{
+          "column": 12,
+          "row": 0,
+          "bankId": 0,
+          "offset": 15360
+        }]
+    },
+    "mygraph.fft_inst_angle0.FFTstrproc.fft_buf2[0]": {
+      "buffers": [{
+          "column": 12,
+          "row": 0,
+          "bankId": 3,
+          "offset": 2688
+        }]
+    },
+    "mygraph.fft_inst_angle0.FFTstrproc.m_fftKernels[0].param[0]": {
+      "buffers": [{
+          "column": 12,
+          "row": 0,
+          "bankId": 2,
+          "offset": 15872
+        }]
+    },
+    "mygraph.fft_inst_angle0.FFTstrproc.m_fftKernels[0].param[1]": {
+      "buffers": [{
+          "column": 12,
+          "row": 0,
+          "bankId": 0,
+          "offset": 0
+        }]
+    },
+    "mygraph.fft_inst_angle1.FFTstrproc.fft_buf1[0]": {
+      "buffers": [{
+          "column": 20,
+          "row": 0,
+          "bankId": 0,
+          "offset": 15360
+        }]
+    },
+    "mygraph.fft_inst_angle1.FFTstrproc.fft_buf2[0]": {
+      "buffers": [{
+          "column": 20,
+          "row": 0,
+          "bankId": 3,
+          "offset": 2688
+        }]
+    },
+    "mygraph.fft_inst_angle1.FFTstrproc.m_fftKernels[0].param[0]": {
+      "buffers": [{
+          "column": 20,
+          "row": 0,
+          "bankId": 2,
+          "offset": 15872
+        }]
+    },
+    "mygraph.fft_inst_angle1.FFTstrproc.m_fftKernels[0].param[1]": {
+      "buffers": [{
+          "column": 20,
+          "row": 0,
+          "bankId": 0,
+          "offset": 0
+        }]
+    },
+    "mygraph.fft_inst_angle2.FFTstrproc.fft_buf1[0]": {
+      "buffers": [{
+          "column": 15,
+          "row": 0,
+          "bankId": 2,
+          "offset": 0
+        }]
+    },
+    "mygraph.fft_inst_angle2.FFTstrproc.fft_buf2[0]": {
+      "buffers": [{
+          "column": 15,
+          "row": 0,
+          "bankId": 1,
+          "offset": 0
+        }]
+    },
+    "mygraph.fft_inst_angle2.FFTstrproc.m_fftKernels[0].param[0]": {
+      "buffers": [{
+          "column": 15,
+          "row": 0,
+          "bankId": 0,
+          "offset": 0
+        }]
+    },
+    "mygraph.fft_inst_angle2.FFTstrproc.m_fftKernels[0].param[1]": {
+      "buffers": [{
+          "column": 15,
+          "row": 0,
+          "bankId": 0,
+          "offset": 512
+        }]
+    },
+    "mygraph.fft_inst_angle3.FFTstrproc.fft_buf1[0]": {
+      "buffers": [{
+          "column": 14,
+          "row": 0,
+          "bankId": 0,
+          "offset": 15360
+        }]
+    },
+    "mygraph.fft_inst_angle3.FFTstrproc.fft_buf2[0]": {
+      "buffers": [{
+          "column": 14,
+          "row": 0,
+          "bankId": 3,
+          "offset": 2688
+        }]
+    },
+    "mygraph.fft_inst_angle3.FFTstrproc.m_fftKernels[0].param[0]": {
+      "buffers": [{
+          "column": 14,
+          "row": 0,
+          "bankId": 2,
+          "offset": 15872
+        }]
+    },
+    "mygraph.fft_inst_angle3.FFTstrproc.m_fftKernels[0].param[1]": {
+      "buffers": [{
+          "column": 14,
+          "row": 0,
+          "bankId": 0,
+          "offset": 0
+        }]
+    },
+    "mygraph.fft_inst_angle4.FFTstrproc.fft_buf1[0]": {
+      "buffers": [{
+          "column": 28,
+          "row": 0,
+          "bankId": 0,
+          "offset": 15360
+        }]
+    },
+    "mygraph.fft_inst_angle4.FFTstrproc.fft_buf2[0]": {
+      "buffers": [{
+          "column": 28,
+          "row": 0,
+          "bankId": 3,
+          "offset": 2688
+        }]
+    },
+    "mygraph.fft_inst_angle4.FFTstrproc.m_fftKernels[0].param[0]": {
+      "buffers": [{
+          "column": 28,
+          "row": 0,
+          "bankId": 2,
+          "offset": 15872
+        }]
+    },
+    "mygraph.fft_inst_angle4.FFTstrproc.m_fftKernels[0].param[1]": {
+      "buffers": [{
+          "column": 28,
+          "row": 0,
+          "bankId": 0,
+          "offset": 0
+        }]
+    },
+    "mygraph.fft_inst_angle5.FFTstrproc.fft_buf1[0]": {
+      "buffers": [{
+          "column": 10,
+          "row": 0,
+          "bankId": 0,
+          "offset": 15360
+        }]
+    },
+    "mygraph.fft_inst_angle5.FFTstrproc.fft_buf2[0]": {
+      "buffers": [{
+          "column": 10,
+          "row": 0,
+          "bankId": 3,
+          "offset": 2688
+        }]
+    },
+    "mygraph.fft_inst_angle5.FFTstrproc.m_fftKernels[0].param[0]": {
+      "buffers": [{
+          "column": 10,
+          "row": 0,
+          "bankId": 2,
+          "offset": 15872
+        }]
+    },
+    "mygraph.fft_inst_angle5.FFTstrproc.m_fftKernels[0].param[1]": {
+      "buffers": [{
+          "column": 10,
+          "row": 0,
+          "bankId": 0,
+          "offset": 0
+        }]
+    },
+    "mygraph.fft_inst_angle6.FFTstrproc.fft_buf1[0]": {
+      "buffers": [{
+          "column": 15,
+          "row": 1,
+          "bankId": 2,
+          "offset": 0
+        }]
+    },
+    "mygraph.fft_inst_angle6.FFTstrproc.fft_buf2[0]": {
+      "buffers": [{
+          "column": 15,
+          "row": 1,
+          "bankId": 1,
+          "offset": 0
+        }]
+    },
+    "mygraph.fft_inst_angle6.FFTstrproc.m_fftKernels[0].param[0]": {
+      "buffers": [{
+          "column": 15,
+          "row": 1,
+          "bankId": 0,
+          "offset": 0
+        }]
+    },
+    "mygraph.fft_inst_angle6.FFTstrproc.m_fftKernels[0].param[1]": {
+      "buffers": [{
+          "column": 15,
+          "row": 1,
+          "bankId": 0,
+          "offset": 512
+        }]
+    },
+    "mygraph.fft_inst_angle7.FFTstrproc.fft_buf1[0]": {
+      "buffers": [{
+          "column": 26,
+          "row": 0,
+          "bankId": 0,
+          "offset": 15360
+        }]
+    },
+    "mygraph.fft_inst_angle7.FFTstrproc.fft_buf2[0]": {
+      "buffers": [{
+          "column": 26,
+          "row": 0,
+          "bankId": 3,
+          "offset": 2688
+        }]
+    },
+    "mygraph.fft_inst_angle7.FFTstrproc.m_fftKernels[0].param[0]": {
+      "buffers": [{
+          "column": 26,
+          "row": 0,
+          "bankId": 2,
+          "offset": 15872
+        }]
+    },
+    "mygraph.fft_inst_angle7.FFTstrproc.m_fftKernels[0].param[1]": {
+      "buffers": [{
+          "column": 26,
+          "row": 0,
+          "bankId": 0,
+          "offset": 0
+        }]
+    }
+  }
+}

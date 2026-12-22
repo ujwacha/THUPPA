@@ -27,7 +27,7 @@ set_property(CACHE VITIS_TARGET
 )
 
 set(VITIS_PLATFORM_PATH
-/home/light/FPGA/2026.1/Vitis/base_platforms/xilinx_vek280_base_202610_1/xilinx_vek280_base_202610_1.xpfm
+$ENV{HOME}/amd/2026.1/Vitis/base_platforms/xilinx_vek280_base_202610_1/xilinx_vek280_base_202610_1.xpfm
 CACHE STRING
 "Vitis Platform"
 )
@@ -118,8 +118,6 @@ ADD_CUSTOM_COMMAND(OUTPUT ${_AIE_LIB_ADF}
 			--target ${VITIS_TARGET} ${CONFIG_OPTIONS}
 			--work_dir ${_AIE_OUT_DIR} ${_AIE_GRAPH_FILES} ${USER_COMPILER_OPTIONS}
       --aie.enable-hidden-option-error=false --aie.extra-option="keep-intermediate-results=2"
-	DEPENDS ${_AIE_CFG} ${_AIE_GRAPH_FILES} ${SRCS}
-
     #POST_BUILD - uncomment below line
     #COMMAND cp  ${CMAKE_BINARY_DIR}/libadf.a  ${CMAKE_SOURCE_DIR}/../
     )

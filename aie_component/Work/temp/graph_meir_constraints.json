@@ -1,0 +1,76 @@
+{
+  "NodeConstraints": {
+    "mygraph.fft_inst_range0.FFTwinproc.m_fftKernels[0]": {
+      "not_colocated_nodes": ["mygraph.fft_inst_range0.FFTwinproc.m_fftKernels[1]"],
+      "not_colocated_nodes_src_info": {
+        "file": "/home/utsav/amd/2026.1/tps/xf_dsp/L2/include/aie/fft_ifft_dit_1ch_graph.hpp",
+        "line": 1063,
+        "column": 23
+      }
+    },
+    "mygraph.fft_inst_range0.FFTwinproc.m_fftKernels[1]": {
+      "not_colocated_nodes": ["mygraph.fft_inst_range0.FFTwinproc.m_fftKernels[2]"],
+      "not_colocated_nodes_src_info": {
+        "file": "/home/utsav/amd/2026.1/tps/xf_dsp/L2/include/aie/fft_ifft_dit_1ch_graph.hpp",
+        "line": 1063,
+        "column": 23
+      }
+    },
+    "mygraph.fft_inst_range0.FFTwinproc.m_fftKernels[2]": {
+      "not_colocated_nodes": ["mygraph.fft_inst_range0.FFTwinproc.m_fftKernels[3]"],
+      "not_colocated_nodes_src_info": {
+        "file": "/home/utsav/amd/2026.1/tps/xf_dsp/L2/include/aie/fft_ifft_dit_1ch_graph.hpp",
+        "line": 1063,
+        "column": 23
+      }
+    },
+    "mygraph.fft_inst_range1.FFTwinproc.m_fftKernels[0]": {
+      "not_colocated_nodes": ["mygraph.fft_inst_range1.FFTwinproc.m_fftKernels[1]"],
+      "not_colocated_nodes_src_info": {
+        "file": "/home/utsav/amd/2026.1/tps/xf_dsp/L2/include/aie/fft_ifft_dit_1ch_graph.hpp",
+        "line": 1063,
+        "column": 23
+      }
+    },
+    "mygraph.fft_inst_range1.FFTwinproc.m_fftKernels[1]": {
+      "not_colocated_nodes": ["mygraph.fft_inst_range1.FFTwinproc.m_fftKernels[2]"],
+      "not_colocated_nodes_src_info": {
+        "file": "/home/utsav/amd/2026.1/tps/xf_dsp/L2/include/aie/fft_ifft_dit_1ch_graph.hpp",
+        "line": 1063,
+        "column": 23
+      }
+    },
+    "mygraph.fft_inst_range1.FFTwinproc.m_fftKernels[2]": {
+      "not_colocated_nodes": ["mygraph.fft_inst_range1.FFTwinproc.m_fftKernels[3]"],
+      "not_colocated_nodes_src_info": {
+        "file": "/home/utsav/amd/2026.1/tps/xf_dsp/L2/include/aie/fft_ifft_dit_1ch_graph.hpp",
+        "line": 1063,
+        "column": 23
+      }
+    },
+    "mygraph.fft_inst_range2.FFTwinproc.m_fftKernels[0]": {
+      "not_colocated_nodes": ["mygraph.fft_inst_range2.FFTwinproc.m_fftKernels[1]"],
+      "not_colocated_nodes_src_info": {
+        "file": "/home/utsav/amd/2026.1/tps/xf_dsp/L2/include/aie/fft_ifft_dit_1ch_graph.hpp",
+        "line": 1063,
+        "column": 23
+      }
+    },
+    "mygraph.fft_inst_range2.FFTwinproc.m_fftKernels[1]": {
+      "not_colocated_nodes": ["mygraph.fft_inst_range2.FFTwinproc.m_fftKernels[2]"],
+      "not_colocated_nodes_src_info": {
+        "file": "/home/utsav/amd/2026.1/tps/xf_dsp/L2/include/aie/fft_ifft_dit_1ch_graph.hpp",
+        "line": 1063,
+        "column": 23
+      }
+    },
+    "mygraph.fft_inst_range2.FFTwinproc.m_fftKernels[2]": {
+      "not_colocated_nodes": ["mygraph.fft_inst_range2.FFTwinproc.m_fftKernels[3]"],
+      "not_colocated_nodes_src_info": {
+        "file": "/home/utsav/amd/2026.1/tps/xf_dsp/L2/include/aie/fft_ifft_dit_1ch_graph.hpp",
+        "line": 1063,
+        "column": 23
+      }
+    }
+  }
+}

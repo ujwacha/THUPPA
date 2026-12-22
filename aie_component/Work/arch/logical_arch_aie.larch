@@ -1,0 +1,553 @@
+{
+  "appId": "root",
+  "device": "xcve2802",
+  "AIE": {
+    "ai_engine_0": {
+      "annotation": "AIE IP",
+      "logical_device": "${XILINX_VITIS_AIETOOLS}/data/aie_ml/devices/VC2802.json",
+      "aieshimPorts": {
+        "M00_AXIS": {
+          "type": "stream",
+          "direction": "master",
+          "dataWidth": 16,
+          "busWidth": 128,
+          "parameterIndex": 0,
+          "clkFreq": 312.5,
+          "registeredInterface": true,
+          "traceFile": "data/temp_output0.txt",
+          "annotation": [
+            "mygraph_tempout0"
+          ],
+          "sdfioName": [
+            "i0_pi0"
+          ]
+        },
+        "S00_AXIS": {
+          "type": "stream",
+          "direction": "slave",
+          "dataWidth": 16,
+          "busWidth": 128,
+          "parameterIndex": 0,
+          "clkFreq": 312.5,
+          "registeredInterface": true,
+          "traceFile": "data/temp_input0.txt",
+          "annotation": [
+            "mygraph_tempin0"
+          ],
+          "sdfioName": [
+            "i1_po0"
+          ]
+        },
+        "M01_AXIS": {
+          "type": "stream",
+          "direction": "master",
+          "dataWidth": 16,
+          "busWidth": 128,
+          "parameterIndex": 0,
+          "clkFreq": 312.5,
+          "registeredInterface": true,
+          "traceFile": "data/temp_output1.txt",
+          "annotation": [
+            "mygraph_tempout1"
+          ],
+          "sdfioName": [
+            "i2_pi0"
+          ]
+        },
+        "S01_AXIS": {
+          "type": "stream",
+          "direction": "slave",
+          "dataWidth": 16,
+          "busWidth": 128,
+          "parameterIndex": 0,
+          "clkFreq": 312.5,
+          "registeredInterface": true,
+          "traceFile": "data/temp_input1.txt",
+          "annotation": [
+            "mygraph_tempin1"
+          ],
+          "sdfioName": [
+            "i3_po0"
+          ]
+        },
+        "M02_AXIS": {
+          "type": "stream",
+          "direction": "master",
+          "dataWidth": 16,
+          "busWidth": 128,
+          "parameterIndex": 0,
+          "clkFreq": 312.5,
+          "registeredInterface": true,
+          "traceFile": "data/temp_output2.txt",
+          "annotation": [
+            "mygraph_tempout2"
+          ],
+          "sdfioName": [
+            "i4_pi0"
+          ]
+        },
+        "S02_AXIS": {
+          "type": "stream",
+          "direction": "slave",
+          "dataWidth": 16,
+          "busWidth": 128,
+          "parameterIndex": 0,
+          "clkFreq": 312.5,
+          "registeredInterface": true,
+          "traceFile": "data/temp_input2.txt",
+          "annotation": [
+            "mygraph_tempin2"
+          ],
+          "sdfioName": [
+            "i5_po0"
+          ]
+        },
+        "M03_AXIS": {
+          "type": "stream",
+          "direction": "master",
+          "dataWidth": 16,
+          "busWidth": 128,
+          "parameterIndex": 0,
+          "clkFreq": 312.5,
+          "registeredInterface": true,
+          "traceFile": "data/temp_output3.txt",
+          "annotation": [
+            "mygraph_tempout3"
+          ],
+          "sdfioName": [
+            "i6_pi0"
+          ]
+        },
+        "S03_AXIS": {
+          "type": "stream",
+          "direction": "slave",
+          "dataWidth": 16,
+          "busWidth": 128,
+          "parameterIndex": 0,
+          "clkFreq": 312.5,
+          "registeredInterface": true,
+          "traceFile": "data/temp_input3.txt",
+          "annotation": [
+            "mygraph_tempin3"
+          ],
+          "sdfioName": [
+            "i7_po0"
+          ]
+        },
+        "M04_AXIS": {
+          "type": "stream",
+          "direction": "master",
+          "dataWidth": 16,
+          "busWidth": 128,
+          "parameterIndex": 0,
+          "clkFreq": 312.5,
+          "registeredInterface": true,
+          "traceFile": "data/temp_output4.txt",
+          "annotation": [
+            "mygraph_tempout4"
+          ],
+          "sdfioName": [
+            "i8_pi0"
+          ]
+        },
+        "S04_AXIS": {
+          "type": "stream",
+          "direction": "slave",
+          "dataWidth": 16,
+          "busWidth": 128,
+          "parameterIndex": 0,
+          "clkFreq": 312.5,
+          "registeredInterface": true,
+          "traceFile": "data/temp_input4.txt",
+          "annotation": [
+            "mygraph_tempin4"
+          ],
+          "sdfioName": [
+            "i9_po0"
+          ]
+        },
+        "M05_AXIS": {
+          "type": "stream",
+          "direction": "master",
+          "dataWidth": 16,
+          "busWidth": 128,
+          "parameterIndex": 0,
+          "clkFreq": 312.5,
+          "registeredInterface": true,
+          "traceFile": "data/temp_output5.txt",
+          "annotation": [
+            "mygraph_tempout5"
+          ],
+          "sdfioName": [
+            "i10_pi0"
+          ]
+        },
+        "S05_AXIS": {
+          "type": "stream",
+          "direction": "slave",
+          "dataWidth": 16,
+          "busWidth": 128,
+          "parameterIndex": 0,
+          "clkFreq": 312.5,
+          "registeredInterface": true,
+          "traceFile": "data/temp_input5.txt",
+          "annotation": [
+            "mygraph_tempin5"
+          ],
+          "sdfioName": [
+            "i11_po0"
+          ]
+        },
+        "M06_AXIS": {
+          "type": "stream",
+          "direction": "master",
+          "dataWidth": 16,
+          "busWidth": 128,
+          "parameterIndex": 0,
+          "clkFreq": 312.5,
+          "registeredInterface": true,
+          "traceFile": "data/temp_output6.txt",
+          "annotation": [
+            "mygraph_tempout6"
+          ],
+          "sdfioName": [
+            "i12_pi0"
+          ]
+        },
+        "S06_AXIS": {
+          "type": "stream",
+          "direction": "slave",
+          "dataWidth": 16,
+          "busWidth": 128,
+          "parameterIndex": 0,
+          "clkFreq": 312.5,
+          "registeredInterface": true,
+          "traceFile": "data/temp_input6.txt",
+          "annotation": [
+            "mygraph_tempin6"
+          ],
+          "sdfioName": [
+            "i13_po0"
+          ]
+        },
+        "M07_AXIS": {
+          "type": "stream",
+          "direction": "master",
+          "dataWidth": 16,
+          "busWidth": 128,
+          "parameterIndex": 0,
+          "clkFreq": 312.5,
+          "registeredInterface": true,
+          "traceFile": "data/temp_output7.txt",
+          "annotation": [
+            "mygraph_tempout7"
+          ],
+          "sdfioName": [
+            "i14_pi0"
+          ]
+        },
+        "S07_AXIS": {
+          "type": "stream",
+          "direction": "slave",
+          "dataWidth": 16,
+          "busWidth": 128,
+          "parameterIndex": 0,
+          "clkFreq": 312.5,
+          "registeredInterface": true,
+          "traceFile": "data/temp_input7.txt",
+          "annotation": [
+            "mygraph_tempin7"
+          ],
+          "sdfioName": [
+            "i15_po0"
+          ]
+        },
+        "M08_AXIS": {
+          "type": "stream",
+          "direction": "master",
+          "dataWidth": 16,
+          "busWidth": 128,
+          "parameterIndex": 0,
+          "clkFreq": 312.5,
+          "registeredInterface": true,
+          "traceFile": "data/temp_output8.txt",
+          "annotation": [
+            "mygraph_tempout8"
+          ],
+          "sdfioName": [
+            "i16_pi0"
+          ]
+        },
+        "S08_AXIS": {
+          "type": "stream",
+          "direction": "slave",
+          "dataWidth": 16,
+          "busWidth": 128,
+          "parameterIndex": 0,
+          "clkFreq": 312.5,
+          "registeredInterface": true,
+          "traceFile": "data/temp_input8.txt",
+          "annotation": [
+            "mygraph_tempin8"
+          ],
+          "sdfioName": [
+            "i17_po0"
+          ]
+        },
+        "M09_AXIS": {
+          "type": "stream",
+          "direction": "master",
+          "dataWidth": 16,
+          "busWidth": 128,
+          "parameterIndex": 0,
+          "clkFreq": 312.5,
+          "registeredInterface": true,
+          "traceFile": "data/temp_output9.txt",
+          "annotation": [
+            "mygraph_tempout9"
+          ],
+          "sdfioName": [
+            "i18_pi0"
+          ]
+        },
+        "S09_AXIS": {
+          "type": "stream",
+          "direction": "slave",
+          "dataWidth": 16,
+          "busWidth": 128,
+          "parameterIndex": 0,
+          "clkFreq": 312.5,
+          "registeredInterface": true,
+          "traceFile": "data/temp_input9.txt",
+          "annotation": [
+            "mygraph_tempin9"
+          ],
+          "sdfioName": [
+            "i19_po0"
+          ]
+        },
+        "M10_AXIS": {
+          "type": "stream",
+          "direction": "master",
+          "dataWidth": 16,
+          "busWidth": 128,
+          "parameterIndex": 0,
+          "clkFreq": 312.5,
+          "registeredInterface": true,
+          "traceFile": "data/temp_output10.txt",
+          "annotation": [
+            "mygraph_tempout10"
+          ],
+          "sdfioName": [
+            "i20_pi0"
+          ]
+        },
+        "S10_AXIS": {
+          "type": "stream",
+          "direction": "slave",
+          "dataWidth": 16,
+          "busWidth": 128,
+          "parameterIndex": 0,
+          "clkFreq": 312.5,
+          "registeredInterface": true,
+          "traceFile": "data/temp_input10.txt",
+          "annotation": [
+            "mygraph_tempin10"
+          ],
+          "sdfioName": [
+            "i21_po0"
+          ]
+        }
+      }
+    }
+  },
+  "connections": {
+    "net4": {
+      "type": "stream",
+      "srcPort": {
+        "instName": "ai_engine_0",
+        "portName": "M00_AXIS"
+      },
+      "direction": "aie_to_pl"
+    },
+    "net3": {
+      "dstPorts": [
+        {
+          "instName": "ai_engine_0",
+          "portName": "S00_AXIS"
+        }
+      ],
+      "direction": "pl_to_aie"
+    },
+    "net9": {
+      "type": "stream",
+      "srcPort": {
+        "instName": "ai_engine_0",
+        "portName": "M01_AXIS"
+      },
+      "direction": "aie_to_pl"
+    },
+    "net8": {
+      "dstPorts": [
+        {
+          "instName": "ai_engine_0",
+          "portName": "S01_AXIS"
+        }
+      ],
+      "direction": "pl_to_aie"
+    },
+    "net14": {
+      "type": "stream",
+      "srcPort": {
+        "instName": "ai_engine_0",
+        "portName": "M02_AXIS"
+      },
+      "direction": "aie_to_pl"
+    },
+    "net13": {
+      "dstPorts": [
+        {
+          "instName": "ai_engine_0",
+          "portName": "S02_AXIS"
+        }
+      ],
+      "direction": "pl_to_aie"
+    },
+    "net16": {
+      "type": "stream",
+      "srcPort": {
+        "instName": "ai_engine_0",
+        "portName": "M03_AXIS"
+      },
+      "direction": "aie_to_pl"
+    },
+    "net15": {
+      "dstPorts": [
+        {
+          "instName": "ai_engine_0",
+          "portName": "S03_AXIS"
+        }
+      ],
+      "direction": "pl_to_aie"
+    },
+    "net18": {
+      "type": "stream",
+      "srcPort": {
+        "instName": "ai_engine_0",
+        "portName": "M04_AXIS"
+      },
+      "direction": "aie_to_pl"
+    },
+    "net17": {
+      "dstPorts": [
+        {
+          "instName": "ai_engine_0",
+          "portName": "S04_AXIS"
+        }
+      ],
+      "direction": "pl_to_aie"
+    },
+    "net20": {
+      "type": "stream",
+      "srcPort": {
+        "instName": "ai_engine_0",
+        "portName": "M05_AXIS"
+      },
+      "direction": "aie_to_pl"
+    },
+    "net19": {
+      "dstPorts": [
+        {
+          "instName": "ai_engine_0",
+          "portName": "S05_AXIS"
+        }
+      ],
+      "direction": "pl_to_aie"
+    },
+    "net22": {
+      "type": "stream",
+      "srcPort": {
+        "instName": "ai_engine_0",
+        "portName": "M06_AXIS"
+      },
+      "direction": "aie_to_pl"
+    },
+    "net21": {
+      "dstPorts": [
+        {
+          "instName": "ai_engine_0",
+          "portName": "S06_AXIS"
+        }
+      ],
+      "direction": "pl_to_aie"
+    },
+    "net24": {
+      "type": "stream",
+      "srcPort": {
+        "instName": "ai_engine_0",
+        "portName": "M07_AXIS"
+      },
+      "direction": "aie_to_pl"
+    },
+    "net23": {
+      "dstPorts": [
+        {
+          "instName": "ai_engine_0",
+          "portName": "S07_AXIS"
+        }
+      ],
+      "direction": "pl_to_aie"
+    },
+    "net26": {
+      "type": "stream",
+      "srcPort": {
+        "instName": "ai_engine_0",
+        "portName": "M08_AXIS"
+      },
+      "direction": "aie_to_pl"
+    },
+    "net25": {
+      "dstPorts": [
+        {
+          "instName": "ai_engine_0",
+          "portName": "S08_AXIS"
+        }
+      ],
+      "direction": "pl_to_aie"
+    },
+    "net28": {
+      "type": "stream",
+      "srcPort": {
+        "instName": "ai_engine_0",
+        "portName": "M09_AXIS"
+      },
+      "direction": "aie_to_pl"
+    },
+    "net27": {
+      "dstPorts": [
+        {
+          "instName": "ai_engine_0",
+          "portName": "S09_AXIS"
+        }
+      ],
+      "direction": "pl_to_aie"
+    },
+    "net30": {
+      "type": "stream",
+      "srcPort": {
+        "instName": "ai_engine_0",
+        "portName": "M10_AXIS"
+      },
+      "direction": "aie_to_pl"
+    },
+    "net29": {
+      "dstPorts": [
+        {
+          "instName": "ai_engine_0",
+          "portName": "S10_AXIS"
+        }
+      ],
+      "direction": "pl_to_aie"
+    }
+  }
+}

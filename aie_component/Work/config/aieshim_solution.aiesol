@@ -1,0 +1,114 @@
+{
+  "Placement": [
+    {
+      "LogicalInstance" : { "InstanceName" : "ai_engine_0", "PortName" : "M00_AXIS"},
+      "PhysicalInstance" : [{ "name" : "AIE_ML_PL_X24Y0_AIE_ML_PL_M_AXIS_0", "column" : 25, "channel" : 0 }],
+      "IsSoft" : true
+    },
+    {
+      "LogicalInstance" : { "InstanceName" : "ai_engine_0", "PortName" : "S00_AXIS"},
+      "PhysicalInstance" : [{ "name" : "AIE_ML_PL_X23Y0_AIE_ML_PL_S_AXIS_0", "column" : 24, "channel" : 0 }],
+      "IsSoft" : true
+    },
+    {
+      "LogicalInstance" : { "InstanceName" : "ai_engine_0", "PortName" : "M01_AXIS"},
+      "PhysicalInstance" : [{ "name" : "AIE_ML_PL_X21Y0_AIE_ML_PL_M_AXIS_0", "column" : 22, "channel" : 0 }],
+      "IsSoft" : true
+    },
+    {
+      "LogicalInstance" : { "InstanceName" : "ai_engine_0", "PortName" : "S01_AXIS"},
+      "PhysicalInstance" : [{ "name" : "AIE_ML_PL_X20Y0_AIE_ML_PL_S_AXIS_0", "column" : 21, "channel" : 0 }],
+      "IsSoft" : true
+    },
+    {
+      "LogicalInstance" : { "InstanceName" : "ai_engine_0", "PortName" : "M02_AXIS"},
+      "PhysicalInstance" : [{ "name" : "AIE_ML_PL_X15Y0_AIE_ML_PL_M_AXIS_0", "column" : 16, "channel" : 0 }],
+      "IsSoft" : true
+    },
+    {
+      "LogicalInstance" : { "InstanceName" : "ai_engine_0", "PortName" : "S02_AXIS"},
+      "PhysicalInstance" : [{ "name" : "AIE_ML_PL_X17Y0_AIE_ML_PL_S_AXIS_0", "column" : 18, "channel" : 0 }],
+      "IsSoft" : true
+    },
+    {
+      "LogicalInstance" : { "InstanceName" : "ai_engine_0", "PortName" : "M03_AXIS"},
+      "PhysicalInstance" : [{ "name" : "AIE_ML_PL_X11Y0_AIE_ML_PL_M_AXIS_0", "column" : 12, "channel" : 0 }],
+      "IsSoft" : true
+    },
+    {
+      "LogicalInstance" : { "InstanceName" : "ai_engine_0", "PortName" : "S03_AXIS"},
+      "PhysicalInstance" : [{ "name" : "AIE_ML_PL_X11Y0_AIE_ML_PL_S_AXIS_0", "column" : 12, "channel" : 0 }],
+      "IsSoft" : true
+    },
+    {
+      "LogicalInstance" : { "InstanceName" : "ai_engine_0", "PortName" : "M04_AXIS"},
+      "PhysicalInstance" : [{ "name" : "AIE_ML_PL_X19Y0_AIE_ML_PL_M_AXIS_0", "column" : 20, "channel" : 0 }],
+      "IsSoft" : true
+    },
+    {
+      "LogicalInstance" : { "InstanceName" : "ai_engine_0", "PortName" : "S04_AXIS"},
+      "PhysicalInstance" : [{ "name" : "AIE_ML_PL_X19Y0_AIE_ML_PL_S_AXIS_0", "column" : 20, "channel" : 0 }],
+      "IsSoft" : true
+    },
+    {
+      "LogicalInstance" : { "InstanceName" : "ai_engine_0", "PortName" : "M05_AXIS"},
+      "PhysicalInstance" : [{ "name" : "AIE_ML_PL_X14Y0_AIE_ML_PL_M_AXIS_2", "column" : 15, "channel" : 2 }],
+      "IsSoft" : true
+    },
+    {
+      "LogicalInstance" : { "InstanceName" : "ai_engine_0", "PortName" : "S05_AXIS"},
+      "PhysicalInstance" : [{ "name" : "AIE_ML_PL_X14Y0_AIE_ML_PL_S_AXIS_0", "column" : 15, "channel" : 0 }],
+      "IsSoft" : true
+    },
+    {
+      "LogicalInstance" : { "InstanceName" : "ai_engine_0", "PortName" : "M06_AXIS"},
+      "PhysicalInstance" : [{ "name" : "AIE_ML_PL_X13Y0_AIE_ML_PL_M_AXIS_0", "column" : 14, "channel" : 0 }],
+      "IsSoft" : true
+    },
+    {
+      "LogicalInstance" : { "InstanceName" : "ai_engine_0", "PortName" : "S06_AXIS"},
+      "PhysicalInstance" : [{ "name" : "AIE_ML_PL_X13Y0_AIE_ML_PL_S_AXIS_0", "column" : 14, "channel" : 0 }],
+      "IsSoft" : true
+    },
+    {
+      "LogicalInstance" : { "InstanceName" : "ai_engine_0", "PortName" : "M07_AXIS"},
+      "PhysicalInstance" : [{ "name" : "AIE_ML_PL_X27Y0_AIE_ML_PL_M_AXIS_0", "column" : 28, "channel" : 0 }],
+      "IsSoft" : true
+    },
+    {
+      "LogicalInstance" : { "InstanceName" : "ai_engine_0", "PortName" : "S07_AXIS"},
+      "PhysicalInstance" : [{ "name" : "AIE_ML_PL_X27Y0_AIE_ML_PL_S_AXIS_0", "column" : 28, "channel" : 0 }],
+      "IsSoft" : true
+    },
+    {
+      "LogicalInstance" : { "InstanceName" : "ai_engine_0", "PortName" : "M08_AXIS"},
+      "PhysicalInstance" : [{ "name" : "AIE_ML_PL_X9Y0_AIE_ML_PL_M_AXIS_0", "column" : 10, "channel" : 0 }],
+      "IsSoft" : true
+    },
+    {
+      "LogicalInstance" : { "InstanceName" : "ai_engine_0", "PortName" : "S08_AXIS"},
+      "PhysicalInstance" : [{ "name" : "AIE_ML_PL_X9Y0_AIE_ML_PL_S_AXIS_0", "column" : 10, "channel" : 0 }],
+      "IsSoft" : true
+    },
+    {
+      "LogicalInstance" : { "InstanceName" : "ai_engine_0", "PortName" : "M09_AXIS"},
+      "PhysicalInstance" : [{ "name" : "AIE_ML_PL_X14Y0_AIE_ML_PL_M_AXIS_4", "column" : 15, "channel" : 4 }],
+      "IsSoft" : true
+    },
+    {
+      "LogicalInstance" : { "InstanceName" : "ai_engine_0", "PortName" : "S09_AXIS"},
+      "PhysicalInstance" : [{ "name" : "AIE_ML_PL_X14Y0_AIE_ML_PL_S_AXIS_4", "column" : 15, "channel" : 4 }],
+      "IsSoft" : true
+    },
+    {
+      "LogicalInstance" : { "InstanceName" : "ai_engine_0", "PortName" : "M10_AXIS"},
+      "PhysicalInstance" : [{ "name" : "AIE_ML_PL_X25Y0_AIE_ML_PL_M_AXIS_0", "column" : 26, "channel" : 0 }],
+      "IsSoft" : true
+    },
+    {
+      "LogicalInstance" : { "InstanceName" : "ai_engine_0", "PortName" : "S10_AXIS"},
+      "PhysicalInstance" : [{ "name" : "AIE_ML_PL_X25Y0_AIE_ML_PL_S_AXIS_0", "column" : 26, "channel" : 0 }],
+      "IsSoft" : true
+    }
+  ]
+}

@@ -1,0 +1,1213 @@
+Contents of the .debug_line section:
+
+io_buffer_main.h:
+File name                        Line number    Starting address    View    Stmt
+io_buffer_main.h                         149               0x2b0               x
+
+/home/utsav/amd/2026.1/tps/xf_dsp/L1/src/aie/fft_ifft_dit_1ch.cpp:
+fft_ifft_dit_1ch.cpp                    1601               0x2b0       1       x
+
+/home/utsav/amd/2026.1/tps/xf_dsp/L1/include/aie/fft_ifft_dit_1ch_utils.hpp:
+fft_ifft_dit_1ch_utils.hpp               569               0x2ba        
+
+/home/utsav/amd/2026.1/Vitis/aietools/include/aie_api/adf/../detail/aie2/fft_dit.hpp:
+fft_dit.hpp                              131               0x2c4        
+fft_dit.hpp                              132               0x2c4       1
+fft_dit.hpp                              133               0x2c4       2
+fft_dit.hpp                              134               0x2c4       3
+
+/home/utsav/amd/2026.1/Vitis/aietools/include/aie_api/adf/../detail/aie2/fft_dit_radix4.hpp:
+fft_dit_radix4.hpp                       873               0x2c4       4
+fft_dit_radix4.hpp                       874               0x2c4       5
+
+/home/utsav/amd/2026.1/Vitis/aietools/include/aie_api/adf/../detail/aie2/tile.hpp:
+tile.hpp                                  79               0x2c4       6
+
+/home/utsav/amd/2026.1/Vitis/aietools/include/aie_api/adf/../detail/aie2/../../detail/aie2/accum.hpp:
+accum.hpp                                118               0x2c4       7
+accum.hpp                                118               0x2c4       8
+accum.hpp                                118               0x2c4       9
+accum.hpp                                118               0x2c4      10
+accum.hpp                                118               0x2c4      11
+accum.hpp                                118               0x2c4      12
+accum.hpp                                118               0x2c4      13
+accum.hpp                                118               0x2c4      14
+accum.hpp                                538               0x2c4      15
+accum.hpp                                538               0x2c4      16
+accum.hpp                                851               0x2c4      17
+accum.hpp                                851               0x2c4      18
+accum.hpp                               1003               0x2c4      19
+accum.hpp                               1003               0x2c4      20
+accum.hpp                               1003               0x2c4      21
+accum.hpp                               1003               0x2c4      22
+accum.hpp                               1003               0x2c4      23
+accum.hpp                               1003               0x2c4      24
+accum.hpp                               1003               0x2c4      25
+accum.hpp                               1003               0x2c4      26
+
+/home/utsav/amd/2026.1/tps/xf_dsp/L1/include/aie/fft_ifft_dit_1ch_utils.hpp:
+fft_ifft_dit_1ch_utils.hpp               569               0x2c4      27       x
+
+/home/utsav/amd/2026.1/Vitis/aietools/include/aie_api/adf/../detail/aie2/tile.hpp:
+tile.hpp                                  79               0x2ce        
+
+/home/utsav/amd/2026.1/tps/xf_dsp/L1/include/aie/fft_ifft_dit_1ch_utils.hpp:
+fft_ifft_dit_1ch_utils.hpp               569               0x2ce       1
+
+/home/utsav/amd/2026.1/Vitis/aietools/include/aie_api/adf/../detail/aie2/fft_dit.hpp:
+fft_dit.hpp                              131               0x2d8        
+fft_dit.hpp                              132               0x2d8       1
+fft_dit.hpp                              133               0x2d8       2
+fft_dit.hpp                              134               0x2d8       3
+
+/home/utsav/amd/2026.1/Vitis/aietools/include/aie_api/adf/../detail/aie2/fft_dit_radix4.hpp:
+fft_dit_radix4.hpp                       873               0x2d8       4
+fft_dit_radix4.hpp                       874               0x2d8       5
+
+/home/utsav/amd/2026.1/Vitis/aietools/include/aie_api/adf/../detail/aie2/tile.hpp:
+tile.hpp                                  79               0x2d8       6       x
+
+/home/utsav/amd/2026.1/Vitis/aietools/include/aie_api/adf/../detail/aie2/../../detail/aie2/accum.hpp:
+accum.hpp                                118               0x2d8       7
+accum.hpp                                118               0x2d8       8
+accum.hpp                                118               0x2d8       9
+accum.hpp                                118               0x2d8      10
+accum.hpp                                118               0x2d8      11
+accum.hpp                                118               0x2d8      12
+accum.hpp                                118               0x2d8      13
+accum.hpp                                118               0x2d8      14
+accum.hpp                                538               0x2d8      15
+accum.hpp                                538               0x2d8      16
+accum.hpp                                851               0x2d8      17
+accum.hpp                                851               0x2d8      18
+accum.hpp                               1003               0x2d8      19
+accum.hpp                               1003               0x2d8      20
+accum.hpp                               1003               0x2d8      21
+accum.hpp                               1003               0x2d8      22
+accum.hpp                               1003               0x2d8      23
+accum.hpp                               1003               0x2d8      24
+accum.hpp                               1003               0x2d8      25
+accum.hpp                               1003               0x2d8      26
+
+/home/utsav/amd/2026.1/tps/xf_dsp/L1/include/aie/fft_ifft_dit_1ch_utils.hpp:
+fft_ifft_dit_1ch_utils.hpp               570               0x2d8      27       x
+
+/home/utsav/amd/2026.1/Vitis/aietools/include/aie_api/adf/../detail/aie2/fft_dit_radix4.hpp:
+fft_dit_radix4.hpp                        24               0x2e4        
+fft_dit_radix4.hpp                        24               0x2e4       1
+
+/home/utsav/amd/2026.1/Vitis/aietools/include/aie_api/adf/../detail/aie2/../aie2/broadcast.hpp:
+broadcast.hpp                            181               0x2e4       2
+broadcast.hpp                            181               0x2e4       3
+broadcast.hpp                            181               0x2e4       4
+
+/home/utsav/amd/2026.1/Vitis/aietools/include/aie_api/adf/../detail/aie2/../aie2/transpose.hpp:
+transpose.hpp                            311               0x2e4       5
+transpose.hpp                            311               0x2e4       6
+transpose.hpp                            311               0x2e4       7
+
+/home/utsav/amd/2026.1/Vitis/aietools/include/adf/io_buffer/io_buffer_main.h:
+io_buffer_main.h                         149               0x2ee               x
+
+/home/utsav/amd/2026.1/Vitis/aietools/include/aie_api/adf/../detail/aie2/fft_dit_radix4.hpp:
+fft_dit_radix4.hpp                       873               0x2f4               x
+fft_dit_radix4.hpp                       907               0x2f4       1
+fft_dit_radix4.hpp                       908               0x2f4       2
+fft_dit_radix4.hpp                       909               0x2f4       3
+fft_dit_radix4.hpp                       912               0x2f4       4
+fft_dit_radix4.hpp                       913               0x2f4       5
+
+/home/utsav/amd/2026.1/Vitis/aietools/include/aie_api/adf/../detail/aie2/../../detail/aie2/accum.hpp:
+accum.hpp                                538               0x2f4       6       x
+accum.hpp                                851               0x2f4       7       x
+
+/home/utsav/amd/2026.1/Vitis/aietools/include/aie_api/adf/../detail/aie2/fft_dit_radix4.hpp:
+fft_dit_radix4.hpp                       874               0x2fe               x
+
+/home/utsav/amd/2026.1/Vitis/aietools/include/aie_api/adf/../detail/aie2/../../detail/aie2/accum.hpp:
+accum.hpp                                538               0x2fe       1
+accum.hpp                                851               0x2fe       2
+
+/home/utsav/amd/2026.1/Vitis/aietools/include/aie_api/adf/../detail/../detail/aie2/vector.hpp:
+vector.hpp                              1387               0x304               x
+
+/home/utsav/amd/2026.1/Vitis/aietools/include/aie_api/adf/../detail/aie2/fft_dit.hpp:
+fft_dit.hpp                              131               0x304       1
+fft_dit.hpp                              132               0x304       2
+fft_dit.hpp                              133               0x304       3
+fft_dit.hpp                              134               0x304       4
+
+/home/utsav/amd/2026.1/Vitis/aietools/include/aie_api/adf/../detail/aie2/fft_dit_radix4.hpp:
+fft_dit_radix4.hpp                       838               0x304       5       x
+fft_dit_radix4.hpp                       876               0x304       6       x
+
+/home/utsav/amd/2026.1/Vitis/aietools/include/aie_api/adf/../detail/aie2/../../detail/aie2/accum.hpp:
+accum.hpp                                118               0x304       7
+accum.hpp                                118               0x304       8
+accum.hpp                                118               0x304       9
+accum.hpp                                118               0x304      10
+accum.hpp                                118               0x304      11
+accum.hpp                                118               0x304      12
+accum.hpp                                118               0x304      13
+accum.hpp                                118               0x304      14
+accum.hpp                               1003               0x304      15
+accum.hpp                               1003               0x304      16
+accum.hpp                               1003               0x304      17
+accum.hpp                               1003               0x304      18
+accum.hpp                               1003               0x304      19
+accum.hpp                               1003               0x304      20
+accum.hpp                               1003               0x304      21
+accum.hpp                               1003               0x304      22
+
+/home/utsav/amd/2026.1/Vitis/aietools/include/aie_api/adf/../detail/aie2/../aie2/broadcast.hpp:
+broadcast.hpp                            211               0x304      23       x
+
+/home/utsav/amd/2026.1/Vitis/aietools/include/aie_api/adf/../detail/../detail/aie2/vector.hpp:
+vector.hpp                              1387               0x30c        
+
+/home/utsav/amd/2026.1/Vitis/aietools/include/aie_api/adf/../detail/aie2/fft_dit_radix4.hpp:
+fft_dit_radix4.hpp                       838               0x30c       1
+fft_dit_radix4.hpp                       877               0x30c       2       x
+fft_dit_radix4.hpp                       910               0x30c       3
+fft_dit_radix4.hpp                       914               0x30c       4
+fft_dit_radix4.hpp                       915               0x30c       5
+
+/home/utsav/amd/2026.1/Vitis/aietools/include/aie_api/adf/../detail/aie2/../aie2/broadcast.hpp:
+broadcast.hpp                            211               0x30c       6
+
+/home/utsav/amd/2026.1/Vitis/aietools/include/aie_api/adf/../detail/../detail/aie2/vector.hpp:
+vector.hpp                              1387               0x318               x
+
+/home/utsav/amd/2026.1/Vitis/aietools/include/aie_api/adf/../detail/aie2/fft_dit.hpp:
+fft_dit.hpp                              131               0x318       1
+fft_dit.hpp                              132               0x318       2
+fft_dit.hpp                              133               0x318       3
+
+/home/utsav/amd/2026.1/Vitis/aietools/include/aie_api/adf/../detail/aie2/fft_dit_radix4.hpp:
+fft_dit_radix4.hpp                       838               0x318       4       x
+fft_dit_radix4.hpp                       879               0x318       5       x
+
+/home/utsav/amd/2026.1/Vitis/aietools/include/aie_api/adf/../detail/aie2/../../detail/aie2/accum.hpp:
+accum.hpp                                118               0x318       6
+accum.hpp                                118               0x318       7
+accum.hpp                                118               0x318       8
+accum.hpp                               1003               0x318       9
+accum.hpp                               1003               0x318      10
+accum.hpp                               1003               0x318      11
+
+/home/utsav/amd/2026.1/Vitis/aietools/include/aie_api/adf/../detail/aie2/../aie2/broadcast.hpp:
+broadcast.hpp                            215               0x318      12       x
+
+/home/utsav/amd/2026.1/Vitis/aietools/include/aie_api/adf/../detail/../detail/aie2/vector.hpp:
+vector.hpp                              1387               0x324        
+
+/home/utsav/amd/2026.1/Vitis/aietools/include/aie_api/adf/../detail/aie2/fft_dit.hpp:
+fft_dit.hpp                              134               0x324       1
+
+/home/utsav/amd/2026.1/Vitis/aietools/include/aie_api/adf/../detail/aie2/fft_dit_radix4.hpp:
+fft_dit_radix4.hpp                       838               0x324       2
+fft_dit_radix4.hpp                       880               0x324       3       x
+
+/home/utsav/amd/2026.1/Vitis/aietools/include/aie_api/adf/../detail/aie2/../../detail/aie2/accum.hpp:
+accum.hpp                                118               0x324       4
+accum.hpp                               1003               0x324       5
+
+/home/utsav/amd/2026.1/Vitis/aietools/include/aie_api/adf/../detail/aie2/../aie2/broadcast.hpp:
+broadcast.hpp                            215               0x324       6
+
+/home/utsav/amd/2026.1/Vitis/aietools/include/aie_api/adf/../detail/../detail/aie2/vector.hpp:
+vector.hpp                              1387               0x330               x
+
+/home/utsav/amd/2026.1/Vitis/aietools/include/aie_api/adf/../detail/aie2/fft_dit.hpp:
+fft_dit.hpp                              126               0x330       1       x
+
+/home/utsav/amd/2026.1/Vitis/aietools/include/aie_api/adf/../detail/aie2/fft_dit_radix4.hpp:
+fft_dit_radix4.hpp                       838               0x330       2       x
+fft_dit_radix4.hpp                       882               0x330       3       x
+
+/home/utsav/amd/2026.1/Vitis/aietools/include/aie_api/adf/../detail/aie2/../aie2/broadcast.hpp:
+broadcast.hpp                            211               0x330       4       x
+
+/home/utsav/amd/2026.1/Vitis/aietools/include/aie_api/adf/../detail/../detail/aie2/vector.hpp:
+vector.hpp                              1387               0x33c        
+
+/home/utsav/amd/2026.1/Vitis/aietools/include/aie_api/adf/../detail/aie2/fft_dit.hpp:
+fft_dit.hpp                              126               0x33c       1
+
+/home/utsav/amd/2026.1/Vitis/aietools/include/aie_api/adf/../detail/aie2/fft_dit_radix4.hpp:
+fft_dit_radix4.hpp                       838               0x33c       2
+fft_dit_radix4.hpp                       883               0x33c       3       x
+
+/home/utsav/amd/2026.1/Vitis/aietools/include/aie_api/adf/../detail/aie2/../aie2/broadcast.hpp:
+broadcast.hpp                            215               0x33c       4       x
+
+/home/utsav/amd/2026.1/Vitis/aietools/include/aie_api/adf/../detail/aie2/fft_dit.hpp:
+fft_dit.hpp                              126               0x348               x
+
+/home/utsav/amd/2026.1/Vitis/aietools/include/aie_api/adf/../detail/aie2/fft_dit_radix4.hpp:
+fft_dit_radix4.hpp                       838               0x348       1       x
+
+/home/utsav/amd/2026.1/Vitis/aietools/include/aie_api/adf/../detail/aie2/../aie2/broadcast.hpp:
+broadcast.hpp                            211               0x348       2       x
+
+/home/utsav/amd/2026.1/Vitis/aietools/include/aie_api/adf/../detail/aie2/fft_dit_radix4.hpp:
+fft_dit_radix4.hpp                       838               0x34e        
+
+/home/utsav/amd/2026.1/Vitis/aietools/include/aie_api/adf/../detail/aie2/../aie2/broadcast.hpp:
+broadcast.hpp                            215               0x34e       1       x
+
+/home/utsav/amd/2026.1/Vitis/aietools/include/aie_api/adf/../detail/aie2/fft_dit_radix4.hpp:
+fft_dit_radix4.hpp                       838               0x352               x
+
+/home/utsav/amd/2026.1/Vitis/aietools/include/aie_api/adf/../detail/aie2/../aie2/broadcast.hpp:
+broadcast.hpp                            211               0x352       1       x
+
+/home/utsav/amd/2026.1/Vitis/aietools/include/aie_api/adf/../detail/aie2/fft_dit_radix4.hpp:
+fft_dit_radix4.hpp                       873               0x356               x
+
+/home/utsav/amd/2026.1/Vitis/aietools/include/aie_api/adf/../detail/aie2/../../detail/aie2/accum.hpp:
+accum.hpp                                538               0x356       1       x
+accum.hpp                                851               0x356       2       x
+
+/home/utsav/amd/2026.1/Vitis/aietools/include/aie_api/adf/../detail/aie2/../aie2/broadcast.hpp:
+broadcast.hpp                            181               0x356       3       x
+broadcast.hpp                            215               0x356       4       x
+
+/home/utsav/amd/2026.1/Vitis/aietools/include/aie_api/adf/../detail/aie2/fft_dit_radix4.hpp:
+fft_dit_radix4.hpp                       874               0x35c               x
+
+/home/utsav/amd/2026.1/Vitis/aietools/include/aie_api/adf/../detail/aie2/../../detail/aie2/accum.hpp:
+accum.hpp                                538               0x35c       1
+accum.hpp                                851               0x35c       2
+
+/home/utsav/amd/2026.1/Vitis/aietools/include/aie_api/adf/../detail/aie2/../aie2/broadcast.hpp:
+broadcast.hpp                            181               0x35c       3
+broadcast.hpp                            181               0x35c       4
+broadcast.hpp                            215               0x35c       5
+broadcast.hpp                            215               0x35c       6
+
+/home/utsav/amd/2026.1/Vitis/aietools/include/aie_api/adf/../detail/../detail/aie2/vector.hpp:
+vector.hpp                              1387               0x366               x
+
+/home/utsav/amd/2026.1/Vitis/aietools/include/aie_api/adf/../detail/aie2/fft_dit_radix4.hpp:
+fft_dit_radix4.hpp                       838               0x366       1       x
+fft_dit_radix4.hpp                       876               0x366       2       x
+
+/home/utsav/amd/2026.1/Vitis/aietools/include/aie_api/adf/../detail/aie2/../aie2/broadcast.hpp:
+broadcast.hpp                            181               0x366       3       x
+broadcast.hpp                            181               0x366       4       x
+broadcast.hpp                            215               0x366       5       x
+broadcast.hpp                            215               0x366       6       x
+
+/home/utsav/amd/2026.1/Vitis/aietools/include/aie_api/adf/../detail/aie2/../aie2/transpose.hpp:
+transpose.hpp                            311               0x366       7       x
+
+/home/utsav/amd/2026.1/Vitis/aietools/include/aie_api/adf/../detail/../detail/aie2/vector.hpp:
+vector.hpp                              1387               0x372        
+
+/home/utsav/amd/2026.1/Vitis/aietools/include/aie_api/adf/../detail/aie2/fft_dit_radix4.hpp:
+fft_dit_radix4.hpp                       838               0x372       1
+fft_dit_radix4.hpp                       877               0x372       2       x
+
+/home/utsav/amd/2026.1/Vitis/aietools/include/aie_api/adf/../detail/aie2/../aie2/broadcast.hpp:
+broadcast.hpp                            181               0x372       3
+broadcast.hpp                            181               0x372       4
+broadcast.hpp                            211               0x372       5       x
+broadcast.hpp                            215               0x372       6
+
+/home/utsav/amd/2026.1/Vitis/aietools/include/aie_api/adf/../detail/aie2/../aie2/transpose.hpp:
+transpose.hpp                            311               0x372       7
+
+/home/utsav/amd/2026.1/Vitis/aietools/include/aie_api/adf/../detail/../detail/aie2/vector.hpp:
+vector.hpp                              1387               0x37e               x
+
+/home/utsav/amd/2026.1/Vitis/aietools/include/aie_api/adf/../detail/aie2/fft_dit_radix4.hpp:
+fft_dit_radix4.hpp                        24               0x37e       1       x
+fft_dit_radix4.hpp                       838               0x37e       2       x
+fft_dit_radix4.hpp                       879               0x37e       3       x
+fft_dit_radix4.hpp                       909               0x37e       4       x
+
+/home/utsav/amd/2026.1/Vitis/aietools/include/aie_api/adf/../detail/aie2/../aie2/broadcast.hpp:
+broadcast.hpp                            181               0x37e       5       x
+broadcast.hpp                            215               0x37e       6       x
+broadcast.hpp                            215               0x37e       7       x
+
+/home/utsav/amd/2026.1/Vitis/aietools/include/aie_api/adf/../detail/../detail/aie2/vector.hpp:
+vector.hpp                              1387               0x38c        
+
+/home/utsav/amd/2026.1/Vitis/aietools/include/aie_api/adf/../detail/aie2/fft_dit_radix4.hpp:
+fft_dit_radix4.hpp                       838               0x38c       1
+fft_dit_radix4.hpp                       880               0x38c       2       x
+fft_dit_radix4.hpp                       907               0x38c       3       x
+
+/home/utsav/amd/2026.1/Vitis/aietools/include/aie_api/adf/../detail/aie2/../aie2/broadcast.hpp:
+broadcast.hpp                            181               0x38c       4
+broadcast.hpp                            181               0x38c       5
+broadcast.hpp                            211               0x38c       6       x
+broadcast.hpp                            215               0x38c       7
+
+/home/utsav/amd/2026.1/Vitis/aietools/include/aie_api/adf/../detail/aie2/../aie2/transpose.hpp:
+transpose.hpp                            311               0x38c       8       x
+
+/home/utsav/amd/2026.1/Vitis/aietools/include/aie_api/adf/../detail/aie2/fft_dit_radix4.hpp:
+fft_dit_radix4.hpp                       838               0x39a               x
+fft_dit_radix4.hpp                       908               0x39a       1       x
+
+/home/utsav/amd/2026.1/Vitis/aietools/include/aie_api/adf/../detail/aie2/../aie2/broadcast.hpp:
+broadcast.hpp                            181               0x39a       2       x
+broadcast.hpp                            215               0x39a       3       x
+broadcast.hpp                            215               0x39a       4       x
+
+/home/utsav/amd/2026.1/Vitis/aietools/include/aie_api/adf/../detail/../detail/aie2/vector.hpp:
+vector.hpp                              1387               0x3a4               x
+
+/home/utsav/amd/2026.1/Vitis/aietools/include/aie_api/adf/../detail/aie2/fft_dit_radix4.hpp:
+fft_dit_radix4.hpp                        24               0x3a4       1       x
+fft_dit_radix4.hpp                       838               0x3a4       2
+fft_dit_radix4.hpp                       882               0x3a4       3       x
+fft_dit_radix4.hpp                       910               0x3a4       4       x
+
+/home/utsav/amd/2026.1/Vitis/aietools/include/aie_api/adf/../detail/aie2/../aie2/broadcast.hpp:
+broadcast.hpp                            211               0x3a4       5       x
+
+/home/utsav/amd/2026.1/Vitis/aietools/include/aie_api/adf/../detail/../detail/aie2/vector.hpp:
+vector.hpp                              1387               0x3b0        
+
+/home/utsav/amd/2026.1/Vitis/aietools/include/aie_api/adf/../detail/aie2/fft_dit_radix4.hpp:
+fft_dit_radix4.hpp                       838               0x3b0       1       x
+fft_dit_radix4.hpp                       883               0x3b0       2       x
+fft_dit_radix4.hpp                       912               0x3b0       3       x
+
+/home/utsav/amd/2026.1/Vitis/aietools/include/aie_api/adf/../detail/aie2/../aie2/broadcast.hpp:
+broadcast.hpp                            181               0x3b0       4       x
+broadcast.hpp                            215               0x3b0       5       x
+
+/home/utsav/amd/2026.1/Vitis/aietools/include/aie_api/adf/../detail/aie2/../aie2/transpose.hpp:
+transpose.hpp                            311               0x3b0       6       x
+
+/home/utsav/amd/2026.1/Vitis/aietools/include/aie_api/adf/../detail/aie2/fft_dit_radix4.hpp:
+fft_dit_radix4.hpp                        24               0x3bc               x
+fft_dit_radix4.hpp                       838               0x3bc       1
+fft_dit_radix4.hpp                       915               0x3bc       2       x
+
+/home/utsav/amd/2026.1/Vitis/aietools/include/aie_api/adf/../detail/aie2/../aie2/broadcast.hpp:
+broadcast.hpp                            181               0x3bc       3
+broadcast.hpp                            211               0x3bc       4       x
+broadcast.hpp                            215               0x3bc       5
+
+/home/utsav/amd/2026.1/Vitis/aietools/include/aie_api/adf/../detail/aie2/fft_dit_radix4.hpp:
+fft_dit_radix4.hpp                       838               0x3c8               x
+
+/home/utsav/amd/2026.1/Vitis/aietools/include/aie_api/adf/../detail/aie2/../aie2/broadcast.hpp:
+broadcast.hpp                            181               0x3c8       1       x
+broadcast.hpp                            215               0x3c8       2       x
+broadcast.hpp                            215               0x3c8       3       x
+
+/home/utsav/amd/2026.1/Vitis/aietools/include/aie_api/adf/../detail/aie2/fft_dit_radix4.hpp:
+fft_dit_radix4.hpp                       873               0x3ce               x
+
+/home/utsav/amd/2026.1/Vitis/aietools/include/aie_api/adf/../detail/aie2/../../detail/aie2/accum.hpp:
+accum.hpp                                538               0x3ce       1       x
+accum.hpp                                851               0x3ce       2       x
+
+/home/utsav/amd/2026.1/Vitis/aietools/include/aie_api/adf/../detail/aie2/../aie2/broadcast.hpp:
+broadcast.hpp                            181               0x3ce       3
+broadcast.hpp                            181               0x3ce       4
+broadcast.hpp                            215               0x3ce       5
+
+/home/utsav/amd/2026.1/Vitis/aietools/include/aie_api/adf/../detail/aie2/../aie2/transpose.hpp:
+transpose.hpp                            311               0x3ce       6       x
+
+/home/utsav/amd/2026.1/Vitis/aietools/include/aie_api/adf/../detail/aie2/fft_dit_radix4.hpp:
+fft_dit_radix4.hpp                       874               0x3d8               x
+fft_dit_radix4.hpp                       913               0x3d8       1
+fft_dit_radix4.hpp                       913               0x3d8       2       x
+
+/home/utsav/amd/2026.1/Vitis/aietools/include/aie_api/adf/../detail/aie2/../../detail/aie2/accum.hpp:
+accum.hpp                                538               0x3d8       3
+accum.hpp                                851               0x3d8       4
+
+/home/utsav/amd/2026.1/Vitis/aietools/include/aie_api/adf/../detail/aie2/../aie2/broadcast.hpp:
+broadcast.hpp                            181               0x3d8       5       x
+broadcast.hpp                            215               0x3d8       6       x
+
+/home/utsav/amd/2026.1/Vitis/aietools/include/aie_api/adf/../detail/../detail/aie2/vector.hpp:
+vector.hpp                              1387               0x3e4               x
+
+/home/utsav/amd/2026.1/Vitis/aietools/include/aie_api/adf/../detail/aie2/fft_dit.hpp:
+fft_dit.hpp                              131               0x3e4       1       x
+
+/home/utsav/amd/2026.1/Vitis/aietools/include/aie_api/adf/../detail/aie2/fft_dit_radix4.hpp:
+fft_dit_radix4.hpp                       838               0x3e4       2       x
+fft_dit_radix4.hpp                       876               0x3e4       3       x
+fft_dit_radix4.hpp                       914               0x3e4       4
+fft_dit_radix4.hpp                       914               0x3e4       5       x
+
+/home/utsav/amd/2026.1/Vitis/aietools/include/aie_api/adf/../detail/aie2/../../detail/aie2/accum.hpp:
+accum.hpp                                118               0x3e4       6       x
+accum.hpp                               1003               0x3e4       7       x
+
+/home/utsav/amd/2026.1/Vitis/aietools/include/aie_api/adf/../detail/aie2/../aie2/broadcast.hpp:
+broadcast.hpp                            211               0x3e4       8       x
+
+/home/utsav/amd/2026.1/Vitis/aietools/include/aie_api/adf/../detail/../detail/aie2/vector.hpp:
+vector.hpp                              1387               0x3f4        
+
+/home/utsav/amd/2026.1/Vitis/aietools/include/aie_api/adf/../detail/aie2/fft_dit.hpp:
+fft_dit.hpp                              131               0x3f4       1
+
+/home/utsav/amd/2026.1/Vitis/aietools/include/aie_api/adf/../detail/aie2/fft_dit_radix4.hpp:
+fft_dit_radix4.hpp                       838               0x3f4       2
+fft_dit_radix4.hpp                       877               0x3f4       3       x
+fft_dit_radix4.hpp                       907               0x3f4       4       x
+
+/home/utsav/amd/2026.1/Vitis/aietools/include/aie_api/adf/../detail/aie2/../../detail/aie2/accum.hpp:
+accum.hpp                                118               0x3f4       5
+accum.hpp                               1003               0x3f4       6
+
+/home/utsav/amd/2026.1/Vitis/aietools/include/aie_api/adf/../detail/aie2/../aie2/broadcast.hpp:
+broadcast.hpp                            181               0x3f4       7       x
+broadcast.hpp                            181               0x3f4       8       x
+broadcast.hpp                            215               0x3f4       9       x
+broadcast.hpp                            215               0x3f4      10       x
+
+/home/utsav/amd/2026.1/Vitis/aietools/include/aie_api/adf/../detail/aie2/../aie2/transpose.hpp:
+transpose.hpp                            311               0x3f4      11       x
+
+/home/utsav/amd/2026.1/Vitis/aietools/include/aie_api/adf/../detail/../detail/aie2/vector.hpp:
+vector.hpp                              1387               0x404               x
+
+/home/utsav/amd/2026.1/Vitis/aietools/include/aie_api/adf/../detail/aie2/fft_dit.hpp:
+fft_dit.hpp                              132               0x404       1       x
+
+/home/utsav/amd/2026.1/Vitis/aietools/include/aie_api/adf/../detail/aie2/fft_dit_radix4.hpp:
+fft_dit_radix4.hpp                       879               0x404       2       x
+fft_dit_radix4.hpp                       909               0x404       3       x
+
+/home/utsav/amd/2026.1/Vitis/aietools/include/aie_api/adf/../detail/aie2/../../detail/aie2/accum.hpp:
+accum.hpp                                118               0x404       4       x
+accum.hpp                               1003               0x404       5       x
+
+/home/utsav/amd/2026.1/Vitis/aietools/include/aie_api/adf/../detail/aie2/../aie2/broadcast.hpp:
+broadcast.hpp                            181               0x404       6
+broadcast.hpp                            181               0x404       7
+broadcast.hpp                            215               0x404       8
+broadcast.hpp                            215               0x404       9
+
+/home/utsav/amd/2026.1/Vitis/aietools/include/aie_api/adf/../detail/../detail/aie2/vector.hpp:
+vector.hpp                              1387               0x412        
+
+/home/utsav/amd/2026.1/Vitis/aietools/include/aie_api/adf/../detail/aie2/fft_dit.hpp:
+fft_dit.hpp                              132               0x412       1
+
+/home/utsav/amd/2026.1/Vitis/aietools/include/aie_api/adf/../detail/aie2/fft_dit_radix4.hpp:
+fft_dit_radix4.hpp                       838               0x412       2       x
+fft_dit_radix4.hpp                       880               0x412       3       x
+fft_dit_radix4.hpp                       910               0x412       4       x
+
+/home/utsav/amd/2026.1/Vitis/aietools/include/aie_api/adf/../detail/aie2/../../detail/aie2/accum.hpp:
+accum.hpp                                118               0x412       5
+accum.hpp                               1003               0x412       6
+
+/home/utsav/amd/2026.1/Vitis/aietools/include/aie_api/adf/../detail/aie2/../aie2/broadcast.hpp:
+broadcast.hpp                            181               0x412       7       x
+broadcast.hpp                            181               0x412       8       x
+broadcast.hpp                            211               0x412       9       x
+broadcast.hpp                            215               0x412      10       x
+
+/home/utsav/amd/2026.1/Vitis/aietools/include/aie_api/adf/../detail/aie2/../aie2/transpose.hpp:
+transpose.hpp                            311               0x412      11       x
+
+/home/utsav/amd/2026.1/Vitis/aietools/include/aie_api/adf/../detail/../detail/aie2/vector.hpp:
+vector.hpp                              1387               0x422               x
+
+/home/utsav/amd/2026.1/Vitis/aietools/include/aie_api/adf/../detail/aie2/fft_dit.hpp:
+fft_dit.hpp                              133               0x422       1       x
+
+/home/utsav/amd/2026.1/Vitis/aietools/include/aie_api/adf/../detail/aie2/fft_dit_radix4.hpp:
+fft_dit_radix4.hpp                        24               0x422       2       x
+fft_dit_radix4.hpp                       838               0x422       3
+fft_dit_radix4.hpp                       882               0x422       4       x
+fft_dit_radix4.hpp                       908               0x422       5       x
+
+/home/utsav/amd/2026.1/Vitis/aietools/include/aie_api/adf/../detail/aie2/../../detail/aie2/accum.hpp:
+accum.hpp                                118               0x422       6       x
+accum.hpp                               1003               0x422       7       x
+
+/home/utsav/amd/2026.1/Vitis/aietools/include/aie_api/adf/../detail/aie2/../aie2/broadcast.hpp:
+broadcast.hpp                            215               0x422       8
+
+/home/utsav/amd/2026.1/Vitis/aietools/include/aie_api/adf/../detail/../detail/aie2/vector.hpp:
+vector.hpp                              1387               0x432        
+
+/home/utsav/amd/2026.1/Vitis/aietools/include/aie_api/adf/../detail/aie2/fft_dit.hpp:
+fft_dit.hpp                              133               0x432       1
+
+/home/utsav/amd/2026.1/Vitis/aietools/include/aie_api/adf/../detail/aie2/fft_dit_radix4.hpp:
+fft_dit_radix4.hpp                       883               0x432       2       x
+fft_dit_radix4.hpp                       912               0x432       3       x
+
+/home/utsav/amd/2026.1/Vitis/aietools/include/aie_api/adf/../detail/aie2/../../detail/aie2/accum.hpp:
+accum.hpp                                118               0x432       4
+accum.hpp                               1003               0x432       5
+
+/home/utsav/amd/2026.1/Vitis/aietools/include/aie_api/adf/../detail/aie2/fft_dit_radix4.hpp:
+fft_dit_radix4.hpp                       873               0x43c               x
+
+/home/utsav/amd/2026.1/Vitis/aietools/include/aie_api/adf/../detail/aie2/../../detail/aie2/accum.hpp:
+accum.hpp                                538               0x43c       1       x
+accum.hpp                                851               0x43c       2       x
+
+/home/utsav/amd/2026.1/Vitis/aietools/include/aie_api/adf/../detail/aie2/../aie2/broadcast.hpp:
+broadcast.hpp                            181               0x43c       3       x
+
+/home/utsav/amd/2026.1/Vitis/aietools/include/aie_api/adf/../detail/aie2/../aie2/transpose.hpp:
+transpose.hpp                            311               0x43c       4       x
+
+/home/utsav/amd/2026.1/Vitis/aietools/include/aie_api/adf/../detail/aie2/fft_dit_radix4.hpp:
+fft_dit_radix4.hpp                       874               0x442               x
+fft_dit_radix4.hpp                       915               0x442       1       x
+
+/home/utsav/amd/2026.1/Vitis/aietools/include/aie_api/adf/../detail/aie2/../../detail/aie2/accum.hpp:
+accum.hpp                                538               0x442       2
+accum.hpp                                851               0x442       3
+
+/home/utsav/amd/2026.1/Vitis/aietools/include/aie_api/adf/../detail/../detail/aie2/vector.hpp:
+vector.hpp                              1387               0x450               x
+
+/home/utsav/amd/2026.1/Vitis/aietools/include/aie_api/adf/../detail/aie2/fft_dit_radix4.hpp:
+fft_dit_radix4.hpp                       838               0x450       1       x
+fft_dit_radix4.hpp                       876               0x450       2       x
+fft_dit_radix4.hpp                       907               0x450       3       x
+fft_dit_radix4.hpp                       913               0x450       4
+
+/home/utsav/amd/2026.1/Vitis/aietools/include/aie_api/adf/../detail/aie2/../aie2/broadcast.hpp:
+broadcast.hpp                            211               0x450       5       x
+
+/home/utsav/amd/2026.1/Vitis/aietools/include/aie_api/adf/../detail/../detail/aie2/vector.hpp:
+vector.hpp                              1387               0x460        
+
+/home/utsav/amd/2026.1/Vitis/aietools/include/aie_api/adf/../detail/aie2/fft_dit.hpp:
+fft_dit.hpp                              134               0x460       1       x
+
+/home/utsav/amd/2026.1/Vitis/aietools/include/aie_api/adf/../detail/aie2/fft_dit_radix4.hpp:
+fft_dit_radix4.hpp                        24               0x460       2       x
+fft_dit_radix4.hpp                       838               0x460       3
+fft_dit_radix4.hpp                       877               0x460       4       x
+fft_dit_radix4.hpp                       913               0x460       5       x
+
+/home/utsav/amd/2026.1/Vitis/aietools/include/aie_api/adf/../detail/aie2/../../detail/aie2/accum.hpp:
+accum.hpp                                118               0x460       6       x
+accum.hpp                               1003               0x460       7       x
+
+/home/utsav/amd/2026.1/Vitis/aietools/include/aie_api/adf/../detail/aie2/../aie2/broadcast.hpp:
+broadcast.hpp                            181               0x460       8       x
+broadcast.hpp                            211               0x460       9
+broadcast.hpp                            215               0x460      10       x
+
+/home/utsav/amd/2026.1/Vitis/aietools/include/aie_api/adf/../detail/../detail/aie2/vector.hpp:
+vector.hpp                              1387               0x470               x
+
+/home/utsav/amd/2026.1/Vitis/aietools/include/aie_api/adf/../detail/aie2/fft_dit.hpp:
+fft_dit.hpp                              134               0x470       1
+
+/home/utsav/amd/2026.1/Vitis/aietools/include/aie_api/adf/../detail/aie2/fft_dit_radix4.hpp:
+fft_dit_radix4.hpp                       838               0x470       2       x
+fft_dit_radix4.hpp                       879               0x470       3       x
+fft_dit_radix4.hpp                       914               0x470       4
+fft_dit_radix4.hpp                       914               0x470       5       x
+
+/home/utsav/amd/2026.1/Vitis/aietools/include/aie_api/adf/../detail/aie2/../../detail/aie2/accum.hpp:
+accum.hpp                                118               0x470       6
+accum.hpp                               1003               0x470       7
+
+/home/utsav/amd/2026.1/Vitis/aietools/include/aie_api/adf/../detail/aie2/../aie2/broadcast.hpp:
+broadcast.hpp                            181               0x470       8
+broadcast.hpp                            215               0x470       9
+broadcast.hpp                            215               0x470      10
+
+/home/utsav/amd/2026.1/Vitis/aietools/include/aie_api/adf/../detail/../detail/aie2/vector.hpp:
+vector.hpp                              1387               0x480        
+
+/home/utsav/amd/2026.1/Vitis/aietools/include/aie_api/adf/../detail/aie2/fft_dit.hpp:
+fft_dit.hpp                              131               0x480       1       x
+
+/home/utsav/amd/2026.1/Vitis/aietools/include/aie_api/adf/../detail/aie2/fft_dit_radix4.hpp:
+fft_dit_radix4.hpp                       838               0x480       2
+fft_dit_radix4.hpp                       880               0x480       3       x
+fft_dit_radix4.hpp                       909               0x480       4       x
+
+/home/utsav/amd/2026.1/Vitis/aietools/include/aie_api/adf/../detail/aie2/../../detail/aie2/accum.hpp:
+accum.hpp                                118               0x480       5       x
+accum.hpp                               1003               0x480       6       x
+
+/home/utsav/amd/2026.1/Vitis/aietools/include/aie_api/adf/../detail/aie2/../aie2/broadcast.hpp:
+broadcast.hpp                            181               0x480       7       x
+broadcast.hpp                            181               0x480       8       x
+broadcast.hpp                            211               0x480       9       x
+broadcast.hpp                            215               0x480      10       x
+
+/home/utsav/amd/2026.1/Vitis/aietools/include/aie_api/adf/../detail/aie2/../aie2/transpose.hpp:
+transpose.hpp                            311               0x480      11       x
+
+/home/utsav/amd/2026.1/Vitis/aietools/include/aie_api/adf/../detail/../detail/aie2/vector.hpp:
+vector.hpp                              1387               0x490               x
+
+/home/utsav/amd/2026.1/Vitis/aietools/include/aie_api/adf/../detail/aie2/fft_dit.hpp:
+fft_dit.hpp                              131               0x490       1
+
+/home/utsav/amd/2026.1/Vitis/aietools/include/aie_api/adf/../detail/aie2/fft_dit_radix4.hpp:
+fft_dit_radix4.hpp                       838               0x490       2       x
+fft_dit_radix4.hpp                       882               0x490       3       x
+fft_dit_radix4.hpp                       908               0x490       4       x
+
+/home/utsav/amd/2026.1/Vitis/aietools/include/aie_api/adf/../detail/aie2/../../detail/aie2/accum.hpp:
+accum.hpp                                118               0x490       5
+accum.hpp                               1003               0x490       6
+
+/home/utsav/amd/2026.1/Vitis/aietools/include/aie_api/adf/../detail/aie2/../aie2/broadcast.hpp:
+broadcast.hpp                            181               0x490       7
+broadcast.hpp                            181               0x490       8
+broadcast.hpp                            215               0x490       9
+broadcast.hpp                            215               0x490      10
+broadcast.hpp                            215               0x490      11
+
+/home/utsav/amd/2026.1/Vitis/aietools/include/aie_api/adf/../detail/../detail/aie2/vector.hpp:
+vector.hpp                              1387               0x4a0        
+
+/home/utsav/amd/2026.1/Vitis/aietools/include/aie_api/adf/../detail/aie2/fft_dit.hpp:
+fft_dit.hpp                              132               0x4a0       1       x
+
+/home/utsav/amd/2026.1/Vitis/aietools/include/aie_api/adf/../detail/aie2/fft_dit_radix4.hpp:
+fft_dit_radix4.hpp                        24               0x4a0       2       x
+fft_dit_radix4.hpp                       838               0x4a0       3
+fft_dit_radix4.hpp                       883               0x4a0       4       x
+fft_dit_radix4.hpp                       910               0x4a0       5       x
+
+/home/utsav/amd/2026.1/Vitis/aietools/include/aie_api/adf/../detail/aie2/../../detail/aie2/accum.hpp:
+accum.hpp                                118               0x4a0       6       x
+accum.hpp                               1003               0x4a0       7       x
+
+/home/utsav/amd/2026.1/Vitis/aietools/include/aie_api/adf/../detail/aie2/../aie2/broadcast.hpp:
+broadcast.hpp                            181               0x4a0       8       x
+broadcast.hpp                            215               0x4a0       9       x
+broadcast.hpp                            215               0x4a0      10       x
+
+/home/utsav/amd/2026.1/Vitis/aietools/include/aie_api/adf/../detail/aie2/fft_dit.hpp:
+fft_dit.hpp                              132               0x4b0        
+
+/home/utsav/amd/2026.1/Vitis/aietools/include/aie_api/adf/../detail/aie2/fft_dit_radix4.hpp:
+fft_dit_radix4.hpp                       873               0x4b0       1       x
+fft_dit_radix4.hpp                       912               0x4b0       2       x
+
+/home/utsav/amd/2026.1/Vitis/aietools/include/aie_api/adf/../detail/aie2/../../detail/aie2/accum.hpp:
+accum.hpp                                118               0x4b0       3
+accum.hpp                                538               0x4b0       4       x
+accum.hpp                                851               0x4b0       5       x
+accum.hpp                               1003               0x4b0       6
+
+/home/utsav/amd/2026.1/Vitis/aietools/include/aie_api/adf/../detail/aie2/../aie2/broadcast.hpp:
+broadcast.hpp                            181               0x4b0       7
+
+/home/utsav/amd/2026.1/Vitis/aietools/include/aie_api/adf/../detail/aie2/../aie2/transpose.hpp:
+transpose.hpp                            311               0x4b0       8       x
+
+/home/utsav/amd/2026.1/Vitis/aietools/include/aie_api/adf/../detail/aie2/fft_dit.hpp:
+fft_dit.hpp                              133               0x4c0               x
+
+/home/utsav/amd/2026.1/Vitis/aietools/include/aie_api/adf/../detail/aie2/fft_dit_radix4.hpp:
+fft_dit_radix4.hpp                       874               0x4c0       1       x
+fft_dit_radix4.hpp                       913               0x4c0       2
+fft_dit_radix4.hpp                       915               0x4c0       3       x
+
+/home/utsav/amd/2026.1/Vitis/aietools/include/aie_api/adf/../detail/aie2/../../detail/aie2/accum.hpp:
+accum.hpp                                118               0x4c0       4       x
+accum.hpp                                538               0x4c0       5
+accum.hpp                                851               0x4c0       6
+accum.hpp                               1003               0x4c0       7       x
+
+/home/utsav/amd/2026.1/Vitis/aietools/include/aie_api/adf/../detail/../detail/aie2/vector.hpp:
+vector.hpp                              1387               0x4d0               x
+
+/home/utsav/amd/2026.1/Vitis/aietools/include/aie_api/adf/../detail/aie2/fft_dit.hpp:
+fft_dit.hpp                              133               0x4d0       1
+
+/home/utsav/amd/2026.1/Vitis/aietools/include/aie_api/adf/../detail/aie2/fft_dit_radix4.hpp:
+fft_dit_radix4.hpp                       838               0x4d0       2       x
+fft_dit_radix4.hpp                       876               0x4d0       3       x
+fft_dit_radix4.hpp                       907               0x4d0       4       x
+
+/home/utsav/amd/2026.1/Vitis/aietools/include/aie_api/adf/../detail/aie2/../../detail/aie2/accum.hpp:
+accum.hpp                                118               0x4d0       5
+accum.hpp                               1003               0x4d0       6
+
+/home/utsav/amd/2026.1/Vitis/aietools/include/aie_api/adf/../detail/aie2/../aie2/broadcast.hpp:
+broadcast.hpp                            181               0x4d0       7       x
+broadcast.hpp                            211               0x4d0       8       x
+
+/home/utsav/amd/2026.1/Vitis/aietools/include/aie_api/adf/../detail/aie2/../aie2/transpose.hpp:
+transpose.hpp                            311               0x4d0       9       x
+
+/home/utsav/amd/2026.1/Vitis/aietools/include/aie_api/adf/../detail/../detail/aie2/vector.hpp:
+vector.hpp                              1387               0x4e0        
+
+/home/utsav/amd/2026.1/Vitis/aietools/include/aie_api/adf/../detail/aie2/fft_dit.hpp:
+fft_dit.hpp                              134               0x4e0       1       x
+
+/home/utsav/amd/2026.1/Vitis/aietools/include/aie_api/adf/../detail/aie2/fft_dit_radix4.hpp:
+fft_dit_radix4.hpp                        24               0x4e0       2       x
+fft_dit_radix4.hpp                       838               0x4e0       3
+fft_dit_radix4.hpp                       877               0x4e0       4       x
+fft_dit_radix4.hpp                       913               0x4e0       5       x
+
+/home/utsav/amd/2026.1/Vitis/aietools/include/aie_api/adf/../detail/aie2/../../detail/aie2/accum.hpp:
+accum.hpp                                118               0x4e0       6       x
+accum.hpp                               1003               0x4e0       7       x
+
+/home/utsav/amd/2026.1/Vitis/aietools/include/aie_api/adf/../detail/aie2/../aie2/broadcast.hpp:
+broadcast.hpp                            181               0x4e0       8
+broadcast.hpp                            215               0x4e0       9       x
+broadcast.hpp                            215               0x4e0      10       x
+
+/home/utsav/amd/2026.1/Vitis/aietools/include/aie_api/adf/../detail/../detail/aie2/vector.hpp:
+vector.hpp                              1387               0x4f0               x
+
+/home/utsav/amd/2026.1/Vitis/aietools/include/aie_api/adf/../detail/aie2/fft_dit.hpp:
+fft_dit.hpp                              134               0x4f0       1
+
+/home/utsav/amd/2026.1/Vitis/aietools/include/aie_api/adf/../detail/aie2/fft_dit_radix4.hpp:
+fft_dit_radix4.hpp                       879               0x4f0       2       x
+fft_dit_radix4.hpp                       914               0x4f0       3
+fft_dit_radix4.hpp                       914               0x4f0       4       x
+
+/home/utsav/amd/2026.1/Vitis/aietools/include/aie_api/adf/../detail/aie2/../../detail/aie2/accum.hpp:
+accum.hpp                                118               0x4f0       5
+accum.hpp                               1003               0x4f0       6
+
+/home/utsav/amd/2026.1/Vitis/aietools/include/aie_api/adf/../detail/aie2/../aie2/broadcast.hpp:
+broadcast.hpp                            181               0x4f0       7       x
+broadcast.hpp                            215               0x4f0       8
+
+/home/utsav/amd/2026.1/Vitis/aietools/include/aie_api/adf/../detail/../detail/aie2/vector.hpp:
+vector.hpp                              1387               0x4fe        
+
+/home/utsav/amd/2026.1/Vitis/aietools/include/aie_api/adf/../detail/aie2/fft_dit.hpp:
+fft_dit.hpp                              131               0x4fe       1       x
+
+/home/utsav/amd/2026.1/Vitis/aietools/include/aie_api/adf/../detail/aie2/fft_dit_radix4.hpp:
+fft_dit_radix4.hpp                       880               0x4fe       2       x
+fft_dit_radix4.hpp                       909               0x4fe       3       x
+
+/home/utsav/amd/2026.1/Vitis/aietools/include/aie_api/adf/../detail/aie2/../../detail/aie2/accum.hpp:
+accum.hpp                                118               0x4fe       4       x
+accum.hpp                               1003               0x4fe       5       x
+
+/home/utsav/amd/2026.1/Vitis/aietools/include/aie_api/adf/../detail/aie2/../aie2/broadcast.hpp:
+broadcast.hpp                            181               0x4fe       6
+broadcast.hpp                            181               0x4fe       7
+broadcast.hpp                            215               0x4fe       8       x
+
+/home/utsav/amd/2026.1/Vitis/aietools/include/aie_api/adf/../detail/aie2/../aie2/transpose.hpp:
+transpose.hpp                            311               0x4fe       9       x
+
+/home/utsav/amd/2026.1/Vitis/aietools/include/aie_api/adf/../detail/../detail/aie2/vector.hpp:
+vector.hpp                              1387               0x50c               x
+
+/home/utsav/amd/2026.1/Vitis/aietools/include/aie_api/adf/../detail/aie2/fft_dit.hpp:
+fft_dit.hpp                              131               0x50c       1
+
+/home/utsav/amd/2026.1/Vitis/aietools/include/aie_api/adf/../detail/aie2/fft_dit_radix4.hpp:
+fft_dit_radix4.hpp                       882               0x50c       2       x
+fft_dit_radix4.hpp                       908               0x50c       3       x
+
+/home/utsav/amd/2026.1/Vitis/aietools/include/aie_api/adf/../detail/aie2/../../detail/aie2/accum.hpp:
+accum.hpp                                118               0x50c       4
+accum.hpp                               1003               0x50c       5
+
+/home/utsav/amd/2026.1/Vitis/aietools/include/aie_api/adf/../detail/aie2/../aie2/broadcast.hpp:
+broadcast.hpp                            181               0x50c       6       x
+broadcast.hpp                            181               0x50c       7       x
+broadcast.hpp                            215               0x50c       8
+broadcast.hpp                            215               0x50c       9
+
+/home/utsav/amd/2026.1/Vitis/aietools/include/aie_api/adf/../detail/../detail/aie2/vector.hpp:
+vector.hpp                              1387               0x51a        
+
+/home/utsav/amd/2026.1/Vitis/aietools/include/aie_api/adf/../detail/aie2/fft_dit.hpp:
+fft_dit.hpp                              132               0x51a       1       x
+
+/home/utsav/amd/2026.1/Vitis/aietools/include/aie_api/adf/../detail/aie2/fft_dit_radix4.hpp:
+fft_dit_radix4.hpp                        24               0x51a       2       x
+fft_dit_radix4.hpp                       883               0x51a       3       x
+fft_dit_radix4.hpp                       910               0x51a       4       x
+
+/home/utsav/amd/2026.1/Vitis/aietools/include/aie_api/adf/../detail/aie2/../../detail/aie2/accum.hpp:
+accum.hpp                                118               0x51a       5       x
+accum.hpp                               1003               0x51a       6       x
+
+/home/utsav/amd/2026.1/Vitis/aietools/include/aie_api/adf/../detail/aie2/../aie2/broadcast.hpp:
+broadcast.hpp                            181               0x51a       7
+broadcast.hpp                            215               0x51a       8       x
+
+/home/utsav/amd/2026.1/Vitis/aietools/include/aie_api/adf/../detail/aie2/fft_dit.hpp:
+fft_dit.hpp                              132               0x528        
+
+/home/utsav/amd/2026.1/Vitis/aietools/include/aie_api/adf/../detail/aie2/fft_dit_radix4.hpp:
+fft_dit_radix4.hpp                       912               0x528       1       x
+
+/home/utsav/amd/2026.1/Vitis/aietools/include/aie_api/adf/../detail/aie2/../../detail/aie2/accum.hpp:
+accum.hpp                                118               0x528       2
+accum.hpp                               1003               0x528       3
+
+/home/utsav/amd/2026.1/Vitis/aietools/include/aie_api/adf/../detail/aie2/../aie2/broadcast.hpp:
+broadcast.hpp                            181               0x528       4       x
+
+/home/utsav/amd/2026.1/Vitis/aietools/include/aie_api/adf/../detail/aie2/../aie2/transpose.hpp:
+transpose.hpp                            311               0x528       5       x
+
+/home/utsav/amd/2026.1/Vitis/aietools/include/aie_api/adf/../detail/aie2/fft_dit.hpp:
+fft_dit.hpp                              133               0x532               x
+
+/home/utsav/amd/2026.1/Vitis/aietools/include/aie_api/adf/../detail/aie2/fft_dit_radix4.hpp:
+fft_dit_radix4.hpp                       913               0x532       1
+fft_dit_radix4.hpp                       915               0x532       2       x
+
+/home/utsav/amd/2026.1/Vitis/aietools/include/aie_api/adf/../detail/aie2/../../detail/aie2/accum.hpp:
+accum.hpp                                118               0x532       3       x
+accum.hpp                               1003               0x532       4       x
+
+/home/utsav/amd/2026.1/Vitis/aietools/include/aie_api/adf/../detail/aie2/fft_dit.hpp:
+fft_dit.hpp                              133               0x53c        
+
+/home/utsav/amd/2026.1/Vitis/aietools/include/aie_api/adf/../detail/aie2/fft_dit_radix4.hpp:
+fft_dit_radix4.hpp                       907               0x53c       1       x
+
+/home/utsav/amd/2026.1/Vitis/aietools/include/aie_api/adf/../detail/aie2/../../detail/aie2/accum.hpp:
+accum.hpp                                118               0x53c       2
+accum.hpp                               1003               0x53c       3
+
+/home/utsav/amd/2026.1/Vitis/aietools/include/aie_api/adf/../detail/aie2/../aie2/broadcast.hpp:
+broadcast.hpp                            181               0x53c       4       x
+broadcast.hpp                            181               0x53c       5       x
+broadcast.hpp                            215               0x53c       6       x
+
+/home/utsav/amd/2026.1/Vitis/aietools/include/aie_api/adf/../detail/aie2/../aie2/transpose.hpp:
+transpose.hpp                            311               0x53c       7       x
+
+/home/utsav/amd/2026.1/Vitis/aietools/include/aie_api/adf/../detail/aie2/fft_dit.hpp:
+fft_dit.hpp                              134               0x548               x
+
+/home/utsav/amd/2026.1/Vitis/aietools/include/aie_api/adf/../detail/aie2/fft_dit_radix4.hpp:
+fft_dit_radix4.hpp                        24               0x548       1       x
+fft_dit_radix4.hpp                       913               0x548       2       x
+
+/home/utsav/amd/2026.1/Vitis/aietools/include/aie_api/adf/../detail/aie2/../../detail/aie2/accum.hpp:
+accum.hpp                                118               0x548       3       x
+accum.hpp                               1003               0x548       4       x
+
+/home/utsav/amd/2026.1/Vitis/aietools/include/aie_api/adf/../detail/aie2/../aie2/broadcast.hpp:
+broadcast.hpp                            181               0x548       5
+broadcast.hpp                            215               0x548       6
+
+/home/utsav/amd/2026.1/Vitis/aietools/include/aie_api/adf/../detail/aie2/fft_dit.hpp:
+fft_dit.hpp                              134               0x554        
+
+/home/utsav/amd/2026.1/Vitis/aietools/include/aie_api/adf/../detail/aie2/fft_dit_radix4.hpp:
+fft_dit_radix4.hpp                       914               0x554       1
+fft_dit_radix4.hpp                       914               0x554       2       x
+
+/home/utsav/amd/2026.1/Vitis/aietools/include/aie_api/adf/../detail/aie2/../../detail/aie2/accum.hpp:
+accum.hpp                                118               0x554       3
+accum.hpp                               1003               0x554       4
+
+/home/utsav/amd/2026.1/Vitis/aietools/include/aie_api/adf/../detail/aie2/fft_dit.hpp:
+fft_dit.hpp                              131               0x55e               x
+
+/home/utsav/amd/2026.1/Vitis/aietools/include/aie_api/adf/../detail/aie2/fft_dit_radix4.hpp:
+fft_dit_radix4.hpp                       909               0x55e       1       x
+
+/home/utsav/amd/2026.1/Vitis/aietools/include/aie_api/adf/../detail/aie2/../../detail/aie2/accum.hpp:
+accum.hpp                                118               0x55e       2       x
+accum.hpp                               1003               0x55e       3       x
+
+/home/utsav/amd/2026.1/Vitis/aietools/include/aie_api/adf/../detail/aie2/../aie2/broadcast.hpp:
+broadcast.hpp                            181               0x55e       4       x
+
+/home/utsav/amd/2026.1/Vitis/aietools/include/aie_api/adf/../detail/aie2/../aie2/transpose.hpp:
+transpose.hpp                            311               0x55e       5       x
+
+/home/utsav/amd/2026.1/Vitis/aietools/include/aie_api/adf/../detail/aie2/fft_dit.hpp:
+fft_dit.hpp                              131               0x568        
+
+/home/utsav/amd/2026.1/Vitis/aietools/include/aie_api/adf/../detail/aie2/fft_dit_radix4.hpp:
+fft_dit_radix4.hpp                        24               0x568       1       x
+fft_dit_radix4.hpp                       908               0x568       2       x
+
+/home/utsav/amd/2026.1/Vitis/aietools/include/aie_api/adf/../detail/aie2/../../detail/aie2/accum.hpp:
+accum.hpp                                118               0x568       3
+accum.hpp                               1003               0x568       4
+
+/home/utsav/amd/2026.1/Vitis/aietools/include/aie_api/adf/../detail/aie2/fft_dit.hpp:
+fft_dit.hpp                              132               0x572               x
+
+/home/utsav/amd/2026.1/Vitis/aietools/include/aie_api/adf/../detail/aie2/fft_dit_radix4.hpp:
+fft_dit_radix4.hpp                       910               0x572       1       x
+
+/home/utsav/amd/2026.1/Vitis/aietools/include/aie_api/adf/../detail/aie2/../../detail/aie2/accum.hpp:
+accum.hpp                                118               0x572       2       x
+accum.hpp                               1003               0x572       3       x
+
+/home/utsav/amd/2026.1/Vitis/aietools/include/aie_api/adf/../detail/aie2/fft_dit.hpp:
+fft_dit.hpp                              132               0x57a        
+
+/home/utsav/amd/2026.1/Vitis/aietools/include/aie_api/adf/../detail/aie2/fft_dit_radix4.hpp:
+fft_dit_radix4.hpp                       912               0x57a       1       x
+
+/home/utsav/amd/2026.1/Vitis/aietools/include/aie_api/adf/../detail/aie2/../../detail/aie2/accum.hpp:
+accum.hpp                                118               0x57a       2
+accum.hpp                               1003               0x57a       3
+
+/home/utsav/amd/2026.1/Vitis/aietools/include/aie_api/adf/../detail/aie2/fft_dit.hpp:
+fft_dit.hpp                              133               0x582               x
+
+/home/utsav/amd/2026.1/Vitis/aietools/include/aie_api/adf/../detail/aie2/fft_dit_radix4.hpp:
+fft_dit_radix4.hpp                       913               0x582       1
+fft_dit_radix4.hpp                       915               0x582       2       x
+
+/home/utsav/amd/2026.1/Vitis/aietools/include/aie_api/adf/../detail/aie2/../../detail/aie2/accum.hpp:
+accum.hpp                                118               0x582       3       x
+accum.hpp                               1003               0x582       4       x
+
+/home/utsav/amd/2026.1/Vitis/aietools/include/aie_api/adf/../detail/aie2/fft_dit.hpp:
+fft_dit.hpp                              133               0x58c        
+
+/home/utsav/amd/2026.1/Vitis/aietools/include/aie_api/adf/../detail/aie2/fft_dit_radix4.hpp:
+fft_dit_radix4.hpp                       913               0x58c       1       x
+
+/home/utsav/amd/2026.1/Vitis/aietools/include/aie_api/adf/../detail/aie2/../../detail/aie2/accum.hpp:
+accum.hpp                                118               0x58c       2
+accum.hpp                               1003               0x58c       3
+
+/home/utsav/amd/2026.1/Vitis/aietools/include/aie_api/adf/../detail/aie2/fft_dit.hpp:
+fft_dit.hpp                              134               0x594               x
+
+/home/utsav/amd/2026.1/Vitis/aietools/include/aie_api/adf/../detail/aie2/../../detail/aie2/accum.hpp:
+accum.hpp                                118               0x594       1       x
+accum.hpp                               1003               0x594       2       x
+
+/home/utsav/amd/2026.1/Vitis/aietools/include/aie_api/adf/../detail/aie2/fft_dit.hpp:
+fft_dit.hpp                              134               0x598        
+
+/home/utsav/amd/2026.1/Vitis/aietools/include/aie_api/adf/../detail/aie2/../../detail/aie2/accum.hpp:
+accum.hpp                                118               0x598       1
+accum.hpp                               1003               0x598       2
+
+/home/utsav/amd/2026.1/Vitis/aietools/include/aie_api/adf/../detail/aie2/fft_dit.hpp:
+fft_dit.hpp                              131               0x59c               x
+
+/home/utsav/amd/2026.1/Vitis/aietools/include/aie_api/adf/../detail/aie2/fft_dit_radix4.hpp:
+fft_dit_radix4.hpp                       914               0x59c       1
+fft_dit_radix4.hpp                       914               0x59c       2       x
+
+/home/utsav/amd/2026.1/Vitis/aietools/include/aie_api/adf/../detail/aie2/../../detail/aie2/accum.hpp:
+accum.hpp                                118               0x59c       3
+accum.hpp                               1003               0x59c       4
+
+/home/utsav/amd/2026.1/Vitis/aietools/include/aie_api/adf/../detail/aie2/fft_dit.hpp:
+fft_dit.hpp                              131               0x5a6        
+
+/home/utsav/amd/2026.1/Vitis/aietools/include/aie_api/adf/../detail/aie2/../../detail/aie2/accum.hpp:
+accum.hpp                                118               0x5a6       1       x
+accum.hpp                               1003               0x5a6       2       x
+
+/home/utsav/amd/2026.1/Vitis/aietools/include/aie_api/adf/../detail/aie2/fft_dit.hpp:
+fft_dit.hpp                              132               0x5aa               x
+
+/home/utsav/amd/2026.1/Vitis/aietools/include/aie_api/adf/../detail/aie2/../../detail/aie2/accum.hpp:
+accum.hpp                                118               0x5aa       1
+accum.hpp                               1003               0x5aa       2
+
+/home/utsav/amd/2026.1/Vitis/aietools/include/aie_api/adf/../detail/aie2/fft_dit.hpp:
+fft_dit.hpp                              132               0x5ae        
+
+/home/utsav/amd/2026.1/Vitis/aietools/include/aie_api/adf/../detail/aie2/../../detail/aie2/accum.hpp:
+accum.hpp                                118               0x5ae       1       x
+accum.hpp                               1003               0x5ae       2       x
+
+/home/utsav/amd/2026.1/Vitis/aietools/include/aie_api/adf/../detail/aie2/fft_dit.hpp:
+fft_dit.hpp                              133               0x5b2               x
+
+/home/utsav/amd/2026.1/Vitis/aietools/include/aie_api/adf/../detail/aie2/../../detail/aie2/accum.hpp:
+accum.hpp                                118               0x5b2       1
+accum.hpp                               1003               0x5b2       2
+
+/home/utsav/amd/2026.1/tps/xf_dsp/L1/src/aie/fft_ifft_dit_1ch.cpp:
+fft_ifft_dit_1ch.cpp                    1609               0x5b2       3       x
+
+/home/utsav/amd/2026.1/Vitis/aietools/include/aie_api/adf/../detail/aie2/fft_dit.hpp:
+fft_dit.hpp                              133               0x5b8        
+
+/home/utsav/amd/2026.1/Vitis/aietools/include/aie_api/adf/../detail/aie2/../../detail/aie2/accum.hpp:
+accum.hpp                                118               0x5b8       1       x
+accum.hpp                               1003               0x5b8       2       x
+
+/home/utsav/amd/2026.1/Vitis/aietools/include/aie_api/adf/../detail/aie2/fft_dit.hpp:
+fft_dit.hpp                              134               0x5bc               x
+
+/home/utsav/amd/2026.1/Vitis/aietools/include/aie_api/adf/../detail/aie2/../../detail/aie2/accum.hpp:
+accum.hpp                                118               0x5bc       1
+accum.hpp                               1003               0x5bc       2
+
+/home/utsav/amd/2026.1/Vitis/aietools/include/aie_api/adf/../detail/aie2/fft_dit.hpp:
+fft_dit.hpp                              134               0x5c0        
+
+/home/utsav/amd/2026.1/Vitis/aietools/include/aie_api/adf/../detail/aie2/../../detail/aie2/accum.hpp:
+accum.hpp                                118               0x5c0       1       x
+accum.hpp                               1003               0x5c0       2       x
+
+17_1/src/17_1.cc:
+17_1.cc                                   31                0xc0        
+17_1.cc                                   31                0xc0       1       x
+17_1.cc                                   32                0xc0       2
+
+/home/utsav/amd/2026.1/Vitis/aietools/include/adf/io_buffer/io_buffer_compiler.h:
+io_buffer_compiler.h                     219                0xca        
+
+/home/utsav/amd/2026.1/Vitis/aietools/include/adf/io_buffer/io_buffer_main.h:
+io_buffer_main.h                         518                0xca       1
+io_buffer_main.h                         518                0xca       2
+
+17_1/src/17_1.cc:
+17_1.cc                                   45                0xca       3
+
+/home/utsav/amd/2026.1/Vitis/aietools/include/adf/io_buffer/io_buffer_compiler.h:
+io_buffer_compiler.h                     219                0xdc        
+
+17_1/src/17_1.cc:
+17_1.cc                                   45                0xdc       1
+
+/home/utsav/amd/2026.1/Vitis/aietools/include/adf/io_buffer/detail/io_buffer_impl.h:
+io_buffer_impl.h                         225                0xe8        
+io_buffer_impl.h                         225                0xf4        
+io_buffer_impl.h                         225                0xf4       1       x
+io_buffer_impl.h                          76                0xfe        
+io_buffer_impl.h                          76                0xfe       1
+io_buffer_impl.h                         225                0xfe       2
+
+17_1/src/17_1.cc:
+17_1.cc                                   32               0x108        
+17_1.cc                                   56               0x108       1
+17_1.cc                                   60               0x108       2
+
+/home/utsav/amd/2026.1/Vitis/aietools/include/adf/io_buffer/io_buffer_compiler.h:
+io_buffer_compiler.h                     219               0x114        
+io_buffer_compiler.h                     219               0x11e        
+
+/home/utsav/amd/2026.1/Vitis/aietools/include/adf/io_buffer/io_buffer_main.h:
+io_buffer_main.h                         480               0x11e       1
+io_buffer_main.h                         480               0x11e       2
+
+/home/utsav/amd/2026.1/Vitis/aietools/include/adf/io_buffer/io_buffer_compiler.h:
+io_buffer_compiler.h                     219               0x12a        
+io_buffer_compiler.h                     219               0x134        
+
+17_1/src/17_1.cc:
+17_1.cc                                   32               0x134       1       x
+
+/home/utsav/amd/2026.1/Vitis/aietools/include/adf/io_buffer/detail/io_buffer_impl.h:
+io_buffer_impl.h                          76               0x13e               x
+io_buffer_impl.h                          76               0x142        
+
+17_1/src/17_1.cc:
+17_1.cc                                   39               0x160               x
+17_1.cc                                   41               0x170               x
+17_1.cc                                   41               0x170       1       x
+
+/home/utsav/amd/2026.1/Vitis/aietools/include/adf/io_buffer/io_buffer_compiler.h:
+io_buffer_compiler.h                     219               0x190               x
+io_buffer_compiler.h                     219               0x194        
+io_buffer_compiler.h                     218               0x198               x
+
+/home/utsav/amd/2026.1/Vitis/aietools/include/adf/io_buffer/io_buffer_main.h:
+io_buffer_main.h                         480               0x198       1       x
+
+17_1/src/17_1.cc:
+17_1.cc                                   45               0x19e               x
+
+/home/utsav/amd/2026.1/Vitis/aietools/include/adf/io_buffer/io_buffer_compiler.h:
+io_buffer_compiler.h                     219               0x1a2               x
+io_buffer_compiler.h                     218               0x1a8               x
+
+/home/utsav/amd/2026.1/Vitis/aietools/include/adf/io_buffer/io_buffer_main.h:
+io_buffer_main.h                         480               0x1b2               x
+
+17_1/src/17_1.cc:
+17_1.cc                                   49               0x1b6               x
+17_1.cc                                   49               0x1bc        
+17_1.cc                                   49               0x1c2        
+17_1.cc                                   49               0x1c6        
+17_1.cc                                   56               0x1d0               x
+
+/home/utsav/amd/2026.1/Vitis/aietools/include/adf/io_buffer/io_buffer_main.h:
+io_buffer_main.h                         518               0x1d4               x
+
+17_1/src/17_1.cc:
+17_1.cc                                   56               0x1d8               x
+17_1.cc                                   41               0x1dc               x
+17_1.cc                                   41               0x1dc       1       x
+
+/home/utsav/amd/2026.1/Vitis/aietools/include/adf/io_buffer/io_buffer_main.h:
+io_buffer_main.h                         518               0x1e6               x
+
+/home/utsav/amd/2026.1/Vitis/aietools/include/adf/io_buffer/io_buffer_compiler.h:
+io_buffer_compiler.h                     219               0x1ea        
+
+17_1/src/17_1.cc:
+17_1.cc                                   60               0x1f8        
+17_1.cc                                   60               0x210        
+17_1.cc                                   59               0x22c               x
+17_1.cc                                   60               0x23c               x
+17_1.cc                                   60               0x24c        
+17_1.cc                                   63               0x260        
+17_1.cc                                   63               0x28a        
+17_1.cc                                   63               0x28a       1       x
+17_1.cc                                   63               0x29e        
+17_1.cc                                    -               0x29f
+
+
+CU: No directory table
+CU: Empty file name table
+<unknown>                                  -                 0x1
+
+
+CU: me_basic.c:
+File name                        Line number    Starting address    View    Stmt
+me_basic.c                               104                   0               x
+me_basic.c                                89                   0       1       x
+me_basic.c                                69                 0x8        
+me_basic.c                                69                 0x8       1
+me_basic.c                                69                 0xe        
+me_basic.c                                69                0x14               x
+me_basic.c                                69                0x18        
+me_basic.c                               111                0x1e        
+me_basic.c                                69                0x2a        
+me_basic.c                                70                0x2a       1
+me_basic.c                               111                0x30        
+me_basic.c                                69                0x40        
+me_basic.c                                70                0x40       1       x
+me_basic.c                                70                0x52        
+me_basic.c                                69                0x60               x
+me_basic.c                                69                0x64        
+me_basic.c                               111                0x74        
+me_basic.c                               111                0x80               x
+me_basic.c                               111                0x86        
+me_basic.c                               112                0xa0               x
+me_basic.c                               112                0xa6        
+me_basic.c                                 -                0xa7
+
+
+CU: No directory table
+CU: Empty file name table
+<unknown>                                  -                 0x1
+
+

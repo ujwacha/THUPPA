@@ -5,6 +5,8 @@
 #include <hls_stream.h>
 #include <hls_x_complex.h>
 
+#include "../../common/thuppa_protocol.h"
+
 // Complex 16-bit sample type used by the angle-FFT row buffers.
 using cint16 = hls::x_complex<ap_int<16>>;
 
@@ -17,7 +19,8 @@ using cint16 = hls::x_complex<ap_int<16>>;
  *   1 x hls::stream<ap_uint<16>>   valid_in        16-bit valid stream:
  *                                                  bit15: 1=DOWN, 0=UP
  *                                                  bits[10:0]: angle FFT index
- *   1 x hls::stream<RequestIn>     request_in      request input stream
+ *   1 x hls::stream<ap_uint<32>>   request_in      packed request input stream
+ *                                                  (layout in common/thuppa_protocol.h)
  *   1 x hls::stream<ap_uint<32>>   response_out    32-bit output stream
  *   8 x hls::stream<ap_uint<128>>  out_fft_00..07  128-bit beats to AIE
  *   8 x hls::stream<ap_uint<128>>  in_fft_00..07   128-bit beats from AIE
@@ -48,15 +51,12 @@ constexpr unsigned kFftCmdStop  = 0u;
 constexpr unsigned kFftCmdFrame = 1u;
 
 
-typedef struct {
-  ap_uint<1> down; // represents if it wants up chirp or down chirp
-  ap_uint<1> end; // if this comes high, stop
-  ap_uint<1> mask_or_values; // represents if it wants mask or values
-  ap_uint<16> index; // represents which index value, if mask is 1, send the whole mask
-  // if the mask is not 1, send 5 values, the centre being the index value
-  // if the window exceeds the buffer, 0 pad the output
-  ap_uint<7> position; // from 0 to 127
-} RequestIn;
+// Request words on the 32-bit request_in AXIS port use the packing defined
+// in common/thuppa_protocol.h:
+//   bit 0: down, bit 1: end, bit 2: mask_or_values,
+//   bits [18:3]: index, bits [25:19]: position.
+// If mask_or_values is 1, send the whole 128-bit mask; otherwise send five
+// complex values centred on position, zero-padded outside [0,127].
 
 // collects the stream in from rangefft and then stores in buffer
 // the buffer should have angle fft parts as continious units
@@ -149,7 +149,7 @@ void communicator(cint16* buffer_up,
 		  cint16* buffer_down,
 		  ap_uint<128>* mask_up,
 		  ap_uint<128>* mask_down,
-		  hls::stream<RequestIn> &request_in,
+		  hls::stream<ap_uint<32>> &request_in,
 		  hls::stream<ap_uint<32>> &response_out);
 
 // After the communicator finishes, copy the angle buffers and masks out to
@@ -161,27 +161,27 @@ void writeback(ap_uint<32>* mm,
 	       ap_uint<128>* mask_down);
 
 
-void kernel(hls::stream<ap_uint<32>> &in_u32_00,
-            hls::stream<ap_uint<32>> &in_u32_01,
-            ap_uint<32> *mm,
-            hls::stream<ap_uint<16>> &valid_in,
-            hls::stream<RequestIn> &request_in,
-            hls::stream<ap_uint<32>> &response_out,
-            hls::stream<ap_uint<128>> &out_fft_00,
-            hls::stream<ap_uint<128>> &out_fft_01,
-            hls::stream<ap_uint<128>> &out_fft_02,
-            hls::stream<ap_uint<128>> &out_fft_03,
-            hls::stream<ap_uint<128>> &out_fft_04,
-            hls::stream<ap_uint<128>> &out_fft_05,
-            hls::stream<ap_uint<128>> &out_fft_06,
-            hls::stream<ap_uint<128>> &out_fft_07,
-            hls::stream<ap_uint<128>> &in_fft_00,
-            hls::stream<ap_uint<128>> &in_fft_01,
-            hls::stream<ap_uint<128>> &in_fft_02,
-            hls::stream<ap_uint<128>> &in_fft_03,
-            hls::stream<ap_uint<128>> &in_fft_04,
-            hls::stream<ap_uint<128>> &in_fft_05,
-            hls::stream<ap_uint<128>> &in_fft_06,
-            hls::stream<ap_uint<128>> &in_fft_07);
+void angle_fft_kernel(hls::stream<ap_uint<32>> &in_u32_00,
+                      hls::stream<ap_uint<32>> &in_u32_01,
+                      ap_uint<32> *mm,
+                      hls::stream<ap_uint<16>> &valid_in,
+                      hls::stream<ap_uint<32>> &request_in,
+                      hls::stream<ap_uint<32>> &response_out,
+                      hls::stream<ap_uint<128>> &out_fft_00,
+                      hls::stream<ap_uint<128>> &out_fft_01,
+                      hls::stream<ap_uint<128>> &out_fft_02,
+                      hls::stream<ap_uint<128>> &out_fft_03,
+                      hls::stream<ap_uint<128>> &out_fft_04,
+                      hls::stream<ap_uint<128>> &out_fft_05,
+                      hls::stream<ap_uint<128>> &out_fft_06,
+                      hls::stream<ap_uint<128>> &out_fft_07,
+                      hls::stream<ap_uint<128>> &in_fft_00,
+                      hls::stream<ap_uint<128>> &in_fft_01,
+                      hls::stream<ap_uint<128>> &in_fft_02,
+                      hls::stream<ap_uint<128>> &in_fft_03,
+                      hls::stream<ap_uint<128>> &in_fft_04,
+                      hls::stream<ap_uint<128>> &in_fft_05,
+                      hls::stream<ap_uint<128>> &in_fft_06,
+                      hls::stream<ap_uint<128>> &in_fft_07);
 
 #endif /* ANGLE_FFT_COMPONENT_MAIN_H */

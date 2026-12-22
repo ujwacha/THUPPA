@@ -1,0 +1,24 @@
+DMA Analysis Report 
+
+DMA Report: S2MM
+portinst: i25_pi0 idx[0] datatype:buff<cint16> mem in bw_utlization = 1 (variable name:  m_fftKernels[0].in[0])
+ MG(23,0) : channel=0, startBD=0, lockID=0, name=buf3
+ MG(23,0) : channel=0, startBD=1, lockID=0, name=buf3d
+portinst: i29_pi0 idx[0] datatype:buff<cint16> mem in bw_utlization = 1 (variable name:  m_fftKernels[0].in[0])
+ MG(21,1) : channel=0, startBD=0, lockID=2, name=buf8
+ MG(21,1) : channel=0, startBD=1, lockID=2, name=buf8d
+portinst: i33_pi0 idx[0] datatype:buff<cint16> mem in bw_utlization = 1 (variable name:  m_fftKernels[0].in[0])
+ MG(18,0) : channel=0, startBD=0, lockID=2, name=buf13
+ MG(18,0) : channel=0, startBD=1, lockID=2, name=buf13d
+
+DMA Report: MM2S
+portinst: i22_po0 idx[1] datatype:buff<cint16> mem out bw_utlization = 1 (variable name:  m_fftKernels[3].out[0])
+ MG(24,0) : channel=0, startBD=0, lockID=0, name=buf4
+ MG(24,0) : channel=0, startBD=1, lockID=0, name=buf4d
+portinst: i26_po0 idx[1] datatype:buff<cint16> mem out bw_utlization = 1 (variable name:  m_fftKernels[3].out[0])
+ MG(22,0) : channel=0, startBD=0, lockID=0, name=buf9
+ MG(22,0) : channel=0, startBD=1, lockID=0, name=buf9d
+portinst: i30_po0 idx[1] datatype:buff<cint16> mem out bw_utlization = 1 (variable name:  m_fftKernels[3].out[0])
+ MG(16,1) : channel=0, startBD=0, lockID=2, name=buf14
+ MG(16,1) : channel=0, startBD=1, lockID=2, name=buf14d
+

@@ -1,0 +1,11 @@
+total_num_tiles,28
+total_num_kernels,20
+total_num_cores,20
+total_core_util,13.998
+total_memory_size,708005
+compute_node_count,20
+plio_node_count,22
+gmio_node_count,0
+dma_node_count,0
+pktio_node_count,0
+pktcontrol_node_count,0

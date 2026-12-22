@@ -1,0 +1,25 @@
+{
+  "ActiveCores" : [
+    {"10_0": "/home/utsav/major_project/repos/THUPPA/aie_component/Work/aie/10_0"},
+    {"12_0": "/home/utsav/major_project/repos/THUPPA/aie_component/Work/aie/12_0"},
+    {"14_0": "/home/utsav/major_project/repos/THUPPA/aie_component/Work/aie/14_0"},
+    {"15_0": "/home/utsav/major_project/repos/THUPPA/aie_component/Work/aie/15_0"},
+    {"15_1": "/home/utsav/major_project/repos/THUPPA/aie_component/Work/aie/15_1"},
+    {"16_0": "/home/utsav/major_project/repos/THUPPA/aie_component/Work/aie/16_0"},
+    {"17_1": "/home/utsav/major_project/repos/THUPPA/aie_component/Work/aie/17_1"},
+    {"18_0": "/home/utsav/major_project/repos/THUPPA/aie_component/Work/aie/18_0"},
+    {"18_1": "/home/utsav/major_project/repos/THUPPA/aie_component/Work/aie/18_1"},
+    {"20_0": "/home/utsav/major_project/repos/THUPPA/aie_component/Work/aie/20_0"},
+    {"21_0": "/home/utsav/major_project/repos/THUPPA/aie_component/Work/aie/21_0"},
+    {"22_0": "/home/utsav/major_project/repos/THUPPA/aie_component/Work/aie/22_0"},
+    {"22_1": "/home/utsav/major_project/repos/THUPPA/aie_component/Work/aie/22_1"},
+    {"22_2": "/home/utsav/major_project/repos/THUPPA/aie_component/Work/aie/22_2"},
+    {"24_0": "/home/utsav/major_project/repos/THUPPA/aie_component/Work/aie/24_0"},
+    {"25_0": "/home/utsav/major_project/repos/THUPPA/aie_component/Work/aie/25_0"},
+    {"25_1": "/home/utsav/major_project/repos/THUPPA/aie_component/Work/aie/25_1"},
+    {"25_2": "/home/utsav/major_project/repos/THUPPA/aie_component/Work/aie/25_2"},
+    {"26_0": "/home/utsav/major_project/repos/THUPPA/aie_component/Work/aie/26_0"},
+    {"28_0": "/home/utsav/major_project/repos/THUPPA/aie_component/Work/aie/28_0"}
+  ],
+  "ActiveMemory" : ["10_0", "12_0", "14_0", "15_0", "15_1", "16_0", "16_1", "17_0", "17_1", "17_2", "18_0", "18_1", "20_0", "21_0", "21_1", "21_2", "22_0", "22_1", "22_2", "23_0", "24_0", "24_1", "25_0", "25_1", "25_2", "25_3", "26_0", "28_0"]
+}

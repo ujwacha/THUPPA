@@ -1,0 +1,2 @@
+AIE_PKG_DIR=/home/utsav/major_project/repos/THUPPA/aie_component/./Work
+AIE_DUMP_VCD=foo

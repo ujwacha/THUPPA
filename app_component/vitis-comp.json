@@ -1,0 +1,35 @@
+{
+  "name": "app_component",
+  "type": "HOST",
+  "platform": "xilinx_vek280_base_202610_1",
+  "domain": "xrt",
+  "cpuInstance": "cortex-a72",
+  "cpuType": "cortex-a72",
+  "os": "linux",
+  "sysroot": "/opt/petalinux/2026.1/sysroots/cortexa72-cortexa53-amd-linux",
+  "configuration": {
+    "componentType": "HOST",
+    "hostToolchainConfigurations": [
+      {
+        "configId": "default",
+        "compilerSymbols": [],
+        "compilerIncludes": [],
+        "compilerOptions": [],
+        "linkerLibraries": [],
+        "linkerLibraryPaths": [],
+        "linkerOptions": [],
+        "x86CompilerSymbols": [],
+        "x86CompilerIncludes": [],
+        "x86CompilerOptions": [],
+        "x86LinkerLibraries": [],
+        "x86LinkerLibraryPaths": [],
+        "x86LinkerOptions": []
+      }
+    ]
+  },
+  "domainRealName": "xrt",
+  "useSysrootToolchain": false,
+  "sysrootToolchain": "",
+  "applicationFlow": "EMBEDDED_ACCEL",
+  "templateFlow": "VITIS"
+}

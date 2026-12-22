@@ -1,0 +1,82 @@
+Note: All sizes are in bytes
+
+Core 10_0
+	PM Size Used = 3024
+	PM Size Allotted = 16384
+	PM Usage by Functions : Refer /home/utsav/major_project/repos/THUPPA/aie_component/Work/aie/10_0/Release/10_0.calltree
+Core 12_0
+	PM Size Used = 3024
+	PM Size Allotted = 16384
+	PM Usage by Functions : Refer /home/utsav/major_project/repos/THUPPA/aie_component/Work/aie/12_0/Release/12_0.calltree
+Core 14_0
+	PM Size Used = 3024
+	PM Size Allotted = 16384
+	PM Usage by Functions : Refer /home/utsav/major_project/repos/THUPPA/aie_component/Work/aie/14_0/Release/14_0.calltree
+Core 16_0
+	PM Size Used = 1216
+	PM Size Allotted = 16384
+	PM Usage by Functions : Refer /home/utsav/major_project/repos/THUPPA/aie_component/Work/aie/16_0/Release/16_0.calltree
+Core 20_0
+	PM Size Used = 3024
+	PM Size Allotted = 16384
+	PM Usage by Functions : Refer /home/utsav/major_project/repos/THUPPA/aie_component/Work/aie/20_0/Release/20_0.calltree
+Core 26_0
+	PM Size Used = 3024
+	PM Size Allotted = 16384
+	PM Usage by Functions : Refer /home/utsav/major_project/repos/THUPPA/aie_component/Work/aie/26_0/Release/26_0.calltree
+Core 28_0
+	PM Size Used = 3024
+	PM Size Allotted = 16384
+	PM Usage by Functions : Refer /home/utsav/major_project/repos/THUPPA/aie_component/Work/aie/28_0/Release/28_0.calltree
+Core 17_1
+	PM Size Used = 1488
+	PM Size Allotted = 16384
+	PM Usage by Functions : Refer /home/utsav/major_project/repos/THUPPA/aie_component/Work/aie/17_1/Release/17_1.calltree
+Core 18_0
+	PM Size Used = 1712
+	PM Size Allotted = 16384
+	PM Usage by Functions : Refer /home/utsav/major_project/repos/THUPPA/aie_component/Work/aie/18_0/Release/18_0.calltree
+Core 18_1
+	PM Size Used = 2016
+	PM Size Allotted = 16384
+	PM Usage by Functions : Refer /home/utsav/major_project/repos/THUPPA/aie_component/Work/aie/18_1/Release/18_1.calltree
+Core 21_0
+	PM Size Used = 1712
+	PM Size Allotted = 16384
+	PM Usage by Functions : Refer /home/utsav/major_project/repos/THUPPA/aie_component/Work/aie/21_0/Release/21_0.calltree
+Core 22_0
+	PM Size Used = 1216
+	PM Size Allotted = 16384
+	PM Usage by Functions : Refer /home/utsav/major_project/repos/THUPPA/aie_component/Work/aie/22_0/Release/22_0.calltree
+Core 22_1
+	PM Size Used = 2016
+	PM Size Allotted = 16384
+	PM Usage by Functions : Refer /home/utsav/major_project/repos/THUPPA/aie_component/Work/aie/22_1/Release/22_1.calltree
+Core 22_2
+	PM Size Used = 1488
+	PM Size Allotted = 16384
+	PM Usage by Functions : Refer /home/utsav/major_project/repos/THUPPA/aie_component/Work/aie/22_2/Release/22_2.calltree
+Core 24_0
+	PM Size Used = 1712
+	PM Size Allotted = 16384
+	PM Usage by Functions : Refer /home/utsav/major_project/repos/THUPPA/aie_component/Work/aie/24_0/Release/24_0.calltree
+Core 25_0
+	PM Size Used = 1216
+	PM Size Allotted = 16384
+	PM Usage by Functions : Refer /home/utsav/major_project/repos/THUPPA/aie_component/Work/aie/25_0/Release/25_0.calltree
+Core 15_0
+	PM Size Used = 3024
+	PM Size Allotted = 16384
+	PM Usage by Functions : Refer /home/utsav/major_project/repos/THUPPA/aie_component/Work/aie/15_0/Release/15_0.calltree
+Core 15_1
+	PM Size Used = 3024
+	PM Size Allotted = 16384
+	PM Usage by Functions : Refer /home/utsav/major_project/repos/THUPPA/aie_component/Work/aie/15_1/Release/15_1.calltree
+Core 25_1
+	PM Size Used = 2016
+	PM Size Allotted = 16384
+	PM Usage by Functions : Refer /home/utsav/major_project/repos/THUPPA/aie_component/Work/aie/25_1/Release/25_1.calltree
+Core 25_2
+	PM Size Used = 1488
+	PM Size Allotted = 16384
+	PM Usage by Functions : Refer /home/utsav/major_project/repos/THUPPA/aie_component/Work/aie/25_2/Release/25_2.calltree

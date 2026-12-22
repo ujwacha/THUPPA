@@ -31,20 +31,32 @@ void tx(hls::stream<ap_uint<32>> &in_beat_00,
     // send them to AIE by packing 4 of them, that's all we need to do
     for (int jj = 0; jj < kBeatsPerSegment; jj++) {
 
-      ap_uint<32> unit0 = in_beat_00.read();
-      ap_uint<32> unit1 = in_beat_00.read();
-      ap_uint<32> unit2 = in_beat_00.read();
-      ap_uint<32> unit3 = in_beat_00.read();
+      cint16 unit0 = in_beat_00.read();
+      cint16 unit1 = in_beat_00.read();
+      cint16 unit2 = in_beat_00.read();
+      cint16 unit3 = in_beat_00.read();
+
+      // Window coefficients
+      cint16 w_0 = hamming_window_2048[jj * 4];
+      cint16 w_1 = hamming_window_2048[jj * 4 + 1];
+      cint16 w_2 = hamming_window_2048[jj * 4 + 2];
+      cint16 w_3 = hamming_window_2048[jj * 4 + 3];
+
+      // Complex multiply (operator * overloaded)
+      ap_uint<32> y_0 = unit0 * w_0;
+      ap_uint<32> y_1 = unit1 * w_1;
+      ap_uint<32> y_2 = unit2 * w_2;
+      ap_uint<32> y_3 = unit3 * w_3;
 
       // AIE 128-bit PLIO packs the first cint16 sample in the LOWEST bits
       // (UG1076, "TXT File Format"): lane0=[31:0], lane1=[63:32],
       // lane2=[95:64], lane3=[127:96].  Each 32-bit lane is one cint16:
       // real in bits [15:0], imag in bits [31:16].
       ap_uint<128> tosend = 0;
-      tosend |= ap_uint<128>(unit0);
-      tosend |= ap_uint<128>(unit1) << 32;
-      tosend |= ap_uint<128>(unit2) << 64;
-      tosend |= ap_uint<128>(unit3) << 96;
+      tosend |= ap_uint<128>(y_0);
+      tosend |= ap_uint<128>(y_1) << 32;
+      tosend |= ap_uint<128>(y_2) << 64;
+      tosend |= ap_uint<128>(y_3) << 96;
 
       out_fft_00.write(tosend);
     }
@@ -79,7 +91,7 @@ void rx(hls::stream<ap_uint<128>> &in_fft_00, hls::stream<ap_uint<32>> &out_00,
   }
 }
 
-void kernel(
+void range_fft_kernel(
     hls::stream<ap_uint<32>> &in_beat_00, hls::stream<ap_uint<32>> &in_beat_01,
     hls::stream<ap_uint<32>> &in_beat_02, hls::stream<ap_uint<128>> &out_fft_00,
     hls::stream<ap_uint<128>> &out_fft_01,

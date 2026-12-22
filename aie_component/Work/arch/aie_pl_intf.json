@@ -1,0 +1,404 @@
+{
+  "partition": {
+    "startColumn": 0,
+    "numColumns": 38,
+    "aieshimPorts": {
+      "AIE_ML_PL_X24Y0_AIE_ML_PL_M_AXIS_0": {
+        "PhysicalInstance": [
+          {
+            "name": "AIE_ML_PL_X24Y0_AIE_ML_PL_M_AXIS_0",
+            "column": 25,
+            "channel": 0
+          }
+        ],
+        "type": "stream",
+        "direction": "master",
+        "dataWidth": 16,
+        "parameterIndex": 0,
+        "registeredInterface": true,
+        "traceFile": "data/temp_output0.txt",
+        "annotation": [
+          "mygraph_tempout0"
+        ]
+      },
+      "AIE_ML_PL_X23Y0_AIE_ML_PL_S_AXIS_0": {
+        "PhysicalInstance": [
+          {
+            "name": "AIE_ML_PL_X23Y0_AIE_ML_PL_S_AXIS_0",
+            "column": 24,
+            "channel": 0
+          }
+        ],
+        "type": "stream",
+        "direction": "slave",
+        "dataWidth": 16,
+        "parameterIndex": 0,
+        "registeredInterface": true,
+        "traceFile": "data/temp_input0.txt",
+        "annotation": [
+          "mygraph_tempin0"
+        ]
+      },
+      "AIE_ML_PL_X21Y0_AIE_ML_PL_M_AXIS_0": {
+        "PhysicalInstance": [
+          {
+            "name": "AIE_ML_PL_X21Y0_AIE_ML_PL_M_AXIS_0",
+            "column": 22,
+            "channel": 0
+          }
+        ],
+        "type": "stream",
+        "direction": "master",
+        "dataWidth": 16,
+        "parameterIndex": 0,
+        "registeredInterface": true,
+        "traceFile": "data/temp_output1.txt",
+        "annotation": [
+          "mygraph_tempout1"
+        ]
+      },
+      "AIE_ML_PL_X20Y0_AIE_ML_PL_S_AXIS_0": {
+        "PhysicalInstance": [
+          {
+            "name": "AIE_ML_PL_X20Y0_AIE_ML_PL_S_AXIS_0",
+            "column": 21,
+            "channel": 0
+          }
+        ],
+        "type": "stream",
+        "direction": "slave",
+        "dataWidth": 16,
+        "parameterIndex": 0,
+        "registeredInterface": true,
+        "traceFile": "data/temp_input1.txt",
+        "annotation": [
+          "mygraph_tempin1"
+        ]
+      },
+      "AIE_ML_PL_X15Y0_AIE_ML_PL_M_AXIS_0": {
+        "PhysicalInstance": [
+          {
+            "name": "AIE_ML_PL_X15Y0_AIE_ML_PL_M_AXIS_0",
+            "column": 16,
+            "channel": 0
+          }
+        ],
+        "type": "stream",
+        "direction": "master",
+        "dataWidth": 16,
+        "parameterIndex": 0,
+        "registeredInterface": true,
+        "traceFile": "data/temp_output2.txt",
+        "annotation": [
+          "mygraph_tempout2"
+        ]
+      },
+      "AIE_ML_PL_X17Y0_AIE_ML_PL_S_AXIS_0": {
+        "PhysicalInstance": [
+          {
+            "name": "AIE_ML_PL_X17Y0_AIE_ML_PL_S_AXIS_0",
+            "column": 18,
+            "channel": 0
+          }
+        ],
+        "type": "stream",
+        "direction": "slave",
+        "dataWidth": 16,
+        "parameterIndex": 0,
+        "registeredInterface": true,
+        "traceFile": "data/temp_input2.txt",
+        "annotation": [
+          "mygraph_tempin2"
+        ]
+      },
+      "AIE_ML_PL_X11Y0_AIE_ML_PL_M_AXIS_0": {
+        "PhysicalInstance": [
+          {
+            "name": "AIE_ML_PL_X11Y0_AIE_ML_PL_M_AXIS_0",
+            "column": 12,
+            "channel": 0
+          }
+        ],
+        "type": "stream",
+        "direction": "master",
+        "dataWidth": 16,
+        "parameterIndex": 0,
+        "registeredInterface": true,
+        "traceFile": "data/temp_output3.txt",
+        "annotation": [
+          "mygraph_tempout3"
+        ]
+      },
+      "AIE_ML_PL_X11Y0_AIE_ML_PL_S_AXIS_0": {
+        "PhysicalInstance": [
+          {
+            "name": "AIE_ML_PL_X11Y0_AIE_ML_PL_S_AXIS_0",
+            "column": 12,
+            "channel": 0
+          }
+        ],
+        "type": "stream",
+        "direction": "slave",
+        "dataWidth": 16,
+        "parameterIndex": 0,
+        "registeredInterface": true,
+        "traceFile": "data/temp_input3.txt",
+        "annotation": [
+          "mygraph_tempin3"
+        ]
+      },
+      "AIE_ML_PL_X19Y0_AIE_ML_PL_M_AXIS_0": {
+        "PhysicalInstance": [
+          {
+            "name": "AIE_ML_PL_X19Y0_AIE_ML_PL_M_AXIS_0",
+            "column": 20,
+            "channel": 0
+          }
+        ],
+        "type": "stream",
+        "direction": "master",
+        "dataWidth": 16,
+        "parameterIndex": 0,
+        "registeredInterface": true,
+        "traceFile": "data/temp_output4.txt",
+        "annotation": [
+          "mygraph_tempout4"
+        ]
+      },
+      "AIE_ML_PL_X19Y0_AIE_ML_PL_S_AXIS_0": {
+        "PhysicalInstance": [
+          {
+            "name": "AIE_ML_PL_X19Y0_AIE_ML_PL_S_AXIS_0",
+            "column": 20,
+            "channel": 0
+          }
+        ],
+        "type": "stream",
+        "direction": "slave",
+        "dataWidth": 16,
+        "parameterIndex": 0,
+        "registeredInterface": true,
+        "traceFile": "data/temp_input4.txt",
+        "annotation": [
+          "mygraph_tempin4"
+        ]
+      },
+      "AIE_ML_PL_X14Y0_AIE_ML_PL_M_AXIS_2": {
+        "PhysicalInstance": [
+          {
+            "name": "AIE_ML_PL_X14Y0_AIE_ML_PL_M_AXIS_2",
+            "column": 15,
+            "channel": 2
+          }
+        ],
+        "type": "stream",
+        "direction": "master",
+        "dataWidth": 16,
+        "parameterIndex": 0,
+        "registeredInterface": true,
+        "traceFile": "data/temp_output5.txt",
+        "annotation": [
+          "mygraph_tempout5"
+        ]
+      },
+      "AIE_ML_PL_X14Y0_AIE_ML_PL_S_AXIS_0": {
+        "PhysicalInstance": [
+          {
+            "name": "AIE_ML_PL_X14Y0_AIE_ML_PL_S_AXIS_0",
+            "column": 15,
+            "channel": 0
+          }
+        ],
+        "type": "stream",
+        "direction": "slave",
+        "dataWidth": 16,
+        "parameterIndex": 0,
+        "registeredInterface": true,
+        "traceFile": "data/temp_input5.txt",
+        "annotation": [
+          "mygraph_tempin5"
+        ]
+      },
+      "AIE_ML_PL_X13Y0_AIE_ML_PL_M_AXIS_0": {
+        "PhysicalInstance": [
+          {
+            "name": "AIE_ML_PL_X13Y0_AIE_ML_PL_M_AXIS_0",
+            "column": 14,
+            "channel": 0
+          }
+        ],
+        "type": "stream",
+        "direction": "master",
+        "dataWidth": 16,
+        "parameterIndex": 0,
+        "registeredInterface": true,
+        "traceFile": "data/temp_output6.txt",
+        "annotation": [
+          "mygraph_tempout6"
+        ]
+      },
+      "AIE_ML_PL_X13Y0_AIE_ML_PL_S_AXIS_0": {
+        "PhysicalInstance": [
+          {
+            "name": "AIE_ML_PL_X13Y0_AIE_ML_PL_S_AXIS_0",
+            "column": 14,
+            "channel": 0
+          }
+        ],
+        "type": "stream",
+        "direction": "slave",
+        "dataWidth": 16,
+        "parameterIndex": 0,
+        "registeredInterface": true,
+        "traceFile": "data/temp_input6.txt",
+        "annotation": [
+          "mygraph_tempin6"
+        ]
+      },
+      "AIE_ML_PL_X27Y0_AIE_ML_PL_M_AXIS_0": {
+        "PhysicalInstance": [
+          {
+            "name": "AIE_ML_PL_X27Y0_AIE_ML_PL_M_AXIS_0",
+            "column": 28,
+            "channel": 0
+          }
+        ],
+        "type": "stream",
+        "direction": "master",
+        "dataWidth": 16,
+        "parameterIndex": 0,
+        "registeredInterface": true,
+        "traceFile": "data/temp_output7.txt",
+        "annotation": [
+          "mygraph_tempout7"
+        ]
+      },
+      "AIE_ML_PL_X27Y0_AIE_ML_PL_S_AXIS_0": {
+        "PhysicalInstance": [
+          {
+            "name": "AIE_ML_PL_X27Y0_AIE_ML_PL_S_AXIS_0",
+            "column": 28,
+            "channel": 0
+          }
+        ],
+        "type": "stream",
+        "direction": "slave",
+        "dataWidth": 16,
+        "parameterIndex": 0,
+        "registeredInterface": true,
+        "traceFile": "data/temp_input7.txt",
+        "annotation": [
+          "mygraph_tempin7"
+        ]
+      },
+      "AIE_ML_PL_X9Y0_AIE_ML_PL_M_AXIS_0": {
+        "PhysicalInstance": [
+          {
+            "name": "AIE_ML_PL_X9Y0_AIE_ML_PL_M_AXIS_0",
+            "column": 10,
+            "channel": 0
+          }
+        ],
+        "type": "stream",
+        "direction": "master",
+        "dataWidth": 16,
+        "parameterIndex": 0,
+        "registeredInterface": true,
+        "traceFile": "data/temp_output8.txt",
+        "annotation": [
+          "mygraph_tempout8"
+        ]
+      },
+      "AIE_ML_PL_X9Y0_AIE_ML_PL_S_AXIS_0": {
+        "PhysicalInstance": [
+          {
+            "name": "AIE_ML_PL_X9Y0_AIE_ML_PL_S_AXIS_0",
+            "column": 10,
+            "channel": 0
+          }
+        ],
+        "type": "stream",
+        "direction": "slave",
+        "dataWidth": 16,
+        "parameterIndex": 0,
+        "registeredInterface": true,
+        "traceFile": "data/temp_input8.txt",
+        "annotation": [
+          "mygraph_tempin8"
+        ]
+      },
+      "AIE_ML_PL_X14Y0_AIE_ML_PL_M_AXIS_4": {
+        "PhysicalInstance": [
+          {
+            "name": "AIE_ML_PL_X14Y0_AIE_ML_PL_M_AXIS_4",
+            "column": 15,
+            "channel": 4
+          }
+        ],
+        "type": "stream",
+        "direction": "master",
+        "dataWidth": 16,
+        "parameterIndex": 0,
+        "registeredInterface": true,
+        "traceFile": "data/temp_output9.txt",
+        "annotation": [
+          "mygraph_tempout9"
+        ]
+      },
+      "AIE_ML_PL_X14Y0_AIE_ML_PL_S_AXIS_4": {
+        "PhysicalInstance": [
+          {
+            "name": "AIE_ML_PL_X14Y0_AIE_ML_PL_S_AXIS_4",
+            "column": 15,
+            "channel": 4
+          }
+        ],
+        "type": "stream",
+        "direction": "slave",
+        "dataWidth": 16,
+        "parameterIndex": 0,
+        "registeredInterface": true,
+        "traceFile": "data/temp_input9.txt",
+        "annotation": [
+          "mygraph_tempin9"
+        ]
+      },
+      "AIE_ML_PL_X25Y0_AIE_ML_PL_M_AXIS_0": {
+        "PhysicalInstance": [
+          {
+            "name": "AIE_ML_PL_X25Y0_AIE_ML_PL_M_AXIS_0",
+            "column": 26,
+            "channel": 0
+          }
+        ],
+        "type": "stream",
+        "direction": "master",
+        "dataWidth": 16,
+        "parameterIndex": 0,
+        "registeredInterface": true,
+        "traceFile": "data/temp_output10.txt",
+        "annotation": [
+          "mygraph_tempout10"
+        ]
+      },
+      "AIE_ML_PL_X25Y0_AIE_ML_PL_S_AXIS_0": {
+        "PhysicalInstance": [
+          {
+            "name": "AIE_ML_PL_X25Y0_AIE_ML_PL_S_AXIS_0",
+            "column": 26,
+            "channel": 0
+          }
+        ],
+        "type": "stream",
+        "direction": "slave",
+        "dataWidth": 16,
+        "parameterIndex": 0,
+        "registeredInterface": true,
+        "traceFile": "data/temp_input10.txt",
+        "annotation": [
+          "mygraph_tempin10"
+        ]
+      }
+    }
+  }
+}

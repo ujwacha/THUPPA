@@ -1,6 +1,10 @@
 # Ignore build output directory
 /build
 /export
+*/hls
+*/impl_view
+*/rtl_view
+*/reports
 
 # Ignore object files and dependent files
 .o
@@ -9,6 +13,13 @@
 #Ignore logs folder and log files
 /logs
 .log
+*.log
+
+*.jou
+*.tcl
+*_summary
+*.rpt
+*.xdc
 
 #Ignore lock files
 .lock
@@ -32,3 +43,5 @@ compile_commands.json
 # Ignore Vitis HLS work directories
 RangeFFTComponent/RangeFFTComponent/
 AngleFFTComponent/AngleFFTComponent/
+# Cross-compiled host application artifact
+host/thuppa_host

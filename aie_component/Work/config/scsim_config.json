@@ -1,0 +1,735 @@
+{
+    "SimulationConfig": {
+        "device_json": {
+            "directory": "data/aie_ml/devices",
+            "file": "VC2802.json"
+        },
+        "phy_device_file": "xcve2802-vsvh1760-2MP-e-S",
+        "aiearch": "aie-ml",
+        "aie_freq": 1250000000.0,
+        "use_real_noc": 1,
+        "evaluate_fifo_depth": 0,
+        "shim_sol": "arch/aieshim_solution.aiesol",
+        "xpe_report": "reports/graph.xpe",
+        "pl_ip_block": [
+            {
+                "name": "mygraph_tempout0",
+                "arguments": [
+                    "data/temp_output0.txt",
+                    "16",
+                    "128",
+                    "1",
+                    "0",
+                    "0",
+                    "cint16"
+                ],
+                "ip": "release",
+                "lib_path": "data/pl_fileio/libpl_receiver_128bit.so",
+                "pl_freq": 312500000.0,
+                "axi_stream": [
+                    {
+                        "port_name": "di0",
+                        "column": 25,
+                        "stream_id": 0,
+                        "direction": "me_to_pl",
+                        "bus_width": 128
+                    },
+                    {
+                        "port_name": "di1",
+                        "column": 25,
+                        "stream_id": 1,
+                        "direction": "me_to_pl",
+                        "bus_width": 128
+                    }
+                ],
+                "event_bus": []
+            },
+            {
+                "name": "mygraph_tempin0",
+                "arguments": [
+                    "data/temp_input0.txt",
+                    "16",
+                    "128",
+                    "1",
+                    "0",
+                    "0",
+                    "cint16"
+                ],
+                "ip": "release",
+                "lib_path": "data/pl_fileio/libpl_sender_128bit.so",
+                "pl_freq": 312500000.0,
+                "axi_stream": [
+                    {
+                        "port_name": "do0",
+                        "column": 24,
+                        "stream_id": 0,
+                        "direction": "pl_to_me",
+                        "bus_width": 128
+                    },
+                    {
+                        "port_name": "do1",
+                        "column": 24,
+                        "stream_id": 1,
+                        "direction": "pl_to_me",
+                        "bus_width": 128
+                    }
+                ],
+                "event_bus": []
+            },
+            {
+                "name": "mygraph_tempout1",
+                "arguments": [
+                    "data/temp_output1.txt",
+                    "16",
+                    "128",
+                    "1",
+                    "0",
+                    "0",
+                    "cint16"
+                ],
+                "ip": "release",
+                "lib_path": "data/pl_fileio/libpl_receiver_128bit.so",
+                "pl_freq": 312500000.0,
+                "axi_stream": [
+                    {
+                        "port_name": "di0",
+                        "column": 22,
+                        "stream_id": 0,
+                        "direction": "me_to_pl",
+                        "bus_width": 128
+                    },
+                    {
+                        "port_name": "di1",
+                        "column": 22,
+                        "stream_id": 1,
+                        "direction": "me_to_pl",
+                        "bus_width": 128
+                    }
+                ],
+                "event_bus": []
+            },
+            {
+                "name": "mygraph_tempin1",
+                "arguments": [
+                    "data/temp_input1.txt",
+                    "16",
+                    "128",
+                    "1",
+                    "0",
+                    "0",
+                    "cint16"
+                ],
+                "ip": "release",
+                "lib_path": "data/pl_fileio/libpl_sender_128bit.so",
+                "pl_freq": 312500000.0,
+                "axi_stream": [
+                    {
+                        "port_name": "do0",
+                        "column": 21,
+                        "stream_id": 0,
+                        "direction": "pl_to_me",
+                        "bus_width": 128
+                    },
+                    {
+                        "port_name": "do1",
+                        "column": 21,
+                        "stream_id": 1,
+                        "direction": "pl_to_me",
+                        "bus_width": 128
+                    }
+                ],
+                "event_bus": []
+            },
+            {
+                "name": "mygraph_tempout2",
+                "arguments": [
+                    "data/temp_output2.txt",
+                    "16",
+                    "128",
+                    "1",
+                    "0",
+                    "0",
+                    "cint16"
+                ],
+                "ip": "release",
+                "lib_path": "data/pl_fileio/libpl_receiver_128bit.so",
+                "pl_freq": 312500000.0,
+                "axi_stream": [
+                    {
+                        "port_name": "di0",
+                        "column": 16,
+                        "stream_id": 0,
+                        "direction": "me_to_pl",
+                        "bus_width": 128
+                    },
+                    {
+                        "port_name": "di1",
+                        "column": 16,
+                        "stream_id": 1,
+                        "direction": "me_to_pl",
+                        "bus_width": 128
+                    }
+                ],
+                "event_bus": []
+            },
+            {
+                "name": "mygraph_tempin2",
+                "arguments": [
+                    "data/temp_input2.txt",
+                    "16",
+                    "128",
+                    "1",
+                    "0",
+                    "0",
+                    "cint16"
+                ],
+                "ip": "release",
+                "lib_path": "data/pl_fileio/libpl_sender_128bit.so",
+                "pl_freq": 312500000.0,
+                "axi_stream": [
+                    {
+                        "port_name": "do0",
+                        "column": 18,
+                        "stream_id": 0,
+                        "direction": "pl_to_me",
+                        "bus_width": 128
+                    },
+                    {
+                        "port_name": "do1",
+                        "column": 18,
+                        "stream_id": 1,
+                        "direction": "pl_to_me",
+                        "bus_width": 128
+                    }
+                ],
+                "event_bus": []
+            },
+            {
+                "name": "mygraph_tempout3",
+                "arguments": [
+                    "data/temp_output3.txt",
+                    "16",
+                    "128",
+                    "1",
+                    "0",
+                    "0",
+                    "cint16"
+                ],
+                "ip": "release",
+                "lib_path": "data/pl_fileio/libpl_receiver_128bit.so",
+                "pl_freq": 312500000.0,
+                "axi_stream": [
+                    {
+                        "port_name": "di0",
+                        "column": 12,
+                        "stream_id": 0,
+                        "direction": "me_to_pl",
+                        "bus_width": 128
+                    },
+                    {
+                        "port_name": "di1",
+                        "column": 12,
+                        "stream_id": 1,
+                        "direction": "me_to_pl",
+                        "bus_width": 128
+                    }
+                ],
+                "event_bus": []
+            },
+            {
+                "name": "mygraph_tempin3",
+                "arguments": [
+                    "data/temp_input3.txt",
+                    "16",
+                    "128",
+                    "1",
+                    "0",
+                    "0",
+                    "cint16"
+                ],
+                "ip": "release",
+                "lib_path": "data/pl_fileio/libpl_sender_128bit.so",
+                "pl_freq": 312500000.0,
+                "axi_stream": [
+                    {
+                        "port_name": "do0",
+                        "column": 12,
+                        "stream_id": 0,
+                        "direction": "pl_to_me",
+                        "bus_width": 128
+                    },
+                    {
+                        "port_name": "do1",
+                        "column": 12,
+                        "stream_id": 1,
+                        "direction": "pl_to_me",
+                        "bus_width": 128
+                    }
+                ],
+                "event_bus": []
+            },
+            {
+                "name": "mygraph_tempout4",
+                "arguments": [
+                    "data/temp_output4.txt",
+                    "16",
+                    "128",
+                    "1",
+                    "0",
+                    "0",
+                    "cint16"
+                ],
+                "ip": "release",
+                "lib_path": "data/pl_fileio/libpl_receiver_128bit.so",
+                "pl_freq": 312500000.0,
+                "axi_stream": [
+                    {
+                        "port_name": "di0",
+                        "column": 20,
+                        "stream_id": 0,
+                        "direction": "me_to_pl",
+                        "bus_width": 128
+                    },
+                    {
+                        "port_name": "di1",
+                        "column": 20,
+                        "stream_id": 1,
+                        "direction": "me_to_pl",
+                        "bus_width": 128
+                    }
+                ],
+                "event_bus": []
+            },
+            {
+                "name": "mygraph_tempin4",
+                "arguments": [
+                    "data/temp_input4.txt",
+                    "16",
+                    "128",
+                    "1",
+                    "0",
+                    "0",
+                    "cint16"
+                ],
+                "ip": "release",
+                "lib_path": "data/pl_fileio/libpl_sender_128bit.so",
+                "pl_freq": 312500000.0,
+                "axi_stream": [
+                    {
+                        "port_name": "do0",
+                        "column": 20,
+                        "stream_id": 0,
+                        "direction": "pl_to_me",
+                        "bus_width": 128
+                    },
+                    {
+                        "port_name": "do1",
+                        "column": 20,
+                        "stream_id": 1,
+                        "direction": "pl_to_me",
+                        "bus_width": 128
+                    }
+                ],
+                "event_bus": []
+            },
+            {
+                "name": "mygraph_tempout5",
+                "arguments": [
+                    "data/temp_output5.txt",
+                    "16",
+                    "128",
+                    "1",
+                    "0",
+                    "0",
+                    "cint16"
+                ],
+                "ip": "release",
+                "lib_path": "data/pl_fileio/libpl_receiver_128bit.so",
+                "pl_freq": 312500000.0,
+                "axi_stream": [
+                    {
+                        "port_name": "di0",
+                        "column": 15,
+                        "stream_id": 2,
+                        "direction": "me_to_pl",
+                        "bus_width": 128
+                    },
+                    {
+                        "port_name": "di1",
+                        "column": 15,
+                        "stream_id": 3,
+                        "direction": "me_to_pl",
+                        "bus_width": 128
+                    }
+                ],
+                "event_bus": []
+            },
+            {
+                "name": "mygraph_tempin5",
+                "arguments": [
+                    "data/temp_input5.txt",
+                    "16",
+                    "128",
+                    "1",
+                    "0",
+                    "0",
+                    "cint16"
+                ],
+                "ip": "release",
+                "lib_path": "data/pl_fileio/libpl_sender_128bit.so",
+                "pl_freq": 312500000.0,
+                "axi_stream": [
+                    {
+                        "port_name": "do0",
+                        "column": 15,
+                        "stream_id": 0,
+                        "direction": "pl_to_me",
+                        "bus_width": 128
+                    },
+                    {
+                        "port_name": "do1",
+                        "column": 15,
+                        "stream_id": 1,
+                        "direction": "pl_to_me",
+                        "bus_width": 128
+                    }
+                ],
+                "event_bus": []
+            },
+            {
+                "name": "mygraph_tempout6",
+                "arguments": [
+                    "data/temp_output6.txt",
+                    "16",
+                    "128",
+                    "1",
+                    "0",
+                    "0",
+                    "cint16"
+                ],
+                "ip": "release",
+                "lib_path": "data/pl_fileio/libpl_receiver_128bit.so",
+                "pl_freq": 312500000.0,
+                "axi_stream": [
+                    {
+                        "port_name": "di0",
+                        "column": 14,
+                        "stream_id": 0,
+                        "direction": "me_to_pl",
+                        "bus_width": 128
+                    },
+                    {
+                        "port_name": "di1",
+                        "column": 14,
+                        "stream_id": 1,
+                        "direction": "me_to_pl",
+                        "bus_width": 128
+                    }
+                ],
+                "event_bus": []
+            },
+            {
+                "name": "mygraph_tempin6",
+                "arguments": [
+                    "data/temp_input6.txt",
+                    "16",
+                    "128",
+                    "1",
+                    "0",
+                    "0",
+                    "cint16"
+                ],
+                "ip": "release",
+                "lib_path": "data/pl_fileio/libpl_sender_128bit.so",
+                "pl_freq": 312500000.0,
+                "axi_stream": [
+                    {
+                        "port_name": "do0",
+                        "column": 14,
+                        "stream_id": 0,
+                        "direction": "pl_to_me",
+                        "bus_width": 128
+                    },
+                    {
+                        "port_name": "do1",
+                        "column": 14,
+                        "stream_id": 1,
+                        "direction": "pl_to_me",
+                        "bus_width": 128
+                    }
+                ],
+                "event_bus": []
+            },
+            {
+                "name": "mygraph_tempout7",
+                "arguments": [
+                    "data/temp_output7.txt",
+                    "16",
+                    "128",
+                    "1",
+                    "0",
+                    "0",
+                    "cint16"
+                ],
+                "ip": "release",
+                "lib_path": "data/pl_fileio/libpl_receiver_128bit.so",
+                "pl_freq": 312500000.0,
+                "axi_stream": [
+                    {
+                        "port_name": "di0",
+                        "column": 28,
+                        "stream_id": 0,
+                        "direction": "me_to_pl",
+                        "bus_width": 128
+                    },
+                    {
+                        "port_name": "di1",
+                        "column": 28,
+                        "stream_id": 1,
+                        "direction": "me_to_pl",
+                        "bus_width": 128
+                    }
+                ],
+                "event_bus": []
+            },
+            {
+                "name": "mygraph_tempin7",
+                "arguments": [
+                    "data/temp_input7.txt",
+                    "16",
+                    "128",
+                    "1",
+                    "0",
+                    "0",
+                    "cint16"
+                ],
+                "ip": "release",
+                "lib_path": "data/pl_fileio/libpl_sender_128bit.so",
+                "pl_freq": 312500000.0,
+                "axi_stream": [
+                    {
+                        "port_name": "do0",
+                        "column": 28,
+                        "stream_id": 0,
+                        "direction": "pl_to_me",
+                        "bus_width": 128
+                    },
+                    {
+                        "port_name": "do1",
+                        "column": 28,
+                        "stream_id": 1,
+                        "direction": "pl_to_me",
+                        "bus_width": 128
+                    }
+                ],
+                "event_bus": []
+            },
+            {
+                "name": "mygraph_tempout8",
+                "arguments": [
+                    "data/temp_output8.txt",
+                    "16",
+                    "128",
+                    "1",
+                    "0",
+                    "0",
+                    "cint16"
+                ],
+                "ip": "release",
+                "lib_path": "data/pl_fileio/libpl_receiver_128bit.so",
+                "pl_freq": 312500000.0,
+                "axi_stream": [
+                    {
+                        "port_name": "di0",
+                        "column": 10,
+                        "stream_id": 0,
+                        "direction": "me_to_pl",
+                        "bus_width": 128
+                    },
+                    {
+                        "port_name": "di1",
+                        "column": 10,
+                        "stream_id": 1,
+                        "direction": "me_to_pl",
+                        "bus_width": 128
+                    }
+                ],
+                "event_bus": []
+            },
+            {
+                "name": "mygraph_tempin8",
+                "arguments": [
+                    "data/temp_input8.txt",
+                    "16",
+                    "128",
+                    "1",
+                    "0",
+                    "0",
+                    "cint16"
+                ],
+                "ip": "release",
+                "lib_path": "data/pl_fileio/libpl_sender_128bit.so",
+                "pl_freq": 312500000.0,
+                "axi_stream": [
+                    {
+                        "port_name": "do0",
+                        "column": 10,
+                        "stream_id": 0,
+                        "direction": "pl_to_me",
+                        "bus_width": 128
+                    },
+                    {
+                        "port_name": "do1",
+                        "column": 10,
+                        "stream_id": 1,
+                        "direction": "pl_to_me",
+                        "bus_width": 128
+                    }
+                ],
+                "event_bus": []
+            },
+            {
+                "name": "mygraph_tempout9",
+                "arguments": [
+                    "data/temp_output9.txt",
+                    "16",
+                    "128",
+                    "1",
+                    "0",
+                    "0",
+                    "cint16"
+                ],
+                "ip": "release",
+                "lib_path": "data/pl_fileio/libpl_receiver_128bit.so",
+                "pl_freq": 312500000.0,
+                "axi_stream": [
+                    {
+                        "port_name": "di0",
+                        "column": 15,
+                        "stream_id": 4,
+                        "direction": "me_to_pl",
+                        "bus_width": 128
+                    },
+                    {
+                        "port_name": "di1",
+                        "column": 15,
+                        "stream_id": 5,
+                        "direction": "me_to_pl",
+                        "bus_width": 128
+                    }
+                ],
+                "event_bus": []
+            },
+            {
+                "name": "mygraph_tempin9",
+                "arguments": [
+                    "data/temp_input9.txt",
+                    "16",
+                    "128",
+                    "1",
+                    "0",
+                    "0",
+                    "cint16"
+                ],
+                "ip": "release",
+                "lib_path": "data/pl_fileio/libpl_sender_128bit.so",
+                "pl_freq": 312500000.0,
+                "axi_stream": [
+                    {
+                        "port_name": "do0",
+                        "column": 15,
+                        "stream_id": 4,
+                        "direction": "pl_to_me",
+                        "bus_width": 128
+                    },
+                    {
+                        "port_name": "do1",
+                        "column": 15,
+                        "stream_id": 5,
+                        "direction": "pl_to_me",
+                        "bus_width": 128
+                    }
+                ],
+                "event_bus": []
+            },
+            {
+                "name": "mygraph_tempout10",
+                "arguments": [
+                    "data/temp_output10.txt",
+                    "16",
+                    "128",
+                    "1",
+                    "0",
+                    "0",
+                    "cint16"
+                ],
+                "ip": "release",
+                "lib_path": "data/pl_fileio/libpl_receiver_128bit.so",
+                "pl_freq": 312500000.0,
+                "axi_stream": [
+                    {
+                        "port_name": "di0",
+                        "column": 26,
+                        "stream_id": 0,
+                        "direction": "me_to_pl",
+                        "bus_width": 128
+                    },
+                    {
+                        "port_name": "di1",
+                        "column": 26,
+                        "stream_id": 1,
+                        "direction": "me_to_pl",
+                        "bus_width": 128
+                    }
+                ],
+                "event_bus": []
+            },
+            {
+                "name": "mygraph_tempin10",
+                "arguments": [
+                    "data/temp_input10.txt",
+                    "16",
+                    "128",
+                    "1",
+                    "0",
+                    "0",
+                    "cint16"
+                ],
+                "ip": "release",
+                "lib_path": "data/pl_fileio/libpl_sender_128bit.so",
+                "pl_freq": 312500000.0,
+                "axi_stream": [
+                    {
+                        "port_name": "do0",
+                        "column": 26,
+                        "stream_id": 0,
+                        "direction": "pl_to_me",
+                        "bus_width": 128
+                    },
+                    {
+                        "port_name": "do1",
+                        "column": 26,
+                        "stream_id": 1,
+                        "direction": "pl_to_me",
+                        "bus_width": 128
+                    }
+                ],
+                "event_bus": []
+            },
+            {
+                "name": "ps_i42_ps_main",
+                "ip": "ps",
+                "lib_path": "ps/c_rts/systemC/generated-objects/ps_i42.so",
+                "pl_freq": 312500000.0,
+                "axi_mm": [
+                    {
+                        "port_name": "ps_axi",
+                        "direction": "ps_to_gm",
+                        "bus_width": 0
+                    }
+                ],
+                "event_bus": []
+            }
+        ]
+    }
+}

@@ -1,0 +1,613 @@
+Note: All sizes are in bytes
+
+Core 10_0
+	Heap Size Used (after alignment) = 1668
+	Heap Size Allotted = 2170
+	Heap Variables
+		Name = fft_lut_tw1_cint16; Size = 4; Address = 0x00075560
+
+		Name = fft_lut_tw2_cint16; Size = 8; Address = 0x00075580
+
+		Name = fft_lut_tw4_cint16; Size = 16; Address = 0x000755a0
+
+		Name = fft_lut_tw8_cint16; Size = 32; Address = 0x000755c0
+
+		Name = fft_lut_tw16_cint16; Size = 64; Address = 0x000755e0
+
+		Name = fft_lut_tw32_cint16; Size = 128; Address = 0x00075620
+
+		Name = fft_lut_cint16_r4_1_2; Size = 32; Address = 0x00075720
+
+		Name = fft_lut_cint16_r4_2_4; Size = 32; Address = 0x00075740
+
+		Name = fft_lut_cint16_r4_4_8; Size = 32; Address = 0x00075760
+
+		Name = fft_lut_cint16_r4_8_16; Size = 32; Address = 0x00075780
+
+		Name = fft_lut_cint16_r4_16_32; Size = 64; Address = 0x000757a0
+
+		Name = fft_lut_cint16_r4_32_64; Size = 128; Address = 0x000757e0
+
+		Name = fft_lut_cint16_r4_64_128; Size = 256; Address = 0x00075860
+
+		Name = fft_lut_tw64_cint16_half; Size = 128; Address = 0x000756a0
+
+		Name = fft_lut_cint16_r4_128_256; Size = 512; Address = 0x00075960
+
+		Name = me_primitive::control_rnd; Size = 4; Address = 0x00075568
+
+		Name = me_primitive::control_sat; Size = 4; Address = 0x00075564
+
+		Name = xf::dsp::aie::fft::dit_1ch::kernelFFTClass<cint16, cint16, cint16, 128u, 1u, 7u, 0u, 8u, 0u, 128u, 0u, 0u>::kernelFFT(cint16*, cint16*)::tw_table; Size = 96; Address = 0x00075500
+
+		Name = i39; Size = 96; Address = 0x000754a0
+
+Core 12_0
+	Heap Size Used (after alignment) = 1668
+	Heap Size Allotted = 2170
+	Heap Variables
+		Name = fft_lut_tw1_cint16; Size = 4; Address = 0x00075560
+
+		Name = fft_lut_tw2_cint16; Size = 8; Address = 0x00075580
+
+		Name = fft_lut_tw4_cint16; Size = 16; Address = 0x000755a0
+
+		Name = fft_lut_tw8_cint16; Size = 32; Address = 0x000755c0
+
+		Name = fft_lut_tw16_cint16; Size = 64; Address = 0x000755e0
+
+		Name = fft_lut_tw32_cint16; Size = 128; Address = 0x00075620
+
+		Name = fft_lut_cint16_r4_1_2; Size = 32; Address = 0x00075720
+
+		Name = fft_lut_cint16_r4_2_4; Size = 32; Address = 0x00075740
+
+		Name = fft_lut_cint16_r4_4_8; Size = 32; Address = 0x00075760
+
+		Name = fft_lut_cint16_r4_8_16; Size = 32; Address = 0x00075780
+
+		Name = fft_lut_cint16_r4_16_32; Size = 64; Address = 0x000757a0
+
+		Name = fft_lut_cint16_r4_32_64; Size = 128; Address = 0x000757e0
+
+		Name = fft_lut_cint16_r4_64_128; Size = 256; Address = 0x00075860
+
+		Name = fft_lut_tw64_cint16_half; Size = 128; Address = 0x000756a0
+
+		Name = fft_lut_cint16_r4_128_256; Size = 512; Address = 0x00075960
+
+		Name = me_primitive::control_rnd; Size = 4; Address = 0x00075568
+
+		Name = me_primitive::control_sat; Size = 4; Address = 0x00075564
+
+		Name = xf::dsp::aie::fft::dit_1ch::kernelFFTClass<cint16, cint16, cint16, 128u, 1u, 7u, 0u, 8u, 0u, 128u, 0u, 0u>::kernelFFT(cint16*, cint16*)::tw_table; Size = 96; Address = 0x00075500
+
+		Name = i39; Size = 96; Address = 0x000754a0
+
+Core 14_0
+	Heap Size Used (after alignment) = 1668
+	Heap Size Allotted = 2170
+	Heap Variables
+		Name = fft_lut_tw1_cint16; Size = 4; Address = 0x00075560
+
+		Name = fft_lut_tw2_cint16; Size = 8; Address = 0x00075580
+
+		Name = fft_lut_tw4_cint16; Size = 16; Address = 0x000755a0
+
+		Name = fft_lut_tw8_cint16; Size = 32; Address = 0x000755c0
+
+		Name = fft_lut_tw16_cint16; Size = 64; Address = 0x000755e0
+
+		Name = fft_lut_tw32_cint16; Size = 128; Address = 0x00075620
+
+		Name = fft_lut_cint16_r4_1_2; Size = 32; Address = 0x00075720
+
+		Name = fft_lut_cint16_r4_2_4; Size = 32; Address = 0x00075740
+
+		Name = fft_lut_cint16_r4_4_8; Size = 32; Address = 0x00075760
+
+		Name = fft_lut_cint16_r4_8_16; Size = 32; Address = 0x00075780
+
+		Name = fft_lut_cint16_r4_16_32; Size = 64; Address = 0x000757a0
+
+		Name = fft_lut_cint16_r4_32_64; Size = 128; Address = 0x000757e0
+
+		Name = fft_lut_cint16_r4_64_128; Size = 256; Address = 0x00075860
+
+		Name = fft_lut_tw64_cint16_half; Size = 128; Address = 0x000756a0
+
+		Name = fft_lut_cint16_r4_128_256; Size = 512; Address = 0x00075960
+
+		Name = me_primitive::control_rnd; Size = 4; Address = 0x00075568
+
+		Name = me_primitive::control_sat; Size = 4; Address = 0x00075564
+
+		Name = xf::dsp::aie::fft::dit_1ch::kernelFFTClass<cint16, cint16, cint16, 128u, 1u, 7u, 0u, 8u, 0u, 128u, 0u, 0u>::kernelFFT(cint16*, cint16*)::tw_table; Size = 96; Address = 0x00075500
+
+		Name = i39; Size = 96; Address = 0x000754a0
+
+Core 16_0
+	Heap Size Used (after alignment) = 6252
+	Heap Size Allotted = 6392
+	Heap Variables
+		Name = fft_lut_cint16_r4_512_1024; Size = 2048; Address = 0x00070440
+
+		Name = fft_lut_cint16_r4_1024_2048; Size = 4096; Address = 0x00070c40
+
+		Name = me_primitive::control_rnd; Size = 4; Address = 0x00070428
+
+		Name = me_primitive::control_sat; Size = 4; Address = 0x00070424
+
+		Name = xf::dsp::aie::fft::dit_1ch::kernelFFTClass<cint32, cint16, cint16, 2048u, 1u, 11u, 10u, 12u, 0u, 2048u, 0u, 0u>::kernelFFT(cint32*, cint16*)::tw_table; Size = 96; Address = 0x00071c40
+
+		Name = i30; Size = 1; Address = 0x00070420
+
+Core 20_0
+	Heap Size Used (after alignment) = 1668
+	Heap Size Allotted = 2170
+	Heap Variables
+		Name = fft_lut_tw1_cint16; Size = 4; Address = 0x00075560
+
+		Name = fft_lut_tw2_cint16; Size = 8; Address = 0x00075580
+
+		Name = fft_lut_tw4_cint16; Size = 16; Address = 0x000755a0
+
+		Name = fft_lut_tw8_cint16; Size = 32; Address = 0x000755c0
+
+		Name = fft_lut_tw16_cint16; Size = 64; Address = 0x000755e0
+
+		Name = fft_lut_tw32_cint16; Size = 128; Address = 0x00075620
+
+		Name = fft_lut_cint16_r4_1_2; Size = 32; Address = 0x00075720
+
+		Name = fft_lut_cint16_r4_2_4; Size = 32; Address = 0x00075740
+
+		Name = fft_lut_cint16_r4_4_8; Size = 32; Address = 0x00075760
+
+		Name = fft_lut_cint16_r4_8_16; Size = 32; Address = 0x00075780
+
+		Name = fft_lut_cint16_r4_16_32; Size = 64; Address = 0x000757a0
+
+		Name = fft_lut_cint16_r4_32_64; Size = 128; Address = 0x000757e0
+
+		Name = fft_lut_cint16_r4_64_128; Size = 256; Address = 0x00075860
+
+		Name = fft_lut_tw64_cint16_half; Size = 128; Address = 0x000756a0
+
+		Name = fft_lut_cint16_r4_128_256; Size = 512; Address = 0x00075960
+
+		Name = me_primitive::control_rnd; Size = 4; Address = 0x00075568
+
+		Name = me_primitive::control_sat; Size = 4; Address = 0x00075564
+
+		Name = xf::dsp::aie::fft::dit_1ch::kernelFFTClass<cint16, cint16, cint16, 128u, 1u, 7u, 0u, 8u, 0u, 128u, 0u, 0u>::kernelFFT(cint16*, cint16*)::tw_table; Size = 96; Address = 0x00075500
+
+		Name = i39; Size = 96; Address = 0x000754a0
+
+Core 26_0
+	Heap Size Used (after alignment) = 1668
+	Heap Size Allotted = 2170
+	Heap Variables
+		Name = fft_lut_tw1_cint16; Size = 4; Address = 0x00075560
+
+		Name = fft_lut_tw2_cint16; Size = 8; Address = 0x00075580
+
+		Name = fft_lut_tw4_cint16; Size = 16; Address = 0x000755a0
+
+		Name = fft_lut_tw8_cint16; Size = 32; Address = 0x000755c0
+
+		Name = fft_lut_tw16_cint16; Size = 64; Address = 0x000755e0
+
+		Name = fft_lut_tw32_cint16; Size = 128; Address = 0x00075620
+
+		Name = fft_lut_cint16_r4_1_2; Size = 32; Address = 0x00075720
+
+		Name = fft_lut_cint16_r4_2_4; Size = 32; Address = 0x00075740
+
+		Name = fft_lut_cint16_r4_4_8; Size = 32; Address = 0x00075760
+
+		Name = fft_lut_cint16_r4_8_16; Size = 32; Address = 0x00075780
+
+		Name = fft_lut_cint16_r4_16_32; Size = 64; Address = 0x000757a0
+
+		Name = fft_lut_cint16_r4_32_64; Size = 128; Address = 0x000757e0
+
+		Name = fft_lut_cint16_r4_64_128; Size = 256; Address = 0x00075860
+
+		Name = fft_lut_tw64_cint16_half; Size = 128; Address = 0x000756a0
+
+		Name = fft_lut_cint16_r4_128_256; Size = 512; Address = 0x00075960
+
+		Name = me_primitive::control_rnd; Size = 4; Address = 0x00075568
+
+		Name = me_primitive::control_sat; Size = 4; Address = 0x00075564
+
+		Name = xf::dsp::aie::fft::dit_1ch::kernelFFTClass<cint16, cint16, cint16, 128u, 1u, 7u, 0u, 8u, 0u, 128u, 0u, 0u>::kernelFFT(cint16*, cint16*)::tw_table; Size = 96; Address = 0x00075500
+
+		Name = i39; Size = 96; Address = 0x000754a0
+
+Core 28_0
+	Heap Size Used (after alignment) = 1668
+	Heap Size Allotted = 2170
+	Heap Variables
+		Name = fft_lut_tw1_cint16; Size = 4; Address = 0x00075560
+
+		Name = fft_lut_tw2_cint16; Size = 8; Address = 0x00075580
+
+		Name = fft_lut_tw4_cint16; Size = 16; Address = 0x000755a0
+
+		Name = fft_lut_tw8_cint16; Size = 32; Address = 0x000755c0
+
+		Name = fft_lut_tw16_cint16; Size = 64; Address = 0x000755e0
+
+		Name = fft_lut_tw32_cint16; Size = 128; Address = 0x00075620
+
+		Name = fft_lut_cint16_r4_1_2; Size = 32; Address = 0x00075720
+
+		Name = fft_lut_cint16_r4_2_4; Size = 32; Address = 0x00075740
+
+		Name = fft_lut_cint16_r4_4_8; Size = 32; Address = 0x00075760
+
+		Name = fft_lut_cint16_r4_8_16; Size = 32; Address = 0x00075780
+
+		Name = fft_lut_cint16_r4_16_32; Size = 64; Address = 0x000757a0
+
+		Name = fft_lut_cint16_r4_32_64; Size = 128; Address = 0x000757e0
+
+		Name = fft_lut_cint16_r4_64_128; Size = 256; Address = 0x00075860
+
+		Name = fft_lut_tw64_cint16_half; Size = 128; Address = 0x000756a0
+
+		Name = fft_lut_cint16_r4_128_256; Size = 512; Address = 0x00075960
+
+		Name = me_primitive::control_rnd; Size = 4; Address = 0x00075568
+
+		Name = me_primitive::control_sat; Size = 4; Address = 0x00075564
+
+		Name = xf::dsp::aie::fft::dit_1ch::kernelFFTClass<cint16, cint16, cint16, 128u, 1u, 7u, 0u, 8u, 0u, 128u, 0u, 0u>::kernelFFT(cint16*, cint16*)::tw_table; Size = 96; Address = 0x00075500
+
+		Name = i39; Size = 96; Address = 0x000754a0
+
+Core 17_1
+	Heap Size Used (after alignment) = 4204
+	Heap Size Allotted = 4470
+	Heap Variables
+		Name = fft_lut_tw128_cint16; Size = 512; Address = 0x00044440
+
+		Name = fft_lut_cint16_r4_128_256; Size = 512; Address = 0x00044640
+
+		Name = fft_lut_cint16_r4_256_512; Size = 1024; Address = 0x00044840
+
+		Name = fft_lut_cint16_r4_512_1024; Size = 2048; Address = 0x00044c40
+
+		Name = me_primitive::control_rnd; Size = 4; Address = 0x00044428
+
+		Name = me_primitive::control_sat; Size = 4; Address = 0x00044424
+
+		Name = xf::dsp::aie::fft::dit_1ch::kernelFFTClass<cint32, cint32, cint16, 2048u, 1u, 11u, 8u, 10u, 0u, 2048u, 0u, 0u>::kernelFFT(cint32*, cint32*)::tw_table; Size = 96; Address = 0x00045440
+
+		Name = i31; Size = 1; Address = 0x00044420
+
+Core 18_0
+	Heap Size Used (after alignment) = 264
+	Heap Size Allotted = 553
+	Heap Variables
+		Name = fft_lut_tw1_cint16; Size = 4; Address = 0x00052120
+
+		Name = fft_lut_tw2_cint16; Size = 8; Address = 0x00052140
+
+		Name = fft_lut_tw4_cint16; Size = 16; Address = 0x00052160
+
+		Name = fft_lut_cint16_r4_1_2; Size = 32; Address = 0x00052180
+
+		Name = fft_lut_cint16_r4_2_4; Size = 32; Address = 0x000521a0
+
+		Name = fft_lut_cint16_r4_4_8; Size = 32; Address = 0x000521c0
+
+		Name = fft_lut_cint16_r4_8_16; Size = 32; Address = 0x000521e0
+
+		Name = me_primitive::control_rnd; Size = 4; Address = 0x00052108
+
+		Name = me_primitive::control_sat; Size = 4; Address = 0x00052104
+
+		Name = xf::dsp::aie::fft::dit_1ch::kernelFFTClass<cint16, cint32, cint16, 2048u, 1u, 11u, 0u, 4u, 0u, 2048u, 0u, 0u>::kernelFFT(cint16*, cint32*)::tw_table; Size = 96; Address = 0x00052200
+
+		Name = i33; Size = 1; Address = 0x00052100
+
+Core 18_1
+	Heap Size Used (after alignment) = 1580
+	Heap Size Allotted = 1840
+	Heap Variables
+		Name = fft_lut_tw8_cint16; Size = 32; Address = 0x00048440
+
+		Name = fft_lut_tw16_cint16; Size = 64; Address = 0x00048460
+
+		Name = fft_lut_tw32_cint16; Size = 128; Address = 0x000484a0
+
+		Name = fft_lut_tw64_cint16; Size = 256; Address = 0x00048520
+
+		Name = fft_lut_cint16_r4_8_16; Size = 32; Address = 0x00048620
+
+		Name = fft_lut_cint16_r4_16_32; Size = 64; Address = 0x00048640
+
+		Name = fft_lut_cint16_r4_32_64; Size = 128; Address = 0x00048680
+
+		Name = fft_lut_cint16_r4_64_128; Size = 256; Address = 0x00048700
+
+		Name = fft_lut_cint16_r4_128_256; Size = 512; Address = 0x00048800
+
+		Name = me_primitive::control_rnd; Size = 4; Address = 0x00048428
+
+		Name = me_primitive::control_sat; Size = 4; Address = 0x00048424
+
+		Name = xf::dsp::aie::fft::dit_1ch::kernelFFTClass<cint32, cint32, cint16, 2048u, 1u, 11u, 4u, 8u, 0u, 2048u, 0u, 0u>::kernelFFT(cint32*, cint32*)::tw_table; Size = 96; Address = 0x00048a00
+
+		Name = i32; Size = 1; Address = 0x00048420
+
+Core 21_0
+	Heap Size Used (after alignment) = 264
+	Heap Size Allotted = 553
+	Heap Variables
+		Name = fft_lut_tw1_cint16; Size = 4; Address = 0x00062440
+
+		Name = fft_lut_tw2_cint16; Size = 8; Address = 0x00062460
+
+		Name = fft_lut_tw4_cint16; Size = 16; Address = 0x00062480
+
+		Name = fft_lut_cint16_r4_1_2; Size = 32; Address = 0x000624a0
+
+		Name = fft_lut_cint16_r4_2_4; Size = 32; Address = 0x000624c0
+
+		Name = fft_lut_cint16_r4_4_8; Size = 32; Address = 0x000624e0
+
+		Name = fft_lut_cint16_r4_8_16; Size = 32; Address = 0x00062500
+
+		Name = me_primitive::control_rnd; Size = 4; Address = 0x00062428
+
+		Name = me_primitive::control_sat; Size = 4; Address = 0x00062424
+
+		Name = xf::dsp::aie::fft::dit_1ch::kernelFFTClass<cint16, cint32, cint16, 2048u, 1u, 11u, 0u, 4u, 0u, 2048u, 0u, 0u>::kernelFFT(cint16*, cint32*)::tw_table; Size = 96; Address = 0x00062520
+
+		Name = i29; Size = 1; Address = 0x00062420
+
+Core 22_0
+	Heap Size Used (after alignment) = 6252
+	Heap Size Allotted = 6392
+	Heap Variables
+		Name = fft_lut_cint16_r4_512_1024; Size = 2048; Address = 0x00050440
+
+		Name = fft_lut_cint16_r4_1024_2048; Size = 4096; Address = 0x00050c40
+
+		Name = me_primitive::control_rnd; Size = 4; Address = 0x00050428
+
+		Name = me_primitive::control_sat; Size = 4; Address = 0x00050424
+
+		Name = xf::dsp::aie::fft::dit_1ch::kernelFFTClass<cint32, cint16, cint16, 2048u, 1u, 11u, 10u, 12u, 0u, 2048u, 0u, 0u>::kernelFFT(cint32*, cint16*)::tw_table; Size = 96; Address = 0x00051c40
+
+		Name = i26; Size = 1; Address = 0x00050420
+
+Core 22_1
+	Heap Size Used (after alignment) = 1580
+	Heap Size Allotted = 1840
+	Heap Variables
+		Name = fft_lut_tw8_cint16; Size = 32; Address = 0x00040440
+
+		Name = fft_lut_tw16_cint16; Size = 64; Address = 0x00040460
+
+		Name = fft_lut_tw32_cint16; Size = 128; Address = 0x000404a0
+
+		Name = fft_lut_tw64_cint16; Size = 256; Address = 0x00040520
+
+		Name = fft_lut_cint16_r4_8_16; Size = 32; Address = 0x00040620
+
+		Name = fft_lut_cint16_r4_16_32; Size = 64; Address = 0x00040640
+
+		Name = fft_lut_cint16_r4_32_64; Size = 128; Address = 0x00040680
+
+		Name = fft_lut_cint16_r4_64_128; Size = 256; Address = 0x00040700
+
+		Name = fft_lut_cint16_r4_128_256; Size = 512; Address = 0x00040800
+
+		Name = me_primitive::control_rnd; Size = 4; Address = 0x00040428
+
+		Name = me_primitive::control_sat; Size = 4; Address = 0x00040424
+
+		Name = xf::dsp::aie::fft::dit_1ch::kernelFFTClass<cint32, cint32, cint16, 2048u, 1u, 11u, 4u, 8u, 0u, 2048u, 0u, 0u>::kernelFFT(cint32*, cint32*)::tw_table; Size = 96; Address = 0x00040a00
+
+		Name = i28; Size = 1; Address = 0x00040420
+
+Core 22_2
+	Heap Size Used (after alignment) = 4204
+	Heap Size Allotted = 4470
+	Heap Variables
+		Name = fft_lut_tw128_cint16; Size = 512; Address = 0x00070440
+
+		Name = fft_lut_cint16_r4_128_256; Size = 512; Address = 0x00070640
+
+		Name = fft_lut_cint16_r4_256_512; Size = 1024; Address = 0x00070840
+
+		Name = fft_lut_cint16_r4_512_1024; Size = 2048; Address = 0x00070c40
+
+		Name = me_primitive::control_rnd; Size = 4; Address = 0x00070428
+
+		Name = me_primitive::control_sat; Size = 4; Address = 0x00070424
+
+		Name = xf::dsp::aie::fft::dit_1ch::kernelFFTClass<cint32, cint32, cint16, 2048u, 1u, 11u, 8u, 10u, 0u, 2048u, 0u, 0u>::kernelFFT(cint32*, cint32*)::tw_table; Size = 96; Address = 0x00071440
+
+		Name = i27; Size = 1; Address = 0x00070420
+
+Core 24_0
+	Heap Size Used (after alignment) = 264
+	Heap Size Allotted = 553
+	Heap Variables
+		Name = fft_lut_tw1_cint16; Size = 4; Address = 0x0007c440
+
+		Name = fft_lut_tw2_cint16; Size = 8; Address = 0x0007c460
+
+		Name = fft_lut_tw4_cint16; Size = 16; Address = 0x0007c480
+
+		Name = fft_lut_cint16_r4_1_2; Size = 32; Address = 0x0007c4a0
+
+		Name = fft_lut_cint16_r4_2_4; Size = 32; Address = 0x0007c4c0
+
+		Name = fft_lut_cint16_r4_4_8; Size = 32; Address = 0x0007c4e0
+
+		Name = fft_lut_cint16_r4_8_16; Size = 32; Address = 0x0007c500
+
+		Name = me_primitive::control_rnd; Size = 4; Address = 0x0007c428
+
+		Name = me_primitive::control_sat; Size = 4; Address = 0x0007c424
+
+		Name = xf::dsp::aie::fft::dit_1ch::kernelFFTClass<cint16, cint32, cint16, 2048u, 1u, 11u, 0u, 4u, 0u, 2048u, 0u, 0u>::kernelFFT(cint16*, cint32*)::tw_table; Size = 96; Address = 0x0007c520
+
+		Name = i25; Size = 1; Address = 0x0007c420
+
+Core 25_0
+	Heap Size Used (after alignment) = 6252
+	Heap Size Allotted = 6392
+	Heap Variables
+		Name = fft_lut_cint16_r4_512_1024; Size = 2048; Address = 0x00072720
+
+		Name = fft_lut_cint16_r4_1024_2048; Size = 4096; Address = 0x00072f20
+
+		Name = me_primitive::control_rnd; Size = 4; Address = 0x00072708
+
+		Name = me_primitive::control_sat; Size = 4; Address = 0x00072704
+
+		Name = xf::dsp::aie::fft::dit_1ch::kernelFFTClass<cint32, cint16, cint16, 2048u, 1u, 11u, 10u, 12u, 0u, 2048u, 0u, 0u>::kernelFFT(cint32*, cint16*)::tw_table; Size = 96; Address = 0x00073f20
+
+		Name = i22; Size = 1; Address = 0x00072700
+
+Core 15_0
+	Heap Size Used (after alignment) = 1668
+	Heap Size Allotted = 2170
+	Heap Variables
+		Name = fft_lut_tw1_cint16; Size = 4; Address = 0x0007c4e0
+
+		Name = fft_lut_tw2_cint16; Size = 8; Address = 0x0007c500
+
+		Name = fft_lut_tw4_cint16; Size = 16; Address = 0x0007c520
+
+		Name = fft_lut_tw8_cint16; Size = 32; Address = 0x0007c540
+
+		Name = fft_lut_tw16_cint16; Size = 64; Address = 0x0007c560
+
+		Name = fft_lut_tw32_cint16; Size = 128; Address = 0x0007c5a0
+
+		Name = fft_lut_cint16_r4_1_2; Size = 32; Address = 0x0007c6a0
+
+		Name = fft_lut_cint16_r4_2_4; Size = 32; Address = 0x0007c6c0
+
+		Name = fft_lut_cint16_r4_4_8; Size = 32; Address = 0x0007c6e0
+
+		Name = fft_lut_cint16_r4_8_16; Size = 32; Address = 0x0007c700
+
+		Name = fft_lut_cint16_r4_16_32; Size = 64; Address = 0x0007c720
+
+		Name = fft_lut_cint16_r4_32_64; Size = 128; Address = 0x0007c760
+
+		Name = fft_lut_cint16_r4_64_128; Size = 256; Address = 0x0007c7e0
+
+		Name = fft_lut_tw64_cint16_half; Size = 128; Address = 0x0007c620
+
+		Name = fft_lut_cint16_r4_128_256; Size = 512; Address = 0x0007c8e0
+
+		Name = me_primitive::control_rnd; Size = 4; Address = 0x0007c4e8
+
+		Name = me_primitive::control_sat; Size = 4; Address = 0x0007c4e4
+
+		Name = xf::dsp::aie::fft::dit_1ch::kernelFFTClass<cint16, cint16, cint16, 128u, 1u, 7u, 0u, 8u, 0u, 128u, 0u, 0u>::kernelFFT(cint16*, cint16*)::tw_table; Size = 96; Address = 0x0007c480
+
+		Name = i39; Size = 96; Address = 0x0007c420
+
+Core 15_1
+	Heap Size Used (after alignment) = 1668
+	Heap Size Allotted = 2170
+	Heap Variables
+		Name = fft_lut_tw1_cint16; Size = 4; Address = 0x0007c4e0
+
+		Name = fft_lut_tw2_cint16; Size = 8; Address = 0x0007c500
+
+		Name = fft_lut_tw4_cint16; Size = 16; Address = 0x0007c520
+
+		Name = fft_lut_tw8_cint16; Size = 32; Address = 0x0007c540
+
+		Name = fft_lut_tw16_cint16; Size = 64; Address = 0x0007c560
+
+		Name = fft_lut_tw32_cint16; Size = 128; Address = 0x0007c5a0
+
+		Name = fft_lut_cint16_r4_1_2; Size = 32; Address = 0x0007c6a0
+
+		Name = fft_lut_cint16_r4_2_4; Size = 32; Address = 0x0007c6c0
+
+		Name = fft_lut_cint16_r4_4_8; Size = 32; Address = 0x0007c6e0
+
+		Name = fft_lut_cint16_r4_8_16; Size = 32; Address = 0x0007c700
+
+		Name = fft_lut_cint16_r4_16_32; Size = 64; Address = 0x0007c720
+
+		Name = fft_lut_cint16_r4_32_64; Size = 128; Address = 0x0007c760
+
+		Name = fft_lut_cint16_r4_64_128; Size = 256; Address = 0x0007c7e0
+
+		Name = fft_lut_tw64_cint16_half; Size = 128; Address = 0x0007c620
+
+		Name = fft_lut_cint16_r4_128_256; Size = 512; Address = 0x0007c8e0
+
+		Name = me_primitive::control_rnd; Size = 4; Address = 0x0007c4e8
+
+		Name = me_primitive::control_sat; Size = 4; Address = 0x0007c4e4
+
+		Name = xf::dsp::aie::fft::dit_1ch::kernelFFTClass<cint16, cint16, cint16, 128u, 1u, 7u, 0u, 8u, 0u, 128u, 0u, 0u>::kernelFFT(cint16*, cint16*)::tw_table; Size = 96; Address = 0x0007c480
+
+		Name = i39; Size = 96; Address = 0x0007c420
+
+Core 25_1
+	Heap Size Used (after alignment) = 1580
+	Heap Size Allotted = 1840
+	Heap Variables
+		Name = fft_lut_tw8_cint16; Size = 32; Address = 0x0004c440
+
+		Name = fft_lut_tw16_cint16; Size = 64; Address = 0x0004c460
+
+		Name = fft_lut_tw32_cint16; Size = 128; Address = 0x0004c4a0
+
+		Name = fft_lut_tw64_cint16; Size = 256; Address = 0x0004c520
+
+		Name = fft_lut_cint16_r4_8_16; Size = 32; Address = 0x0004c620
+
+		Name = fft_lut_cint16_r4_16_32; Size = 64; Address = 0x0004c640
+
+		Name = fft_lut_cint16_r4_32_64; Size = 128; Address = 0x0004c680
+
+		Name = fft_lut_cint16_r4_64_128; Size = 256; Address = 0x0004c700
+
+		Name = fft_lut_cint16_r4_128_256; Size = 512; Address = 0x0004c800
+
+		Name = me_primitive::control_rnd; Size = 4; Address = 0x0004c428
+
+		Name = me_primitive::control_sat; Size = 4; Address = 0x0004c424
+
+		Name = xf::dsp::aie::fft::dit_1ch::kernelFFTClass<cint32, cint32, cint16, 2048u, 1u, 11u, 4u, 8u, 0u, 2048u, 0u, 0u>::kernelFFT(cint32*, cint32*)::tw_table; Size = 96; Address = 0x0004ca00
+
+		Name = i28; Size = 1; Address = 0x0004c420
+
+Core 25_2
+	Heap Size Used (after alignment) = 4204
+	Heap Size Allotted = 4470
+	Heap Variables
+		Name = fft_lut_tw128_cint16; Size = 512; Address = 0x00060440
+
+		Name = fft_lut_cint16_r4_128_256; Size = 512; Address = 0x00060640
+
+		Name = fft_lut_cint16_r4_256_512; Size = 1024; Address = 0x00060840
+
+		Name = fft_lut_cint16_r4_512_1024; Size = 2048; Address = 0x00060c40
+
+		Name = me_primitive::control_rnd; Size = 4; Address = 0x00060428
+
+		Name = me_primitive::control_sat; Size = 4; Address = 0x00060424
+
+		Name = xf::dsp::aie::fft::dit_1ch::kernelFFTClass<cint32, cint32, cint16, 2048u, 1u, 11u, 8u, 10u, 0u, 2048u, 0u, 0u>::kernelFFT(cint32*, cint32*)::tw_table; Size = 96; Address = 0x00061440
+
+		Name = i27; Size = 1; Address = 0x00060420
