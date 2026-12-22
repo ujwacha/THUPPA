@@ -40,8 +40,14 @@
 // (both components define a top-level kernel()/RequestIn/kRangeBins).
 namespace anglefft {
 #include "../../AngleFFTComponent/src/main.h"
+// collector.cpp and fft_controller.cpp both define a file-local
+// bits_to_cint16(); rename per include so both can live in this test TU.
+#define bits_to_cint16 collector_bits_to_cint16
 #include "../../AngleFFTComponent/src/collector.cpp"
+#undef bits_to_cint16
+#define bits_to_cint16 fft_controller_bits_to_cint16
 #include "../../AngleFFTComponent/src/fft_controller.cpp"
+#undef bits_to_cint16
 #include "../../AngleFFTComponent/src/communicator.cpp"
 #include "../../AngleFFTComponent/src/main.cpp"
 }
@@ -253,9 +259,17 @@ static bool write_angle_work(const std::string& path,
     angle_cint16* buf = is_down ? buffer_down : buffer_up;
     for (int beat = 0; beat < kCh / 4; ++beat) {
       for (int j = 0; j < 4; ++j) {
-        const angle_cint16& s = buf[row * kCh + beat * 4 + j];
+        const int ch = beat * 4 + j;
+        const angle_cint16& s = buf[row * kCh + ch];
+        // Same Q15 Hamming window applied by AngleFFTComponent fft_tx().
+        const int32_t coef =
+            (int32_t)anglefft::angle_hamming::hamming_window_128[ch].real;
+        const int16_t re_w =
+            (int16_t)(((int32_t)s.real().to_int() * coef) >> 15);
+        const int16_t im_w =
+            (int16_t)(((int32_t)s.imag().to_int() * coef) >> 15);
         if (j) f << ' ';
-        f << (int)s.real().to_int() << ' ' << (int)s.imag().to_int();
+        f << (int)re_w << ' ' << (int)im_w;
       }
       f << '\n';
     }
@@ -282,6 +296,8 @@ static bool parse_plio_line(const std::string& line, uint32_t words[4]) {
 
 // Read the AIE angle-FFT results file written by run_aie_angle_fft.py.
 // Same layout as the work file; each line becomes one 128-bit beat.
+static ap_uint<128> pack_beat4(const uint32_t w[4]);
+
 static bool read_aie_angle_results(const std::string& path,
                                    int expected_frames,
                                    std::vector<ap_uint<128>>& beats) {

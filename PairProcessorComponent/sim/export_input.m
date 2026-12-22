@@ -58,9 +58,9 @@ word_dn = pack_cint16_words(q_dn);
 
 % q_* are N x M (row = range bin, col = RX channel).  Hardware streams are
 % channel-major: ch outer loop, range bin inner loop.
-up_vec   = reshape(word_up.', [], 1);
-cw_vec   = reshape(word_cw.', [], 1);
-down_vec = reshape(word_dn.', [], 1);
+up_vec   = reshape(word_up, [], 1);
+cw_vec   = reshape(word_cw, [], 1);
+down_vec = reshape(word_dn, [], 1);
 
 ch_vec  = repelem((0:M-1).', N);
 bin_vec = repmat((0:N-1).', M, 1);
@@ -112,13 +112,15 @@ fprintf('Quantized range FFT max |q|: UP %.0f, CW %.0f, DN %.0f\n', ...
 function q = quantize_complex(F, scale)
     re = round(real(F) / scale);
     im = round(imag(F) / scale);
-    re = max(-32768, min(32767, re));
-    im = max(-32768, min(32767, im));
-    q = complex(int16(re), int16(im));
+    re_i = int16(max(-32768, min(32767, re)));
+    im_i = int16(max(-32768, min(32767, im)));
+    q = complex(double(re_i), double(im_i));
 end
 
 function W = pack_cint16_words(q)
-    re_u = uint32(typecast(int16(real(q)), 'uint16'));
-    im_u = uint32(typecast(int16(imag(q)), 'uint16'));
+    re_i = int16(real(q));
+    im_i = int16(imag(q));
+    re_u = reshape(uint32(typecast(re_i(:), 'uint16')), size(q));
+    im_u = reshape(uint32(typecast(im_i(:), 'uint16')), size(q));
     W = bitor(bitshift(im_u, 16), re_u);
 end

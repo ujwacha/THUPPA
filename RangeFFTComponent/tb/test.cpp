@@ -22,6 +22,7 @@
 // ---------------------------------------------------------------------------
 
 #include "../src/main.h"
+#include "../src/hamming.h"
 
 #include <cstdio>
 #include <cstdint>
@@ -53,12 +54,24 @@ ap_uint<128> pack_expected(ap_uint<32> lane0, ap_uint<32> lane1,
   return beat;
 }
 
+ap_uint<32> window_word(ap_uint<32> word, int index) {
+  const int16_t coef = hamming_window_2048[index].real;
+  const int32_t re = (int32_t)(int16_t)(short)word.range(15, 0);
+  const int32_t im = (int32_t)(int16_t)(short)word.range(31, 16);
+  const int16_t re_w = (int16_t)((re * (int32_t)coef) >> 15);
+  const int16_t im_w = (int16_t)((im * (int32_t)coef) >> 15);
+  return (ap_uint<32>((uint16_t)im_w) << 16) | ap_uint<32>((uint16_t)re_w);
+}
+
 ap_uint<128> expected_input_beat(int segment, int beat_index) {
   const int base = beat_index * kWordsPerBeat;
-  return pack_expected(input_word(segment, base + 0),
-                       input_word(segment, base + 1),
-                       input_word(segment, base + 2),
-                       input_word(segment, base + 3));
+  // The Hamming window restarts for every 2048-sample RX channel.
+  const int win_base =
+      (beat_index % kBeatsPerSegment) * kWordsPerBeat;
+  return pack_expected(window_word(input_word(segment, base + 0), win_base + 0),
+                       window_word(input_word(segment, base + 1), win_base + 1),
+                       window_word(input_word(segment, base + 2), win_base + 2),
+                       window_word(input_word(segment, base + 3), win_base + 3));
 }
 
 ap_uint<128> expected_fft_beat(int segment, int beat_index) {

@@ -1,4 +1,13 @@
 #include "main.h"
+#include "hamming.h"
+
+static inline ap_uint<32> hamming_word(ap_uint<32> word, int16_t coef) {
+  int32_t re = (int32_t)(int16_t)(short)word.range(15, 0);
+  int32_t im = (int32_t)(int16_t)(short)word.range(31, 16);
+  int16_t re_w = (int16_t)((re * (int32_t)coef) >> 15);
+  int16_t im_w = (int16_t)((im * (int32_t)coef) >> 15);
+  return (ap_uint<32>((uint16_t)im_w) << 16) | ap_uint<32>((uint16_t)re_w);
+}
 
 /* -------------------------------------------------------------------------
  * Top-level kernel: RangeFFTComponent.
@@ -35,6 +44,12 @@ void tx(hls::stream<ap_uint<32>> &in_beat_00,
       ap_uint<32> unit1 = in_beat_00.read();
       ap_uint<32> unit2 = in_beat_00.read();
       ap_uint<32> unit3 = in_beat_00.read();
+
+      // Q15 Hamming window before the 2048-point range FFT.
+      unit0 = hamming_word(unit0, hamming_window_2048[jj * 4 + 0].real);
+      unit1 = hamming_word(unit1, hamming_window_2048[jj * 4 + 1].real);
+      unit2 = hamming_word(unit2, hamming_window_2048[jj * 4 + 2].real);
+      unit3 = hamming_word(unit3, hamming_window_2048[jj * 4 + 3].real);
 
       // AIE 128-bit PLIO packs the first cint16 sample in the LOWEST bits
       // (UG1076, "TXT File Format"): lane0=[31:0], lane1=[63:32],

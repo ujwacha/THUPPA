@@ -49,7 +49,15 @@ end
 fprintf('Loaded %d matched detection(s), %d accepted candidate(s)\n', ...
         height(det), height(cand));
 
-fig = figure('Visible', 'off', 'Position', [100 100 1280 900]);
+fig = findobj('Type', 'figure', 'Tag', 'pair_e2e_plot');
+if isempty(fig)
+    fig = figure('Tag', 'pair_e2e_plot', 'Name', 'PairProcessor E2E', ...
+                 'Position', [100 100 1280 900]);
+else
+    fig = fig(1);
+    figure(fig);
+    clf(fig);
+end
 
 % Range-angle view: processed matched points.
 subplot(2, 2, 1);
@@ -142,5 +150,5 @@ title(sprintf('Accepted candidates (%d, %d matched)', ...
               height(cand), sum(cand.matched ~= 0)));
 
 exportgraphics(fig, plot_png, 'Resolution', 150);
-close(fig);
+% Keep the figure open/visible for interactive inspection and also write PNG.
 fprintf('Wrote %s\n', plot_png);

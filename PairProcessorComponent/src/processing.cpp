@@ -29,9 +29,9 @@ void accumulate_power(hls::stream<ap_uint<32>> &in,
  *
  * This mirrors the experimental branch of processing.m:
  *   - mean over the 2048 bins,
- *   - 200-bin histogram spanning [0, 100*mean],
+ *   - 100-bin histogram spanning [0, 4*mean],
  *   - floor = centre of the most-populated bin,
- *   - threshold = noise_factor * floor,
+ *   - threshold = 2 * floor,
  *   - keep a bin when it is strictly above the threshold and is the local
  *     maximum over +/- half_width bins (edges truncated).
  */

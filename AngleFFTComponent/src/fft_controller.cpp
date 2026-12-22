@@ -1,5 +1,19 @@
 #include "main.h"
 
+// hamming.h defines a POD struct cint16; keep it in its own namespace so it
+// does not collide with the hls::x_complex cint16 alias above.
+namespace angle_hamming {
+#include "hamming.h"
+}
+
+static inline ap_uint<32> hamming_word(ap_uint<32> word, int16_t coef) {
+  int32_t re = (int32_t)(int16_t)(short)word.range(15, 0);
+  int32_t im = (int32_t)(int16_t)(short)word.range(31, 16);
+  int16_t re_w = (int16_t)((re * (int32_t)coef) >> 15);
+  int16_t im_w = (int16_t)((im * (int32_t)coef) >> 15);
+  return (ap_uint<32>((uint16_t)im_w) << 16) | ap_uint<32>((uint16_t)re_w);
+}
+
 // One 128-point angle FFT lane: fft_tx and fft_rx run concurrently in
 // DATAFLOW.  Both are persistent loops over frames; frame_cmd carries one
 // token per frame from tx to rx plus a final stop token.
@@ -36,6 +50,16 @@ void fft_tx(hls::stream<ap_uint<32>> &request_in,
       ap_uint<32> unit2 = request_in.read();
       ap_uint<32> unit3 = request_in.read();
 
+      // Q15 Hamming window before the 128-point angle FFT.
+      unit0 = hamming_word(
+          unit0, angle_hamming::hamming_window_128[jj * 4 + 0].real);
+      unit1 = hamming_word(
+          unit1, angle_hamming::hamming_window_128[jj * 4 + 1].real);
+      unit2 = hamming_word(
+          unit2, angle_hamming::hamming_window_128[jj * 4 + 2].real);
+      unit3 = hamming_word(
+          unit3, angle_hamming::hamming_window_128[jj * 4 + 3].real);
+
       // AIE 128-bit PLIO packs the first cint16 sample in the LOWEST bits:
       // lane0=[31:0], lane1=[63:32], lane2=[95:64], lane3=[127:96].
       // Each 32-bit lane is one cint16: real in [15:0], imag in [31:16].
@@ -67,20 +91,20 @@ static inline ap_uint<32> cint16_to_bits(cint16 c) {
 }
 
 // Unpack each 128-bit beat from the AIE FFT, buffer the 128 samples, send the
-// angle-FFT output back first (128 x 32-bit words), then compute a 180-bin
-// histogram from 0 to 10*mean, threshold every sample individually (no
-// 16-sample OR grouping), and emit the 128-bit keep mask as 4 x 32-bit words
-// on the output stream.  Runs until frame_cmd says stop (0).
+// angle-FFT output back first (128 x 32-bit words), then threshold every
+// sample individually using a linear-power histogram (100 bins over
+// 0..4*mean, mode-bin centre noise floor, threshold = 3*floor) and emit the
+// 128-bit keep mask as 4 x 32-bit words on the output stream.  Runs until
+// frame_cmd says stop (0).
 void fft_rx(hls::stream<ap_uint<32>> &out,
             hls::stream<ap_uint<128>> &in_fft_00,
             hls::stream<ap_uint<1>> &frame_cmd) {
-  constexpr int kHistBins = 180;
-  // 180 bins span [0, 10*mean], so bin = mag * 180 / (10*mean) = mag*18/mean.
-  constexpr uint32_t kBinScale = 18u;
-  // threshold = 6.9072 * (median_bin + 0.5) * (mean / 18)
-  //           = (2*median_bin + 1) * mean * 6.9072 / 36
-  // round(6.9072 / 36 * 4096) = 786.
-  constexpr uint32_t kThrQ12 = 786u;
+  constexpr int kHistBins = 100;
+  constexpr int kHistSpan = 4;
+  // 100 bins over [0, 4*mean] -> bin = p * 100 / (4*mean) = p*25/mean.
+  constexpr uint32_t kBinScale = 25u;
+  constexpr uint32_t kNoiseFactor = 25u;
+  constexpr int kMaskHalfWidth = 1; // local-max half width (lmax_half)
   constexpr int kMaskWords = kAngleFftLen / 32; // 4
 
   cint16 in_data[kAngleFftLen];
@@ -88,11 +112,6 @@ void fft_rx(hls::stream<ap_uint<32>> &out,
   uint32_t histogram[kHistBins];
   ap_uint<32> mask[kMaskWords];
 #pragma HLS ARRAY_PARTITION variable = mask complete
-
-  uint64_t a_mean;
-#pragma HLS BIND_OP variable = a_mean op = mul impl = dsp latency = 4
-  uint64_t thr_prod;
-#pragma HLS BIND_OP variable = thr_prod op = mul impl = dsp latency = 4
 
   for (;;) {
     ap_uint<1> cmd = frame_cmd.read();
@@ -123,8 +142,9 @@ void fft_rx(hls::stream<ap_uint<32>> &out,
       out.write(cint16_to_bits(in_data[i]));
     }
 
-    // Magnitudes squared and their mean (Q2.30 style average power as Doppler).
-    int64_t mean_acc = 0;
+    // Squared magnitude (linear power), mean, and 100-bin histogram over
+    // [0, 4*mean] (same histogram detector as the range masks).
+    uint64_t mean_acc = 0;
     for (int i = 0; i < kAngleFftLen; i++) {
 #pragma HLS PIPELINE II = 1
       int32_t re = (int32_t)in_data[i].real();
@@ -133,74 +153,85 @@ void fft_rx(hls::stream<ap_uint<32>> &out,
       // widen BEFORE multiply to avoid (-32768)^2 + (-32768)^2 overflow
       int64_t power64 = (int64_t)re * re + (int64_t)im * im;
       int32_t power = (power64 > INT32_MAX) ? INT32_MAX : (int32_t)power64;
-
       in_data_mag[i] = power;
-      mean_acc += power;
+      mean_acc += (uint64_t)(uint32_t)power;
     }
 
-    int32_t mean = (int32_t)(mean_acc >> 7); // /128
-    uint32_t mean_u = (mean > 0) ? (uint32_t)mean : 1u;
-
-    // scale_q24 = (18 << 24) / mean_u.  Short pipelined restoring division
-    // (same structure as the Doppler stage; 18 << 24 has its bits at 28 and 25).
-    uint32_t scale_q24 = 0;
-    uint32_t div_rem = 0;
-    for (int i = 0; i < 29; i++) {
-#pragma HLS PIPELINE II = 2
-      uint32_t dividend_bit =
-          (i < 5) ? ((kBinScale >> (4 - i)) & 1u) : 0u;
-      div_rem = (div_rem << 1) | dividend_bit;
-      scale_q24 <<= 1;
-      if (div_rem >= mean_u) {
-        div_rem -= mean_u;
-        scale_q24 |= 1u;
-      }
-    }
-
-    // 180-bin histogram over [0, 10*mean], clamp higher powers to bin 179.
-    for (int i = 0; i < kHistBins; i++) {
-#pragma HLS PIPELINE II = 1
-      histogram[i] = 0;
-    }
-
-    for (int i = 0; i < kAngleFftLen; i++) {
-#pragma HLS PIPELINE II = 2
-      uint64_t bin64 = ((uint64_t)(uint32_t)in_data_mag[i] * scale_q24) >> 24;
-      uint32_t bin = (bin64 > (uint32_t)(kHistBins - 1))
-                         ? (uint32_t)(kHistBins - 1)
-                         : (uint32_t)bin64;
-      histogram[bin] += 1;
-    }
-
-    // Median bin.
-    int sum = 0;
-    int median_bin = 0;
-    for (int i = 0; i < kHistBins; i++) {
-      sum += (int)histogram[i];
-      if (sum > kAngleFftLen / 2) {
-        median_bin = i;
-        break;
-      }
-    }
-
-    // Threshold (integer fixed point, same recipe as Doppler with 18 bins/mean).
-    uint32_t a = (uint32_t)(median_bin * 2 + 1);
-    a_mean = (uint64_t)a * mean_u;
-    thr_prod = a_mean * kThrQ12;
-
-    uint64_t thr64 = thr_prod >> 12;
-    uint32_t threshold =
-        (thr64 > 0xFFFFFFFFull) ? 0xFFFFFFFFu : (uint32_t)thr64;
-
-    // Per-sample keep mask: bit i is 1 iff angle bin i exceeds the threshold.
     for (int w = 0; w < kMaskWords; w++) {
 #pragma HLS PIPELINE II = 1
       mask[w] = 0;
     }
-    for (int i = 0; i < kAngleFftLen; i++) {
+
+    const uint64_t mean = mean_acc >> 7; // /128
+    const uint64_t hi = mean * (uint64_t)kHistSpan;
+    if (hi != 0) {
+      const uint32_t mean_u = (uint32_t)mean;
+
+      // scale_q24 = (25 << 24) / mean_u (restoring division, 29 bits).
+      uint32_t scale_q24 = 0;
+      uint32_t div_rem = 0;
+      for (int i = 0; i < 29; i++) {
+#pragma HLS PIPELINE II = 2
+        uint32_t dividend_bit =
+            (i < 5) ? ((kBinScale >> (4 - i)) & 1u) : 0u;
+        div_rem = (div_rem << 1) | dividend_bit;
+        scale_q24 <<= 1;
+        if (div_rem >= mean_u) {
+          div_rem -= mean_u;
+          scale_q24 |= 1u;
+        }
+      }
+
+      for (int i = 0; i < kHistBins; i++) {
 #pragma HLS PIPELINE II = 1
-      if ((uint32_t)in_data_mag[i] > threshold) {
-        mask[i >> 5] |= ap_uint<32>(1) << (i & 31);
+        histogram[i] = 0;
+      }
+      for (int i = 0; i < kAngleFftLen; i++) {
+#pragma HLS PIPELINE II = 2
+        uint64_t p = (uint64_t)(uint32_t)in_data_mag[i];
+        if (p <= hi) {
+          uint64_t bin64 = (p * (uint64_t)scale_q24) >> 24;
+          uint32_t bin = (bin64 >= (uint64_t)kHistBins)
+                             ? (uint32_t)(kHistBins - 1)
+                             : (uint32_t)bin64;
+          histogram[bin] += 1;
+        }
+      }
+
+      // Most-populated bin -> noise floor = centre of that bin.
+      uint32_t best_count = 0;
+      int best_bin = 0;
+      for (int k = 0; k < kHistBins; k++) {
+#pragma HLS PIPELINE II = 1
+        if (histogram[k] > best_count) {
+          best_count = histogram[k];
+          best_bin = k;
+        }
+      }
+      uint64_t floor_p =
+          ((uint64_t)(2 * best_bin + 1) * hi) / (uint64_t)(2 * kHistBins);
+      if (best_count == 0)
+        floor_p = hi;
+
+      // threshold = 3 * floor; keep local maxima strictly above it.
+      const uint64_t threshold = (uint64_t)kNoiseFactor * floor_p;
+      const int hw = kMaskHalfWidth;
+      for (int i = 0; i < kAngleFftLen; i++) {
+        uint64_t p = (uint64_t)(uint32_t)in_data_mag[i];
+        if (p <= threshold)
+          continue;
+
+        int lo = (i - hw < 0) ? 0 : i - hw;
+        int hi_i = (i + hw >= kAngleFftLen) ? kAngleFftLen - 1 : i + hw;
+        uint64_t local_max = 0;
+        for (int j = lo; j <= hi_i; ++j) {
+          uint64_t q = (uint64_t)(uint32_t)in_data_mag[j];
+          if (q > local_max)
+            local_max = q;
+        }
+
+        if (p >= local_max)
+          mask[i >> 5] |= ap_uint<32>(1) << (i & 31);
       }
     }
 

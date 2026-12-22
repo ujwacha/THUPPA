@@ -40,14 +40,14 @@ constexpr int kAngleFftLen = 128; // angle-FFT bins per range bin
 constexpr int kPowerShift = 8;
 
 // mask_generator parameters (linear-power branch of processing.m).
-constexpr int kHistBins     = 200; // histogram bins
-constexpr int kHistSpan     = 100; // histogram spans 0 .. 100*mean
+constexpr int kHistBins     = 100; // histogram bins
+constexpr int kHistSpan     = 4;   // histogram spans 0 .. 4*mean
 constexpr int kMaskHalfWidth = 0;  // local-max half width (lmax_half)
-constexpr unsigned kNoiseFactor = 60; // peak must exceed 60*floor
+constexpr unsigned kNoiseFactor = 10; // peak must exceed 2*floor
 
 // Cost combination is done in float:
 // total = 0.55*angle + 0.40*corr + 0.05*amp, accepted when total <= 0.4.
-constexpr float kCostThreshold = 0.4f;
+constexpr float kCostThreshold = 0.01f;
 
 // End-of-stream marker.  Valid range bins are 0..2047, so 0xFFFF is free.
 constexpr unsigned kPairEnd = 0xFFFF;

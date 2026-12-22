@@ -42,7 +42,9 @@ void storeback(hls::stream<PairCost> &cost_angle,
     if (a.p.up == kPairEnd)
       break;
 
-    float total = 0.55f * a.cost + 0.40f * c.cost + 0.05f * m.cost;
+
+    //    float total = 0.55f * a.cost + 0.35f * c.cost + 0.1f * m.cost;
+    float total = 1 * a.cost + 0.0 * m.cost + 0.00 * c.cost;
 
     if (total <= kCostThreshold && n < kMaxStoredPairs) {
       mm[1 + 2 * n] = ((ap_uint<32>)a.p.down << 16) | (ap_uint<32>)a.p.up;
