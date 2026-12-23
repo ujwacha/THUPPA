@@ -1,0 +1,77 @@
+  **** HLS Build v2026.1 6493734
+Sourcing Tcl script '/home/light/MajorProject/TrapezoidAlgorithm/PairProcessorComponent/sim/build/hls/csim/build/run_sim.tcl'
+=== PairProcessor end-to-end csim test ===
+sim dir: /home/light/MajorProject/TrapezoidAlgorithm/PairProcessorComponent/sim
+params: fs_up=1e+09 N_fft=2048 M=128 B=2.47705e+09 T_up=3.382e-06
+Loaded /home/light/MajorProject/TrapezoidAlgorithm/PairProcessorComponent/sim/data/range_input.csv (262144 samples x 3 segments)
+AngleFFT collector filled 2048 x 128 UP/DOWN buffers
+Range masks: UP=154 CW=16 DOWN=165 peaks
+AngleFFT work items: 320 (including 0xFFFF terminator)
+Running AIE x86sim angle FFT helper on 319 work rows...
+[AIE] batch 1/40: 8 angle frame(s) -> PLIO 3..10
+[AIE] batch 2/40: 8 angle frame(s) -> PLIO 3..10
+[AIE] batch 3/40: 8 angle frame(s) -> PLIO 3..10
+[AIE] batch 4/40: 8 angle frame(s) -> PLIO 3..10
+[AIE] batch 5/40: 8 angle frame(s) -> PLIO 3..10
+[AIE] batch 6/40: 8 angle frame(s) -> PLIO 3..10
+[AIE] batch 7/40: 8 angle frame(s) -> PLIO 3..10
+[AIE] batch 8/40: 8 angle frame(s) -> PLIO 3..10
+[AIE] batch 9/40: 8 angle frame(s) -> PLIO 3..10
+[AIE] batch 10/40: 8 angle frame(s) -> PLIO 3..10
+[AIE] batch 11/40: 8 angle frame(s) -> PLIO 3..10
+[AIE] batch 12/40: 8 angle frame(s) -> PLIO 3..10
+[AIE] batch 13/40: 8 angle frame(s) -> PLIO 3..10
+[AIE] batch 14/40: 8 angle frame(s) -> PLIO 3..10
+[AIE] batch 15/40: 8 angle frame(s) -> PLIO 3..10
+[AIE] batch 16/40: 8 angle frame(s) -> PLIO 3..10
+[AIE] batch 17/40: 8 angle frame(s) -> PLIO 3..10
+[AIE] batch 18/40: 8 angle frame(s) -> PLIO 3..10
+[AIE] batch 19/40: 8 angle frame(s) -> PLIO 3..10
+[AIE] batch 20/40: 8 angle frame(s) -> PLIO 3..10
+[AIE] batch 21/40: 8 angle frame(s) -> PLIO 3..10
+[AIE] batch 22/40: 8 angle frame(s) -> PLIO 3..10
+[AIE] batch 23/40: 8 angle frame(s) -> PLIO 3..10
+[AIE] batch 24/40: 8 angle frame(s) -> PLIO 3..10
+[AIE] batch 25/40: 8 angle frame(s) -> PLIO 3..10
+[AIE] batch 26/40: 8 angle frame(s) -> PLIO 3..10
+[AIE] batch 27/40: 8 angle frame(s) -> PLIO 3..10
+[AIE] batch 28/40: 8 angle frame(s) -> PLIO 3..10
+[AIE] batch 29/40: 8 angle frame(s) -> PLIO 3..10
+[AIE] batch 30/40: 8 angle frame(s) -> PLIO 3..10
+[AIE] batch 31/40: 8 angle frame(s) -> PLIO 3..10
+[AIE] batch 32/40: 8 angle frame(s) -> PLIO 3..10
+[AIE] batch 33/40: 8 angle frame(s) -> PLIO 3..10
+[AIE] batch 34/40: 8 angle frame(s) -> PLIO 3..10
+[AIE] batch 35/40: 8 angle frame(s) -> PLIO 3..10
+[AIE] batch 36/40: 8 angle frame(s) -> PLIO 3..10
+[AIE] batch 37/40: 8 angle frame(s) -> PLIO 3..10
+[AIE] batch 38/40: 8 angle frame(s) -> PLIO 3..10
+[AIE] batch 39/40: 8 angle frame(s) -> PLIO 3..10
+[AIE] batch 40/40: 7 angle frame(s) -> PLIO 3..10
+[AIE] wrote /home/light/MajorProject/TrapezoidAlgorithm/PairProcessorComponent/sim/out/angle_fft_results.txt (319 frames, 40 simulator invocation(s))
+AngleFFT fft() processed 319 work rows using AIE x86sim results
+AngleFFT writeback image: 540672 words (2.16 MB)
+PairProcessor kernel done: AngleFFT requests=3495 (mask=1828 values=1666 end=1)
+kernel out_u16 work list matches precomputed AngleFFT work list
+PairProcessor storeback: 328 accepted pairs (cost <= 0.05)
+Greedy matching: 328 accepted candidates -> 115 matched pairs
+Wrote /home/light/MajorProject/TrapezoidAlgorithm/PairProcessorComponent/sim/out/e2e_candidates.csv
+Wrote /home/light/MajorProject/TrapezoidAlgorithm/PairProcessorComponent/sim/out/e2e_output.csv
+Detection points: 115
+  pt  1: up   80 dn 1968 cost 0.000 range    8.00 m v   +0.00 m/s angle -10.86 deg (corr 1.000)
+  pt  2: up   76 dn 1972 cost 0.000 range    7.60 m v   +0.00 m/s angle -11.56 deg (corr 1.000)
+  pt  3: up   82 dn 1966 cost 0.000 range    8.20 m v   +0.00 m/s angle -10.67 deg (corr 1.000)
+  pt  4: up  120 dn 1928 cost 0.000 range   12.00 m v   +0.00 m/s angle  -7.18 deg (corr 1.000)
+  pt  5: up   79 dn 1969 cost 0.000 range    7.90 m v   +0.00 m/s angle -10.87 deg (corr 1.000)
+  pt  6: up  122 dn 1926 cost 0.000 range   12.20 m v   +0.00 m/s angle  -7.13 deg (corr 1.000)
+  pt  7: up  118 dn 1930 cost 0.001 range   11.80 m v   +0.00 m/s angle  -7.24 deg (corr 1.000)
+  pt  8: up  130 dn 1918 cost 0.001 range   13.00 m v   +0.00 m/s angle  -6.51 deg (corr 1.000)
+  pt  9: up   77 dn 1971 cost 0.001 range    7.70 m v   +0.00 m/s angle -11.14 deg (corr 1.000)
+  pt 10: up   94 dn 1954 cost 0.001 range    9.40 m v   +0.00 m/s angle  -9.08 deg (corr 1.000)
+  pt 11: up   85 dn 1963 cost 0.001 range    8.50 m v   +0.00 m/s angle -10.08 deg (corr 1.000)
+  pt 12: up   83 dn 1965 cost 0.001 range    8.30 m v   +0.00 m/s angle -10.51 deg (corr 1.000)
+PASS: 0 infrastructure errors
+INFO [HLS SIM]: The maximum depth reached by any hls::stream() instance in the design is 262144
+INFO: [HLS 200-112] Total CPU user time: 33.05 seconds. Total CPU system time: 5.3 seconds. Total elapsed time: 19.92 seconds; peak allocated memory: 133.535 MB.
+INFO: [vitis-run 60-791] Total elapsed time: 0h 0m 21s
+INFO: [vitis-run 60-1662] Stopping dispatch session having empty uuid.

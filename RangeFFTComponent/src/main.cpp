@@ -47,7 +47,7 @@ void tx(hls::stream<ap_uint<32>> &in_beat_00,
       ap_uint<32> y_1 = unit1 * w_1;
       ap_uint<32> y_2 = unit2 * w_2;
       ap_uint<32> y_3 = unit3 * w_3;
-
+    
       // AIE 128-bit PLIO packs the first cint16 sample in the LOWEST bits
       // (UG1076, "TXT File Format"): lane0=[31:0], lane1=[63:32],
       // lane2=[95:64], lane3=[127:96].  Each 32-bit lane is one cint16:

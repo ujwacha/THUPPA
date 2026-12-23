@@ -36,6 +36,7 @@
 // ---------------------------------------------------------------------------
 
 #include "../src/main.h"
+#include "../src/hamming.h"
 
 #include <cstdio>
 #include <cstdint>
@@ -251,6 +252,15 @@ ap_uint<128> pack_expected(ap_uint<32> lane0, ap_uint<32> lane1,
   beat.range(95, 64) = lane2;
   beat.range(127, 96) = lane3;
   return beat;
+}
+
+ap_uint<32> window_word(ap_uint<32> word, int index) {
+  const int16_t coef = hamming_window_2048[index].real;
+  const int32_t re = (int32_t)(int16_t)(short)word.range(15, 0);
+  const int32_t im = (int32_t)(int16_t)(short)word.range(31, 16);
+  const int16_t re_w = (int16_t)((re * (int32_t)coef) >> 15);
+  const int16_t im_w = (int16_t)((im * (int32_t)coef) >> 15);
+  return (ap_uint<32>((uint16_t)im_w) << 16) | ap_uint<32>((uint16_t)re_w);
 }
 
 ap_uint<128> expected_input_beat(int segment, int beat_index) {
