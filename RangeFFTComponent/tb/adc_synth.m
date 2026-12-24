@@ -1,19 +1,39 @@
-% synth_adc_for_fpga.m
+% adc_synth.m
 % Raw ADC synthesis for FPGA AIE DSP pipeline verification.
-% Output: input.bin (cint16, ~6 MB), golden.bin (reference points), truth.mat
+% Outputs (written next to this script):
+%   input.bin   packed cint16 ADC samples
+%   golden.bin  reference detection points per time frame
+%   truth.mat   scene truth and synthesis metadata
 %
-% Data layout in input.bin (all cint16, little-endian, interleaved re/im):
-%   [frame][beat][sample][element]   element varies fastest
-%   frame   : 2
-%   beat    : 3  (1=UP, 2=CW, 3=DOWN)
-%   sample  : 2048
-%   element : 128
-% Total: 2*3*2048*128 = 1,572,864 cint16 = 6,291,456 bytes = 6.0 MiB
+% Testbench size is configured in tb_config.txt (same directory as this
+% script):
+%   aie_channels : RX elements/channel frames per time frame per segment.
+%                  Must match kTotalRxElements in ../src/main.h.
+%   frames       : number of time frames.
 %
-% Frame timing: two frames back-to-back; each frame = 3 beat times.
+% Data layout in input.bin (all cint16, little-endian, interleaved re/im),
+% outermost to innermost:
+%   [time frame][segment][RX element][sample]
+%   time frame : frames from tb_config.txt
+%   segment    : 3  (1=UP, 2=CW, 3=DOWN)
+%   element    : aie_channels from tb_config.txt
+%   sample     : 2048 (2048 samples varies fastest)
+%
+% Time-frame order is kept intact: all segments and elements of time frame 0
+% are written first, then time frame 1, etc.  Per-segment AIE PLIO files use
+% the corresponding time-frame-major order:
+%   frame 0 elements 0..C-1, frame 1 elements 0..C-1, ...
+%
+% Frame timing: frames are back-to-back; each frame = 3 beat times.
 %   beat_time = 2048 / 0.98e9 = 2.09 us;  frame interval = 6.27 us.
 
 clear; clc; rng(7);
+
+script_dir = fileparts(mfilename('fullpath'));
+if isempty(script_dir)
+    script_dir = pwd;
+end
+tb_cfg = read_tb_config(fullfile(script_dir, 'tb_config.txt'));
 
 %% ==================== CONSTANTS ====================
 lambda = 1550e-9;
@@ -24,9 +44,9 @@ Tup    = 2.09e-6;
 Tdown  = 2.09e-6;
 N      = 2048;              % samples per beat (all three beats)
 Tcw    = N/fs;              % 2.09 us  (CW truncated to 2048 samples)
-M      = 2;               % ULA elements
+M      = tb_cfg.aie_channels; % ULA elements = RX elements per time frame
 d      = lambda/2;
-N_frames = 1;
+N_frames = tb_cfg.frames;   % time frames
 N_beats  = 3;
 frame_sep = 3 * (N/fs);     % 6.27 us (back-to-back frames)
 
@@ -93,7 +113,7 @@ noise_sigma = 1/sqrt(2*10^(cfg.SNR_dB/10));
 fprintf('Scene: %d targets, angles %.2f..%.2f deg, ranges %.2f..%.2f m\n', ...
         Nt, min(theta), max(theta), min(r_true), max(r_true));
 
-%% ==================== SYNTHESIS (2 frames) ====================
+%% ==================== SYNTHESIS (N_frames time frames) ====================
 ADC = zeros(N, M, N_beats, N_frames);      % sample × element × beat × frame
 t   = (0:N-1)' / fs;
 
@@ -124,11 +144,11 @@ end
 max_amp = max(abs(ADC(:)));
 scale   = 30000 / max_amp;                 % ~95% of int16 range, 8% headroom
 
-% Permute to [element, sample, beat, frame] -> memory order element-fastest
-re_perm = permute(real(ADC), [1, 2, 3, 4]);
-im_perm = permute(imag(ADC), [1, 2, 3, 4]);
-re_i16  = int16(round(re_perm(:) * scale));
-im_i16  = int16(round(im_perm(:) * scale));
+% ADC dimensions are [sample, element, segment, time frame].  Flattening in
+% MATLAB column-major order writes sample fastest, then element, segment, and
+% finally time frame slowest, i.e. [time frame][segment][element][sample].
+re_i16  = int16(round(real(ADC(:)) * scale));
+im_i16  = int16(round(imag(ADC(:)) * scale));
 
 interleaved = zeros(2*numel(re_i16), 1, 'int16');
 interleaved(1:2:end) = re_i16;
@@ -143,11 +163,10 @@ fprintf('input.bin: %d bytes (%.2f MiB)  scale=%.4g\n', ...
         file_bytes, file_bytes/1024/1024, scale);
 
 %% ==================== DEQUANTIZE (what FPGA sees) ====================
-% Read back the exact int16 the FPGA receives, dequantize, run golden.
-re_q  = double(re_i16) / scale;
-im_q  = double(im_i16) / scale;
-ADC_q = reshape(re_q + 1j*im_q, [M, N, N_beats, N_frames]);
-ADC_q = permute(ADC_q, [2, 1, 3, 4]);      % back to [sample, element, beat, frame]
+% Read back the exact int16 the FPGA receives, dequantize, and recover the
+% [sample, element, segment, time frame] array without changing the layout.
+ADC_q = reshape(complex(double(re_i16), double(im_i16)) / scale, ...
+                [N, M, N_beats, N_frames]);
 
 %% ==================== GOLDEN PIPELINE ====================
 golden_rows = zeros(0, 5);      % frame, R, v, theta, level
@@ -165,7 +184,11 @@ for fr = 1:N_frames
     end
 end
 
-fid = fopen('golden.bin', 'w');
+golden_path = fullfile(script_dir, 'golden.bin');
+fid = fopen(golden_path, 'w');
+if fid < 0
+    error('adc_synth: cannot open %s for writing', golden_path);
+end
 fprintf(fid, '# frame R[m] v[m/s] theta[deg] level[dB]\n');
 for p = 1:size(golden_rows,1)
     fprintf(fid, '%d %.4f %.4f %.4f %.3f\n', golden_rows(p,:));
@@ -179,17 +202,58 @@ truth.theta   = theta;
 truth.v_rad   = v_rad;
 truth.surf_id = surf_id;
 truth.N_frames = N_frames;
+truth.N_elements = M;
 truth.scale   = scale;
 truth.f_up_true = f_up_true;
 truth.f_dn_true = f_dn_true;
 truth.f_d_true  = f_d_true;
 truth.N_samples_per_beat = N;
-truth.N_elements = M;
 truth.frame_sep_s = frame_sep;
-save('truth.mat', 'truth');
+truth_path = fullfile(script_dir, 'truth.mat');
+save(truth_path, 'truth');
 fprintf('truth.mat saved\n');
 
 %% ==================== LOCAL FUNCTIONS ====================
+
+function cfg = read_tb_config(path)
+    cfg = struct('aie_channels', 2, 'frames', 1);
+    fid = fopen(path, 'r');
+    if fid < 0
+        error('adc_synth: cannot open %s', path);
+    end
+    cleaner = onCleanup(@() fclose(fid));
+    while true
+        line = fgetl(fid);
+        if ~ischar(line)
+            break;
+        end
+        line = strtrim(line);
+        if isempty(line) || line(1) == '#' || line(1) == '%'
+            continue;
+        end
+        parts = strsplit(line, '=');
+        if numel(parts) ~= 2
+            continue;
+        end
+        key = strtrim(parts{1});
+        val = strtrim(parts{2});
+        v = str2double(val);
+        if ~isfinite(v) || v < 1 || v ~= floor(v)
+            error('adc_synth: invalid %s value "%s" in %s', key, val, path);
+        end
+        switch key
+            case 'aie_channels'
+                cfg.aie_channels = v;
+            case 'frames'
+                cfg.frames = v;
+            otherwise
+                warning('adc_synth: unknown config key "%s" ignored', key);
+        end
+    end
+    if cfg.aie_channels < 1 || cfg.frames < 1
+        error('adc_synth: aie_channels and frames must be >= 1');
+    end
+end
 
 function [R_hat, v_hat, th_hat, lev_hat] = run_golden_pipeline(S_up, S_cw, S_dn, cfg, lambda)
     N = size(S_up,1);  M = size(S_up,2);  fs = cfg.fs;  c = cfg.c;

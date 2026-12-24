@@ -18,16 +18,53 @@
  *      anglefft_chooser feeding the AngleFFTComponent work stream.
  * ---------------------------------------------------------------------- */
 
+static void
+pair_pipeline(ap_uint<2048> up_mask_pair, ap_uint<2048> down_mask_pair,
+              ap_uint<2048> cw_mask_pair, ap_uint<2048> up_mask_angle,
+              ap_uint<2048> down_mask_angle, ap_uint<32> *up_powers_corr,
+              ap_uint<32> *down_powers_corr, ap_uint<32> *up_powers_amp,
+              ap_uint<32> *down_powers_amp, hls::stream<ap_uint<16>> &out_u16,
+              hls::stream<RequestIn> &request_out,
+              hls::stream<ap_uint<32>> &response_in, ap_uint<32> *mm) {
+#pragma HLS DATAFLOW
+
+  hls::stream<Pair> pair_angle;
+  hls::stream<Pair> pair_corr;
+  hls::stream<Pair> pair_amp;
+  hls::stream<PairCost> cost_angle;
+  hls::stream<PairCost> cost_corr;
+  hls::stream<PairCost> cost_amp;
+
+#pragma HLS STREAM variable = pair_angle depth = 16
+#pragma HLS STREAM variable = pair_corr depth = 16
+#pragma HLS STREAM variable = pair_amp depth = 16
+#pragma HLS STREAM variable = cost_angle depth = 16
+#pragma HLS STREAM variable = cost_corr depth = 16
+#pragma HLS STREAM variable = cost_amp depth = 16
+
+  pair_picker(up_mask_pair, down_mask_pair, cw_mask_pair, pair_angle, pair_corr,
+              pair_amp);
+
+  anglefft_chooser(up_mask_angle, down_mask_angle, out_u16);
+
+  angle_cost_processor(request_out, response_in, pair_angle, cost_angle);
+
+  correlation_cost_processor(up_powers_corr, down_powers_corr, pair_corr,
+                             cost_corr);
+
+  amplitude_cost_processor(up_powers_amp, down_powers_amp, pair_amp, cost_amp);
+
+  storeback(cost_angle, cost_corr, cost_amp, mm);
+}
+
 void kernel(hls::stream<ap_uint<32>> &in_u32_00,
             hls::stream<ap_uint<32>> &in_u32_01,
             hls::stream<ap_uint<32>> &in_u32_02,
             hls::stream<ap_uint<16>> &out_u16,
             hls::stream<RequestIn> &request_out,
-            hls::stream<ap_uint<32>> &response_in,
-            ap_uint<32> *mm) {
-
+            hls::stream<ap_uint<32>> &response_in, ap_uint<32> *mm) {
   /* --- AXI-MM master for the 32-bit memory-mapped buffer ------------- */
-#pragma HLS INTERFACE m_axi port = mm offset = slave bundle = gmem
+#pragma HLS INTERFACE m_axi port = mm offset = slave bundle = gmem depth = 32
 #pragma HLS INTERFACE s_axilite port = mm bundle = control
 
   /* --- 32-bit AXIS input streams -------------------------------------- */
@@ -45,18 +82,18 @@ void kernel(hls::stream<ap_uint<32>> &in_u32_00,
   /* --- AXI-Lite control (ap_start / ap_done / ap_idle) ---------------- */
 #pragma HLS INTERFACE s_axilite port = return bundle = control
 
-  static ap_uint<64> up_acc[kRangeBins];
-  static ap_uint<64> cw_acc[kRangeBins];
-  static ap_uint<64> down_acc[kRangeBins];
-  static ap_uint<32> up_powers[kRangeBins];
-  static ap_uint<32> cw_powers[kRangeBins];
-  static ap_uint<32> down_powers[kRangeBins];
+  ap_uint<64> up_acc[kRangeBins];
+  ap_uint<64> cw_acc[kRangeBins];
+  ap_uint<64> down_acc[kRangeBins];
+  ap_uint<32> up_powers[kRangeBins];
+  ap_uint<32> cw_powers[kRangeBins];
+  ap_uint<32> down_powers[kRangeBins];
   // Private copies for the two cost processors so all three stages inside
   // the DATAFLOW region read independent memories and can run in parallel.
-  static ap_uint<32> up_powers_corr[kRangeBins];
-  static ap_uint<32> down_powers_corr[kRangeBins];
-  static ap_uint<32> up_powers_amp[kRangeBins];
-  static ap_uint<32> down_powers_amp[kRangeBins];
+  ap_uint<32> up_powers_corr[kRangeBins];
+  ap_uint<32> down_powers_corr[kRangeBins];
+  ap_uint<32> up_powers_amp[kRangeBins];
+  ap_uint<32> down_powers_amp[kRangeBins];
 
   // ---- 1. Linear-power spectra ----------------------------------------
   accumulate_power(in_u32_00, up_acc);
@@ -93,31 +130,8 @@ void kernel(hls::stream<ap_uint<32>> &in_u32_00,
   ap_uint<2048> down_mask_angle = down_mask;
 
   // ---- 3. Pair pipeline ------------------------------------------------
-  hls::stream<Pair> pair_angle;
-  hls::stream<Pair> pair_corr;
-  hls::stream<Pair> pair_amp;
-  hls::stream<PairCost> cost_angle;
-  hls::stream<PairCost> cost_corr;
-  hls::stream<PairCost> cost_amp;
-
-#pragma HLS STREAM variable = pair_angle depth = 16
-#pragma HLS STREAM variable = pair_corr depth = 16
-#pragma HLS STREAM variable = pair_amp depth = 16
-#pragma HLS STREAM variable = cost_angle depth = 16
-#pragma HLS STREAM variable = cost_corr depth = 16
-#pragma HLS STREAM variable = cost_amp depth = 16
-
-  // The stages are stream-connected, so they must run concurrently: the
-  // FIFOs are small and a fully sequential picker would block once it runs
-  // ahead of the consumers.
-#pragma HLS DATAFLOW
-  pair_picker(up_mask_pair, down_mask_pair, cw_mask_pair,
-              pair_angle, pair_corr, pair_amp);
-  anglefft_chooser(up_mask_angle, down_mask_angle, out_u16);
-  angle_cost_processor(request_out, response_in, pair_angle, cost_angle);
-  correlation_cost_processor(up_powers_corr, down_powers_corr,
-                             pair_corr, cost_corr);
-  amplitude_cost_processor(up_powers_amp, down_powers_amp,
-                           pair_amp, cost_amp);
-  storeback(cost_angle, cost_corr, cost_amp, mm);
+  pair_pipeline(up_mask_pair, down_mask_pair, cw_mask_pair, up_mask_angle,
+                down_mask_angle, up_powers_corr, down_powers_corr,
+                up_powers_amp, down_powers_amp, out_u16, request_out,
+                response_in, mm);
 }

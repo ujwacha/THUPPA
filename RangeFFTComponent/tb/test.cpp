@@ -14,29 +14,37 @@
 //   2. rx() unpacks a 128-bit beat back into four 32-bit words in that same
 //      lane order and mirrors the sequence to both 32-bit output streams.
 //
-//   3. range_fft_kernel() drives all three independent channels (UP / CW / DOWN) and
-//      checks every output port for the full 128 x 512-beat frame.
+//   3. range_fft_kernel() is invoked once for every configured time frame and
+//      drives all three independent segments (UP / CW / DOWN), checking every
+//      output port for the full channel-count x 512-beat frame.
 //
 // The AIE x86sim FFT itself is checked separately by
-// aie_component/fft_x86sim_test.py; here the FFT return streams are synthetic
-// 128-bit beats so the expected HLS output is exact.
+// aie_component/fft_x86sim_test.py (synthetic single-frame tones); here the
+// FFT return streams are synthetic 128-bit beats so the expected HLS output
+// is exact.
+//
+// Testbench size is configured in tb_config.txt (same directory as this
+// testbench):
+//   aie_channels : RX elements/channel frames per time frame per segment.
+//                  Must match kTotalRxElements in ../src/main.h.
+//   frames       : number of time frames.
 //
 // The raw inputs come from a packaged little-endian binary file (default
-// input.bin, or pass a path as argv[1] / THUPPA_INPUT_BIN):
-//   3 segments x 128 channels x 2048 samples uint32 words, with each word
-//   holding real in [15:0] and imaginary in [31:16] (real low, imag high).
-//   Segment order is UP, CW, DOWN and samples are channel-major.
+// tb/input.bin, or pass a path as argv[1] / THUPPA_INPUT_BIN).  The layout
+// preserves time-frame order:
+//   [time frame][segment][RX element][sample]
+// where segment order is UP, CW, DOWN and each sample is a uint32 word with
+// real in [15:0] and imaginary in [31:16] (real low, imag high).
 //
 // As a side effect, the test writes the full windowed stream of each segment
-// (all kTotalRxElements elements, one 2048-point frame per element) as AIE
-// PLIO input files into aie_component/data/temp_input{0,1,2}.txt.  Each line
-// has 8 signed decimals: r0 i0 r1 i1 r2 i2 r3 i3, lowest lane first.  This is
-// the exact 128-bit stream that HLS tx() feeds to the AIE range FFTs.
+// as AIE PLIO input files into aie_component/data/temp_input{0,1,2}.txt.
+// Frames inside each segment file are in time-frame-major order:
+//   frame 0 elements 0..C-1, frame 1 elements 0..C-1, ...
+// Each line has 8 signed decimals: r0 i0 r1 i1 r2 i2 r3 i3, lowest lane first.
 // Override the destination with THUPPA_AIE_DATA_DIR.
 // ---------------------------------------------------------------------------
 
 #include "../src/main.h"
-#include "../src/hamming.h"
 
 #include <cstdio>
 #include <cstdint>
@@ -48,15 +56,120 @@
 namespace {
 
 const int kSegments = 3;
-const int kBeats = kTotalRxElements * kBeatsPerSegment;        // 65536
-const int kWordsPerBeat = kCint16PerBeat;                      // 4
-const int kWordsPerSegment = kBeats * kWordsPerBeat;           // 262144
-const size_t kInputWords = static_cast<size_t>(kSegments) *
-                           static_cast<size_t>(kWordsPerSegment);
-const size_t kInputBytes = kInputWords * sizeof(uint32_t);
+const int kWordsPerBeat = kCint16PerBeat;
+const int kChannelsPerFrame = kTotalRxElements;
+const int kWordsPerFrameSegment =
+    kChannelsPerFrame * kRangeFftLen; // samples in one segment of one frame
+const int kBeatsPerFrameSegment =
+    kChannelsPerFrame * kBeatsPerSegment; // 128-bit beats in that segment
 
+struct TestConfig {
+  int aie_channels;
+  int frames;
+};
+
+TestConfig g_cfg = {2, 1};
+std::string g_tb_dir;
 std::vector<uint32_t> g_input_words;
 std::string g_input_path;
+
+bool file_exists(const std::string& path) {
+  struct stat st;
+  return stat(path.c_str(), &st) == 0 && S_ISREG(st.st_mode);
+}
+
+bool is_directory(const std::string& path) {
+  struct stat st;
+  return stat(path.c_str(), &st) == 0 && S_ISDIR(st.st_mode);
+}
+
+std::string join_path(const std::string& a, const std::string& b) {
+  if (a.empty())
+    return b;
+  if (a[a.size() - 1] == '/')
+    return a + b;
+  return a + "/" + b;
+}
+
+std::string trim(const std::string& s) {
+  const char* ws = " \t\r\n";
+  const size_t b = s.find_first_not_of(ws);
+  if (b == std::string::npos)
+    return "";
+  const size_t e = s.find_last_not_of(ws);
+  return s.substr(b, e - b + 1);
+}
+
+bool read_tb_config(const std::string& path, TestConfig& cfg) {
+  FILE* f = std::fopen(path.c_str(), "r");
+  if (!f) {
+    std::printf("ERROR: cannot open %s\n", path.c_str());
+    return false;
+  }
+  char buf[512];
+  while (std::fgets(buf, sizeof(buf), f)) {
+    const std::string line = trim(buf);
+    if (line.empty() || line[0] == '#' || line[0] == '%')
+      continue;
+    const size_t eq = line.find('=');
+    if (eq == std::string::npos)
+      continue;
+    const std::string key = trim(line.substr(0, eq));
+    const std::string val = trim(line.substr(eq + 1));
+    char* end = NULL;
+    const long v = std::strtol(val.c_str(), &end, 10);
+    if (end == val.c_str() || *end != '\0' || v < 1) {
+      std::printf("ERROR: invalid value for \"%s\" in %s\n",
+                  key.c_str(), path.c_str());
+      std::fclose(f);
+      return false;
+    }
+    if (key == "aie_channels") {
+      cfg.aie_channels = static_cast<int>(v);
+    } else if (key == "frames") {
+      cfg.frames = static_cast<int>(v);
+    } else {
+      std::printf("WARNING: unknown config key \"%s\" ignored\n",
+                  key.c_str());
+    }
+  }
+  std::fclose(f);
+  if (cfg.aie_channels < 1) {
+    std::printf("ERROR: aie_channels=%d must be >= 1\n", cfg.aie_channels);
+    return false;
+  }
+  if (cfg.frames < 1) {
+    std::printf("ERROR: frames=%d must be >= 1\n", cfg.frames);
+    return false;
+  }
+  return true;
+}
+
+std::string find_tb_dir() {
+  if (const char* env = std::getenv("THUPPA_RANGE_TB_DIR")) {
+    if (env[0] != '\0')
+      return env;
+  }
+  std::string base = ".";
+  for (int depth = 0; depth < 12; ++depth) {
+    const std::string cand = join_path(base, "tb");
+    if (file_exists(join_path(cand, "tb_config.txt")))
+      return cand;
+    base = join_path(base, "..");
+  }
+  return "";
+}
+
+size_t expected_input_words() {
+  return static_cast<size_t>(kSegments) *
+         static_cast<size_t>(g_cfg.frames) *
+         static_cast<size_t>(g_cfg.aie_channels) *
+         static_cast<size_t>(kRangeFftLen);
+}
+
+size_t expected_input_bytes() {
+  return expected_input_words() * sizeof(uint32_t);
+}
 
 bool read_input_bin(const char* path, std::vector<uint32_t>& words) {
   FILE* f = std::fopen(path, "rb");
@@ -68,9 +181,13 @@ bool read_input_bin(const char* path, std::vector<uint32_t>& words) {
     return false;
   }
   const long size = std::ftell(f);
-  if (size < 0 || static_cast<size_t>(size) != kInputBytes) {
-    std::printf("ERROR: %s has %ld bytes, expected %zu (%zu words)\n",
-                path, size, kInputBytes, kInputWords);
+  const size_t want_words = expected_input_words();
+  const size_t want_bytes = expected_input_bytes();
+  if (size < 0 || static_cast<size_t>(size) != want_bytes) {
+    std::printf("ERROR: %s has %ld bytes, expected %zu (%zu words) for "
+                "frames=%d, aie_channels=%d\n",
+                path, size, want_bytes, want_words,
+                g_cfg.frames, g_cfg.aie_channels);
     std::fclose(f);
     return false;
   }
@@ -78,16 +195,17 @@ bool read_input_bin(const char* path, std::vector<uint32_t>& words) {
 
   // Read bytes explicitly little-endian so the simulator host's endianness
   // does not affect the packed cint16 words.
-  std::vector<unsigned char> raw(kInputBytes);
-  if (std::fread(raw.data(), 1, kInputBytes, f) != kInputBytes || std::ferror(f)) {
+  std::vector<unsigned char> raw(want_bytes);
+  if (std::fread(raw.data(), 1, want_bytes, f) != want_bytes ||
+      std::ferror(f)) {
     std::printf("ERROR: failed reading %s\n", path);
     std::fclose(f);
     return false;
   }
   std::fclose(f);
 
-  words.resize(kInputWords);
-  for (size_t i = 0; i < kInputWords; ++i) {
+  words.resize(want_words);
+  for (size_t i = 0; i < want_words; ++i) {
     const unsigned char* p = raw.data() + i * 4;
     words[i] = static_cast<uint32_t>(p[0]) |
                (static_cast<uint32_t>(p[1]) << 8) |
@@ -104,7 +222,7 @@ bool load_input_file(const char* path) {
   }
   g_input_path = path;
   std::printf("input: loaded %zu words (%zu bytes) from %s\n",
-              g_input_words.size(), kInputBytes, path);
+              g_input_words.size(), expected_input_bytes(), path);
   return true;
 }
 
@@ -114,46 +232,49 @@ bool load_default_input() {
       return load_input_file(env);
   }
 
+  if (!g_tb_dir.empty()) {
+    const std::string cand = join_path(g_tb_dir, "input.bin");
+    if (file_exists(cand))
+      return load_input_file(cand.c_str());
+  }
+
   // Vitis HLS csim may run from the project/solution/sim directory, so search
   // input.bin in the working directory and up to eight parent directories.
   std::string candidate = "tb/input.bin";
   for (int depth = 0; depth < 8; ++depth) {
-    if (read_input_bin(candidate.c_str(), g_input_words)) {
-      std::printf("input: loaded %zu words (%zu bytes) from %s\n",
-                  g_input_words.size(), kInputBytes, candidate.c_str());
-      return true;
-    }
+    if (file_exists(candidate))
+      return load_input_file(candidate.c_str());
     candidate = "../" + candidate;
   }
 
-  std::printf("ERROR: input.bin not found; expected %zu bytes = 3 x 262144 "
-              "little-endian uint32 words (UP, CW, DOWN).\n"
-              "Pass a path as argv[1], set THUPPA_INPUT_BIN, or place "
-              "input.bin in the RangeFFTComponent directory.\n",
-              kInputBytes);
+  std::printf("ERROR: input.bin not found; expected %zu bytes = 3 segments x "
+              "%d time frame(s) x %d RX element(s) x %d samples.  "
+              "Pass a path as argv[1], set THUPPA_INPUT_BIN, or run "
+              "tb/adc_synth.m to generate tb/input.bin.\n",
+              expected_input_bytes(), g_cfg.frames, g_cfg.aie_channels,
+              kRangeFftLen);
   return false;
 }
 
-// Input comes from input.bin; each word is one packed cint16 beat sample.
-ap_uint<32> input_word(int segment, int index) {
-  const size_t pos = static_cast<size_t>(segment) *
-                         static_cast<size_t>(kWordsPerSegment) +
-                     static_cast<size_t>(index);
+// Input layout is time-frame major:
+//   [time frame][segment][RX element][sample].
+// index is relative to one segment of one time frame:
+//   index = element * kRangeFftLen + sample.
+ap_uint<32> input_word(int frame, int segment, int index) {
+  const size_t pos =
+      ((static_cast<size_t>(frame) * kSegments + segment) *
+           static_cast<size_t>(kChannelsPerFrame) * kRangeFftLen) +
+      static_cast<size_t>(index);
   return ap_uint<32>(g_input_words[pos]);
 }
 
 // The HLS tx() path applies hamming_window_2048[n] to every channel before
 // packing.  Reuse the same Q15 complex-multiply operator so expected values
 // match the hardware bit-for-bit.
-ap_uint<32> windowed_input_word(int segment, int index) {
-  const cint16 sample(input_word(segment, index));
+ap_uint<32> windowed_input_word(int frame, int segment, int index) {
+  const cint16 sample(input_word(frame, segment, index));
   const cint16 window = hamming_window_2048[index % kRangeFftLen];
   return ap_uint<32>(sample * window);
-}
-
-bool is_directory(const std::string& path) {
-  struct stat st;
-  return stat(path.c_str(), &st) == 0 && S_ISDIR(st.st_mode);
 }
 
 std::string parent_path(const std::string& path) {
@@ -199,9 +320,10 @@ bool find_aie_data_dir(std::string& dir) {
   return false;
 }
 
-// Export the full windowed stream that HLS tx() sends to each AIE range FFT:
-// kTotalRxElements consecutive 2048-point frames per segment, written as
-// kBeats lines of four cint16 lanes in little-endian lane order.
+// Export the full windowed stream that HLS tx() sends to each AIE range FFT.
+// Inside each segment file the order is time-frame major:
+//   frame 0 elements 0..C-1, frame 1 elements 0..C-1, ...
+// This is the same order later testbenches expect from AIE range-FFT outputs.
 bool write_aie_range_inputs() {
   std::string dir;
   if (!find_aie_data_dir(dir)) {
@@ -210,6 +332,8 @@ bool write_aie_range_inputs() {
     return true;
   }
 
+  const int total_frames_per_segment = g_cfg.frames * kChannelsPerFrame;
+  const int total_lines = total_frames_per_segment * kBeatsPerSegment;
   bool ok = true;
   for (int s = 0; s < kSegments; ++s) {
     const std::string path =
@@ -221,21 +345,27 @@ bool write_aie_range_inputs() {
       continue;
     }
 
-    for (int beat = 0; beat < kBeats; ++beat) {
-      for (int lane = 0; lane < kWordsPerBeat; ++lane) {
-        const cint16 sample =
-            windowed_input_word(s, beat * kWordsPerBeat + lane);
-        if (lane != 0)
-          std::fputc(' ', f);
-        std::fprintf(f, "%d %d", static_cast<int>(sample.real),
-                     static_cast<int>(sample.imag));
+    for (int frame = 0; frame < g_cfg.frames; ++frame) {
+      for (int elem = 0; elem < kChannelsPerFrame; ++elem) {
+        for (int beat = 0; beat < kBeatsPerSegment; ++beat) {
+          for (int lane = 0; lane < kWordsPerBeat; ++lane) {
+            const int index = elem * kRangeFftLen +
+                              beat * kWordsPerBeat + lane;
+            const cint16 sample = windowed_input_word(frame, s, index);
+            if (lane != 0)
+              std::fputc(' ', f);
+            std::fprintf(f, "%d %d", static_cast<int>(sample.real),
+                         static_cast<int>(sample.imag));
+          }
+          std::fputc('\n', f);
+        }
       }
-      std::fputc('\n', f);
     }
     std::fclose(f);
-    std::printf("wrote AIE range input: %s (%d lines = %d elements x %d "
-                "samples, segment %d)\n",
-                path.c_str(), kBeats, kTotalRxElements, kRangeFftLen, s);
+    std::printf("wrote AIE range input: %s (%d lines = %d time frame(s) x "
+                "%d RX element(s) x %d samples, segment %d)\n",
+                path.c_str(), total_lines, g_cfg.frames,
+                kChannelsPerFrame, kRangeFftLen, s);
   }
   return ok;
 }
@@ -254,21 +384,12 @@ ap_uint<128> pack_expected(ap_uint<32> lane0, ap_uint<32> lane1,
   return beat;
 }
 
-ap_uint<32> window_word(ap_uint<32> word, int index) {
-  const int16_t coef = hamming_window_2048[index].real;
-  const int32_t re = (int32_t)(int16_t)(short)word.range(15, 0);
-  const int32_t im = (int32_t)(int16_t)(short)word.range(31, 16);
-  const int16_t re_w = (int16_t)((re * (int32_t)coef) >> 15);
-  const int16_t im_w = (int16_t)((im * (int32_t)coef) >> 15);
-  return (ap_uint<32>((uint16_t)im_w) << 16) | ap_uint<32>((uint16_t)re_w);
-}
-
-ap_uint<128> expected_input_beat(int segment, int beat_index) {
+ap_uint<128> expected_input_beat(int frame, int segment, int beat_index) {
   const int base = beat_index * kWordsPerBeat;
-  return pack_expected(windowed_input_word(segment, base + 0),
-                       windowed_input_word(segment, base + 1),
-                       windowed_input_word(segment, base + 2),
-                       windowed_input_word(segment, base + 3));
+  return pack_expected(windowed_input_word(frame, segment, base + 0),
+                       windowed_input_word(frame, segment, base + 1),
+                       windowed_input_word(frame, segment, base + 2),
+                       windowed_input_word(frame, segment, base + 3));
 }
 
 ap_uint<128> expected_fft_beat(int segment, int beat_index) {
@@ -290,11 +411,13 @@ void print_beat(const char* label, const ap_uint<128>& beat) {
 }
 
 bool check_beat_equal(const ap_uint<128>& got, const ap_uint<128>& expected,
-                      int segment, int beat_index, int& mismatches) {
+                      int frame, int segment, int beat_index,
+                      int& mismatches) {
   if (got == expected) return true;
   mismatches++;
   if (mismatches <= 5) {
-    std::printf("    MISMATCH segment %d beat %d\n", segment, beat_index);
+    std::printf("    MISMATCH frame %d segment %d beat %d\n",
+                frame, segment, beat_index);
     print_beat("got     ", got);
     print_beat("expected", expected);
   }
@@ -302,12 +425,12 @@ bool check_beat_equal(const ap_uint<128>& got, const ap_uint<128>& expected,
 }
 
 bool test_tx_direct() {
-  std::printf("\n[1] tx() direct pack test (segment 0)\n");
+  std::printf("\n[1] tx() direct pack test (frame 0, segment 0)\n");
   hls::stream<ap_uint<32>> in_beat;
   hls::stream<ap_uint<128>> out_fft;
 
-  for (int i = 0; i < kWordsPerSegment; ++i)
-    in_beat.write(input_word(0, i));
+  for (int i = 0; i < kWordsPerFrameSegment; ++i)
+    in_beat.write(input_word(0, 0, i));
 
   tx(in_beat, out_fft);
 
@@ -319,35 +442,38 @@ bool test_tx_direct() {
 
   while (!out_fft.empty()) {
     ap_uint<128> got = out_fft.read();
-    if (beats_seen >= kBeats) {
+    if (beats_seen >= kBeatsPerFrameSegment) {
       mismatches++;
       if (mismatches <= 5)
-        std::printf("    ERROR: extra output beat beyond %d\n", kBeats);
+        std::printf("    ERROR: extra output beat beyond %d\n",
+                    kBeatsPerFrameSegment);
     } else {
-      ap_uint<128> expected = expected_input_beat(0, beats_seen);
-      check_beat_equal(got, expected, 0, beats_seen, mismatches);
+      ap_uint<128> expected = expected_input_beat(0, 0, beats_seen);
+      check_beat_equal(got, expected, 0, 0, beats_seen, mismatches);
     }
     ++beats_seen;
   }
 
-  if (beats_seen != kBeats) {
-    std::printf("    ERROR: expected %d beats, got %d\n", kBeats, beats_seen);
+  if (beats_seen != kBeatsPerFrameSegment) {
+    std::printf("    ERROR: expected %d beats, got %d\n",
+                kBeatsPerFrameSegment, beats_seen);
     mismatches++;
   }
   if (mismatches == 0 && input_empty)
-    std::printf("    PASS: %d beats packed in little-endian lane order\n", kBeats);
+    std::printf("    PASS: %d beats packed in little-endian lane order\n",
+                kBeatsPerFrameSegment);
   else
     std::printf("    FAIL: %d error(s)\n", mismatches);
   return mismatches == 0 && input_empty;
 }
 
 bool test_rx_direct() {
-  std::printf("\n[2] rx() direct unpack/broadcast test (segment 0)\n");
+  std::printf("\n[2] rx() direct unpack/broadcast test (frame 0, segment 0)\n");
   hls::stream<ap_uint<128>> in_fft;
   hls::stream<ap_uint<32>> out_a;
   hls::stream<ap_uint<32>> out_b;
 
-  for (int b = 0; b < kBeats; ++b)
+  for (int b = 0; b < kBeatsPerFrameSegment; ++b)
     in_fft.write(expected_fft_beat(0, b));
 
   rx(in_fft, out_a, out_b);
@@ -357,7 +483,7 @@ bool test_rx_direct() {
   if (!input_empty)
     std::printf("    ERROR: rx() left input beats unread\n");
 
-  for (int i = 0; i < kWordsPerSegment; ++i) {
+  for (int i = 0; i < kWordsPerFrameSegment; ++i) {
     ap_uint<32> expected = fft_word(0, i);
     if (out_a.empty()) {
       if (mismatches < 5)
@@ -393,92 +519,103 @@ bool test_rx_direct() {
 
   if (mismatches == 0 && input_empty)
     std::printf("    PASS: %d words unpacked and mirrored to both outputs\n",
-                kWordsPerSegment);
+                kWordsPerFrameSegment);
   else
     std::printf("    FAIL: %d error(s)\n", mismatches);
   return mismatches == 0 && input_empty;
 }
 
-bool test_kernel_all_channels() {
-  std::printf("\n[3] range_fft_kernel() full 3-channel test\n");
-  hls::stream<ap_uint<32>> in_beat[kSegments];
-  hls::stream<ap_uint<128>> out_fft[kSegments];
-  hls::stream<ap_uint<128>> in_fft[kSegments];
-  hls::stream<ap_uint<32>> out[2 * kSegments];
-
-  for (int s = 0; s < kSegments; ++s) {
-    for (int i = 0; i < kWordsPerSegment; ++i)
-      in_beat[s].write(input_word(s, i));
-    for (int b = 0; b < kBeats; ++b)
-      in_fft[s].write(expected_fft_beat(s, b));
-  }
-
-  range_fft_kernel(in_beat[0], in_beat[1], in_beat[2],
-         out_fft[0], out_fft[1], out_fft[2],
-         in_fft[0], in_fft[1], in_fft[2],
-         out[0], out[1], out[2], out[3], out[4], out[5]);
-
+bool test_kernel_all_frames() {
+  std::printf("\n[3] range_fft_kernel() full 3-channel test (%d time frame(s))\n",
+              g_cfg.frames);
   int mismatches = 0;
 
-  for (int s = 0; s < kSegments; ++s) {
-    if (!in_beat[s].empty()) {
-      std::printf("    ERROR: in_beat_%02d not fully consumed\n", s);
-      mismatches++;
-    }
-    if (!in_fft[s].empty()) {
-      std::printf("    ERROR: in_fft_%02d not fully consumed\n", s);
-      mismatches++;
+  for (int frame = 0; frame < g_cfg.frames; ++frame) {
+    hls::stream<ap_uint<32>> in_beat[kSegments];
+    hls::stream<ap_uint<128>> out_fft[kSegments];
+    hls::stream<ap_uint<128>> in_fft[kSegments];
+    hls::stream<ap_uint<32>> out[2 * kSegments];
+
+    for (int s = 0; s < kSegments; ++s) {
+      for (int i = 0; i < kWordsPerFrameSegment; ++i)
+        in_beat[s].write(input_word(frame, s, i));
+      for (int b = 0; b < kBeatsPerFrameSegment; ++b)
+        in_fft[s].write(expected_fft_beat(s, b));
     }
 
-    int beats_seen = 0;
-    while (!out_fft[s].empty()) {
-      ap_uint<128> got = out_fft[s].read();
-      if (beats_seen >= kBeats) {
-        mismatches++;
-        if (mismatches <= 5)
-          std::printf("    ERROR: out_fft_%02d has extra beat\n", s);
-      } else {
-        check_beat_equal(got, expected_input_beat(s, beats_seen),
-                         s, beats_seen, mismatches);
-      }
-      ++beats_seen;
-    }
-    if (beats_seen != kBeats) {
-      std::printf("    ERROR: out_fft_%02d expected %d beats, got %d\n",
-                  s, kBeats, beats_seen);
-      mismatches++;
-    }
+    range_fft_kernel(in_beat[0], in_beat[1], in_beat[2],
+           out_fft[0], out_fft[1], out_fft[2],
+           in_fft[0], in_fft[1], in_fft[2],
+           out[0], out[1], out[2], out[3], out[4], out[5]);
 
-    for (int port = 0; port < 2; ++port) {
-      const int out_index = 2 * s + port;
-      for (int i = 0; i < kWordsPerSegment; ++i) {
-        ap_uint<32> expected = fft_word(s, i);
-        if (out[out_index].empty()) {
-          mismatches++;
-          if (mismatches <= 5)
-            std::printf("    ERROR: out_%02d ended early at word %d\n",
-                        out_index, i);
-          break;
-        }
-        ap_uint<32> got = out[out_index].read();
-        if (got != expected) {
-          mismatches++;
-          if (mismatches <= 5)
-            std::printf("    MISMATCH out_%02d word %d: got %08x expected %08x\n",
-                        out_index, i, got.to_uint(), expected.to_uint());
-        }
-      }
-      if (!out[out_index].empty()) {
-        std::printf("    ERROR: out_%02d has extra words\n", out_index);
+    for (int s = 0; s < kSegments; ++s) {
+      if (!in_beat[s].empty()) {
+        std::printf("    ERROR: frame %d in_beat_%02d not fully consumed\n",
+                    frame, s);
         mismatches++;
       }
+      if (!in_fft[s].empty()) {
+        std::printf("    ERROR: frame %d in_fft_%02d not fully consumed\n",
+                    frame, s);
+        mismatches++;
+      }
+
+      int beats_seen = 0;
+      while (!out_fft[s].empty()) {
+        ap_uint<128> got = out_fft[s].read();
+        if (beats_seen >= kBeatsPerFrameSegment) {
+          mismatches++;
+          if (mismatches <= 5)
+            std::printf("    ERROR: frame %d out_fft_%02d has extra beat\n",
+                        frame, s);
+        } else {
+          check_beat_equal(got, expected_input_beat(frame, s, beats_seen),
+                           frame, s, beats_seen, mismatches);
+        }
+        ++beats_seen;
+      }
+      if (beats_seen != kBeatsPerFrameSegment) {
+        std::printf("    ERROR: frame %d out_fft_%02d expected %d beats, "
+                    "got %d\n", frame, s, kBeatsPerFrameSegment, beats_seen);
+        mismatches++;
+      }
+
+      for (int port = 0; port < 2; ++port) {
+        const int out_index = 2 * s + port;
+        for (int i = 0; i < kWordsPerFrameSegment; ++i) {
+          ap_uint<32> expected = fft_word(s, i);
+          if (out[out_index].empty()) {
+            mismatches++;
+            if (mismatches <= 5)
+              std::printf("    ERROR: frame %d out_%02d ended early at "
+                          "word %d\n", frame, out_index, i);
+            break;
+          }
+          ap_uint<32> got = out[out_index].read();
+          if (got != expected) {
+            mismatches++;
+            if (mismatches <= 5)
+              std::printf("    MISMATCH frame %d out_%02d word %d: "
+                          "got %08x expected %08x\n",
+                          frame, out_index, i, got.to_uint(),
+                          expected.to_uint());
+          }
+        }
+        if (!out[out_index].empty()) {
+          std::printf("    ERROR: frame %d out_%02d has extra words\n",
+                      frame, out_index);
+          mismatches++;
+        }
+      }
+      std::printf("    frame %d segment %d checked: %d out_fft beats, "
+                  "2 x %d output words\n",
+                  frame, s, beats_seen, kWordsPerFrameSegment);
     }
-    std::printf("    segment %d checked: %d out_fft beats, 2 x %d output words\n",
-                s, beats_seen, kWordsPerSegment);
   }
 
   if (mismatches == 0)
-    std::printf("    PASS: all 3 channels match\n");
+    std::printf("    PASS: all 3 segments match for %d time frame(s)\n",
+                g_cfg.frames);
   else
     std::printf("    FAIL: %d error(s)\n", mismatches);
   return mismatches == 0;
@@ -488,10 +625,31 @@ bool test_kernel_all_channels() {
 
 int main(int argc, char** argv) {
   std::printf("=== RangeFFTComponent HLS C simulation ===\n");
+
+  g_tb_dir = find_tb_dir();
+  if (g_tb_dir.empty()) {
+    std::printf("ERROR: could not locate tb/tb_config.txt\n");
+    return 1;
+  }
+  if (!read_tb_config(join_path(g_tb_dir, "tb_config.txt"), g_cfg))
+    return 1;
+  if (g_cfg.aie_channels != kChannelsPerFrame) {
+    std::printf("ERROR: tb_config.txt aie_channels=%d does not match "
+                "kTotalRxElements=%d in src/main.h\n",
+                g_cfg.aie_channels, kChannelsPerFrame);
+    return 1;
+  }
+
+  std::printf("tb dir       : %s\n", g_tb_dir.c_str());
+  std::printf("aie_channels : %d RX element(s)/time frame/segment\n",
+              g_cfg.aie_channels);
+  std::printf("frames       : %d time frame(s)\n", g_cfg.frames);
   std::printf("frame: %d samples/segment, %d cint16/beat, %d beats/segment, "
-              "%d RX elements -> %d beats/channel\n",
+              "%d RX elements x %d time frame(s) -> %d beats/segment/time frame, "
+              "%d total beats/segment\n",
               kRangeFftLen, kCint16PerBeat, kBeatsPerSegment,
-              kTotalRxElements, kBeats);
+              kChannelsPerFrame, g_cfg.frames, kBeatsPerFrameSegment,
+              g_cfg.frames * kBeatsPerFrameSegment);
 
   const bool input_ok = (argc > 1) ? load_input_file(argv[1])
                                    : load_default_input();
@@ -502,7 +660,7 @@ int main(int argc, char** argv) {
   ok = write_aie_range_inputs() && ok;
   ok = test_tx_direct() && ok;
   ok = test_rx_direct() && ok;
-  ok = test_kernel_all_channels() && ok;
+  ok = test_kernel_all_frames() && ok;
 
   std::printf("\nOVERALL: %s\n", ok ? "PASS" : "FAIL");
   return ok ? 0 : 1;

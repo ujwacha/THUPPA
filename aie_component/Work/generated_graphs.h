@@ -28,11 +28,11 @@ struct AEGGraph;
 
 class aeg_mygraph : public AbrGraph {
 public:
-    aeg::detail::OutputPLIO tempout0;
+    aeg::detail::InputPLIO tempout0;
     aeg::detail::InputPLIO tempin0;
-    aeg::detail::OutputPLIO tempout1;
+    aeg::detail::InputPLIO tempout1;
     aeg::detail::InputPLIO tempin1;
-    aeg::detail::OutputPLIO tempout2;
+    aeg::detail::InputPLIO tempout2;
     aeg::detail::InputPLIO tempin2;
     aeg_mygraph(const std::string& graphName = "mygraph") 
         : AbrGraph(graphName),

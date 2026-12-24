@@ -10,11 +10,11 @@
   <cf:comp  cf:name="ai_engine_0" xd:componentRef="ai_engine" >  
   </cf:comp>
   <cf:instance  cf:blockName="aieip" cf:compName="ai_engine_0" cf:name="ai_engine_0" >
-    <cf:portMap cf:blockPort="mygraph_tempout0" cf:compPort="M00_AXIS" cf:paddedWidth="128" xd:isRegistered="true" >    </cf:portMap>
-    <cf:portMap cf:blockPort="mygraph_tempin0" cf:compPort="S00_AXIS" cf:paddedWidth="128" xd:isRegistered="true" >    </cf:portMap>
-    <cf:portMap cf:blockPort="mygraph_tempout1" cf:compPort="M01_AXIS" cf:paddedWidth="128" xd:isRegistered="true" >    </cf:portMap>
-    <cf:portMap cf:blockPort="mygraph_tempin1" cf:compPort="S01_AXIS" cf:paddedWidth="128" xd:isRegistered="true" >    </cf:portMap>
-    <cf:portMap cf:blockPort="mygraph_tempout2" cf:compPort="M02_AXIS" cf:paddedWidth="128" xd:isRegistered="true" >    </cf:portMap>
-    <cf:portMap cf:blockPort="mygraph_tempin2" cf:compPort="S02_AXIS" cf:paddedWidth="128" xd:isRegistered="true" >    </cf:portMap>  
+    <cf:portMap cf:blockPort="mygraph_tempout0" cf:paddedWidth="128" xd:isRegistered="false" >    </cf:portMap>
+    <cf:portMap cf:blockPort="mygraph_tempin0" cf:paddedWidth="128" xd:isRegistered="false" >    </cf:portMap>
+    <cf:portMap cf:blockPort="mygraph_tempout1" cf:paddedWidth="128" xd:isRegistered="false" >    </cf:portMap>
+    <cf:portMap cf:blockPort="mygraph_tempin1" cf:paddedWidth="128" xd:isRegistered="false" >    </cf:portMap>
+    <cf:portMap cf:blockPort="mygraph_tempout2" cf:paddedWidth="128" xd:isRegistered="false" >    </cf:portMap>
+    <cf:portMap cf:blockPort="mygraph_tempin2" cf:paddedWidth="128" xd:isRegistered="false" >    </cf:portMap>  
   </cf:instance>
 </cf:model>

@@ -1,0 +1,14 @@
+# PairProcessorComponent csim testbench configuration.
+#
+# aie_channels : number of RX channel frames the AIE produces per time frame
+#                per segment (UP/CW/DOWN).  Must be 1..kChannels (kChannels
+#                is read from ../src/main.h).  Missing channels up to
+#                PairProcessor's kChannels are filled cyclically from these.
+# frames       : number of time frames to test.  Each temp_output{0,1,2}.txt
+#                must contain frames * aie_channels 2048-sample frames in
+#                frame-major order: frame 0 channels 0..C-1, frame 1, ...
+#
+# Defaults match the current AIE x86simulator output (2 frames per file,
+# treated as 2 RX channels for 1 time frame).
+aie_channels=2
+frames=2

@@ -1676,7 +1676,7 @@ define hidden noundef i32 @main() #6 {
   %1 = alloca i32, align 4
   store i32 0, ptr %1, align 4
   %2 = call noundef i32 @_ZN3adf5graph4initEv(ptr noundef nonnull align 8 dereferenceable(24) @mygraph)
-  %3 = call noundef i32 @_ZN3adf5graph3runEi(ptr noundef nonnull align 8 dereferenceable(24) @mygraph, i32 noundef 2)
+  %3 = call noundef i32 @_ZN3adf5graph3runEi(ptr noundef nonnull align 8 dereferenceable(24) @mygraph, i32 noundef 4)
   %4 = call noundef i32 @_ZN3adf5graph3endEv(ptr noundef nonnull align 8 dereferenceable(24) @mygraph)
   ret i32 0
 }

@@ -1,0 +1,16 @@
+# RangeFFTComponent csim testbench configuration.
+#
+# aie_channels : RX elements/channel frames per time frame per segment
+#                (UP/CW/DOWN).  Must match kTotalRxElements in ../src/main.h.
+# frames       : number of time frames to test.
+#
+# Each time frame contains aie_channels 2048-sample frames per segment, so
+# one segment holds frames * aie_channels 2048-sample channel frames in total.
+# Input and AIE PLIO file order is time-frame major:
+#   frame 0 elements 0..C-1, frame 1 elements 0..C-1, ...
+# Change frames here and regenerate tb/input.bin, tb/golden.bin and
+# tb/truth.mat with tb/adc_synth.m.  The AIE range-FFT graph must be run once
+# per total channel frame (frames * aie_channels), and downstream testbench
+# configs must select the same frames/aie_channels split.
+aie_channels=2
+frames=2

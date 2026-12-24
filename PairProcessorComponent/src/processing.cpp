@@ -11,6 +11,11 @@
  * most 2 * 32768^2 = 2^31, so 128 channels need 38 bits. */
 void accumulate_power(hls::stream<ap_uint<32>> &in,
                       ap_uint<64> *acc) {
+  for (int bin = 0; bin < kRangeBins; ++bin) {
+#pragma HLS PIPELINE II = 1
+    acc[bin] = (ap_uint<64>)0;
+  }
+
   for (int ch = 0; ch < kChannels; ++ch) {
     for (int bin = 0; bin < kRangeBins; ++bin) {
 #pragma HLS PIPELINE II = 1

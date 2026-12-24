@@ -32,7 +32,7 @@
 // Shared constants.
 // ---------------------------------------------------------------------------
 constexpr int kRangeBins  = 2048; // range bins per spectrum / mask bits
-constexpr int kChannels   = 128;  // RX channels per spectrum
+constexpr int kChannels   = 2;  // RX channels per spectrum
 constexpr int kAngleFftLen = 128; // angle-FFT bins per range bin
 
 // Channel sums of |cint16|^2 need 38 bits (128 * 2^31).  Shift right by 8 so

@@ -5,354 +5,45 @@
         "patch": "0"
     },
     "aie_metadata": {
-        "driver_config": {
-            "hw_gen": 2,
-            "base_address": 2199023255552,
-            "npi_address": 4140892160,
-            "column_shift": 25,
-            "row_shift": 20,
-            "num_rows": 11,
-            "num_columns": 38,
-            "shim_row": 0,
-            "mem_tile_row_start": 1,
-            "mem_tile_num_rows": 2,
-            "aie_tile_row_start": 3,
-            "aie_tile_num_rows": 8
-        },
-        "aiecompiler_options": {
-            "broadcast_enable_core": true,
-            "graph_iterator_event": false,
-            "enable_multi_layer": false
-        },
         "graphs": {
             "graph0": {
                 "id": 0,
                 "name": "mygraph",
-                "core_columns": [
-                    18,
-                    18,
-                    18,
-                    18,
-                    19,
-                    19,
-                    19,
-                    19,
-                    20,
-                    20,
-                    20,
-                    20
-                ],
-                "core_rows": [
-                    0,
-                    1,
-                    2,
-                    3,
-                    0,
-                    1,
-                    2,
-                    3,
-                    0,
-                    1,
-                    2,
-                    3
-                ],
-                "iteration_memory_columns": [
-                    18,
-                    18,
-                    18,
-                    18,
-                    19,
-                    19,
-                    19,
-                    19,
-                    20,
-                    20,
-                    20,
-                    20
-                ],
-                "iteration_memory_rows": [
-                    0,
-                    0,
-                    3,
-                    2,
-                    0,
-                    0,
-                    3,
-                    2,
-                    0,
-                    0,
-                    3,
-                    2
-                ],
-                "iteration_memory_addresses": [
-                    34820,
-                    31140,
-                    4,
-                    1028,
-                    34820,
-                    31140,
-                    4,
-                    1028,
-                    34820,
-                    31140,
-                    4,
-                    1028
-                ],
-                "multirate_triggers": [
-                    false,
-                    false,
-                    false,
-                    false,
-                    false,
-                    false,
-                    false,
-                    false,
-                    false,
-                    false,
-                    false,
-                    false
-                ],
-                "pl_kernel_instance_names": [],
-                "pl_axi_lite_modes": []
+                "pl_kernel_instance_names": []
             }
-        },
-        "TileMapping": {
-            "AIEKernelToTileMapping": [
-                {
-                    "graph": "mygraph.fft_inst_range0.FFTwinproc",
-                    "tile": "aie",
-                    "column": 19,
-                    "row": 0,
-                    "schedule": 0,
-                    "function": "fftMain.m_fftKernels[3]"
-                },
-                {
-                    "graph": "mygraph.fft_inst_range0.FFTwinproc",
-                    "tile": "aie",
-                    "column": 19,
-                    "row": 2,
-                    "schedule": 0,
-                    "function": "fftMain.m_fftKernels[2]"
-                },
-                {
-                    "graph": "mygraph.fft_inst_range0.FFTwinproc",
-                    "tile": "aie",
-                    "column": 19,
-                    "row": 3,
-                    "schedule": 0,
-                    "function": "fftMain.m_fftKernels[1]"
-                },
-                {
-                    "graph": "mygraph.fft_inst_range0.FFTwinproc",
-                    "tile": "aie",
-                    "column": 19,
-                    "row": 1,
-                    "schedule": 0,
-                    "function": "fftMain.m_fftKernels[0]"
-                },
-                {
-                    "graph": "mygraph.fft_inst_range1.FFTwinproc",
-                    "tile": "aie",
-                    "column": 18,
-                    "row": 0,
-                    "schedule": 0,
-                    "function": "fftMain.m_fftKernels[3]"
-                },
-                {
-                    "graph": "mygraph.fft_inst_range1.FFTwinproc",
-                    "tile": "aie",
-                    "column": 18,
-                    "row": 2,
-                    "schedule": 0,
-                    "function": "fftMain.m_fftKernels[2]"
-                },
-                {
-                    "graph": "mygraph.fft_inst_range1.FFTwinproc",
-                    "tile": "aie",
-                    "column": 18,
-                    "row": 3,
-                    "schedule": 0,
-                    "function": "fftMain.m_fftKernels[1]"
-                },
-                {
-                    "graph": "mygraph.fft_inst_range1.FFTwinproc",
-                    "tile": "aie",
-                    "column": 18,
-                    "row": 1,
-                    "schedule": 0,
-                    "function": "fftMain.m_fftKernels[0]"
-                },
-                {
-                    "graph": "mygraph.fft_inst_range2.FFTwinproc",
-                    "tile": "aie",
-                    "column": 20,
-                    "row": 0,
-                    "schedule": 0,
-                    "function": "fftMain.m_fftKernels[3]"
-                },
-                {
-                    "graph": "mygraph.fft_inst_range2.FFTwinproc",
-                    "tile": "aie",
-                    "column": 20,
-                    "row": 2,
-                    "schedule": 0,
-                    "function": "fftMain.m_fftKernels[2]"
-                },
-                {
-                    "graph": "mygraph.fft_inst_range2.FFTwinproc",
-                    "tile": "aie",
-                    "column": 20,
-                    "row": 3,
-                    "schedule": 0,
-                    "function": "fftMain.m_fftKernels[1]"
-                },
-                {
-                    "graph": "mygraph.fft_inst_range2.FFTwinproc",
-                    "tile": "aie",
-                    "column": 20,
-                    "row": 1,
-                    "schedule": 0,
-                    "function": "fftMain.m_fftKernels[0]"
-                }
-            ],
-            "SharedBufferToTileMapping": []
         },
         "RTPs": {},
         "GMIOs": {},
-        "ExternalBufferConfigs": [],
-        "SharedBufferConfigs": [],
         "PLIOs": {
             "plio0": {
                 "id": 0,
                 "name": "mygraph.tempout0",
-                "logical_name": "mygraph_tempout0",
-                "shim_column": 19,
-                "slaveOrMaster": 1,
-                "stream_id": 0
+                "logical_name": "mygraph_tempout0"
             },
             "plio1": {
                 "id": 1,
                 "name": "mygraph.tempin0",
-                "logical_name": "mygraph_tempin0",
-                "shim_column": 19,
-                "slaveOrMaster": 0,
-                "stream_id": 0
+                "logical_name": "mygraph_tempin0"
             },
             "plio2": {
                 "id": 2,
                 "name": "mygraph.tempout1",
-                "logical_name": "mygraph_tempout1",
-                "shim_column": 18,
-                "slaveOrMaster": 1,
-                "stream_id": 0
+                "logical_name": "mygraph_tempout1"
             },
             "plio3": {
                 "id": 3,
                 "name": "mygraph.tempin1",
-                "logical_name": "mygraph_tempin1",
-                "shim_column": 18,
-                "slaveOrMaster": 0,
-                "stream_id": 0
+                "logical_name": "mygraph_tempin1"
             },
             "plio4": {
                 "id": 4,
                 "name": "mygraph.tempout2",
-                "logical_name": "mygraph_tempout2",
-                "shim_column": 20,
-                "slaveOrMaster": 1,
-                "stream_id": 0
+                "logical_name": "mygraph_tempout2"
             },
             "plio5": {
                 "id": 5,
                 "name": "mygraph.tempin2",
-                "logical_name": "mygraph_tempin2",
-                "shim_column": 20,
-                "slaveOrMaster": 0,
-                "stream_id": 0
-            }
-        },
-        "EventGraphs": {
-            "graph0": {
-                "id": 0,
-                "name": "mygraph",
-                "core_columns": [
-                    18,
-                    18,
-                    18,
-                    18,
-                    19,
-                    19,
-                    19,
-                    19,
-                    20,
-                    20,
-                    20,
-                    20
-                ],
-                "core_rows": [
-                    0,
-                    1,
-                    2,
-                    3,
-                    0,
-                    1,
-                    2,
-                    3,
-                    0,
-                    1,
-                    2,
-                    3
-                ],
-                "dma_columns": [
-                    18,
-                    19,
-                    20,
-                    18,
-                    19,
-                    20
-                ],
-                "dma_rows": [
-                    1,
-                    1,
-                    1,
-                    1,
-                    1,
-                    1
-                ]
-            }
-        },
-        "DeviceData": {
-            "AIEBaseAddress": "0x20000000000",
-            "AIEFrequency": 1250
-        },
-        "TraceGMIOs": {},
-        "AIEConfigsForTraceAndProfile": {
-            "GMIOs": {},
-            "PLIOs": {
-                "plio0": {
-                    "logical_name": "mygraph_tempout0",
-                    "data_width": 128
-                },
-                "plio1": {
-                    "logical_name": "mygraph_tempin0",
-                    "data_width": 128
-                },
-                "plio2": {
-                    "logical_name": "mygraph_tempout1",
-                    "data_width": 128
-                },
-                "plio3": {
-                    "logical_name": "mygraph_tempin1",
-                    "data_width": 128
-                },
-                "plio4": {
-                    "logical_name": "mygraph_tempout2",
-                    "data_width": 128
-                },
-                "plio5": {
-                    "logical_name": "mygraph_tempin2",
-                    "data_width": 128
-                }
+                "logical_name": "mygraph_tempin2"
             }
         }
     }
