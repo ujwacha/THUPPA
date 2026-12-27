@@ -1,0 +1,155 @@
+
+
+================================================================
+== Vitis HLS Report for 'mask_generator_Pipeline_VITIS_LOOP_77_4'
+================================================================
+* Date:           Sun Dec 27 16:30:25 2026
+
+* Version:        2026.1 (Build 6493734 on Jun 16 2026)
+* Project:        PairProcessorComponent
+* Solution:       hls (Vitis Kernel Flow Target)
+* Product family: versalaiedge
+* Target device:  xcve2802-vsvh1760-2MP-e-S
+
+
+================================================================
+== Performance Estimates
+================================================================
++ Timing: 
+    * Summary: 
+    +--------+---------+----------+------------+
+    |  Clock |  Target | Estimated| Uncertainty|
+    +--------+---------+----------+------------+
+    |ap_clk  |  4.00 ns|  2.648 ns|     1.08 ns|
+    +--------+---------+----------+------------+
+
++ Latency: 
+    * Summary: 
+    +---------+---------+----------+----------+-----+-----+-------------------+
+    |  Latency (cycles) |  Latency (absolute) |  Interval |      Pipeline     |
+    |   min   |   max   |    min   |    max   | min | max |        Type       |
+    +---------+---------+----------+----------+-----+-----+-------------------+
+    |      104|      104|  0.416 us|  0.416 us|    0|    0|  loop pipeline stp|
+    +---------+---------+----------+----------+-----+-----+-------------------+
+
+    + Detail: 
+        * Instance: 
+        N/A
+
+        * Loop: 
+        +-------------------+---------+---------+----------+-----------+-----------+------+----------+
+        |                   |  Latency (cycles) | Iteration|  Initiation Interval  | Trip |          |
+        |     Loop Name     |   min   |   max   |  Latency |  achieved |   target  | Count| Pipelined|
+        +-------------------+---------+---------+----------+-----------+-----------+------+----------+
+        |- VITIS_LOOP_77_4  |      102|      102|         3|          1|          1|   100|       yes|
+        +-------------------+---------+---------+----------+-----------+-----------+------+----------+
+
+
+
+================================================================
+== Utilization Estimates
+================================================================
+* Summary: 
++-----------------+---------+------+---------+--------+-----+
+|       Name      | BRAM_18K|  DSP |    FF   |   LUT  | URAM|
++-----------------+---------+------+---------+--------+-----+
+|DSP              |        -|     -|        -|       -|    -|
+|Expression       |        -|     -|        0|      66|    -|
+|FIFO             |        -|     -|        -|       -|    -|
+|Instance         |        -|     -|        -|       -|    -|
+|Memory           |        -|     -|        -|       -|    -|
+|Multiplexer      |        -|     -|        0|      65|    -|
+|Register         |        -|     -|       77|       -|    -|
++-----------------+---------+------+---------+--------+-----+
+|Total            |        0|     0|       77|     131|    0|
++-----------------+---------+------+---------+--------+-----+
+|Available        |     1200|  1312|  1041408|  520704|  264|
++-----------------+---------+------+---------+--------+-----+
+|Utilization (%)  |        0|     0|       ~0|      ~0|    0|
++-----------------+---------+------+---------+--------+-----+
+
++ Detail: 
+    * Instance: 
+    N/A
+
+    * DSP: 
+    N/A
+
+    * Memory: 
+    N/A
+
+    * FIFO: 
+    N/A
+
+    * Expression: 
+    +------------------------+----------+----+---+----+------------+------------+
+    |      Variable Name     | Operation| DSP| FF| LUT| Bitwidth P0| Bitwidth P1|
+    +------------------------+----------+----+---+----+------------+------------+
+    |add_ln77_fu_95_p2       |         +|   0|  0|   8|           7|           1|
+    |icmp_ln77_fu_101_p2     |      icmp|   0|  0|   3|           7|           6|
+    |icmp_ln79_fu_131_p2     |      icmp|   0|  0|   8|          16|          16|
+    |best_bin_3_fu_148_p3    |    select|   0|  0|  29|           1|          32|
+    |best_count_1_fu_137_p3  |    select|   0|  0|  16|           1|          16|
+    |ap_enable_pp0           |       xor|   0|  0|   2|           1|           2|
+    +------------------------+----------+----+---+----+------------+------------+
+    |Total                   |          |   0|  0|  66|          33|          73|
+    +------------------------+----------+----+---+----+------------+------------+
+
+    * Multiplexer: 
+    +----------------------+----+-----------+-----+-----------+
+    |         Name         | LUT| Input Size| Bits| Total Bits|
+    +----------------------+----+-----------+-----+-----------+
+    |ap_done_int           |   1|          2|    1|          2|
+    |ap_sig_allocacmp_k_1  |   8|          2|    7|         14|
+    |best_bin_fu_42        |  32|          2|   32|         64|
+    |best_count_fu_38      |  16|          2|   16|         32|
+    |k_fu_46               |   8|          2|    7|         14|
+    +----------------------+----+-----------+-----+-----------+
+    |Total                 |  65|         10|   63|        126|
+    +----------------------+----+-----------+-----+-----------+
+
+    * Register: 
+    +----------------------------------+----+----+-----+-----------+
+    |               Name               | FF | LUT| Bits| Const Bits|
+    +----------------------------------+----+----+-----+-----------+
+    |ap_CS_fsm                         |   1|   0|    1|          0|
+    |ap_done_reg                       |   1|   0|    1|          0|
+    |ap_enable_reg_pp0_iter1           |   1|   0|    1|          0|
+    |ap_enable_reg_pp0_iter2           |   1|   0|    1|          0|
+    |ap_loop_exit_ready_pp0_iter1_reg  |   1|   0|    1|          0|
+    |ap_loop_exit_ready_pp0_iter2_reg  |   1|   0|    1|          0|
+    |best_bin_fu_42                    |  32|   0|   32|          0|
+    |best_count_fu_38                  |  16|   0|   16|          0|
+    |icmp_ln77_reg_198                 |   1|   0|    1|          0|
+    |icmp_ln77_reg_198_pp0_iter1_reg   |   1|   0|    1|          0|
+    |k_1_reg_192                       |   7|   0|    7|          0|
+    |k_1_reg_192_pp0_iter1_reg         |   7|   0|    7|          0|
+    |k_fu_46                           |   7|   0|    7|          0|
+    +----------------------------------+----+----+-----+-----------+
+    |Total                             |  77|   0|   77|          0|
+    +----------------------------------+----+----+-----+-----------+
+
+
+
+================================================================
+== Interface
+================================================================
+* Summary: 
++-----------------------+-----+-----+------------+-----------------------------------------+--------------+
+|       RTL Ports       | Dir | Bits|  Protocol  |              Source Object              |    C Type    |
++-----------------------+-----+-----+------------+-----------------------------------------+--------------+
+|ap_clk                 |   in|    1|  ap_ctrl_hs|  mask_generator_Pipeline_VITIS_LOOP_77_4|  return value|
+|ap_rst                 |   in|    1|  ap_ctrl_hs|  mask_generator_Pipeline_VITIS_LOOP_77_4|  return value|
+|ap_start               |   in|    1|  ap_ctrl_hs|  mask_generator_Pipeline_VITIS_LOOP_77_4|  return value|
+|ap_done                |  out|    1|  ap_ctrl_hs|  mask_generator_Pipeline_VITIS_LOOP_77_4|  return value|
+|ap_idle                |  out|    1|  ap_ctrl_hs|  mask_generator_Pipeline_VITIS_LOOP_77_4|  return value|
+|ap_ready               |  out|    1|  ap_ctrl_hs|  mask_generator_Pipeline_VITIS_LOOP_77_4|  return value|
+|counts_address0        |  out|    7|   ap_memory|                                   counts|         array|
+|counts_ce0             |  out|    1|   ap_memory|                                   counts|         array|
+|counts_q0              |   in|   16|   ap_memory|                                   counts|         array|
+|best_bin_out           |  out|   31|      ap_vld|                             best_bin_out|       pointer|
+|best_bin_out_ap_vld    |  out|    1|      ap_vld|                             best_bin_out|       pointer|
+|best_count_out         |  out|   16|      ap_vld|                           best_count_out|       pointer|
+|best_count_out_ap_vld  |  out|    1|      ap_vld|                           best_count_out|       pointer|
++-----------------------+-----+-----+------------+-----------------------------------------+--------------+
+

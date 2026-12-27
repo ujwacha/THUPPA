@@ -1,0 +1,69 @@
+================================================================
+== Design Size Report
+================================================================
+
+* Total Instructions per Compilation Phase
++---------------+----------------------------+--------------+----------------------------------------------------------------------------------------+
+| Phase         | Step                       | Instructions | Description                                                                            |
++---------------+----------------------------+--------------+----------------------------------------------------------------------------------------+
+| Compile/Link  |                            | 11,139       | After all functions are compiled and linked into a single design                       |
+|               |                            |              |                                                                                        |
+| Unroll/Inline |                            |              | After user unroll and inline pragmas are applied                                       |
+|               | (1) unroll                 |  2,283       | user unroll pragmas are applied                                                        |
+|               | (2) simplification         |  1,934       | simplification of applied user unroll pragmas                                          |
+|               | (3) inline                 |  1,828       | user inline pragmas are applied                                                        |
+|               | (4) simplification         |  1,660       | simplification of applied user inline pragmas                                          |
+|               |                            |              |                                                                                        |
+| Array/Struct  |                            |              | After user array partition and struct aggregate/disaggregate pragmas are applied       |
+|               | (1) array partition        |  1,654       | user array partition pragmas are applied                                               |
+|               | (2) simplification         |  1,654       | simplification of applied user array partition & struct aggregate/disaggregate pragmas |
+|               | (3) aggregate/disaggregate |  1,672       | user struct aggregate/disaggregate pragmas are applied                                 |
+|               | (4) array reshape          |  1,892       | apply array reshape pragmas                                                            |
+|               | (5) access patterns        |  1,923       | array access pattern optmizations                                                      |
+|               |                            |              |                                                                                        |
+| Performance   |                            |              | After transformations are applied to meet performance pragma targets                   |
+|               | (1) loop simplification    |  1,900       | loop and instruction simplification                                                    |
+|               | (2) parallelization        |  1,917       | loops are unrolled or pipelined to meet performance targets                            |
+|               | (3) array partition        |  2,164       | arrays are partitioned to meet performance targets                                     |
+|               | (4) simplification         |  2,056       | simplification of design after performance transformations                             |
+|               |                            |              |                                                                                        |
+| HW Transforms |                            |              | After hardware transfomations                                                          |
+|               | (1) lowering               |  1,978       | initial conversion to HW specific instructions                                         |
+|               | (2) optimizations          |  2,061       | high level synthesis optimizations                                                     |
++---------------+----------------------------+--------------+----------------------------------------------------------------------------------------+
+
+* Instructions per Function for each Compilation Phase
++--------------------------------+-------------------------+------------------+-----------------+-----------------+-----------------+-----------------+
+| Function                       | Location                | Compile/Link     | Unroll/Inline   | Array/Struct    | Performance     | HW Transforms   |
++--------------------------------+-------------------------+------------------+-----------------+-----------------+-----------------+-----------------+
+| + pair_processor_kernel        | main.cpp:60             | 11,139           | 1,660           | 1,923           | 2,056           | 2,061           |
+|    accumulate_power            | processing.cpp:12       |  1,668 (3 calls) |                 |                 |                 |                 |
+|    mask_generator              | processing.cpp:38       |  4,779 (3 calls) |   963 (3 calls) |   975 (3 calls) |   924 (3 calls) |   888 (3 calls) |
+|  + pair_pipeline               | main.cpp:22             |  4,170           |   551           |   808           |   916           |   926           |
+|     pair_picker                | processing.cpp:155      |    277           |    51           |    76           |    75           |    75           |
+|     anglefft_chooser           | processing.cpp:122      |    231           |    18           |    18           |    18           |    28           |
+|   + angle_cost_processor       | cost_processors.cpp:124 |  2,799           |   194           |   258           |   270           |   311           |
+|      angle_mask_request        | cost_processors.cpp:77  |    266 (2 calls) |                 |                 |                 |                 |
+|      read_angle_mask_response  | cost_processors.cpp:98  |    622 (2 calls) |                 |                 |                 |                 |
+|      angle_values_request      | cost_processors.cpp:87  |    266 (2 calls) |                 |                 |                 |                 |
+|      angle_sample_power        | cost_processors.cpp:114 |  1,136 (2 calls) |                 |                 |                 |                 |
+|    + correlation_zero          | main.h:155              |     57           |                 |                 |                 |                 |
+|       sqrt                     | sqrtfloat.cpp:6         |      2           |                 |                 |                 |                 |
+|   + correlation_cost_processor | cost_processors.cpp:198 |    253           |   167           |   223           |   324           |   304           |
+|      ind_legal                 | cost_processors.cpp:194 |     12 (2 calls) |                 |                 |                 |                 |
+|    + correlation_zero          | main.h:155              |     57           |                 |                 |                 |                 |
+|       sqrt                     | sqrtfloat.cpp:6         |      2           |                 |                 |                 |                 |
+|   + amplitude_cost_processor   | cost_processors.cpp:233 |    195           |    47           |   103           |   102           |    82           |
+|      ind_legal                 | cost_processors.cpp:194 |     12 (2 calls) |                 |                 |                 |                 |
+|   + storeback                  | cost_processors.cpp:31  |    345           |    49           |   105           |   102           |    99           |
+|      float_to_bits             | cost_processors.cpp:22  |     26           |                 |                 |                 |                 |
++--------------------------------+-------------------------+------------------+-----------------+-----------------+-----------------+-----------------+
+
+* Design Size Message Settings
++---------------------------------------------+--------+------------------------------------------------------------------+
+| Message Setting                             | Value  | Description                                                      |
++---------------------------------------------+--------+------------------------------------------------------------------+
+| config_compile -design_size_maximum_warning | 100000 | Show a warning when total design instructions exceeds this value |
++---------------------------------------------+--------+------------------------------------------------------------------+
+
+

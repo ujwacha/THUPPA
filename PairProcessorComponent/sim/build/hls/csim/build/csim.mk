@@ -94,18 +94,18 @@ $(ObjDir)/tb_e2e.o: ../../../../tb_e2e.cpp $(ObjDir)/.dir csim.mk
 
 $(ObjDir)/cost_processors.o: ../../../../../src/cost_processors.cpp $(ObjDir)/.dir csim.mk
 	$(Echo) "   Compiling ../../../../../src/cost_processors.cpp in $(BuildMode) mode" $(AVE_DIR_DLOG)
-	$(Verb)  $(CXX) -std=gnu++17 ${CCFLAG} -c -MMD  -fhls-csim -fhlstoplevel=kernel $(IFLAG) $(DFLAG) $< -o $@ ; \
+	$(Verb)  $(CXX) -std=gnu++17 ${CCFLAG} -c -MMD  -fhls-csim -fhlstoplevel=pair_processor_kernel $(IFLAG) $(DFLAG) $< -o $@ ; \
 
 -include $(ObjDir)/cost_processors.d
 
 $(ObjDir)/processing.o: ../../../../../src/processing.cpp $(ObjDir)/.dir csim.mk
 	$(Echo) "   Compiling ../../../../../src/processing.cpp in $(BuildMode) mode" $(AVE_DIR_DLOG)
-	$(Verb)  $(CXX) -std=gnu++17 ${CCFLAG} -c -MMD  -fhls-csim -fhlstoplevel=kernel $(IFLAG) $(DFLAG) $< -o $@ ; \
+	$(Verb)  $(CXX) -std=gnu++17 ${CCFLAG} -c -MMD  -fhls-csim -fhlstoplevel=pair_processor_kernel $(IFLAG) $(DFLAG) $< -o $@ ; \
 
 -include $(ObjDir)/processing.d
 
 $(ObjDir)/main.o: ../../../../../src/main.cpp $(ObjDir)/.dir csim.mk
 	$(Echo) "   Compiling ../../../../../src/main.cpp in $(BuildMode) mode" $(AVE_DIR_DLOG)
-	$(Verb)  $(CXX) -std=gnu++17 ${CCFLAG} -c -MMD  -fhls-csim -fhlstoplevel=kernel $(IFLAG) $(DFLAG) $< -o $@ ; \
+	$(Verb)  $(CXX) -std=gnu++17 ${CCFLAG} -c -MMD  -fhls-csim -fhlstoplevel=pair_processor_kernel $(IFLAG) $(DFLAG) $< -o $@ ; \
 
 -include $(ObjDir)/main.d

@@ -1,0 +1,74 @@
+<design_size title="Design Size Report">
+    <item name="Total Instructions per Compilation Phase">
+        <table>
+            <keys size="4">Phase, Step, Instructions, Description</keys>
+            <column name="Compile/Link">, 11139, After all functions are compiled and linked into a single design</column>
+            <column name="">, , </column>
+            <column name="Unroll/Inline">, , After user unroll and inline pragmas are applied</column>
+            <column name="">(1) unroll,  2283, user unroll pragmas are applied</column>
+            <column name="">(2) simplification,  1934, simplification of applied user unroll pragmas</column>
+            <column name="">(3) inline,  1828, user inline pragmas are applied</column>
+            <column name="">(4) simplification,  1660, simplification of applied user inline pragmas</column>
+            <column name="">, , </column>
+            <column name="Array/Struct">, , After user array partition and struct aggregate/disaggregate pragmas are applied</column>
+            <column name="">(1) array partition,  1654, user array partition pragmas are applied</column>
+            <column name="">(2) simplification,  1654, simplification of applied user array partition &amp; struct aggregate/disaggregate pragmas</column>
+            <column name="">(3) aggregate/disaggregate,  1672, user struct aggregate/disaggregate pragmas are applied</column>
+            <column name="">(4) array reshape,  1892, apply array reshape pragmas</column>
+            <column name="">(5) access patterns,  1923, array access pattern optmizations</column>
+            <column name="">, , </column>
+            <column name="Performance">, , After transformations are applied to meet performance pragma targets</column>
+            <column name="">(1) loop simplification,  1900, loop and instruction simplification</column>
+            <column name="">(2) parallelization,  1917, loops are unrolled or pipelined to meet performance targets</column>
+            <column name="">(3) array partition,  2164, arrays are partitioned to meet performance targets</column>
+            <column name="">(4) simplification,  2056, simplification of design after performance transformations</column>
+            <column name="">, , </column>
+            <column name="HW Transforms">, , After hardware transfomations</column>
+            <column name="">(1) lowering,  1978, initial conversion to HW specific instructions</column>
+            <column name="">(2) optimizations,  2061, high level synthesis optimizations</column>
+        </table>
+    </item>
+    <item name="Instructions per Function for each Compilation Phase">
+        <hiertable>
+            <header size="7" col0="Function" col1="Location" col2="Compile/Link" col3="Unroll/Inline" col4="Array/Struct" col5="Performance" col6="HW Transforms"/>
+            <rows>
+                <row id="0" col0="pair_processor_kernel" col1="main.cpp:60" col2="11139" col3="1660" col4="1923" col5="2056" col6="2061">
+                    <row id="7" col0="accumulate_power" col1="processing.cpp:12" col2="1668" col2_disp=" 1,668 (3 calls)" col3="" col4="" col5="" col6=""/>
+                    <row id="11" col0="mask_generator" col1="processing.cpp:38" col2="4779" col2_disp=" 4,779 (3 calls)" col3="963" col3_disp="  963 (3 calls)" col4="975" col4_disp="  975 (3 calls)" col5="924" col5_disp="  924 (3 calls)" col6="888" col6_disp="  888 (3 calls)"/>
+                    <row id="12" col0="pair_pipeline" col1="main.cpp:22" col2="4170" col3="551" col4="808" col5="916" col6="926">
+                        <row id="9" col0="pair_picker" col1="processing.cpp:155" col2="277" col3="51" col4="76" col5="75" col6="75"/>
+                        <row id="1" col0="anglefft_chooser" col1="processing.cpp:122" col2="231" col3="18" col4="18" col5="18" col6="28"/>
+                        <row id="5" col0="angle_cost_processor" col1="cost_processors.cpp:124" col2="2799" col3="194" col4="258" col5="270" col6="311">
+                            <row id="13" col0="angle_mask_request" col1="cost_processors.cpp:77" col2="266" col2_disp="   266 (2 calls)" col3="" col4="" col5="" col6=""/>
+                            <row id="16" col0="read_angle_mask_response" col1="cost_processors.cpp:98" col2="622" col2_disp="   622 (2 calls)" col3="" col4="" col5="" col6=""/>
+                            <row id="17" col0="angle_values_request" col1="cost_processors.cpp:87" col2="266" col2_disp="   266 (2 calls)" col3="" col4="" col5="" col6=""/>
+                            <row id="6" col0="angle_sample_power" col1="cost_processors.cpp:114" col2="1136" col2_disp=" 1,136 (2 calls)" col3="" col4="" col5="" col6=""/>
+                            <row id="8" col0="correlation_zero" col1="main.h:155" col2="57" col3="" col4="" col5="" col6="">
+                                <row id="4" col0="sqrt" col1="sqrtfloat.cpp:6" col2="2" col3="" col4="" col5="" col6=""/>
+                            </row>
+                        </row>
+                        <row id="10" col0="correlation_cost_processor" col1="cost_processors.cpp:198" col2="253" col3="167" col4="223" col5="324" col6="304">
+                            <row id="3" col0="ind_legal" col1="cost_processors.cpp:194" col2="12" col2_disp="    12 (2 calls)" col3="" col4="" col5="" col6=""/>
+                            <row id="8" col0="correlation_zero" col1="main.h:155" col2="57" col3="" col4="" col5="" col6="">
+                                <row id="4" col0="sqrt" col1="sqrtfloat.cpp:6" col2="2" col3="" col4="" col5="" col6=""/>
+                            </row>
+                        </row>
+                        <row id="14" col0="amplitude_cost_processor" col1="cost_processors.cpp:233" col2="195" col3="47" col4="103" col5="102" col6="82">
+                            <row id="3" col0="ind_legal" col1="cost_processors.cpp:194" col2="12" col2_disp="    12 (2 calls)" col3="" col4="" col5="" col6=""/>
+                        </row>
+                        <row id="15" col0="storeback" col1="cost_processors.cpp:31" col2="345" col3="49" col4="105" col5="102" col6="99">
+                            <row id="2" col0="float_to_bits" col1="cost_processors.cpp:22" col2="26" col3="" col4="" col5="" col6=""/>
+                        </row>
+                    </row>
+                </row>
+            </rows>
+            <notes/>
+        </hiertable>
+    </item>
+    <item name="Design Size Message Settings">
+        <table>
+            <keys size="3">Message Setting, Value, Description</keys>
+            <column name="config_compile -design_size_maximum_warning">100000, Show a warning when total design instructions exceeds this value</column>
+        </table>
+    </item>
+</design_size>

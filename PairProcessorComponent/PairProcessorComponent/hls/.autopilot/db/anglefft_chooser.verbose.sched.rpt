@@ -1,0 +1,137 @@
+
+
+================================================================
+== Vitis HLS Report for 'anglefft_chooser'
+================================================================
+* Date:           Sun Dec 27 16:30:08 2026
+
+* Version:        2026.1 (Build 6493734 on Jun 16 2026)
+* Project:        PairProcessorComponent
+* Solution:       hls (Vitis Kernel Flow Target)
+* Product family: versalaiedge
+* Target device:  xcve2802-vsvh1760-2MP-e-S
+
+
+================================================================
+== Performance Estimates
+================================================================
++ Timing: 
+    * Summary: 
+    +--------+---------+----------+------------+
+    |  Clock |  Target | Estimated| Uncertainty|
+    +--------+---------+----------+------------+
+    |ap_clk  |  4.00 ns|  2.369 ns|     1.08 ns|
+    +--------+---------+----------+------------+
+
++ Latency: 
+    * Summary: 
+    +---------+---------+-----------+-----------+------+------+---------+
+    |  Latency (cycles) |   Latency (absolute)  |   Interval  | Pipeline|
+    |   min   |   max   |    min    |    max    |  min |  max |   Type  |
+    +---------+---------+-----------+-----------+------+------+---------+
+    |     4101|     4101|  16.404 us|  16.404 us|  4101|  4101|       no|
+    +---------+---------+-----------+-----------+------+------+---------+
+
+    + Detail: 
+        * Instance: 
+        N/A
+
+        * Loop: 
+        N/A
+
+============================================================
++ Verbose Summary: Synthesis Manager
+============================================================
+InlineROM: 1
+ExposeGlobal: 0
+============================================================
++ Verbose Summary: CDFG Model
+============================================================
+IsTopModel: 0
+ResetActiveHigh: 1
+IsCombinational: 2
+IsDatapathOnly: 0
+HasWiredReturn: 1
+HasMFsm: 0
+HasVarLatency: 1
+IsPipeline: 0
+IsRtlPipelined: 0
+IsInstanceOverlapped: 0
+IsDontTouch: 0
+HasImplIP: 0
+IsGatedGlobalClock: 0
+
+
+============================================================
++ Verbose Summary: Schedule
+============================================================
+* Number of FSM states : 4
+* Pipeline : 0
+* Dataflow Pipeline: 0
+
+* FSM state transitions: 
+1 --> 2 
+2 --> 3 
+3 --> 4 
+4 --> 
+
+* FSM state operations: 
+
+State 1 <SV = 0> <Delay = 1.97>
+ST_1 : Operation 5 [1/1] (0.00ns)   --->   "%down_mask_read = read i2048 @_ssdm_op_Read.ap_auto.i2048, i2048 %down_mask" [src/processing.cpp:123]   --->   Operation 5 'read' 'down_mask_read' <Predicate = true> <Delay = 0.00>
+ST_1 : Operation 6 [1/1] (0.00ns)   --->   "%up_mask_read = read i2048 @_ssdm_op_Read.ap_auto.i2048, i2048 %up_mask" [src/processing.cpp:123]   --->   Operation 6 'read' 'up_mask_read' <Predicate = true> <Delay = 0.00>
+ST_1 : Operation 7 [2/2] (1.97ns)   --->   "%call_ln123 = call void @anglefft_chooser_Pipeline_VITIS_LOOP_125_1, i2048 %down_mask_read, i2048 %up_mask_read, i16 %out_u16" [src/processing.cpp:123]   --->   Operation 7 'call' 'call_ln123' <Predicate = true> <Delay = 1.97> <CoreType = "Generic">   --->   Generic Core
+
+State 2 <SV = 1> <Delay = 1.30>
+ST_2 : Operation 8 [1/2] (1.30ns)   --->   "%call_ln123 = call void @anglefft_chooser_Pipeline_VITIS_LOOP_125_1, i2048 %down_mask_read, i2048 %up_mask_read, i16 %out_u16" [src/processing.cpp:123]   --->   Operation 8 'call' 'call_ln123' <Predicate = true> <Delay = 1.30> <CoreType = "Generic">   --->   Generic Core
+
+State 3 <SV = 2> <Delay = 0.65>
+ST_3 : Operation 9 [1/1] ( I:0.65ns O:0.65ns )   --->   "%write_ln133 = write void @_ssdm_op_Write.axis.volatile.i16P128A, i16 %out_u16, i16 65535" [src/processing.cpp:133]   --->   Operation 9 'write' 'write_ln133' <Predicate = true> <Delay = 0.65> <CoreInst = "regslice">   --->   Core 159 'regslice' <Latency = 0> <II = 1> <Delay = 0.74> <Adapter> <Opcode : 'read' 'write'>
+
+State 4 <SV = 3> <Delay = 0.00>
+ST_4 : Operation 10 [1/1] (0.00ns)   --->   "%specstablecontent_ln0 = specstablecontent void @_ssdm_op_SpecStableContent, i2048 %down_mask, i1 1, void @p_str"   --->   Operation 10 'specstablecontent' 'specstablecontent_ln0' <Predicate = true> <Delay = 0.00>
+ST_4 : Operation 11 [1/1] (0.00ns)   --->   "%specstablecontent_ln0 = specstablecontent void @_ssdm_op_SpecStableContent, i2048 %up_mask, i1 1, void @p_str"   --->   Operation 11 'specstablecontent' 'specstablecontent_ln0' <Predicate = true> <Delay = 0.00>
+ST_4 : Operation 12 [1/1] (0.00ns)   --->   "%specinterface_ln0 = specinterface void @_ssdm_op_SpecInterface, i16 %out_u16, void @empty_23, i32 0, i32 0, void @empty_18, i32 0, i32 0, void @empty_26, void @empty_26, void @empty_26, i32 0, i32 0, i32 0, i32 0, void @empty_26, void @empty_26, i32 4294967295, i32 0, i32 0, i32 0"   --->   Operation 12 'specinterface' 'specinterface_ln0' <Predicate = true> <Delay = 0.00>
+ST_4 : Operation 13 [1/1] (0.00ns)   --->   "%ret_ln134 = ret" [src/processing.cpp:134]   --->   Operation 13 'ret' 'ret_ln134' <Predicate = true> <Delay = 0.00>
+
+
+============================================================
++ Verbose Summary: Timing violations
+============================================================
+Target clock period: 4.000ns, clock uncertainty: 1.080ns.
+
+ <State 1>: 1.976ns
+The critical path consists of the following:
+	wire read operation ('down_mask_read', src/processing.cpp:123) on port 'down_mask' (src/processing.cpp:123) [7]  (0.000 ns)
+	'call' operation ('call_ln123', src/processing.cpp:123) to 'anglefft_chooser_Pipeline_VITIS_LOOP_125_1' [9]  (1.976 ns)
+
+ <State 2>: 1.300ns
+The critical path consists of the following:
+	'call' operation ('call_ln123', src/processing.cpp:123) to 'anglefft_chooser_Pipeline_VITIS_LOOP_125_1' [9]  (1.300 ns)
+
+ <State 3>: 0.654ns
+The critical path consists of the following:
+	axis write operation ('write_ln133', src/processing.cpp:133) on port 'out_u16' (src/processing.cpp:133) [10]  (0.654 ns)
+
+ <State 4>: 0.000ns
+The critical path consists of the following:
+
+
+============================================================
++ Verbose Summary: Binding
+============================================================
+N/A
+* FSMD analyzer results:
+  - Output states:
+ - Input state : 
+  - Chain level:
+	State 1
+	State 2
+	State 3
+	State 4
+
+
+============================================================
++ Verbose Summary: Datapath Resource usage 
+============================================================
+N/A

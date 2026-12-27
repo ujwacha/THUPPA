@@ -1,0 +1,20 @@
+{
+  "0": {
+    "basicblocks": 13,
+    "calls": "",
+    "control_depth": 1,
+    "def_use_depth": 3,
+    "file": "main.cpp",
+    "fileloc": 13,
+    "instructions": 64,
+    "loads": {
+      "T": 3
+    },
+    "memory_accesses": 9,
+    "name": "mem_to_stream_kernel",
+    "stores": {
+      "L": 3
+    },
+    "total_instructions": 76
+  }
+}

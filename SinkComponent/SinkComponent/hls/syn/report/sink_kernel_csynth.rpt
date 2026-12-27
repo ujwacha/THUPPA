@@ -1,0 +1,160 @@
+
+
+================================================================
+== Vitis HLS Report for 'sink_kernel'
+================================================================
+* Date:           Sun Dec 27 16:32:36 2026
+
+* Version:        2026.1 (Build 6493734 on Jun 16 2026)
+* Project:        SinkComponent
+* Solution:       hls (Vitis Kernel Flow Target)
+* Product family: versalaiedge
+* Target device:  xcve2802-vsvh1760-2MP-e-S
+
+
+================================================================
+== Performance Estimates
+================================================================
++ Timing: 
+    * Summary: 
+    +--------+---------+----------+------------+
+    |  Clock |  Target | Estimated| Uncertainty|
+    +--------+---------+----------+------------+
+    |ap_clk  |  4.00 ns|  1.640 ns|     1.08 ns|
+    +--------+---------+----------+------------+
+
++ Latency: 
+    * Summary: 
+    +---------+---------+----------+----------+--------+--------+-----------------------------------------+
+    |  Latency (cycles) |  Latency (absolute) |     Interval    |                 Pipeline                |
+    |   min   |   max   |    min   |    max   |   min  |   max  |                   Type                  |
+    +---------+---------+----------+----------+--------+--------+-----------------------------------------+
+    |   262145|   262145|  1.049 ms|  1.049 ms|  262144|  262144|  loop auto-rewind stp (delay=0 cycle(s))|
+    +---------+---------+----------+----------+--------+--------+-----------------------------------------+
+
+    + Detail: 
+        * Instance: 
+        N/A
+
+        * Loop: 
+        +-----------------------------------+---------+---------+----------+-----------+-----------+--------+----------+
+        |                                   |  Latency (cycles) | Iteration|  Initiation Interval  |  Trip  |          |
+        |             Loop Name             |   min   |   max   |  Latency |  achieved |   target  |  Count | Pipelined|
+        +-----------------------------------+---------+---------+----------+-----------+-----------+--------+----------+
+        |- VITIS_LOOP_16_1_VITIS_LOOP_18_2  |   262143|   262143|         1|          1|          1|  262144|       yes|
+        +-----------------------------------+---------+---------+----------+-----------+-----------+--------+----------+
+
+
+
+================================================================
+== Utilization Estimates
+================================================================
+* Summary: 
++-----------------+---------+------+---------+--------+-----+
+|       Name      | BRAM_18K|  DSP |    FF   |   LUT  | URAM|
++-----------------+---------+------+---------+--------+-----+
+|DSP              |        -|     -|        -|       -|    -|
+|Expression       |        -|     -|        0|      27|    -|
+|FIFO             |        -|     -|        -|       -|    -|
+|Instance         |        0|     -|       36|      40|    0|
+|Memory           |        -|     -|        -|       -|    -|
+|Multiplexer      |        -|     -|        0|      66|    -|
+|Register         |        -|     -|       23|       -|    -|
++-----------------+---------+------+---------+--------+-----+
+|Total            |        0|     0|       59|     133|    0|
++-----------------+---------+------+---------+--------+-----+
+|Available        |     1200|  1312|  1041408|  520704|  264|
++-----------------+---------+------+---------+--------+-----+
+|Utilization (%)  |        0|     0|       ~0|      ~0|    0|
++-----------------+---------+------+---------+--------+-----+
+
++ Detail: 
+    * Instance: 
+    +-----------------+---------------+---------+----+----+----+-----+
+    |     Instance    |     Module    | BRAM_18K| DSP| FF | LUT| URAM|
+    +-----------------+---------------+---------+----+----+----+-----+
+    |control_s_axi_U  |control_s_axi  |        0|   0|  36|  40|    0|
+    +-----------------+---------------+---------+----+----+----+-----+
+    |Total            |               |        0|   0|  36|  40|    0|
+    +-----------------+---------------+---------+----+----+----+-----+
+
+    * DSP: 
+    N/A
+
+    * Memory: 
+    N/A
+
+    * FIFO: 
+    N/A
+
+    * Expression: 
+    +----------------------------------+----------+----+---+----+------------+------------+
+    |           Variable Name          | Operation| DSP| FF| LUT| Bitwidth P0| Bitwidth P1|
+    +----------------------------------+----------+----+---+----+------------+------------+
+    |add_ln16_fu_64_p2                 |         +|   0|  0|  18|          18|           1|
+    |icmp_ln16_fu_70_p2                |      icmp|   0|  0|   7|          18|           2|
+    |ap_block_state1_pp0_stage0_iter0  |        or|   0|  0|   2|           1|           1|
+    +----------------------------------+----------+----+---+----+------------+------------+
+    |Total                             |          |   0|  0|  27|          37|           4|
+    +----------------------------------+----------+----+---+----+------------+------------+
+
+    * Multiplexer: 
+    +---------------------------------------+----+-----------+-----+-----------+
+    |                  Name                 | LUT| Input Size| Bits| Total Bits|
+    +---------------------------------------+----+-----------+-----+-----------+
+    |ap_done_int                            |   1|          2|    1|          2|
+    |ap_sig_allocacmp_indvar_flatten2_load  |  32|          2|   18|         36|
+    |in_stream_TDATA_blk_n                  |   1|          2|    1|          2|
+    |indvar_flatten2_fu_46                  |  32|          2|   18|         36|
+    +---------------------------------------+----+-----------+-----+-----------+
+    |Total                                  |  66|          8|   38|         76|
+    +---------------------------------------+----+-----------+-----+-----------+
+
+    * Register: 
+    +-----------------------+----+----+-----+-----------+
+    |          Name         | FF | LUT| Bits| Const Bits|
+    +-----------------------+----+----+-----+-----------+
+    |ap_CS_fsm              |   1|   0|    1|          0|
+    |ap_done_reg            |   1|   0|    1|          0|
+    |ap_rst_n_inv           |   1|   0|    1|          0|
+    |ap_rst_reg_1           |   1|   0|    1|          0|
+    |ap_rst_reg_2           |   1|   0|    1|          0|
+    |indvar_flatten2_fu_46  |  18|   0|   18|          0|
+    +-----------------------+----+----+-----+-----------+
+    |Total                  |  23|   0|   23|          0|
+    +-----------------------+----+----+-----+-----------+
+
+
+
+================================================================
+== Interface
+================================================================
+* Summary: 
++-----------------------+-----+-----+---------------+--------------+--------------+
+|       RTL Ports       | Dir | Bits|    Protocol   | Source Object|    C Type    |
++-----------------------+-----+-----+---------------+--------------+--------------+
+|s_axi_control_AWVALID  |   in|    1|          s_axi|       control|   return void|
+|s_axi_control_AWREADY  |  out|    1|          s_axi|       control|   return void|
+|s_axi_control_AWADDR   |   in|    4|          s_axi|       control|   return void|
+|s_axi_control_WVALID   |   in|    1|          s_axi|       control|   return void|
+|s_axi_control_WREADY   |  out|    1|          s_axi|       control|   return void|
+|s_axi_control_WDATA    |   in|   32|          s_axi|       control|   return void|
+|s_axi_control_WSTRB    |   in|    4|          s_axi|       control|   return void|
+|s_axi_control_ARVALID  |   in|    1|          s_axi|       control|   return void|
+|s_axi_control_ARREADY  |  out|    1|          s_axi|       control|   return void|
+|s_axi_control_ARADDR   |   in|    4|          s_axi|       control|   return void|
+|s_axi_control_RVALID   |  out|    1|          s_axi|       control|   return void|
+|s_axi_control_RREADY   |   in|    1|          s_axi|       control|   return void|
+|s_axi_control_RDATA    |  out|   32|          s_axi|       control|   return void|
+|s_axi_control_RRESP    |  out|    2|          s_axi|       control|   return void|
+|s_axi_control_BVALID   |  out|    1|          s_axi|       control|   return void|
+|s_axi_control_BREADY   |   in|    1|          s_axi|       control|   return void|
+|s_axi_control_BRESP    |  out|    2|          s_axi|       control|   return void|
+|ap_clk                 |   in|    1|  ap_ctrl_chain|   sink_kernel|  return value|
+|ap_rst_n               |   in|    1|  ap_ctrl_chain|   sink_kernel|  return value|
+|interrupt              |  out|    1|  ap_ctrl_chain|   sink_kernel|  return value|
+|in_stream_TVALID       |   in|    1|           axis|     in_stream|       pointer|
+|in_stream_TDATA        |   in|   32|           axis|     in_stream|       pointer|
+|in_stream_TREADY       |  out|    1|           axis|     in_stream|       pointer|
++-----------------------+-----+-----+---------------+--------------+--------------+
+

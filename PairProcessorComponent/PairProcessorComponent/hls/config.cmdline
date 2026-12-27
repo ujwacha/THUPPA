@@ -1,0 +1,3 @@
+relativeroot=/home/light/MajorProject/TrapezoidAlgorithm/PairProcessorComponent
+original_argv=--mode hls --package --config /home/light/MajorProject/TrapezoidAlgorithm/PairProcessorComponent/hls_config.cfg --work_dir PairProcessorComponent 
+

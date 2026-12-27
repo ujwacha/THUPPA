@@ -1,0 +1,1530 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<wave_config>
+   <wave_state>
+   </wave_state>
+   <db_ref_list>
+      <db_ref path="pair_processor_kernel.wdb" id="1">
+         <top_modules>
+            <top_module name="apa_pair_processor_kernel_top" />
+         </top_modules>
+      </db_ref>
+   </db_ref_list>
+   <zoom_setting>
+      <ZoomStartTime time="0ns"></ZoomStartTime>
+      <ZoomEndTime time="2000ns"></ZoomEndTime>
+      <Cursor1Time time="0ns"></Cursor1Time>
+   </zoom_setting>
+   <column_width_setting>
+      <NameColumnWidth column_width="257"></NameColumnWidth>
+      <ValueColumnWidth column_width="84"></ValueColumnWidth>
+   </column_width_setting>
+   <WVObjectSize size="2" />
+   <wvobject type="group" fp_name="HLS Process Summary Group">
+      <obj_property name="label">HLS Process Summary</obj_property>
+      <obj_property name="DisplayName">label</obj_property>
+      <wvobject type="group" fp_name="/apatb_pair_processor_kernel_top/AESL_inst_pair_processor_kernel//AESL_inst_pair_processor_kernel_activity">
+         <obj_property name="label">AESL_inst_pair_processor_kernel_activity</obj_property>
+         <obj_property name="DisplayName">label</obj_property>
+         <obj_property name="UseFullPath">true</obj_property>
+         <obj_property name="ElementShortName">AESL_inst_pair_processor_kernel_activity</obj_property>
+         <obj_property name="ObjectShortName">AESL_inst_pair_processor_kernel_activity</obj_property>
+         <obj_property name="Radix">UNSIGNEDDECRADIX</obj_property>
+         <obj_property name="WaveformStyle">STYLE_ENUM_TRANSACTION</obj_property>
+         <obj_property name="EnumTransactionColorTable">0=blank ffff=blank 0bad=#FF0000</obj_property>
+         <obj_property name="UseCustomSignalColor">true</obj_property>
+         <obj_property name="CustomSignalColor">turquoise</obj_property>
+         <obj_property name="EnumTransactionValueTable">65535=blank</obj_property>
+         <obj_property name="Render_Data">/apatb_pair_processor_kernel_top/AESL_inst_pair_processor_kernel//AESL_inst_pair_processor_kernel_activity.dataflowTxWaveData.Cycles</obj_property>
+         <obj_property name="Value_Data">/apatb_pair_processor_kernel_top/AESL_inst_pair_processor_kernel//AESL_inst_pair_processor_kernel_activity.dataflowTxWaveData.OutStanding</obj_property>
+         <obj_property name="Detail_Data">/apatb_pair_processor_kernel_top/AESL_inst_pair_processor_kernel//AESL_inst_pair_processor_kernel_activity.dataflowTxTooltipData</obj_property>
+         <wvobject type="group" fp_name="/apatb_pair_processor_kernel_top/AESL_inst_pair_processor_kernel/grp_pair_processor_kernel_Pipeline_VITIS_LOOP_14_1_VITIS_LOOP_15_2_fu_160/grp_pair_processor_kernel_Pipeline_VITIS_LOOP_14_1_VITIS_LOOP_15_2_fu_160_activity">
+            <obj_property name="label">grp_pair_processor_kernel_Pipeline_VITIS_LOOP_14_1_VITIS_LOOP_15_2_fu_160_activity</obj_property>
+            <obj_property name="DisplayName">label</obj_property>
+            <obj_property name="UseFullPath">true</obj_property>
+            <obj_property name="ElementShortName">grp_pair_processor_kernel_Pipeline_VITIS_LOOP_14_1_VITIS_LOOP_15_2_fu_160_activity</obj_property>
+            <obj_property name="ObjectShortName">grp_pair_processor_kernel_Pipeline_VITIS_LOOP_14_1_VITIS_LOOP_15_2_fu_160_activity</obj_property>
+            <obj_property name="Radix">UNSIGNEDDECRADIX</obj_property>
+            <obj_property name="WaveformStyle">STYLE_ENUM_TRANSACTION</obj_property>
+            <obj_property name="EnumTransactionColorTable">0=blank ffff=blank 0bad=#FF0000</obj_property>
+            <obj_property name="UseCustomSignalColor">true</obj_property>
+            <obj_property name="CustomSignalColor">turquoise</obj_property>
+            <obj_property name="EnumTransactionValueTable">65535=blank</obj_property>
+            <obj_property name="Render_Data">/apatb_pair_processor_kernel_top/AESL_inst_pair_processor_kernel/grp_pair_processor_kernel_Pipeline_VITIS_LOOP_14_1_VITIS_LOOP_15_2_fu_160/grp_pair_processor_kernel_Pipeline_VITIS_LOOP_14_1_VITIS_LOOP_15_2_fu_160_activity.dataflowTxWaveData.Cycles</obj_property>
+            <obj_property name="Value_Data">/apatb_pair_processor_kernel_top/AESL_inst_pair_processor_kernel/grp_pair_processor_kernel_Pipeline_VITIS_LOOP_14_1_VITIS_LOOP_15_2_fu_160/grp_pair_processor_kernel_Pipeline_VITIS_LOOP_14_1_VITIS_LOOP_15_2_fu_160_activity.dataflowTxWaveData.OutStanding</obj_property>
+            <obj_property name="Detail_Data">/apatb_pair_processor_kernel_top/AESL_inst_pair_processor_kernel/grp_pair_processor_kernel_Pipeline_VITIS_LOOP_14_1_VITIS_LOOP_15_2_fu_160/grp_pair_processor_kernel_Pipeline_VITIS_LOOP_14_1_VITIS_LOOP_15_2_fu_160_activity.dataflowTxTooltipData</obj_property>
+         </wvobject>
+         <wvobject type="group" fp_name="/apatb_pair_processor_kernel_top/AESL_inst_pair_processor_kernel/grp_pair_processor_kernel_Pipeline_VITIS_LOOP_14_1_VITIS_LOOP_15_21_fu_167/grp_pair_processor_kernel_Pipeline_VITIS_LOOP_14_1_VITIS_LOOP_15_21_fu_167_activity">
+            <obj_property name="label">grp_pair_processor_kernel_Pipeline_VITIS_LOOP_14_1_VITIS_LOOP_15_21_fu_167_activity</obj_property>
+            <obj_property name="DisplayName">label</obj_property>
+            <obj_property name="UseFullPath">true</obj_property>
+            <obj_property name="ElementShortName">grp_pair_processor_kernel_Pipeline_VITIS_LOOP_14_1_VITIS_LOOP_15_21_fu_167_activity</obj_property>
+            <obj_property name="ObjectShortName">grp_pair_processor_kernel_Pipeline_VITIS_LOOP_14_1_VITIS_LOOP_15_21_fu_167_activity</obj_property>
+            <obj_property name="Radix">UNSIGNEDDECRADIX</obj_property>
+            <obj_property name="WaveformStyle">STYLE_ENUM_TRANSACTION</obj_property>
+            <obj_property name="EnumTransactionColorTable">0=blank ffff=blank 0bad=#FF0000</obj_property>
+            <obj_property name="UseCustomSignalColor">true</obj_property>
+            <obj_property name="CustomSignalColor">turquoise</obj_property>
+            <obj_property name="EnumTransactionValueTable">65535=blank</obj_property>
+            <obj_property name="Render_Data">/apatb_pair_processor_kernel_top/AESL_inst_pair_processor_kernel/grp_pair_processor_kernel_Pipeline_VITIS_LOOP_14_1_VITIS_LOOP_15_21_fu_167/grp_pair_processor_kernel_Pipeline_VITIS_LOOP_14_1_VITIS_LOOP_15_21_fu_167_activity.dataflowTxWaveData.Cycles</obj_property>
+            <obj_property name="Value_Data">/apatb_pair_processor_kernel_top/AESL_inst_pair_processor_kernel/grp_pair_processor_kernel_Pipeline_VITIS_LOOP_14_1_VITIS_LOOP_15_21_fu_167/grp_pair_processor_kernel_Pipeline_VITIS_LOOP_14_1_VITIS_LOOP_15_21_fu_167_activity.dataflowTxWaveData.OutStanding</obj_property>
+            <obj_property name="Detail_Data">/apatb_pair_processor_kernel_top/AESL_inst_pair_processor_kernel/grp_pair_processor_kernel_Pipeline_VITIS_LOOP_14_1_VITIS_LOOP_15_21_fu_167/grp_pair_processor_kernel_Pipeline_VITIS_LOOP_14_1_VITIS_LOOP_15_21_fu_167_activity.dataflowTxTooltipData</obj_property>
+         </wvobject>
+         <wvobject type="group" fp_name="/apatb_pair_processor_kernel_top/AESL_inst_pair_processor_kernel/grp_pair_processor_kernel_Pipeline_VITIS_LOOP_14_1_VITIS_LOOP_15_22_fu_174/grp_pair_processor_kernel_Pipeline_VITIS_LOOP_14_1_VITIS_LOOP_15_22_fu_174_activity">
+            <obj_property name="label">grp_pair_processor_kernel_Pipeline_VITIS_LOOP_14_1_VITIS_LOOP_15_22_fu_174_activity</obj_property>
+            <obj_property name="DisplayName">label</obj_property>
+            <obj_property name="UseFullPath">true</obj_property>
+            <obj_property name="ElementShortName">grp_pair_processor_kernel_Pipeline_VITIS_LOOP_14_1_VITIS_LOOP_15_22_fu_174_activity</obj_property>
+            <obj_property name="ObjectShortName">grp_pair_processor_kernel_Pipeline_VITIS_LOOP_14_1_VITIS_LOOP_15_22_fu_174_activity</obj_property>
+            <obj_property name="Radix">UNSIGNEDDECRADIX</obj_property>
+            <obj_property name="WaveformStyle">STYLE_ENUM_TRANSACTION</obj_property>
+            <obj_property name="EnumTransactionColorTable">0=blank ffff=blank 0bad=#FF0000</obj_property>
+            <obj_property name="UseCustomSignalColor">true</obj_property>
+            <obj_property name="CustomSignalColor">turquoise</obj_property>
+            <obj_property name="EnumTransactionValueTable">65535=blank</obj_property>
+            <obj_property name="Render_Data">/apatb_pair_processor_kernel_top/AESL_inst_pair_processor_kernel/grp_pair_processor_kernel_Pipeline_VITIS_LOOP_14_1_VITIS_LOOP_15_22_fu_174/grp_pair_processor_kernel_Pipeline_VITIS_LOOP_14_1_VITIS_LOOP_15_22_fu_174_activity.dataflowTxWaveData.Cycles</obj_property>
+            <obj_property name="Value_Data">/apatb_pair_processor_kernel_top/AESL_inst_pair_processor_kernel/grp_pair_processor_kernel_Pipeline_VITIS_LOOP_14_1_VITIS_LOOP_15_22_fu_174/grp_pair_processor_kernel_Pipeline_VITIS_LOOP_14_1_VITIS_LOOP_15_22_fu_174_activity.dataflowTxWaveData.OutStanding</obj_property>
+            <obj_property name="Detail_Data">/apatb_pair_processor_kernel_top/AESL_inst_pair_processor_kernel/grp_pair_processor_kernel_Pipeline_VITIS_LOOP_14_1_VITIS_LOOP_15_22_fu_174/grp_pair_processor_kernel_Pipeline_VITIS_LOOP_14_1_VITIS_LOOP_15_22_fu_174_activity.dataflowTxTooltipData</obj_property>
+         </wvobject>
+         <wvobject type="group" fp_name="/apatb_pair_processor_kernel_top/AESL_inst_pair_processor_kernel/grp_pair_processor_kernel_Pipeline_VITIS_LOOP_103_1_fu_181/grp_pair_processor_kernel_Pipeline_VITIS_LOOP_103_1_fu_181_activity">
+            <obj_property name="label">grp_pair_processor_kernel_Pipeline_VITIS_LOOP_103_1_fu_181_activity</obj_property>
+            <obj_property name="DisplayName">label</obj_property>
+            <obj_property name="UseFullPath">true</obj_property>
+            <obj_property name="ElementShortName">grp_pair_processor_kernel_Pipeline_VITIS_LOOP_103_1_fu_181_activity</obj_property>
+            <obj_property name="ObjectShortName">grp_pair_processor_kernel_Pipeline_VITIS_LOOP_103_1_fu_181_activity</obj_property>
+            <obj_property name="Radix">UNSIGNEDDECRADIX</obj_property>
+            <obj_property name="WaveformStyle">STYLE_ENUM_TRANSACTION</obj_property>
+            <obj_property name="EnumTransactionColorTable">0=blank ffff=blank 0bad=#FF0000</obj_property>
+            <obj_property name="UseCustomSignalColor">true</obj_property>
+            <obj_property name="CustomSignalColor">turquoise</obj_property>
+            <obj_property name="EnumTransactionValueTable">65535=blank</obj_property>
+            <obj_property name="Render_Data">/apatb_pair_processor_kernel_top/AESL_inst_pair_processor_kernel/grp_pair_processor_kernel_Pipeline_VITIS_LOOP_103_1_fu_181/grp_pair_processor_kernel_Pipeline_VITIS_LOOP_103_1_fu_181_activity.dataflowTxWaveData.Cycles</obj_property>
+            <obj_property name="Value_Data">/apatb_pair_processor_kernel_top/AESL_inst_pair_processor_kernel/grp_pair_processor_kernel_Pipeline_VITIS_LOOP_103_1_fu_181/grp_pair_processor_kernel_Pipeline_VITIS_LOOP_103_1_fu_181_activity.dataflowTxWaveData.OutStanding</obj_property>
+            <obj_property name="Detail_Data">/apatb_pair_processor_kernel_top/AESL_inst_pair_processor_kernel/grp_pair_processor_kernel_Pipeline_VITIS_LOOP_103_1_fu_181/grp_pair_processor_kernel_Pipeline_VITIS_LOOP_103_1_fu_181_activity.dataflowTxTooltipData</obj_property>
+         </wvobject>
+         <wvobject type="group" fp_name="/apatb_pair_processor_kernel_top/AESL_inst_pair_processor_kernel/grp_mask_generator_fu_203/grp_mask_generator_fu_203_activity">
+            <obj_property name="label">grp_mask_generator_fu_203_activity</obj_property>
+            <obj_property name="DisplayName">label</obj_property>
+            <obj_property name="UseFullPath">true</obj_property>
+            <obj_property name="ElementShortName">grp_mask_generator_fu_203_activity</obj_property>
+            <obj_property name="ObjectShortName">grp_mask_generator_fu_203_activity</obj_property>
+            <obj_property name="Radix">UNSIGNEDDECRADIX</obj_property>
+            <obj_property name="WaveformStyle">STYLE_ENUM_TRANSACTION</obj_property>
+            <obj_property name="EnumTransactionColorTable">0=blank ffff=blank 0bad=#FF0000</obj_property>
+            <obj_property name="UseCustomSignalColor">true</obj_property>
+            <obj_property name="CustomSignalColor">turquoise</obj_property>
+            <obj_property name="EnumTransactionValueTable">65535=blank</obj_property>
+            <obj_property name="Render_Data">/apatb_pair_processor_kernel_top/AESL_inst_pair_processor_kernel/grp_mask_generator_fu_203/grp_mask_generator_fu_203_activity.dataflowTxWaveData.Cycles</obj_property>
+            <obj_property name="Value_Data">/apatb_pair_processor_kernel_top/AESL_inst_pair_processor_kernel/grp_mask_generator_fu_203/grp_mask_generator_fu_203_activity.dataflowTxWaveData.OutStanding</obj_property>
+            <obj_property name="Detail_Data">/apatb_pair_processor_kernel_top/AESL_inst_pair_processor_kernel/grp_mask_generator_fu_203/grp_mask_generator_fu_203_activity.dataflowTxTooltipData</obj_property>
+            <wvobject type="group" fp_name="/apatb_pair_processor_kernel_top/AESL_inst_pair_processor_kernel/grp_mask_generator_fu_203/grp_mask_generator_Pipeline_VITIS_LOOP_45_1_fu_1125/grp_mask_generator_Pipeline_VITIS_LOOP_45_1_fu_1125_activity">
+               <obj_property name="label">grp_mask_generator_Pipeline_VITIS_LOOP_45_1_fu_1125_activity</obj_property>
+               <obj_property name="DisplayName">label</obj_property>
+               <obj_property name="UseFullPath">true</obj_property>
+               <obj_property name="ElementShortName">grp_mask_generator_Pipeline_VITIS_LOOP_45_1_fu_1125_activity</obj_property>
+               <obj_property name="ObjectShortName">grp_mask_generator_Pipeline_VITIS_LOOP_45_1_fu_1125_activity</obj_property>
+               <obj_property name="Radix">UNSIGNEDDECRADIX</obj_property>
+               <obj_property name="WaveformStyle">STYLE_ENUM_TRANSACTION</obj_property>
+               <obj_property name="EnumTransactionColorTable">0=blank ffff=blank 0bad=#FF0000</obj_property>
+               <obj_property name="UseCustomSignalColor">true</obj_property>
+               <obj_property name="CustomSignalColor">turquoise</obj_property>
+               <obj_property name="EnumTransactionValueTable">65535=blank</obj_property>
+               <obj_property name="Render_Data">/apatb_pair_processor_kernel_top/AESL_inst_pair_processor_kernel/grp_mask_generator_fu_203/grp_mask_generator_Pipeline_VITIS_LOOP_45_1_fu_1125/grp_mask_generator_Pipeline_VITIS_LOOP_45_1_fu_1125_activity.dataflowTxWaveData.Cycles</obj_property>
+               <obj_property name="Value_Data">/apatb_pair_processor_kernel_top/AESL_inst_pair_processor_kernel/grp_mask_generator_fu_203/grp_mask_generator_Pipeline_VITIS_LOOP_45_1_fu_1125/grp_mask_generator_Pipeline_VITIS_LOOP_45_1_fu_1125_activity.dataflowTxWaveData.OutStanding</obj_property>
+               <obj_property name="Detail_Data">/apatb_pair_processor_kernel_top/AESL_inst_pair_processor_kernel/grp_mask_generator_fu_203/grp_mask_generator_Pipeline_VITIS_LOOP_45_1_fu_1125/grp_mask_generator_Pipeline_VITIS_LOOP_45_1_fu_1125_activity.dataflowTxTooltipData</obj_property>
+            </wvobject>
+            <wvobject type="group" fp_name="/apatb_pair_processor_kernel_top/AESL_inst_pair_processor_kernel/grp_mask_generator_fu_203/grp_mask_generator_Pipeline_VITIS_LOOP_63_3_fu_1132/grp_mask_generator_Pipeline_VITIS_LOOP_63_3_fu_1132_activity">
+               <obj_property name="label">grp_mask_generator_Pipeline_VITIS_LOOP_63_3_fu_1132_activity</obj_property>
+               <obj_property name="DisplayName">label</obj_property>
+               <obj_property name="UseFullPath">true</obj_property>
+               <obj_property name="ElementShortName">grp_mask_generator_Pipeline_VITIS_LOOP_63_3_fu_1132_activity</obj_property>
+               <obj_property name="ObjectShortName">grp_mask_generator_Pipeline_VITIS_LOOP_63_3_fu_1132_activity</obj_property>
+               <obj_property name="Radix">UNSIGNEDDECRADIX</obj_property>
+               <obj_property name="WaveformStyle">STYLE_ENUM_TRANSACTION</obj_property>
+               <obj_property name="EnumTransactionColorTable">0=blank ffff=blank 0bad=#FF0000</obj_property>
+               <obj_property name="UseCustomSignalColor">true</obj_property>
+               <obj_property name="CustomSignalColor">turquoise</obj_property>
+               <obj_property name="EnumTransactionValueTable">65535=blank</obj_property>
+               <obj_property name="Render_Data">/apatb_pair_processor_kernel_top/AESL_inst_pair_processor_kernel/grp_mask_generator_fu_203/grp_mask_generator_Pipeline_VITIS_LOOP_63_3_fu_1132/grp_mask_generator_Pipeline_VITIS_LOOP_63_3_fu_1132_activity.dataflowTxWaveData.Cycles</obj_property>
+               <obj_property name="Value_Data">/apatb_pair_processor_kernel_top/AESL_inst_pair_processor_kernel/grp_mask_generator_fu_203/grp_mask_generator_Pipeline_VITIS_LOOP_63_3_fu_1132/grp_mask_generator_Pipeline_VITIS_LOOP_63_3_fu_1132_activity.dataflowTxWaveData.OutStanding</obj_property>
+               <obj_property name="Detail_Data">/apatb_pair_processor_kernel_top/AESL_inst_pair_processor_kernel/grp_mask_generator_fu_203/grp_mask_generator_Pipeline_VITIS_LOOP_63_3_fu_1132/grp_mask_generator_Pipeline_VITIS_LOOP_63_3_fu_1132_activity.dataflowTxTooltipData</obj_property>
+            </wvobject>
+            <wvobject type="group" fp_name="/apatb_pair_processor_kernel_top/AESL_inst_pair_processor_kernel/grp_mask_generator_fu_203/grp_mask_generator_Pipeline_VITIS_LOOP_77_4_fu_1141/grp_mask_generator_Pipeline_VITIS_LOOP_77_4_fu_1141_activity">
+               <obj_property name="label">grp_mask_generator_Pipeline_VITIS_LOOP_77_4_fu_1141_activity</obj_property>
+               <obj_property name="DisplayName">label</obj_property>
+               <obj_property name="UseFullPath">true</obj_property>
+               <obj_property name="ElementShortName">grp_mask_generator_Pipeline_VITIS_LOOP_77_4_fu_1141_activity</obj_property>
+               <obj_property name="ObjectShortName">grp_mask_generator_Pipeline_VITIS_LOOP_77_4_fu_1141_activity</obj_property>
+               <obj_property name="Radix">UNSIGNEDDECRADIX</obj_property>
+               <obj_property name="WaveformStyle">STYLE_ENUM_TRANSACTION</obj_property>
+               <obj_property name="EnumTransactionColorTable">0=blank ffff=blank 0bad=#FF0000</obj_property>
+               <obj_property name="UseCustomSignalColor">true</obj_property>
+               <obj_property name="CustomSignalColor">turquoise</obj_property>
+               <obj_property name="EnumTransactionValueTable">65535=blank</obj_property>
+               <obj_property name="Render_Data">/apatb_pair_processor_kernel_top/AESL_inst_pair_processor_kernel/grp_mask_generator_fu_203/grp_mask_generator_Pipeline_VITIS_LOOP_77_4_fu_1141/grp_mask_generator_Pipeline_VITIS_LOOP_77_4_fu_1141_activity.dataflowTxWaveData.Cycles</obj_property>
+               <obj_property name="Value_Data">/apatb_pair_processor_kernel_top/AESL_inst_pair_processor_kernel/grp_mask_generator_fu_203/grp_mask_generator_Pipeline_VITIS_LOOP_77_4_fu_1141/grp_mask_generator_Pipeline_VITIS_LOOP_77_4_fu_1141_activity.dataflowTxWaveData.OutStanding</obj_property>
+               <obj_property name="Detail_Data">/apatb_pair_processor_kernel_top/AESL_inst_pair_processor_kernel/grp_mask_generator_fu_203/grp_mask_generator_Pipeline_VITIS_LOOP_77_4_fu_1141/grp_mask_generator_Pipeline_VITIS_LOOP_77_4_fu_1141_activity.dataflowTxTooltipData</obj_property>
+            </wvobject>
+         </wvobject>
+         <wvobject type="group" fp_name="/apatb_pair_processor_kernel_top/AESL_inst_pair_processor_kernel/grp_mask_generator_fu_208/grp_mask_generator_fu_208_activity">
+            <obj_property name="label">grp_mask_generator_fu_208_activity</obj_property>
+            <obj_property name="DisplayName">label</obj_property>
+            <obj_property name="UseFullPath">true</obj_property>
+            <obj_property name="ElementShortName">grp_mask_generator_fu_208_activity</obj_property>
+            <obj_property name="ObjectShortName">grp_mask_generator_fu_208_activity</obj_property>
+            <obj_property name="Radix">UNSIGNEDDECRADIX</obj_property>
+            <obj_property name="WaveformStyle">STYLE_ENUM_TRANSACTION</obj_property>
+            <obj_property name="EnumTransactionColorTable">0=blank ffff=blank 0bad=#FF0000</obj_property>
+            <obj_property name="UseCustomSignalColor">true</obj_property>
+            <obj_property name="CustomSignalColor">turquoise</obj_property>
+            <obj_property name="EnumTransactionValueTable">65535=blank</obj_property>
+            <obj_property name="Render_Data">/apatb_pair_processor_kernel_top/AESL_inst_pair_processor_kernel/grp_mask_generator_fu_208/grp_mask_generator_fu_208_activity.dataflowTxWaveData.Cycles</obj_property>
+            <obj_property name="Value_Data">/apatb_pair_processor_kernel_top/AESL_inst_pair_processor_kernel/grp_mask_generator_fu_208/grp_mask_generator_fu_208_activity.dataflowTxWaveData.OutStanding</obj_property>
+            <obj_property name="Detail_Data">/apatb_pair_processor_kernel_top/AESL_inst_pair_processor_kernel/grp_mask_generator_fu_208/grp_mask_generator_fu_208_activity.dataflowTxTooltipData</obj_property>
+            <wvobject type="group" fp_name="/apatb_pair_processor_kernel_top/AESL_inst_pair_processor_kernel/grp_mask_generator_fu_208/grp_mask_generator_Pipeline_VITIS_LOOP_45_1_fu_1125/grp_mask_generator_Pipeline_VITIS_LOOP_45_1_fu_1125_activity">
+               <obj_property name="label">grp_mask_generator_Pipeline_VITIS_LOOP_45_1_fu_1125_activity</obj_property>
+               <obj_property name="DisplayName">label</obj_property>
+               <obj_property name="UseFullPath">true</obj_property>
+               <obj_property name="ElementShortName">grp_mask_generator_Pipeline_VITIS_LOOP_45_1_fu_1125_activity</obj_property>
+               <obj_property name="ObjectShortName">grp_mask_generator_Pipeline_VITIS_LOOP_45_1_fu_1125_activity</obj_property>
+               <obj_property name="Radix">UNSIGNEDDECRADIX</obj_property>
+               <obj_property name="WaveformStyle">STYLE_ENUM_TRANSACTION</obj_property>
+               <obj_property name="EnumTransactionColorTable">0=blank ffff=blank 0bad=#FF0000</obj_property>
+               <obj_property name="UseCustomSignalColor">true</obj_property>
+               <obj_property name="CustomSignalColor">turquoise</obj_property>
+               <obj_property name="EnumTransactionValueTable">65535=blank</obj_property>
+               <obj_property name="Render_Data">/apatb_pair_processor_kernel_top/AESL_inst_pair_processor_kernel/grp_mask_generator_fu_208/grp_mask_generator_Pipeline_VITIS_LOOP_45_1_fu_1125/grp_mask_generator_Pipeline_VITIS_LOOP_45_1_fu_1125_activity.dataflowTxWaveData.Cycles</obj_property>
+               <obj_property name="Value_Data">/apatb_pair_processor_kernel_top/AESL_inst_pair_processor_kernel/grp_mask_generator_fu_208/grp_mask_generator_Pipeline_VITIS_LOOP_45_1_fu_1125/grp_mask_generator_Pipeline_VITIS_LOOP_45_1_fu_1125_activity.dataflowTxWaveData.OutStanding</obj_property>
+               <obj_property name="Detail_Data">/apatb_pair_processor_kernel_top/AESL_inst_pair_processor_kernel/grp_mask_generator_fu_208/grp_mask_generator_Pipeline_VITIS_LOOP_45_1_fu_1125/grp_mask_generator_Pipeline_VITIS_LOOP_45_1_fu_1125_activity.dataflowTxTooltipData</obj_property>
+            </wvobject>
+            <wvobject type="group" fp_name="/apatb_pair_processor_kernel_top/AESL_inst_pair_processor_kernel/grp_mask_generator_fu_208/grp_mask_generator_Pipeline_VITIS_LOOP_63_3_fu_1132/grp_mask_generator_Pipeline_VITIS_LOOP_63_3_fu_1132_activity">
+               <obj_property name="label">grp_mask_generator_Pipeline_VITIS_LOOP_63_3_fu_1132_activity</obj_property>
+               <obj_property name="DisplayName">label</obj_property>
+               <obj_property name="UseFullPath">true</obj_property>
+               <obj_property name="ElementShortName">grp_mask_generator_Pipeline_VITIS_LOOP_63_3_fu_1132_activity</obj_property>
+               <obj_property name="ObjectShortName">grp_mask_generator_Pipeline_VITIS_LOOP_63_3_fu_1132_activity</obj_property>
+               <obj_property name="Radix">UNSIGNEDDECRADIX</obj_property>
+               <obj_property name="WaveformStyle">STYLE_ENUM_TRANSACTION</obj_property>
+               <obj_property name="EnumTransactionColorTable">0=blank ffff=blank 0bad=#FF0000</obj_property>
+               <obj_property name="UseCustomSignalColor">true</obj_property>
+               <obj_property name="CustomSignalColor">turquoise</obj_property>
+               <obj_property name="EnumTransactionValueTable">65535=blank</obj_property>
+               <obj_property name="Render_Data">/apatb_pair_processor_kernel_top/AESL_inst_pair_processor_kernel/grp_mask_generator_fu_208/grp_mask_generator_Pipeline_VITIS_LOOP_63_3_fu_1132/grp_mask_generator_Pipeline_VITIS_LOOP_63_3_fu_1132_activity.dataflowTxWaveData.Cycles</obj_property>
+               <obj_property name="Value_Data">/apatb_pair_processor_kernel_top/AESL_inst_pair_processor_kernel/grp_mask_generator_fu_208/grp_mask_generator_Pipeline_VITIS_LOOP_63_3_fu_1132/grp_mask_generator_Pipeline_VITIS_LOOP_63_3_fu_1132_activity.dataflowTxWaveData.OutStanding</obj_property>
+               <obj_property name="Detail_Data">/apatb_pair_processor_kernel_top/AESL_inst_pair_processor_kernel/grp_mask_generator_fu_208/grp_mask_generator_Pipeline_VITIS_LOOP_63_3_fu_1132/grp_mask_generator_Pipeline_VITIS_LOOP_63_3_fu_1132_activity.dataflowTxTooltipData</obj_property>
+            </wvobject>
+            <wvobject type="group" fp_name="/apatb_pair_processor_kernel_top/AESL_inst_pair_processor_kernel/grp_mask_generator_fu_208/grp_mask_generator_Pipeline_VITIS_LOOP_77_4_fu_1141/grp_mask_generator_Pipeline_VITIS_LOOP_77_4_fu_1141_activity">
+               <obj_property name="label">grp_mask_generator_Pipeline_VITIS_LOOP_77_4_fu_1141_activity</obj_property>
+               <obj_property name="DisplayName">label</obj_property>
+               <obj_property name="UseFullPath">true</obj_property>
+               <obj_property name="ElementShortName">grp_mask_generator_Pipeline_VITIS_LOOP_77_4_fu_1141_activity</obj_property>
+               <obj_property name="ObjectShortName">grp_mask_generator_Pipeline_VITIS_LOOP_77_4_fu_1141_activity</obj_property>
+               <obj_property name="Radix">UNSIGNEDDECRADIX</obj_property>
+               <obj_property name="WaveformStyle">STYLE_ENUM_TRANSACTION</obj_property>
+               <obj_property name="EnumTransactionColorTable">0=blank ffff=blank 0bad=#FF0000</obj_property>
+               <obj_property name="UseCustomSignalColor">true</obj_property>
+               <obj_property name="CustomSignalColor">turquoise</obj_property>
+               <obj_property name="EnumTransactionValueTable">65535=blank</obj_property>
+               <obj_property name="Render_Data">/apatb_pair_processor_kernel_top/AESL_inst_pair_processor_kernel/grp_mask_generator_fu_208/grp_mask_generator_Pipeline_VITIS_LOOP_77_4_fu_1141/grp_mask_generator_Pipeline_VITIS_LOOP_77_4_fu_1141_activity.dataflowTxWaveData.Cycles</obj_property>
+               <obj_property name="Value_Data">/apatb_pair_processor_kernel_top/AESL_inst_pair_processor_kernel/grp_mask_generator_fu_208/grp_mask_generator_Pipeline_VITIS_LOOP_77_4_fu_1141/grp_mask_generator_Pipeline_VITIS_LOOP_77_4_fu_1141_activity.dataflowTxWaveData.OutStanding</obj_property>
+               <obj_property name="Detail_Data">/apatb_pair_processor_kernel_top/AESL_inst_pair_processor_kernel/grp_mask_generator_fu_208/grp_mask_generator_Pipeline_VITIS_LOOP_77_4_fu_1141/grp_mask_generator_Pipeline_VITIS_LOOP_77_4_fu_1141_activity.dataflowTxTooltipData</obj_property>
+            </wvobject>
+         </wvobject>
+         <wvobject type="group" fp_name="/apatb_pair_processor_kernel_top/AESL_inst_pair_processor_kernel/grp_mask_generator_fu_213/grp_mask_generator_fu_213_activity">
+            <obj_property name="label">grp_mask_generator_fu_213_activity</obj_property>
+            <obj_property name="DisplayName">label</obj_property>
+            <obj_property name="UseFullPath">true</obj_property>
+            <obj_property name="ElementShortName">grp_mask_generator_fu_213_activity</obj_property>
+            <obj_property name="ObjectShortName">grp_mask_generator_fu_213_activity</obj_property>
+            <obj_property name="Radix">UNSIGNEDDECRADIX</obj_property>
+            <obj_property name="WaveformStyle">STYLE_ENUM_TRANSACTION</obj_property>
+            <obj_property name="EnumTransactionColorTable">0=blank ffff=blank 0bad=#FF0000</obj_property>
+            <obj_property name="UseCustomSignalColor">true</obj_property>
+            <obj_property name="CustomSignalColor">turquoise</obj_property>
+            <obj_property name="EnumTransactionValueTable">65535=blank</obj_property>
+            <obj_property name="Render_Data">/apatb_pair_processor_kernel_top/AESL_inst_pair_processor_kernel/grp_mask_generator_fu_213/grp_mask_generator_fu_213_activity.dataflowTxWaveData.Cycles</obj_property>
+            <obj_property name="Value_Data">/apatb_pair_processor_kernel_top/AESL_inst_pair_processor_kernel/grp_mask_generator_fu_213/grp_mask_generator_fu_213_activity.dataflowTxWaveData.OutStanding</obj_property>
+            <obj_property name="Detail_Data">/apatb_pair_processor_kernel_top/AESL_inst_pair_processor_kernel/grp_mask_generator_fu_213/grp_mask_generator_fu_213_activity.dataflowTxTooltipData</obj_property>
+            <wvobject type="group" fp_name="/apatb_pair_processor_kernel_top/AESL_inst_pair_processor_kernel/grp_mask_generator_fu_213/grp_mask_generator_Pipeline_VITIS_LOOP_45_1_fu_1125/grp_mask_generator_Pipeline_VITIS_LOOP_45_1_fu_1125_activity">
+               <obj_property name="label">grp_mask_generator_Pipeline_VITIS_LOOP_45_1_fu_1125_activity</obj_property>
+               <obj_property name="DisplayName">label</obj_property>
+               <obj_property name="UseFullPath">true</obj_property>
+               <obj_property name="ElementShortName">grp_mask_generator_Pipeline_VITIS_LOOP_45_1_fu_1125_activity</obj_property>
+               <obj_property name="ObjectShortName">grp_mask_generator_Pipeline_VITIS_LOOP_45_1_fu_1125_activity</obj_property>
+               <obj_property name="Radix">UNSIGNEDDECRADIX</obj_property>
+               <obj_property name="WaveformStyle">STYLE_ENUM_TRANSACTION</obj_property>
+               <obj_property name="EnumTransactionColorTable">0=blank ffff=blank 0bad=#FF0000</obj_property>
+               <obj_property name="UseCustomSignalColor">true</obj_property>
+               <obj_property name="CustomSignalColor">turquoise</obj_property>
+               <obj_property name="EnumTransactionValueTable">65535=blank</obj_property>
+               <obj_property name="Render_Data">/apatb_pair_processor_kernel_top/AESL_inst_pair_processor_kernel/grp_mask_generator_fu_213/grp_mask_generator_Pipeline_VITIS_LOOP_45_1_fu_1125/grp_mask_generator_Pipeline_VITIS_LOOP_45_1_fu_1125_activity.dataflowTxWaveData.Cycles</obj_property>
+               <obj_property name="Value_Data">/apatb_pair_processor_kernel_top/AESL_inst_pair_processor_kernel/grp_mask_generator_fu_213/grp_mask_generator_Pipeline_VITIS_LOOP_45_1_fu_1125/grp_mask_generator_Pipeline_VITIS_LOOP_45_1_fu_1125_activity.dataflowTxWaveData.OutStanding</obj_property>
+               <obj_property name="Detail_Data">/apatb_pair_processor_kernel_top/AESL_inst_pair_processor_kernel/grp_mask_generator_fu_213/grp_mask_generator_Pipeline_VITIS_LOOP_45_1_fu_1125/grp_mask_generator_Pipeline_VITIS_LOOP_45_1_fu_1125_activity.dataflowTxTooltipData</obj_property>
+            </wvobject>
+            <wvobject type="group" fp_name="/apatb_pair_processor_kernel_top/AESL_inst_pair_processor_kernel/grp_mask_generator_fu_213/grp_mask_generator_Pipeline_VITIS_LOOP_63_3_fu_1132/grp_mask_generator_Pipeline_VITIS_LOOP_63_3_fu_1132_activity">
+               <obj_property name="label">grp_mask_generator_Pipeline_VITIS_LOOP_63_3_fu_1132_activity</obj_property>
+               <obj_property name="DisplayName">label</obj_property>
+               <obj_property name="UseFullPath">true</obj_property>
+               <obj_property name="ElementShortName">grp_mask_generator_Pipeline_VITIS_LOOP_63_3_fu_1132_activity</obj_property>
+               <obj_property name="ObjectShortName">grp_mask_generator_Pipeline_VITIS_LOOP_63_3_fu_1132_activity</obj_property>
+               <obj_property name="Radix">UNSIGNEDDECRADIX</obj_property>
+               <obj_property name="WaveformStyle">STYLE_ENUM_TRANSACTION</obj_property>
+               <obj_property name="EnumTransactionColorTable">0=blank ffff=blank 0bad=#FF0000</obj_property>
+               <obj_property name="UseCustomSignalColor">true</obj_property>
+               <obj_property name="CustomSignalColor">turquoise</obj_property>
+               <obj_property name="EnumTransactionValueTable">65535=blank</obj_property>
+               <obj_property name="Render_Data">/apatb_pair_processor_kernel_top/AESL_inst_pair_processor_kernel/grp_mask_generator_fu_213/grp_mask_generator_Pipeline_VITIS_LOOP_63_3_fu_1132/grp_mask_generator_Pipeline_VITIS_LOOP_63_3_fu_1132_activity.dataflowTxWaveData.Cycles</obj_property>
+               <obj_property name="Value_Data">/apatb_pair_processor_kernel_top/AESL_inst_pair_processor_kernel/grp_mask_generator_fu_213/grp_mask_generator_Pipeline_VITIS_LOOP_63_3_fu_1132/grp_mask_generator_Pipeline_VITIS_LOOP_63_3_fu_1132_activity.dataflowTxWaveData.OutStanding</obj_property>
+               <obj_property name="Detail_Data">/apatb_pair_processor_kernel_top/AESL_inst_pair_processor_kernel/grp_mask_generator_fu_213/grp_mask_generator_Pipeline_VITIS_LOOP_63_3_fu_1132/grp_mask_generator_Pipeline_VITIS_LOOP_63_3_fu_1132_activity.dataflowTxTooltipData</obj_property>
+            </wvobject>
+            <wvobject type="group" fp_name="/apatb_pair_processor_kernel_top/AESL_inst_pair_processor_kernel/grp_mask_generator_fu_213/grp_mask_generator_Pipeline_VITIS_LOOP_77_4_fu_1141/grp_mask_generator_Pipeline_VITIS_LOOP_77_4_fu_1141_activity">
+               <obj_property name="label">grp_mask_generator_Pipeline_VITIS_LOOP_77_4_fu_1141_activity</obj_property>
+               <obj_property name="DisplayName">label</obj_property>
+               <obj_property name="UseFullPath">true</obj_property>
+               <obj_property name="ElementShortName">grp_mask_generator_Pipeline_VITIS_LOOP_77_4_fu_1141_activity</obj_property>
+               <obj_property name="ObjectShortName">grp_mask_generator_Pipeline_VITIS_LOOP_77_4_fu_1141_activity</obj_property>
+               <obj_property name="Radix">UNSIGNEDDECRADIX</obj_property>
+               <obj_property name="WaveformStyle">STYLE_ENUM_TRANSACTION</obj_property>
+               <obj_property name="EnumTransactionColorTable">0=blank ffff=blank 0bad=#FF0000</obj_property>
+               <obj_property name="UseCustomSignalColor">true</obj_property>
+               <obj_property name="CustomSignalColor">turquoise</obj_property>
+               <obj_property name="EnumTransactionValueTable">65535=blank</obj_property>
+               <obj_property name="Render_Data">/apatb_pair_processor_kernel_top/AESL_inst_pair_processor_kernel/grp_mask_generator_fu_213/grp_mask_generator_Pipeline_VITIS_LOOP_77_4_fu_1141/grp_mask_generator_Pipeline_VITIS_LOOP_77_4_fu_1141_activity.dataflowTxWaveData.Cycles</obj_property>
+               <obj_property name="Value_Data">/apatb_pair_processor_kernel_top/AESL_inst_pair_processor_kernel/grp_mask_generator_fu_213/grp_mask_generator_Pipeline_VITIS_LOOP_77_4_fu_1141/grp_mask_generator_Pipeline_VITIS_LOOP_77_4_fu_1141_activity.dataflowTxWaveData.OutStanding</obj_property>
+               <obj_property name="Detail_Data">/apatb_pair_processor_kernel_top/AESL_inst_pair_processor_kernel/grp_mask_generator_fu_213/grp_mask_generator_Pipeline_VITIS_LOOP_77_4_fu_1141/grp_mask_generator_Pipeline_VITIS_LOOP_77_4_fu_1141_activity.dataflowTxTooltipData</obj_property>
+            </wvobject>
+         </wvobject>
+         <wvobject type="group" fp_name="/apatb_pair_processor_kernel_top/AESL_inst_pair_processor_kernel/grp_pair_pipeline_fu_218/grp_pair_pipeline_fu_218_activity">
+            <obj_property name="label">grp_pair_pipeline_fu_218_activity</obj_property>
+            <obj_property name="DisplayName">label</obj_property>
+            <obj_property name="UseFullPath">true</obj_property>
+            <obj_property name="ElementShortName">grp_pair_pipeline_fu_218_activity</obj_property>
+            <obj_property name="ObjectShortName">grp_pair_pipeline_fu_218_activity</obj_property>
+            <obj_property name="Radix">UNSIGNEDDECRADIX</obj_property>
+            <obj_property name="WaveformStyle">STYLE_ENUM_TRANSACTION</obj_property>
+            <obj_property name="EnumTransactionColorTable">0=blank ffff=blank 0bad=#FF0000</obj_property>
+            <obj_property name="UseCustomSignalColor">true</obj_property>
+            <obj_property name="CustomSignalColor">turquoise</obj_property>
+            <obj_property name="EnumTransactionValueTable">65535=blank</obj_property>
+            <obj_property name="Render_Data">/apatb_pair_processor_kernel_top/AESL_inst_pair_processor_kernel/grp_pair_pipeline_fu_218/grp_pair_pipeline_fu_218_activity.dataflowTxWaveData.Cycles</obj_property>
+            <obj_property name="Value_Data">/apatb_pair_processor_kernel_top/AESL_inst_pair_processor_kernel/grp_pair_pipeline_fu_218/grp_pair_pipeline_fu_218_activity.dataflowTxWaveData.OutStanding</obj_property>
+            <obj_property name="Detail_Data">/apatb_pair_processor_kernel_top/AESL_inst_pair_processor_kernel/grp_pair_pipeline_fu_218/grp_pair_pipeline_fu_218_activity.dataflowTxTooltipData</obj_property>
+            <wvobject type="group" fp_name="/apatb_pair_processor_kernel_top/AESL_inst_pair_processor_kernel/grp_pair_pipeline_fu_218/pair_picker_U0/pair_picker_U0_activity">
+               <obj_property name="label">pair_picker_U0_activity</obj_property>
+               <obj_property name="DisplayName">label</obj_property>
+               <obj_property name="UseFullPath">true</obj_property>
+               <obj_property name="ElementShortName">pair_picker_U0_activity</obj_property>
+               <obj_property name="ObjectShortName">pair_picker_U0_activity</obj_property>
+               <obj_property name="Radix">UNSIGNEDDECRADIX</obj_property>
+               <obj_property name="WaveformStyle">STYLE_ENUM_TRANSACTION</obj_property>
+               <obj_property name="EnumTransactionColorTable">0=blank ffff=blank 0bad=#FF0000</obj_property>
+               <obj_property name="UseCustomSignalColor">true</obj_property>
+               <obj_property name="CustomSignalColor">turquoise</obj_property>
+               <obj_property name="EnumTransactionValueTable">65535=blank</obj_property>
+               <obj_property name="Render_Data">/apatb_pair_processor_kernel_top/AESL_inst_pair_processor_kernel/grp_pair_pipeline_fu_218/pair_picker_U0/pair_picker_U0_activity.dataflowTxWaveData.Cycles</obj_property>
+               <obj_property name="Value_Data">/apatb_pair_processor_kernel_top/AESL_inst_pair_processor_kernel/grp_pair_pipeline_fu_218/pair_picker_U0/pair_picker_U0_activity.dataflowTxWaveData.OutStanding</obj_property>
+               <obj_property name="Detail_Data">/apatb_pair_processor_kernel_top/AESL_inst_pair_processor_kernel/grp_pair_pipeline_fu_218/pair_picker_U0/pair_picker_U0_activity.dataflowTxTooltipData</obj_property>
+               <wvobject type="group" fp_name="/apatb_pair_processor_kernel_top/AESL_inst_pair_processor_kernel/grp_pair_pipeline_fu_218/pair_picker_U0/grp_pair_picker_Pipeline_VITIS_LOOP_174_2_fu_138/grp_pair_picker_Pipeline_VITIS_LOOP_174_2_fu_138_activity">
+                  <obj_property name="label">grp_pair_picker_Pipeline_VITIS_LOOP_174_2_fu_138_activity</obj_property>
+                  <obj_property name="DisplayName">label</obj_property>
+                  <obj_property name="UseFullPath">true</obj_property>
+                  <obj_property name="ElementShortName">grp_pair_picker_Pipeline_VITIS_LOOP_174_2_fu_138_activity</obj_property>
+                  <obj_property name="ObjectShortName">grp_pair_picker_Pipeline_VITIS_LOOP_174_2_fu_138_activity</obj_property>
+                  <obj_property name="Radix">UNSIGNEDDECRADIX</obj_property>
+                  <obj_property name="WaveformStyle">STYLE_ENUM_TRANSACTION</obj_property>
+                  <obj_property name="EnumTransactionColorTable">0=blank ffff=blank 0bad=#FF0000</obj_property>
+                  <obj_property name="UseCustomSignalColor">true</obj_property>
+                  <obj_property name="CustomSignalColor">turquoise</obj_property>
+                  <obj_property name="EnumTransactionValueTable">65535=blank</obj_property>
+                  <obj_property name="Render_Data">/apatb_pair_processor_kernel_top/AESL_inst_pair_processor_kernel/grp_pair_pipeline_fu_218/pair_picker_U0/grp_pair_picker_Pipeline_VITIS_LOOP_174_2_fu_138/grp_pair_picker_Pipeline_VITIS_LOOP_174_2_fu_138_activity.dataflowTxWaveData.Cycles</obj_property>
+                  <obj_property name="Value_Data">/apatb_pair_processor_kernel_top/AESL_inst_pair_processor_kernel/grp_pair_pipeline_fu_218/pair_picker_U0/grp_pair_picker_Pipeline_VITIS_LOOP_174_2_fu_138/grp_pair_picker_Pipeline_VITIS_LOOP_174_2_fu_138_activity.dataflowTxWaveData.OutStanding</obj_property>
+                  <obj_property name="Detail_Data">/apatb_pair_processor_kernel_top/AESL_inst_pair_processor_kernel/grp_pair_pipeline_fu_218/pair_picker_U0/grp_pair_picker_Pipeline_VITIS_LOOP_174_2_fu_138/grp_pair_picker_Pipeline_VITIS_LOOP_174_2_fu_138_activity.dataflowTxTooltipData</obj_property>
+               </wvobject>
+            </wvobject>
+            <wvobject type="group" fp_name="/apatb_pair_processor_kernel_top/AESL_inst_pair_processor_kernel/grp_pair_pipeline_fu_218/anglefft_chooser_U0/anglefft_chooser_U0_activity">
+               <obj_property name="label">anglefft_chooser_U0_activity</obj_property>
+               <obj_property name="DisplayName">label</obj_property>
+               <obj_property name="UseFullPath">true</obj_property>
+               <obj_property name="ElementShortName">anglefft_chooser_U0_activity</obj_property>
+               <obj_property name="ObjectShortName">anglefft_chooser_U0_activity</obj_property>
+               <obj_property name="Radix">UNSIGNEDDECRADIX</obj_property>
+               <obj_property name="WaveformStyle">STYLE_ENUM_TRANSACTION</obj_property>
+               <obj_property name="EnumTransactionColorTable">0=blank ffff=blank 0bad=#FF0000</obj_property>
+               <obj_property name="UseCustomSignalColor">true</obj_property>
+               <obj_property name="CustomSignalColor">turquoise</obj_property>
+               <obj_property name="EnumTransactionValueTable">65535=blank</obj_property>
+               <obj_property name="Render_Data">/apatb_pair_processor_kernel_top/AESL_inst_pair_processor_kernel/grp_pair_pipeline_fu_218/anglefft_chooser_U0/anglefft_chooser_U0_activity.dataflowTxWaveData.Cycles</obj_property>
+               <obj_property name="Value_Data">/apatb_pair_processor_kernel_top/AESL_inst_pair_processor_kernel/grp_pair_pipeline_fu_218/anglefft_chooser_U0/anglefft_chooser_U0_activity.dataflowTxWaveData.OutStanding</obj_property>
+               <obj_property name="Detail_Data">/apatb_pair_processor_kernel_top/AESL_inst_pair_processor_kernel/grp_pair_pipeline_fu_218/anglefft_chooser_U0/anglefft_chooser_U0_activity.dataflowTxTooltipData</obj_property>
+               <wvobject type="group" fp_name="/apatb_pair_processor_kernel_top/AESL_inst_pair_processor_kernel/grp_pair_pipeline_fu_218/anglefft_chooser_U0/grp_anglefft_chooser_Pipeline_VITIS_LOOP_125_1_fu_52/grp_anglefft_chooser_Pipeline_VITIS_LOOP_125_1_fu_52_activity">
+                  <obj_property name="label">grp_anglefft_chooser_Pipeline_VITIS_LOOP_125_1_fu_52_activity</obj_property>
+                  <obj_property name="DisplayName">label</obj_property>
+                  <obj_property name="UseFullPath">true</obj_property>
+                  <obj_property name="ElementShortName">grp_anglefft_chooser_Pipeline_VITIS_LOOP_125_1_fu_52_activity</obj_property>
+                  <obj_property name="ObjectShortName">grp_anglefft_chooser_Pipeline_VITIS_LOOP_125_1_fu_52_activity</obj_property>
+                  <obj_property name="Radix">UNSIGNEDDECRADIX</obj_property>
+                  <obj_property name="WaveformStyle">STYLE_ENUM_TRANSACTION</obj_property>
+                  <obj_property name="EnumTransactionColorTable">0=blank ffff=blank 0bad=#FF0000</obj_property>
+                  <obj_property name="UseCustomSignalColor">true</obj_property>
+                  <obj_property name="CustomSignalColor">turquoise</obj_property>
+                  <obj_property name="EnumTransactionValueTable">65535=blank</obj_property>
+                  <obj_property name="Render_Data">/apatb_pair_processor_kernel_top/AESL_inst_pair_processor_kernel/grp_pair_pipeline_fu_218/anglefft_chooser_U0/grp_anglefft_chooser_Pipeline_VITIS_LOOP_125_1_fu_52/grp_anglefft_chooser_Pipeline_VITIS_LOOP_125_1_fu_52_activity.dataflowTxWaveData.Cycles</obj_property>
+                  <obj_property name="Value_Data">/apatb_pair_processor_kernel_top/AESL_inst_pair_processor_kernel/grp_pair_pipeline_fu_218/anglefft_chooser_U0/grp_anglefft_chooser_Pipeline_VITIS_LOOP_125_1_fu_52/grp_anglefft_chooser_Pipeline_VITIS_LOOP_125_1_fu_52_activity.dataflowTxWaveData.OutStanding</obj_property>
+                  <obj_property name="Detail_Data">/apatb_pair_processor_kernel_top/AESL_inst_pair_processor_kernel/grp_pair_pipeline_fu_218/anglefft_chooser_U0/grp_anglefft_chooser_Pipeline_VITIS_LOOP_125_1_fu_52/grp_anglefft_chooser_Pipeline_VITIS_LOOP_125_1_fu_52_activity.dataflowTxTooltipData</obj_property>
+               </wvobject>
+            </wvobject>
+            <wvobject type="group" fp_name="/apatb_pair_processor_kernel_top/AESL_inst_pair_processor_kernel/grp_pair_pipeline_fu_218/angle_cost_processor_U0/angle_cost_processor_U0_activity">
+               <obj_property name="label">angle_cost_processor_U0_activity</obj_property>
+               <obj_property name="DisplayName">label</obj_property>
+               <obj_property name="UseFullPath">true</obj_property>
+               <obj_property name="ElementShortName">angle_cost_processor_U0_activity</obj_property>
+               <obj_property name="ObjectShortName">angle_cost_processor_U0_activity</obj_property>
+               <obj_property name="Radix">UNSIGNEDDECRADIX</obj_property>
+               <obj_property name="WaveformStyle">STYLE_ENUM_TRANSACTION</obj_property>
+               <obj_property name="EnumTransactionColorTable">0=blank ffff=blank 0bad=#FF0000</obj_property>
+               <obj_property name="UseCustomSignalColor">true</obj_property>
+               <obj_property name="CustomSignalColor">turquoise</obj_property>
+               <obj_property name="EnumTransactionValueTable">65535=blank</obj_property>
+               <obj_property name="Render_Data">/apatb_pair_processor_kernel_top/AESL_inst_pair_processor_kernel/grp_pair_pipeline_fu_218/angle_cost_processor_U0/angle_cost_processor_U0_activity.dataflowTxWaveData.Cycles</obj_property>
+               <obj_property name="Value_Data">/apatb_pair_processor_kernel_top/AESL_inst_pair_processor_kernel/grp_pair_pipeline_fu_218/angle_cost_processor_U0/angle_cost_processor_U0_activity.dataflowTxWaveData.OutStanding</obj_property>
+               <obj_property name="Detail_Data">/apatb_pair_processor_kernel_top/AESL_inst_pair_processor_kernel/grp_pair_pipeline_fu_218/angle_cost_processor_U0/angle_cost_processor_U0_activity.dataflowTxTooltipData</obj_property>
+               <wvobject type="group" fp_name="/apatb_pair_processor_kernel_top/AESL_inst_pair_processor_kernel/grp_pair_pipeline_fu_218/angle_cost_processor_U0/grp_angle_cost_processor_Pipeline_VITIS_LOOP_159_3_fu_155/grp_angle_cost_processor_Pipeline_VITIS_LOOP_159_3_fu_155_activity">
+                  <obj_property name="label">grp_angle_cost_processor_Pipeline_VITIS_LOOP_159_3_fu_155_activity</obj_property>
+                  <obj_property name="DisplayName">label</obj_property>
+                  <obj_property name="UseFullPath">true</obj_property>
+                  <obj_property name="ElementShortName">grp_angle_cost_processor_Pipeline_VITIS_LOOP_159_3_fu_155_activity</obj_property>
+                  <obj_property name="ObjectShortName">grp_angle_cost_processor_Pipeline_VITIS_LOOP_159_3_fu_155_activity</obj_property>
+                  <obj_property name="Radix">UNSIGNEDDECRADIX</obj_property>
+                  <obj_property name="WaveformStyle">STYLE_ENUM_TRANSACTION</obj_property>
+                  <obj_property name="EnumTransactionColorTable">0=blank ffff=blank 0bad=#FF0000</obj_property>
+                  <obj_property name="UseCustomSignalColor">true</obj_property>
+                  <obj_property name="CustomSignalColor">turquoise</obj_property>
+                  <obj_property name="EnumTransactionValueTable">65535=blank</obj_property>
+                  <obj_property name="Render_Data">/apatb_pair_processor_kernel_top/AESL_inst_pair_processor_kernel/grp_pair_pipeline_fu_218/angle_cost_processor_U0/grp_angle_cost_processor_Pipeline_VITIS_LOOP_159_3_fu_155/grp_angle_cost_processor_Pipeline_VITIS_LOOP_159_3_fu_155_activity.dataflowTxWaveData.Cycles</obj_property>
+                  <obj_property name="Value_Data">/apatb_pair_processor_kernel_top/AESL_inst_pair_processor_kernel/grp_pair_pipeline_fu_218/angle_cost_processor_U0/grp_angle_cost_processor_Pipeline_VITIS_LOOP_159_3_fu_155/grp_angle_cost_processor_Pipeline_VITIS_LOOP_159_3_fu_155_activity.dataflowTxWaveData.OutStanding</obj_property>
+                  <obj_property name="Detail_Data">/apatb_pair_processor_kernel_top/AESL_inst_pair_processor_kernel/grp_pair_pipeline_fu_218/angle_cost_processor_U0/grp_angle_cost_processor_Pipeline_VITIS_LOOP_159_3_fu_155/grp_angle_cost_processor_Pipeline_VITIS_LOOP_159_3_fu_155_activity.dataflowTxTooltipData</obj_property>
+               </wvobject>
+            </wvobject>
+            <wvobject type="group" fp_name="/apatb_pair_processor_kernel_top/AESL_inst_pair_processor_kernel/grp_pair_pipeline_fu_218/correlation_cost_processor_U0/correlation_cost_processor_U0_activity">
+               <obj_property name="label">correlation_cost_processor_U0_activity</obj_property>
+               <obj_property name="DisplayName">label</obj_property>
+               <obj_property name="UseFullPath">true</obj_property>
+               <obj_property name="ElementShortName">correlation_cost_processor_U0_activity</obj_property>
+               <obj_property name="ObjectShortName">correlation_cost_processor_U0_activity</obj_property>
+               <obj_property name="Radix">UNSIGNEDDECRADIX</obj_property>
+               <obj_property name="WaveformStyle">STYLE_ENUM_TRANSACTION</obj_property>
+               <obj_property name="EnumTransactionColorTable">0=blank ffff=blank 0bad=#FF0000</obj_property>
+               <obj_property name="UseCustomSignalColor">true</obj_property>
+               <obj_property name="CustomSignalColor">turquoise</obj_property>
+               <obj_property name="EnumTransactionValueTable">65535=blank</obj_property>
+               <obj_property name="Render_Data">/apatb_pair_processor_kernel_top/AESL_inst_pair_processor_kernel/grp_pair_pipeline_fu_218/correlation_cost_processor_U0/correlation_cost_processor_U0_activity.dataflowTxWaveData.Cycles</obj_property>
+               <obj_property name="Value_Data">/apatb_pair_processor_kernel_top/AESL_inst_pair_processor_kernel/grp_pair_pipeline_fu_218/correlation_cost_processor_U0/correlation_cost_processor_U0_activity.dataflowTxWaveData.OutStanding</obj_property>
+               <obj_property name="Detail_Data">/apatb_pair_processor_kernel_top/AESL_inst_pair_processor_kernel/grp_pair_pipeline_fu_218/correlation_cost_processor_U0/correlation_cost_processor_U0_activity.dataflowTxTooltipData</obj_property>
+               <wvobject type="group" fp_name="/apatb_pair_processor_kernel_top/AESL_inst_pair_processor_kernel/grp_pair_pipeline_fu_218/correlation_cost_processor_U0/grp_correlation_cost_processor_Pipeline_VITIS_LOOP_202_1_fu_63/grp_correlation_cost_processor_Pipeline_VITIS_LOOP_202_1_fu_63_activity">
+                  <obj_property name="label">grp_correlation_cost_processor_Pipeline_VITIS_LOOP_202_1_fu_63_activity</obj_property>
+                  <obj_property name="DisplayName">label</obj_property>
+                  <obj_property name="UseFullPath">true</obj_property>
+                  <obj_property name="ElementShortName">grp_correlation_cost_processor_Pipeline_VITIS_LOOP_202_1_fu_63_activity</obj_property>
+                  <obj_property name="ObjectShortName">grp_correlation_cost_processor_Pipeline_VITIS_LOOP_202_1_fu_63_activity</obj_property>
+                  <obj_property name="Radix">UNSIGNEDDECRADIX</obj_property>
+                  <obj_property name="WaveformStyle">STYLE_ENUM_TRANSACTION</obj_property>
+                  <obj_property name="EnumTransactionColorTable">0=blank ffff=blank 0bad=#FF0000</obj_property>
+                  <obj_property name="UseCustomSignalColor">true</obj_property>
+                  <obj_property name="CustomSignalColor">turquoise</obj_property>
+                  <obj_property name="EnumTransactionValueTable">65535=blank</obj_property>
+                  <obj_property name="Render_Data">/apatb_pair_processor_kernel_top/AESL_inst_pair_processor_kernel/grp_pair_pipeline_fu_218/correlation_cost_processor_U0/grp_correlation_cost_processor_Pipeline_VITIS_LOOP_202_1_fu_63/grp_correlation_cost_processor_Pipeline_VITIS_LOOP_202_1_fu_63_activity.dataflowTxWaveData.Cycles</obj_property>
+                  <obj_property name="Value_Data">/apatb_pair_processor_kernel_top/AESL_inst_pair_processor_kernel/grp_pair_pipeline_fu_218/correlation_cost_processor_U0/grp_correlation_cost_processor_Pipeline_VITIS_LOOP_202_1_fu_63/grp_correlation_cost_processor_Pipeline_VITIS_LOOP_202_1_fu_63_activity.dataflowTxWaveData.OutStanding</obj_property>
+                  <obj_property name="Detail_Data">/apatb_pair_processor_kernel_top/AESL_inst_pair_processor_kernel/grp_pair_pipeline_fu_218/correlation_cost_processor_U0/grp_correlation_cost_processor_Pipeline_VITIS_LOOP_202_1_fu_63/grp_correlation_cost_processor_Pipeline_VITIS_LOOP_202_1_fu_63_activity.dataflowTxTooltipData</obj_property>
+               </wvobject>
+            </wvobject>
+            <wvobject type="group" fp_name="/apatb_pair_processor_kernel_top/AESL_inst_pair_processor_kernel/grp_pair_pipeline_fu_218/amplitude_cost_processor_U0/amplitude_cost_processor_U0_activity">
+               <obj_property name="label">amplitude_cost_processor_U0_activity</obj_property>
+               <obj_property name="DisplayName">label</obj_property>
+               <obj_property name="UseFullPath">true</obj_property>
+               <obj_property name="ElementShortName">amplitude_cost_processor_U0_activity</obj_property>
+               <obj_property name="ObjectShortName">amplitude_cost_processor_U0_activity</obj_property>
+               <obj_property name="Radix">UNSIGNEDDECRADIX</obj_property>
+               <obj_property name="WaveformStyle">STYLE_ENUM_TRANSACTION</obj_property>
+               <obj_property name="EnumTransactionColorTable">0=blank ffff=blank 0bad=#FF0000</obj_property>
+               <obj_property name="UseCustomSignalColor">true</obj_property>
+               <obj_property name="CustomSignalColor">turquoise</obj_property>
+               <obj_property name="EnumTransactionValueTable">65535=blank</obj_property>
+               <obj_property name="Render_Data">/apatb_pair_processor_kernel_top/AESL_inst_pair_processor_kernel/grp_pair_pipeline_fu_218/amplitude_cost_processor_U0/amplitude_cost_processor_U0_activity.dataflowTxWaveData.Cycles</obj_property>
+               <obj_property name="Value_Data">/apatb_pair_processor_kernel_top/AESL_inst_pair_processor_kernel/grp_pair_pipeline_fu_218/amplitude_cost_processor_U0/amplitude_cost_processor_U0_activity.dataflowTxWaveData.OutStanding</obj_property>
+               <obj_property name="Detail_Data">/apatb_pair_processor_kernel_top/AESL_inst_pair_processor_kernel/grp_pair_pipeline_fu_218/amplitude_cost_processor_U0/amplitude_cost_processor_U0_activity.dataflowTxTooltipData</obj_property>
+               <wvobject type="group" fp_name="/apatb_pair_processor_kernel_top/AESL_inst_pair_processor_kernel/grp_pair_pipeline_fu_218/amplitude_cost_processor_U0/grp_amplitude_cost_processor_Pipeline_VITIS_LOOP_238_1_fu_47/grp_amplitude_cost_processor_Pipeline_VITIS_LOOP_238_1_fu_47_activity">
+                  <obj_property name="label">grp_amplitude_cost_processor_Pipeline_VITIS_LOOP_238_1_fu_47_activity</obj_property>
+                  <obj_property name="DisplayName">label</obj_property>
+                  <obj_property name="UseFullPath">true</obj_property>
+                  <obj_property name="ElementShortName">grp_amplitude_cost_processor_Pipeline_VITIS_LOOP_238_1_fu_47_activity</obj_property>
+                  <obj_property name="ObjectShortName">grp_amplitude_cost_processor_Pipeline_VITIS_LOOP_238_1_fu_47_activity</obj_property>
+                  <obj_property name="Radix">UNSIGNEDDECRADIX</obj_property>
+                  <obj_property name="WaveformStyle">STYLE_ENUM_TRANSACTION</obj_property>
+                  <obj_property name="EnumTransactionColorTable">0=blank ffff=blank 0bad=#FF0000</obj_property>
+                  <obj_property name="UseCustomSignalColor">true</obj_property>
+                  <obj_property name="CustomSignalColor">turquoise</obj_property>
+                  <obj_property name="EnumTransactionValueTable">65535=blank</obj_property>
+                  <obj_property name="Render_Data">/apatb_pair_processor_kernel_top/AESL_inst_pair_processor_kernel/grp_pair_pipeline_fu_218/amplitude_cost_processor_U0/grp_amplitude_cost_processor_Pipeline_VITIS_LOOP_238_1_fu_47/grp_amplitude_cost_processor_Pipeline_VITIS_LOOP_238_1_fu_47_activity.dataflowTxWaveData.Cycles</obj_property>
+                  <obj_property name="Value_Data">/apatb_pair_processor_kernel_top/AESL_inst_pair_processor_kernel/grp_pair_pipeline_fu_218/amplitude_cost_processor_U0/grp_amplitude_cost_processor_Pipeline_VITIS_LOOP_238_1_fu_47/grp_amplitude_cost_processor_Pipeline_VITIS_LOOP_238_1_fu_47_activity.dataflowTxWaveData.OutStanding</obj_property>
+                  <obj_property name="Detail_Data">/apatb_pair_processor_kernel_top/AESL_inst_pair_processor_kernel/grp_pair_pipeline_fu_218/amplitude_cost_processor_U0/grp_amplitude_cost_processor_Pipeline_VITIS_LOOP_238_1_fu_47/grp_amplitude_cost_processor_Pipeline_VITIS_LOOP_238_1_fu_47_activity.dataflowTxTooltipData</obj_property>
+               </wvobject>
+            </wvobject>
+            <wvobject type="group" fp_name="/apatb_pair_processor_kernel_top/AESL_inst_pair_processor_kernel/grp_pair_pipeline_fu_218/storeback_U0/storeback_U0_activity">
+               <obj_property name="label">storeback_U0_activity</obj_property>
+               <obj_property name="DisplayName">label</obj_property>
+               <obj_property name="UseFullPath">true</obj_property>
+               <obj_property name="ElementShortName">storeback_U0_activity</obj_property>
+               <obj_property name="ObjectShortName">storeback_U0_activity</obj_property>
+               <obj_property name="Radix">UNSIGNEDDECRADIX</obj_property>
+               <obj_property name="WaveformStyle">STYLE_ENUM_TRANSACTION</obj_property>
+               <obj_property name="EnumTransactionColorTable">0=blank ffff=blank 0bad=#FF0000</obj_property>
+               <obj_property name="UseCustomSignalColor">true</obj_property>
+               <obj_property name="CustomSignalColor">turquoise</obj_property>
+               <obj_property name="EnumTransactionValueTable">65535=blank</obj_property>
+               <obj_property name="Render_Data">/apatb_pair_processor_kernel_top/AESL_inst_pair_processor_kernel/grp_pair_pipeline_fu_218/storeback_U0/storeback_U0_activity.dataflowTxWaveData.Cycles</obj_property>
+               <obj_property name="Value_Data">/apatb_pair_processor_kernel_top/AESL_inst_pair_processor_kernel/grp_pair_pipeline_fu_218/storeback_U0/storeback_U0_activity.dataflowTxWaveData.OutStanding</obj_property>
+               <obj_property name="Detail_Data">/apatb_pair_processor_kernel_top/AESL_inst_pair_processor_kernel/grp_pair_pipeline_fu_218/storeback_U0/storeback_U0_activity.dataflowTxTooltipData</obj_property>
+            </wvobject>
+         </wvobject>
+      </wvobject>
+   </wvobject>
+   <wvobject type="protoinst" fp_name="/apatb_pair_processor_kernel_top/AESL_inst_pair_processor_kernel//AESL_inst_pair_processor_kernel_activity">
+      <obj_property name="ElementShortName">AESL_inst_pair_processor_kernel_activity</obj_property>
+      <obj_property name="ObjectShortName">AESL_inst_pair_processor_kernel_activity</obj_property>
+   </wvobject>
+   <wvobject type="group" fp_name="AESL_inst_pair_processor_kernel_group">
+      <obj_property name="label">AESL_inst_pair_processor_kernel</obj_property>
+      <obj_property name="DisplayName">label</obj_property>
+      <wvobject type="protoinst" fp_name="/apatb_pair_processor_kernel_top/AESL_inst_pair_processor_kernel/grp_pair_processor_kernel_Pipeline_VITIS_LOOP_14_1_VITIS_LOOP_15_2_fu_160/grp_pair_processor_kernel_Pipeline_VITIS_LOOP_14_1_VITIS_LOOP_15_2_fu_160_activity">
+         <obj_property name="ElementShortName">grp_pair_processor_kernel_Pipeline_VITIS_LOOP_14_1_VITIS_LOOP_15_2_fu_160_activity</obj_property>
+         <obj_property name="ObjectShortName">grp_pair_processor_kernel_Pipeline_VITIS_LOOP_14_1_VITIS_LOOP_15_2_fu_160_activity</obj_property>
+      </wvobject>
+      <wvobject type="protoinst" fp_name="/apatb_pair_processor_kernel_top/AESL_inst_pair_processor_kernel/grp_pair_processor_kernel_Pipeline_VITIS_LOOP_14_1_VITIS_LOOP_15_21_fu_167/grp_pair_processor_kernel_Pipeline_VITIS_LOOP_14_1_VITIS_LOOP_15_21_fu_167_activity">
+         <obj_property name="ElementShortName">grp_pair_processor_kernel_Pipeline_VITIS_LOOP_14_1_VITIS_LOOP_15_21_fu_167_activity</obj_property>
+         <obj_property name="ObjectShortName">grp_pair_processor_kernel_Pipeline_VITIS_LOOP_14_1_VITIS_LOOP_15_21_fu_167_activity</obj_property>
+      </wvobject>
+      <wvobject type="protoinst" fp_name="/apatb_pair_processor_kernel_top/AESL_inst_pair_processor_kernel/grp_pair_processor_kernel_Pipeline_VITIS_LOOP_14_1_VITIS_LOOP_15_22_fu_174/grp_pair_processor_kernel_Pipeline_VITIS_LOOP_14_1_VITIS_LOOP_15_22_fu_174_activity">
+         <obj_property name="ElementShortName">grp_pair_processor_kernel_Pipeline_VITIS_LOOP_14_1_VITIS_LOOP_15_22_fu_174_activity</obj_property>
+         <obj_property name="ObjectShortName">grp_pair_processor_kernel_Pipeline_VITIS_LOOP_14_1_VITIS_LOOP_15_22_fu_174_activity</obj_property>
+      </wvobject>
+      <wvobject type="protoinst" fp_name="/apatb_pair_processor_kernel_top/AESL_inst_pair_processor_kernel/grp_pair_processor_kernel_Pipeline_VITIS_LOOP_103_1_fu_181/grp_pair_processor_kernel_Pipeline_VITIS_LOOP_103_1_fu_181_activity">
+         <obj_property name="ElementShortName">grp_pair_processor_kernel_Pipeline_VITIS_LOOP_103_1_fu_181_activity</obj_property>
+         <obj_property name="ObjectShortName">grp_pair_processor_kernel_Pipeline_VITIS_LOOP_103_1_fu_181_activity</obj_property>
+      </wvobject>
+      <wvobject type="protoinst" fp_name="/apatb_pair_processor_kernel_top/AESL_inst_pair_processor_kernel/grp_mask_generator_fu_203/grp_mask_generator_fu_203_activity">
+         <obj_property name="ElementShortName">grp_mask_generator_fu_203_activity</obj_property>
+         <obj_property name="ObjectShortName">grp_mask_generator_fu_203_activity</obj_property>
+      </wvobject>
+      <wvobject type="protoinst" fp_name="/apatb_pair_processor_kernel_top/AESL_inst_pair_processor_kernel/grp_mask_generator_fu_208/grp_mask_generator_fu_208_activity">
+         <obj_property name="ElementShortName">grp_mask_generator_fu_208_activity</obj_property>
+         <obj_property name="ObjectShortName">grp_mask_generator_fu_208_activity</obj_property>
+      </wvobject>
+      <wvobject type="protoinst" fp_name="/apatb_pair_processor_kernel_top/AESL_inst_pair_processor_kernel/grp_mask_generator_fu_213/grp_mask_generator_fu_213_activity">
+         <obj_property name="ElementShortName">grp_mask_generator_fu_213_activity</obj_property>
+         <obj_property name="ObjectShortName">grp_mask_generator_fu_213_activity</obj_property>
+      </wvobject>
+      <wvobject type="protoinst" fp_name="/apatb_pair_processor_kernel_top/AESL_inst_pair_processor_kernel/grp_pair_pipeline_fu_218/grp_pair_pipeline_fu_218_activity">
+         <obj_property name="ElementShortName">grp_pair_pipeline_fu_218_activity</obj_property>
+         <obj_property name="ObjectShortName">grp_pair_pipeline_fu_218_activity</obj_property>
+      </wvobject>
+      <wvobject type="group" fp_name="AESL_inst_pair_processor_kernel_Handshake_group">
+         <obj_property name="label">Block-level handshake</obj_property>
+         <obj_property name="DisplayName">label</obj_property>
+         <wvobject type="logic" fp_name="/apatb_pair_processor_kernel_top/AESL_inst_pair_processor_kernel/ap_start">
+            <obj_property name="ElementShortName">ap_start</obj_property>
+            <obj_property name="ObjectShortName">ap_start</obj_property>
+         </wvobject>
+         <wvobject type="logic" fp_name="/apatb_pair_processor_kernel_top/AESL_inst_pair_processor_kernel/ap_ready">
+            <obj_property name="ElementShortName">ap_ready</obj_property>
+            <obj_property name="ObjectShortName">ap_ready</obj_property>
+         </wvobject>
+         <wvobject type="logic" fp_name="/apatb_pair_processor_kernel_top/AESL_inst_pair_processor_kernel/ap_done">
+            <obj_property name="ElementShortName">ap_done</obj_property>
+            <obj_property name="ObjectShortName">ap_done</obj_property>
+         </wvobject>
+         <wvobject type="logic" fp_name="/apatb_pair_processor_kernel_top/AESL_inst_pair_processor_kernel/ap_continue">
+            <obj_property name="ElementShortName">ap_continue</obj_property>
+            <obj_property name="ObjectShortName">ap_continue</obj_property>
+         </wvobject>
+      </wvobject>
+      <wvobject type="group" fp_name="grp_pair_processor_kernel_Pipeline_VITIS_LOOP_14_1_VITIS_LOOP_15_2_fu_160_group">
+         <obj_property name="label">grp_pair_processor_kernel_Pipeline_VITIS_LOOP_14_1_VITIS_LOOP_15_2_fu_160</obj_property>
+         <obj_property name="DisplayName">label</obj_property>
+         <wvobject type="group" fp_name="grp_pair_processor_kernel_Pipeline_VITIS_LOOP_14_1_VITIS_LOOP_15_2_fu_160_Handshake_group">
+            <obj_property name="label">Block-level handshake</obj_property>
+            <obj_property name="DisplayName">label</obj_property>
+            <wvobject type="logic" fp_name="/apatb_pair_processor_kernel_top/AESL_inst_pair_processor_kernel/grp_pair_processor_kernel_Pipeline_VITIS_LOOP_14_1_VITIS_LOOP_15_2_fu_160/ap_start">
+               <obj_property name="ElementShortName">ap_start</obj_property>
+               <obj_property name="ObjectShortName">ap_start</obj_property>
+            </wvobject>
+            <wvobject type="logic" fp_name="/apatb_pair_processor_kernel_top/AESL_inst_pair_processor_kernel/grp_pair_processor_kernel_Pipeline_VITIS_LOOP_14_1_VITIS_LOOP_15_2_fu_160/ap_ready">
+               <obj_property name="ElementShortName">ap_ready</obj_property>
+               <obj_property name="ObjectShortName">ap_ready</obj_property>
+            </wvobject>
+            <wvobject type="logic" fp_name="/apatb_pair_processor_kernel_top/AESL_inst_pair_processor_kernel/grp_pair_processor_kernel_Pipeline_VITIS_LOOP_14_1_VITIS_LOOP_15_2_fu_160/ap_done">
+               <obj_property name="ElementShortName">ap_done</obj_property>
+               <obj_property name="ObjectShortName">ap_done</obj_property>
+            </wvobject>
+         </wvobject>
+      </wvobject>
+      <wvobject type="group" fp_name="grp_pair_processor_kernel_Pipeline_VITIS_LOOP_14_1_VITIS_LOOP_15_21_fu_167_group">
+         <obj_property name="label">grp_pair_processor_kernel_Pipeline_VITIS_LOOP_14_1_VITIS_LOOP_15_21_fu_167</obj_property>
+         <obj_property name="DisplayName">label</obj_property>
+         <wvobject type="group" fp_name="grp_pair_processor_kernel_Pipeline_VITIS_LOOP_14_1_VITIS_LOOP_15_21_fu_167_Handshake_group">
+            <obj_property name="label">Block-level handshake</obj_property>
+            <obj_property name="DisplayName">label</obj_property>
+            <wvobject type="logic" fp_name="/apatb_pair_processor_kernel_top/AESL_inst_pair_processor_kernel/grp_pair_processor_kernel_Pipeline_VITIS_LOOP_14_1_VITIS_LOOP_15_21_fu_167/ap_start">
+               <obj_property name="ElementShortName">ap_start</obj_property>
+               <obj_property name="ObjectShortName">ap_start</obj_property>
+            </wvobject>
+            <wvobject type="logic" fp_name="/apatb_pair_processor_kernel_top/AESL_inst_pair_processor_kernel/grp_pair_processor_kernel_Pipeline_VITIS_LOOP_14_1_VITIS_LOOP_15_21_fu_167/ap_ready">
+               <obj_property name="ElementShortName">ap_ready</obj_property>
+               <obj_property name="ObjectShortName">ap_ready</obj_property>
+            </wvobject>
+            <wvobject type="logic" fp_name="/apatb_pair_processor_kernel_top/AESL_inst_pair_processor_kernel/grp_pair_processor_kernel_Pipeline_VITIS_LOOP_14_1_VITIS_LOOP_15_21_fu_167/ap_done">
+               <obj_property name="ElementShortName">ap_done</obj_property>
+               <obj_property name="ObjectShortName">ap_done</obj_property>
+            </wvobject>
+         </wvobject>
+      </wvobject>
+      <wvobject type="group" fp_name="grp_pair_processor_kernel_Pipeline_VITIS_LOOP_14_1_VITIS_LOOP_15_22_fu_174_group">
+         <obj_property name="label">grp_pair_processor_kernel_Pipeline_VITIS_LOOP_14_1_VITIS_LOOP_15_22_fu_174</obj_property>
+         <obj_property name="DisplayName">label</obj_property>
+         <wvobject type="group" fp_name="grp_pair_processor_kernel_Pipeline_VITIS_LOOP_14_1_VITIS_LOOP_15_22_fu_174_Handshake_group">
+            <obj_property name="label">Block-level handshake</obj_property>
+            <obj_property name="DisplayName">label</obj_property>
+            <wvobject type="logic" fp_name="/apatb_pair_processor_kernel_top/AESL_inst_pair_processor_kernel/grp_pair_processor_kernel_Pipeline_VITIS_LOOP_14_1_VITIS_LOOP_15_22_fu_174/ap_start">
+               <obj_property name="ElementShortName">ap_start</obj_property>
+               <obj_property name="ObjectShortName">ap_start</obj_property>
+            </wvobject>
+            <wvobject type="logic" fp_name="/apatb_pair_processor_kernel_top/AESL_inst_pair_processor_kernel/grp_pair_processor_kernel_Pipeline_VITIS_LOOP_14_1_VITIS_LOOP_15_22_fu_174/ap_ready">
+               <obj_property name="ElementShortName">ap_ready</obj_property>
+               <obj_property name="ObjectShortName">ap_ready</obj_property>
+            </wvobject>
+            <wvobject type="logic" fp_name="/apatb_pair_processor_kernel_top/AESL_inst_pair_processor_kernel/grp_pair_processor_kernel_Pipeline_VITIS_LOOP_14_1_VITIS_LOOP_15_22_fu_174/ap_done">
+               <obj_property name="ElementShortName">ap_done</obj_property>
+               <obj_property name="ObjectShortName">ap_done</obj_property>
+            </wvobject>
+         </wvobject>
+      </wvobject>
+      <wvobject type="group" fp_name="grp_pair_processor_kernel_Pipeline_VITIS_LOOP_103_1_fu_181_group">
+         <obj_property name="label">grp_pair_processor_kernel_Pipeline_VITIS_LOOP_103_1_fu_181</obj_property>
+         <obj_property name="DisplayName">label</obj_property>
+         <wvobject type="group" fp_name="grp_pair_processor_kernel_Pipeline_VITIS_LOOP_103_1_fu_181_Handshake_group">
+            <obj_property name="label">Block-level handshake</obj_property>
+            <obj_property name="DisplayName">label</obj_property>
+            <wvobject type="logic" fp_name="/apatb_pair_processor_kernel_top/AESL_inst_pair_processor_kernel/grp_pair_processor_kernel_Pipeline_VITIS_LOOP_103_1_fu_181/ap_start">
+               <obj_property name="ElementShortName">ap_start</obj_property>
+               <obj_property name="ObjectShortName">ap_start</obj_property>
+            </wvobject>
+            <wvobject type="logic" fp_name="/apatb_pair_processor_kernel_top/AESL_inst_pair_processor_kernel/grp_pair_processor_kernel_Pipeline_VITIS_LOOP_103_1_fu_181/ap_ready">
+               <obj_property name="ElementShortName">ap_ready</obj_property>
+               <obj_property name="ObjectShortName">ap_ready</obj_property>
+            </wvobject>
+            <wvobject type="logic" fp_name="/apatb_pair_processor_kernel_top/AESL_inst_pair_processor_kernel/grp_pair_processor_kernel_Pipeline_VITIS_LOOP_103_1_fu_181/ap_done">
+               <obj_property name="ElementShortName">ap_done</obj_property>
+               <obj_property name="ObjectShortName">ap_done</obj_property>
+            </wvobject>
+         </wvobject>
+      </wvobject>
+      <wvobject type="group" fp_name="grp_mask_generator_fu_203_group">
+         <obj_property name="label">grp_mask_generator_fu_203</obj_property>
+         <obj_property name="DisplayName">label</obj_property>
+         <wvobject type="protoinst" fp_name="/apatb_pair_processor_kernel_top/AESL_inst_pair_processor_kernel/grp_mask_generator_fu_203/grp_mask_generator_Pipeline_VITIS_LOOP_45_1_fu_1125/grp_mask_generator_Pipeline_VITIS_LOOP_45_1_fu_1125_activity">
+            <obj_property name="ElementShortName">grp_mask_generator_Pipeline_VITIS_LOOP_45_1_fu_1125_activity</obj_property>
+            <obj_property name="ObjectShortName">grp_mask_generator_Pipeline_VITIS_LOOP_45_1_fu_1125_activity</obj_property>
+         </wvobject>
+         <wvobject type="protoinst" fp_name="/apatb_pair_processor_kernel_top/AESL_inst_pair_processor_kernel/grp_mask_generator_fu_203/grp_mask_generator_Pipeline_VITIS_LOOP_63_3_fu_1132/grp_mask_generator_Pipeline_VITIS_LOOP_63_3_fu_1132_activity">
+            <obj_property name="ElementShortName">grp_mask_generator_Pipeline_VITIS_LOOP_63_3_fu_1132_activity</obj_property>
+            <obj_property name="ObjectShortName">grp_mask_generator_Pipeline_VITIS_LOOP_63_3_fu_1132_activity</obj_property>
+         </wvobject>
+         <wvobject type="protoinst" fp_name="/apatb_pair_processor_kernel_top/AESL_inst_pair_processor_kernel/grp_mask_generator_fu_203/grp_mask_generator_Pipeline_VITIS_LOOP_77_4_fu_1141/grp_mask_generator_Pipeline_VITIS_LOOP_77_4_fu_1141_activity">
+            <obj_property name="ElementShortName">grp_mask_generator_Pipeline_VITIS_LOOP_77_4_fu_1141_activity</obj_property>
+            <obj_property name="ObjectShortName">grp_mask_generator_Pipeline_VITIS_LOOP_77_4_fu_1141_activity</obj_property>
+         </wvobject>
+         <wvobject type="group" fp_name="grp_mask_generator_fu_203_Handshake_group">
+            <obj_property name="label">Block-level handshake</obj_property>
+            <obj_property name="DisplayName">label</obj_property>
+            <wvobject type="logic" fp_name="/apatb_pair_processor_kernel_top/AESL_inst_pair_processor_kernel/grp_mask_generator_fu_203/ap_start">
+               <obj_property name="ElementShortName">ap_start</obj_property>
+               <obj_property name="ObjectShortName">ap_start</obj_property>
+            </wvobject>
+            <wvobject type="logic" fp_name="/apatb_pair_processor_kernel_top/AESL_inst_pair_processor_kernel/grp_mask_generator_fu_203/ap_ready">
+               <obj_property name="ElementShortName">ap_ready</obj_property>
+               <obj_property name="ObjectShortName">ap_ready</obj_property>
+            </wvobject>
+            <wvobject type="logic" fp_name="/apatb_pair_processor_kernel_top/AESL_inst_pair_processor_kernel/grp_mask_generator_fu_203/ap_done">
+               <obj_property name="ElementShortName">ap_done</obj_property>
+               <obj_property name="ObjectShortName">ap_done</obj_property>
+            </wvobject>
+         </wvobject>
+         <wvobject type="group" fp_name="grp_mask_generator_Pipeline_VITIS_LOOP_45_1_fu_1125_group">
+            <obj_property name="label">grp_mask_generator_Pipeline_VITIS_LOOP_45_1_fu_1125</obj_property>
+            <obj_property name="DisplayName">label</obj_property>
+            <wvobject type="group" fp_name="grp_mask_generator_Pipeline_VITIS_LOOP_45_1_fu_1125_Handshake_group">
+               <obj_property name="label">Block-level handshake</obj_property>
+               <obj_property name="DisplayName">label</obj_property>
+               <wvobject type="logic" fp_name="/apatb_pair_processor_kernel_top/AESL_inst_pair_processor_kernel/grp_mask_generator_fu_203/grp_mask_generator_Pipeline_VITIS_LOOP_45_1_fu_1125/ap_start">
+                  <obj_property name="ElementShortName">ap_start</obj_property>
+                  <obj_property name="ObjectShortName">ap_start</obj_property>
+               </wvobject>
+               <wvobject type="logic" fp_name="/apatb_pair_processor_kernel_top/AESL_inst_pair_processor_kernel/grp_mask_generator_fu_203/grp_mask_generator_Pipeline_VITIS_LOOP_45_1_fu_1125/ap_ready">
+                  <obj_property name="ElementShortName">ap_ready</obj_property>
+                  <obj_property name="ObjectShortName">ap_ready</obj_property>
+               </wvobject>
+               <wvobject type="logic" fp_name="/apatb_pair_processor_kernel_top/AESL_inst_pair_processor_kernel/grp_mask_generator_fu_203/grp_mask_generator_Pipeline_VITIS_LOOP_45_1_fu_1125/ap_done">
+                  <obj_property name="ElementShortName">ap_done</obj_property>
+                  <obj_property name="ObjectShortName">ap_done</obj_property>
+               </wvobject>
+            </wvobject>
+         </wvobject>
+         <wvobject type="group" fp_name="grp_mask_generator_Pipeline_VITIS_LOOP_63_3_fu_1132_group">
+            <obj_property name="label">grp_mask_generator_Pipeline_VITIS_LOOP_63_3_fu_1132</obj_property>
+            <obj_property name="DisplayName">label</obj_property>
+            <wvobject type="group" fp_name="grp_mask_generator_Pipeline_VITIS_LOOP_63_3_fu_1132_Handshake_group">
+               <obj_property name="label">Block-level handshake</obj_property>
+               <obj_property name="DisplayName">label</obj_property>
+               <wvobject type="logic" fp_name="/apatb_pair_processor_kernel_top/AESL_inst_pair_processor_kernel/grp_mask_generator_fu_203/grp_mask_generator_Pipeline_VITIS_LOOP_63_3_fu_1132/ap_start">
+                  <obj_property name="ElementShortName">ap_start</obj_property>
+                  <obj_property name="ObjectShortName">ap_start</obj_property>
+               </wvobject>
+               <wvobject type="logic" fp_name="/apatb_pair_processor_kernel_top/AESL_inst_pair_processor_kernel/grp_mask_generator_fu_203/grp_mask_generator_Pipeline_VITIS_LOOP_63_3_fu_1132/ap_ready">
+                  <obj_property name="ElementShortName">ap_ready</obj_property>
+                  <obj_property name="ObjectShortName">ap_ready</obj_property>
+               </wvobject>
+               <wvobject type="logic" fp_name="/apatb_pair_processor_kernel_top/AESL_inst_pair_processor_kernel/grp_mask_generator_fu_203/grp_mask_generator_Pipeline_VITIS_LOOP_63_3_fu_1132/ap_done">
+                  <obj_property name="ElementShortName">ap_done</obj_property>
+                  <obj_property name="ObjectShortName">ap_done</obj_property>
+               </wvobject>
+            </wvobject>
+         </wvobject>
+         <wvobject type="group" fp_name="grp_mask_generator_Pipeline_VITIS_LOOP_77_4_fu_1141_group">
+            <obj_property name="label">grp_mask_generator_Pipeline_VITIS_LOOP_77_4_fu_1141</obj_property>
+            <obj_property name="DisplayName">label</obj_property>
+            <wvobject type="group" fp_name="grp_mask_generator_Pipeline_VITIS_LOOP_77_4_fu_1141_Handshake_group">
+               <obj_property name="label">Block-level handshake</obj_property>
+               <obj_property name="DisplayName">label</obj_property>
+               <wvobject type="logic" fp_name="/apatb_pair_processor_kernel_top/AESL_inst_pair_processor_kernel/grp_mask_generator_fu_203/grp_mask_generator_Pipeline_VITIS_LOOP_77_4_fu_1141/ap_start">
+                  <obj_property name="ElementShortName">ap_start</obj_property>
+                  <obj_property name="ObjectShortName">ap_start</obj_property>
+               </wvobject>
+               <wvobject type="logic" fp_name="/apatb_pair_processor_kernel_top/AESL_inst_pair_processor_kernel/grp_mask_generator_fu_203/grp_mask_generator_Pipeline_VITIS_LOOP_77_4_fu_1141/ap_ready">
+                  <obj_property name="ElementShortName">ap_ready</obj_property>
+                  <obj_property name="ObjectShortName">ap_ready</obj_property>
+               </wvobject>
+               <wvobject type="logic" fp_name="/apatb_pair_processor_kernel_top/AESL_inst_pair_processor_kernel/grp_mask_generator_fu_203/grp_mask_generator_Pipeline_VITIS_LOOP_77_4_fu_1141/ap_done">
+                  <obj_property name="ElementShortName">ap_done</obj_property>
+                  <obj_property name="ObjectShortName">ap_done</obj_property>
+               </wvobject>
+            </wvobject>
+         </wvobject>
+      </wvobject>
+      <wvobject type="group" fp_name="grp_mask_generator_fu_208_group">
+         <obj_property name="label">grp_mask_generator_fu_208</obj_property>
+         <obj_property name="DisplayName">label</obj_property>
+         <wvobject type="protoinst" fp_name="/apatb_pair_processor_kernel_top/AESL_inst_pair_processor_kernel/grp_mask_generator_fu_208/grp_mask_generator_Pipeline_VITIS_LOOP_45_1_fu_1125/grp_mask_generator_Pipeline_VITIS_LOOP_45_1_fu_1125_activity">
+            <obj_property name="ElementShortName">grp_mask_generator_Pipeline_VITIS_LOOP_45_1_fu_1125_activity</obj_property>
+            <obj_property name="ObjectShortName">grp_mask_generator_Pipeline_VITIS_LOOP_45_1_fu_1125_activity</obj_property>
+         </wvobject>
+         <wvobject type="protoinst" fp_name="/apatb_pair_processor_kernel_top/AESL_inst_pair_processor_kernel/grp_mask_generator_fu_208/grp_mask_generator_Pipeline_VITIS_LOOP_63_3_fu_1132/grp_mask_generator_Pipeline_VITIS_LOOP_63_3_fu_1132_activity">
+            <obj_property name="ElementShortName">grp_mask_generator_Pipeline_VITIS_LOOP_63_3_fu_1132_activity</obj_property>
+            <obj_property name="ObjectShortName">grp_mask_generator_Pipeline_VITIS_LOOP_63_3_fu_1132_activity</obj_property>
+         </wvobject>
+         <wvobject type="protoinst" fp_name="/apatb_pair_processor_kernel_top/AESL_inst_pair_processor_kernel/grp_mask_generator_fu_208/grp_mask_generator_Pipeline_VITIS_LOOP_77_4_fu_1141/grp_mask_generator_Pipeline_VITIS_LOOP_77_4_fu_1141_activity">
+            <obj_property name="ElementShortName">grp_mask_generator_Pipeline_VITIS_LOOP_77_4_fu_1141_activity</obj_property>
+            <obj_property name="ObjectShortName">grp_mask_generator_Pipeline_VITIS_LOOP_77_4_fu_1141_activity</obj_property>
+         </wvobject>
+         <wvobject type="group" fp_name="grp_mask_generator_fu_208_Handshake_group">
+            <obj_property name="label">Block-level handshake</obj_property>
+            <obj_property name="DisplayName">label</obj_property>
+            <wvobject type="logic" fp_name="/apatb_pair_processor_kernel_top/AESL_inst_pair_processor_kernel/grp_mask_generator_fu_208/ap_start">
+               <obj_property name="ElementShortName">ap_start</obj_property>
+               <obj_property name="ObjectShortName">ap_start</obj_property>
+            </wvobject>
+            <wvobject type="logic" fp_name="/apatb_pair_processor_kernel_top/AESL_inst_pair_processor_kernel/grp_mask_generator_fu_208/ap_ready">
+               <obj_property name="ElementShortName">ap_ready</obj_property>
+               <obj_property name="ObjectShortName">ap_ready</obj_property>
+            </wvobject>
+            <wvobject type="logic" fp_name="/apatb_pair_processor_kernel_top/AESL_inst_pair_processor_kernel/grp_mask_generator_fu_208/ap_done">
+               <obj_property name="ElementShortName">ap_done</obj_property>
+               <obj_property name="ObjectShortName">ap_done</obj_property>
+            </wvobject>
+         </wvobject>
+         <wvobject type="group" fp_name="grp_mask_generator_Pipeline_VITIS_LOOP_45_1_fu_1125_group">
+            <obj_property name="label">grp_mask_generator_Pipeline_VITIS_LOOP_45_1_fu_1125</obj_property>
+            <obj_property name="DisplayName">label</obj_property>
+            <wvobject type="group" fp_name="grp_mask_generator_Pipeline_VITIS_LOOP_45_1_fu_1125_Handshake_group">
+               <obj_property name="label">Block-level handshake</obj_property>
+               <obj_property name="DisplayName">label</obj_property>
+               <wvobject type="logic" fp_name="/apatb_pair_processor_kernel_top/AESL_inst_pair_processor_kernel/grp_mask_generator_fu_208/grp_mask_generator_Pipeline_VITIS_LOOP_45_1_fu_1125/ap_start">
+                  <obj_property name="ElementShortName">ap_start</obj_property>
+                  <obj_property name="ObjectShortName">ap_start</obj_property>
+               </wvobject>
+               <wvobject type="logic" fp_name="/apatb_pair_processor_kernel_top/AESL_inst_pair_processor_kernel/grp_mask_generator_fu_208/grp_mask_generator_Pipeline_VITIS_LOOP_45_1_fu_1125/ap_ready">
+                  <obj_property name="ElementShortName">ap_ready</obj_property>
+                  <obj_property name="ObjectShortName">ap_ready</obj_property>
+               </wvobject>
+               <wvobject type="logic" fp_name="/apatb_pair_processor_kernel_top/AESL_inst_pair_processor_kernel/grp_mask_generator_fu_208/grp_mask_generator_Pipeline_VITIS_LOOP_45_1_fu_1125/ap_done">
+                  <obj_property name="ElementShortName">ap_done</obj_property>
+                  <obj_property name="ObjectShortName">ap_done</obj_property>
+               </wvobject>
+            </wvobject>
+         </wvobject>
+         <wvobject type="group" fp_name="grp_mask_generator_Pipeline_VITIS_LOOP_63_3_fu_1132_group">
+            <obj_property name="label">grp_mask_generator_Pipeline_VITIS_LOOP_63_3_fu_1132</obj_property>
+            <obj_property name="DisplayName">label</obj_property>
+            <wvobject type="group" fp_name="grp_mask_generator_Pipeline_VITIS_LOOP_63_3_fu_1132_Handshake_group">
+               <obj_property name="label">Block-level handshake</obj_property>
+               <obj_property name="DisplayName">label</obj_property>
+               <wvobject type="logic" fp_name="/apatb_pair_processor_kernel_top/AESL_inst_pair_processor_kernel/grp_mask_generator_fu_208/grp_mask_generator_Pipeline_VITIS_LOOP_63_3_fu_1132/ap_start">
+                  <obj_property name="ElementShortName">ap_start</obj_property>
+                  <obj_property name="ObjectShortName">ap_start</obj_property>
+               </wvobject>
+               <wvobject type="logic" fp_name="/apatb_pair_processor_kernel_top/AESL_inst_pair_processor_kernel/grp_mask_generator_fu_208/grp_mask_generator_Pipeline_VITIS_LOOP_63_3_fu_1132/ap_ready">
+                  <obj_property name="ElementShortName">ap_ready</obj_property>
+                  <obj_property name="ObjectShortName">ap_ready</obj_property>
+               </wvobject>
+               <wvobject type="logic" fp_name="/apatb_pair_processor_kernel_top/AESL_inst_pair_processor_kernel/grp_mask_generator_fu_208/grp_mask_generator_Pipeline_VITIS_LOOP_63_3_fu_1132/ap_done">
+                  <obj_property name="ElementShortName">ap_done</obj_property>
+                  <obj_property name="ObjectShortName">ap_done</obj_property>
+               </wvobject>
+            </wvobject>
+         </wvobject>
+         <wvobject type="group" fp_name="grp_mask_generator_Pipeline_VITIS_LOOP_77_4_fu_1141_group">
+            <obj_property name="label">grp_mask_generator_Pipeline_VITIS_LOOP_77_4_fu_1141</obj_property>
+            <obj_property name="DisplayName">label</obj_property>
+            <wvobject type="group" fp_name="grp_mask_generator_Pipeline_VITIS_LOOP_77_4_fu_1141_Handshake_group">
+               <obj_property name="label">Block-level handshake</obj_property>
+               <obj_property name="DisplayName">label</obj_property>
+               <wvobject type="logic" fp_name="/apatb_pair_processor_kernel_top/AESL_inst_pair_processor_kernel/grp_mask_generator_fu_208/grp_mask_generator_Pipeline_VITIS_LOOP_77_4_fu_1141/ap_start">
+                  <obj_property name="ElementShortName">ap_start</obj_property>
+                  <obj_property name="ObjectShortName">ap_start</obj_property>
+               </wvobject>
+               <wvobject type="logic" fp_name="/apatb_pair_processor_kernel_top/AESL_inst_pair_processor_kernel/grp_mask_generator_fu_208/grp_mask_generator_Pipeline_VITIS_LOOP_77_4_fu_1141/ap_ready">
+                  <obj_property name="ElementShortName">ap_ready</obj_property>
+                  <obj_property name="ObjectShortName">ap_ready</obj_property>
+               </wvobject>
+               <wvobject type="logic" fp_name="/apatb_pair_processor_kernel_top/AESL_inst_pair_processor_kernel/grp_mask_generator_fu_208/grp_mask_generator_Pipeline_VITIS_LOOP_77_4_fu_1141/ap_done">
+                  <obj_property name="ElementShortName">ap_done</obj_property>
+                  <obj_property name="ObjectShortName">ap_done</obj_property>
+               </wvobject>
+            </wvobject>
+         </wvobject>
+      </wvobject>
+      <wvobject type="group" fp_name="grp_mask_generator_fu_213_group">
+         <obj_property name="label">grp_mask_generator_fu_213</obj_property>
+         <obj_property name="DisplayName">label</obj_property>
+         <wvobject type="protoinst" fp_name="/apatb_pair_processor_kernel_top/AESL_inst_pair_processor_kernel/grp_mask_generator_fu_213/grp_mask_generator_Pipeline_VITIS_LOOP_45_1_fu_1125/grp_mask_generator_Pipeline_VITIS_LOOP_45_1_fu_1125_activity">
+            <obj_property name="ElementShortName">grp_mask_generator_Pipeline_VITIS_LOOP_45_1_fu_1125_activity</obj_property>
+            <obj_property name="ObjectShortName">grp_mask_generator_Pipeline_VITIS_LOOP_45_1_fu_1125_activity</obj_property>
+         </wvobject>
+         <wvobject type="protoinst" fp_name="/apatb_pair_processor_kernel_top/AESL_inst_pair_processor_kernel/grp_mask_generator_fu_213/grp_mask_generator_Pipeline_VITIS_LOOP_63_3_fu_1132/grp_mask_generator_Pipeline_VITIS_LOOP_63_3_fu_1132_activity">
+            <obj_property name="ElementShortName">grp_mask_generator_Pipeline_VITIS_LOOP_63_3_fu_1132_activity</obj_property>
+            <obj_property name="ObjectShortName">grp_mask_generator_Pipeline_VITIS_LOOP_63_3_fu_1132_activity</obj_property>
+         </wvobject>
+         <wvobject type="protoinst" fp_name="/apatb_pair_processor_kernel_top/AESL_inst_pair_processor_kernel/grp_mask_generator_fu_213/grp_mask_generator_Pipeline_VITIS_LOOP_77_4_fu_1141/grp_mask_generator_Pipeline_VITIS_LOOP_77_4_fu_1141_activity">
+            <obj_property name="ElementShortName">grp_mask_generator_Pipeline_VITIS_LOOP_77_4_fu_1141_activity</obj_property>
+            <obj_property name="ObjectShortName">grp_mask_generator_Pipeline_VITIS_LOOP_77_4_fu_1141_activity</obj_property>
+         </wvobject>
+         <wvobject type="group" fp_name="grp_mask_generator_fu_213_Handshake_group">
+            <obj_property name="label">Block-level handshake</obj_property>
+            <obj_property name="DisplayName">label</obj_property>
+            <wvobject type="logic" fp_name="/apatb_pair_processor_kernel_top/AESL_inst_pair_processor_kernel/grp_mask_generator_fu_213/ap_start">
+               <obj_property name="ElementShortName">ap_start</obj_property>
+               <obj_property name="ObjectShortName">ap_start</obj_property>
+            </wvobject>
+            <wvobject type="logic" fp_name="/apatb_pair_processor_kernel_top/AESL_inst_pair_processor_kernel/grp_mask_generator_fu_213/ap_ready">
+               <obj_property name="ElementShortName">ap_ready</obj_property>
+               <obj_property name="ObjectShortName">ap_ready</obj_property>
+            </wvobject>
+            <wvobject type="logic" fp_name="/apatb_pair_processor_kernel_top/AESL_inst_pair_processor_kernel/grp_mask_generator_fu_213/ap_done">
+               <obj_property name="ElementShortName">ap_done</obj_property>
+               <obj_property name="ObjectShortName">ap_done</obj_property>
+            </wvobject>
+         </wvobject>
+         <wvobject type="group" fp_name="grp_mask_generator_Pipeline_VITIS_LOOP_45_1_fu_1125_group">
+            <obj_property name="label">grp_mask_generator_Pipeline_VITIS_LOOP_45_1_fu_1125</obj_property>
+            <obj_property name="DisplayName">label</obj_property>
+            <wvobject type="group" fp_name="grp_mask_generator_Pipeline_VITIS_LOOP_45_1_fu_1125_Handshake_group">
+               <obj_property name="label">Block-level handshake</obj_property>
+               <obj_property name="DisplayName">label</obj_property>
+               <wvobject type="logic" fp_name="/apatb_pair_processor_kernel_top/AESL_inst_pair_processor_kernel/grp_mask_generator_fu_213/grp_mask_generator_Pipeline_VITIS_LOOP_45_1_fu_1125/ap_start">
+                  <obj_property name="ElementShortName">ap_start</obj_property>
+                  <obj_property name="ObjectShortName">ap_start</obj_property>
+               </wvobject>
+               <wvobject type="logic" fp_name="/apatb_pair_processor_kernel_top/AESL_inst_pair_processor_kernel/grp_mask_generator_fu_213/grp_mask_generator_Pipeline_VITIS_LOOP_45_1_fu_1125/ap_ready">
+                  <obj_property name="ElementShortName">ap_ready</obj_property>
+                  <obj_property name="ObjectShortName">ap_ready</obj_property>
+               </wvobject>
+               <wvobject type="logic" fp_name="/apatb_pair_processor_kernel_top/AESL_inst_pair_processor_kernel/grp_mask_generator_fu_213/grp_mask_generator_Pipeline_VITIS_LOOP_45_1_fu_1125/ap_done">
+                  <obj_property name="ElementShortName">ap_done</obj_property>
+                  <obj_property name="ObjectShortName">ap_done</obj_property>
+               </wvobject>
+            </wvobject>
+         </wvobject>
+         <wvobject type="group" fp_name="grp_mask_generator_Pipeline_VITIS_LOOP_63_3_fu_1132_group">
+            <obj_property name="label">grp_mask_generator_Pipeline_VITIS_LOOP_63_3_fu_1132</obj_property>
+            <obj_property name="DisplayName">label</obj_property>
+            <wvobject type="group" fp_name="grp_mask_generator_Pipeline_VITIS_LOOP_63_3_fu_1132_Handshake_group">
+               <obj_property name="label">Block-level handshake</obj_property>
+               <obj_property name="DisplayName">label</obj_property>
+               <wvobject type="logic" fp_name="/apatb_pair_processor_kernel_top/AESL_inst_pair_processor_kernel/grp_mask_generator_fu_213/grp_mask_generator_Pipeline_VITIS_LOOP_63_3_fu_1132/ap_start">
+                  <obj_property name="ElementShortName">ap_start</obj_property>
+                  <obj_property name="ObjectShortName">ap_start</obj_property>
+               </wvobject>
+               <wvobject type="logic" fp_name="/apatb_pair_processor_kernel_top/AESL_inst_pair_processor_kernel/grp_mask_generator_fu_213/grp_mask_generator_Pipeline_VITIS_LOOP_63_3_fu_1132/ap_ready">
+                  <obj_property name="ElementShortName">ap_ready</obj_property>
+                  <obj_property name="ObjectShortName">ap_ready</obj_property>
+               </wvobject>
+               <wvobject type="logic" fp_name="/apatb_pair_processor_kernel_top/AESL_inst_pair_processor_kernel/grp_mask_generator_fu_213/grp_mask_generator_Pipeline_VITIS_LOOP_63_3_fu_1132/ap_done">
+                  <obj_property name="ElementShortName">ap_done</obj_property>
+                  <obj_property name="ObjectShortName">ap_done</obj_property>
+               </wvobject>
+            </wvobject>
+         </wvobject>
+         <wvobject type="group" fp_name="grp_mask_generator_Pipeline_VITIS_LOOP_77_4_fu_1141_group">
+            <obj_property name="label">grp_mask_generator_Pipeline_VITIS_LOOP_77_4_fu_1141</obj_property>
+            <obj_property name="DisplayName">label</obj_property>
+            <wvobject type="group" fp_name="grp_mask_generator_Pipeline_VITIS_LOOP_77_4_fu_1141_Handshake_group">
+               <obj_property name="label">Block-level handshake</obj_property>
+               <obj_property name="DisplayName">label</obj_property>
+               <wvobject type="logic" fp_name="/apatb_pair_processor_kernel_top/AESL_inst_pair_processor_kernel/grp_mask_generator_fu_213/grp_mask_generator_Pipeline_VITIS_LOOP_77_4_fu_1141/ap_start">
+                  <obj_property name="ElementShortName">ap_start</obj_property>
+                  <obj_property name="ObjectShortName">ap_start</obj_property>
+               </wvobject>
+               <wvobject type="logic" fp_name="/apatb_pair_processor_kernel_top/AESL_inst_pair_processor_kernel/grp_mask_generator_fu_213/grp_mask_generator_Pipeline_VITIS_LOOP_77_4_fu_1141/ap_ready">
+                  <obj_property name="ElementShortName">ap_ready</obj_property>
+                  <obj_property name="ObjectShortName">ap_ready</obj_property>
+               </wvobject>
+               <wvobject type="logic" fp_name="/apatb_pair_processor_kernel_top/AESL_inst_pair_processor_kernel/grp_mask_generator_fu_213/grp_mask_generator_Pipeline_VITIS_LOOP_77_4_fu_1141/ap_done">
+                  <obj_property name="ElementShortName">ap_done</obj_property>
+                  <obj_property name="ObjectShortName">ap_done</obj_property>
+               </wvobject>
+            </wvobject>
+         </wvobject>
+      </wvobject>
+      <wvobject type="group" fp_name="grp_pair_pipeline_fu_218_group">
+         <obj_property name="label">grp_pair_pipeline_fu_218</obj_property>
+         <obj_property name="DisplayName">label</obj_property>
+         <wvobject type="protoinst" fp_name="/apatb_pair_processor_kernel_top/AESL_inst_pair_processor_kernel/grp_pair_pipeline_fu_218/pair_picker_U0/pair_picker_U0_activity">
+            <obj_property name="ElementShortName">pair_picker_U0_activity</obj_property>
+            <obj_property name="ObjectShortName">pair_picker_U0_activity</obj_property>
+         </wvobject>
+         <wvobject type="protoinst" fp_name="/apatb_pair_processor_kernel_top/AESL_inst_pair_processor_kernel/grp_pair_pipeline_fu_218/anglefft_chooser_U0/anglefft_chooser_U0_activity">
+            <obj_property name="ElementShortName">anglefft_chooser_U0_activity</obj_property>
+            <obj_property name="ObjectShortName">anglefft_chooser_U0_activity</obj_property>
+         </wvobject>
+         <wvobject type="protoinst" fp_name="/apatb_pair_processor_kernel_top/AESL_inst_pair_processor_kernel/grp_pair_pipeline_fu_218/angle_cost_processor_U0/angle_cost_processor_U0_activity">
+            <obj_property name="ElementShortName">angle_cost_processor_U0_activity</obj_property>
+            <obj_property name="ObjectShortName">angle_cost_processor_U0_activity</obj_property>
+         </wvobject>
+         <wvobject type="protoinst" fp_name="/apatb_pair_processor_kernel_top/AESL_inst_pair_processor_kernel/grp_pair_pipeline_fu_218/correlation_cost_processor_U0/correlation_cost_processor_U0_activity">
+            <obj_property name="ElementShortName">correlation_cost_processor_U0_activity</obj_property>
+            <obj_property name="ObjectShortName">correlation_cost_processor_U0_activity</obj_property>
+         </wvobject>
+         <wvobject type="protoinst" fp_name="/apatb_pair_processor_kernel_top/AESL_inst_pair_processor_kernel/grp_pair_pipeline_fu_218/amplitude_cost_processor_U0/amplitude_cost_processor_U0_activity">
+            <obj_property name="ElementShortName">amplitude_cost_processor_U0_activity</obj_property>
+            <obj_property name="ObjectShortName">amplitude_cost_processor_U0_activity</obj_property>
+         </wvobject>
+         <wvobject type="protoinst" fp_name="/apatb_pair_processor_kernel_top/AESL_inst_pair_processor_kernel/grp_pair_pipeline_fu_218/storeback_U0/storeback_U0_activity">
+            <obj_property name="ElementShortName">storeback_U0_activity</obj_property>
+            <obj_property name="ObjectShortName">storeback_U0_activity</obj_property>
+         </wvobject>
+         <wvobject type="group" fp_name="grp_pair_pipeline_fu_218_Handshake_group">
+            <obj_property name="label">Block-level handshake</obj_property>
+            <obj_property name="DisplayName">label</obj_property>
+            <wvobject type="logic" fp_name="/apatb_pair_processor_kernel_top/AESL_inst_pair_processor_kernel/grp_pair_pipeline_fu_218/ap_start">
+               <obj_property name="ElementShortName">ap_start</obj_property>
+               <obj_property name="ObjectShortName">ap_start</obj_property>
+            </wvobject>
+            <wvobject type="logic" fp_name="/apatb_pair_processor_kernel_top/AESL_inst_pair_processor_kernel/grp_pair_pipeline_fu_218/ap_ready">
+               <obj_property name="ElementShortName">ap_ready</obj_property>
+               <obj_property name="ObjectShortName">ap_ready</obj_property>
+            </wvobject>
+            <wvobject type="logic" fp_name="/apatb_pair_processor_kernel_top/AESL_inst_pair_processor_kernel/grp_pair_pipeline_fu_218/ap_done">
+               <obj_property name="ElementShortName">ap_done</obj_property>
+               <obj_property name="ObjectShortName">ap_done</obj_property>
+            </wvobject>
+            <wvobject type="logic" fp_name="/apatb_pair_processor_kernel_top/AESL_inst_pair_processor_kernel/grp_pair_pipeline_fu_218/ap_continue">
+               <obj_property name="ElementShortName">ap_continue</obj_property>
+               <obj_property name="ObjectShortName">ap_continue</obj_property>
+            </wvobject>
+         </wvobject>
+         <wvobject type="group" fp_name="pair_picker_U0_group">
+            <obj_property name="label">pair_picker_U0</obj_property>
+            <obj_property name="DisplayName">label</obj_property>
+            <wvobject type="protoinst" fp_name="/apatb_pair_processor_kernel_top/AESL_inst_pair_processor_kernel/grp_pair_pipeline_fu_218/pair_picker_U0/grp_pair_picker_Pipeline_VITIS_LOOP_174_2_fu_138/grp_pair_picker_Pipeline_VITIS_LOOP_174_2_fu_138_activity">
+               <obj_property name="ElementShortName">grp_pair_picker_Pipeline_VITIS_LOOP_174_2_fu_138_activity</obj_property>
+               <obj_property name="ObjectShortName">grp_pair_picker_Pipeline_VITIS_LOOP_174_2_fu_138_activity</obj_property>
+            </wvobject>
+            <wvobject type="group" fp_name="pair_picker_U0_Input_group">
+               <obj_property name="label">Input Channels</obj_property>
+               <obj_property name="DisplayName">label</obj_property>
+               <wvobject type="group" fp_name="p_ZL25kDopplerDiagonalFirstCell_0_group">
+                  <obj_property name="label">p_ZL25kDopplerDiagonalFirstCell_0(PIPO)</obj_property>
+                  <obj_property name="DisplayName">label</obj_property>
+                  <wvobject type="logic" fp_name="/apatb_pair_processor_kernel_top/AESL_inst_pair_processor_kernel/grp_pair_pipeline_fu_218/pair_picker_U0/p_ZL25kDopplerDiagonalFirstCell_0_address0">
+                  </wvobject>
+                  <wvobject type="logic" fp_name="/apatb_pair_processor_kernel_top/AESL_inst_pair_processor_kernel/grp_pair_pipeline_fu_218/pair_picker_U0/p_ZL25kDopplerDiagonalFirstCell_0_q0">
+                  </wvobject>
+                  <wvobject type="logic" fp_name="/apatb_pair_processor_kernel_top/AESL_inst_pair_processor_kernel/grp_pair_pipeline_fu_218/pair_picker_U0/p_ZL25kDopplerDiagonalFirstCell_0_ce0">
+                     <obj_property name="ElementShortName">p_ZL25kDopplerDiagonalFirstCell_0_ce0</obj_property>
+                     <obj_property name="ObjectShortName">p_ZL25kDopplerDiagonalFirstCell_0_ce0</obj_property>
+                  </wvobject>
+                  <wvobject type="logic" fp_name="/apatb_pair_processor_kernel_top/AESL_inst_pair_processor_kernel/grp_pair_pipeline_fu_218/pair_picker_U0/ap_ready">
+                     <obj_property name="ElementShortName">ap_ready</obj_property>
+                     <obj_property name="ObjectShortName">ap_ready</obj_property>
+                     <obj_property name="label">ap_ready(t_read)</obj_property>
+                     <obj_property name="DisplayName">label</obj_property>
+                  </wvobject>
+               </wvobject>
+               <wvobject type="group" fp_name="p_ZL25kDopplerDiagonalFirstCell_1_group">
+                  <obj_property name="label">p_ZL25kDopplerDiagonalFirstCell_1(PIPO)</obj_property>
+                  <obj_property name="DisplayName">label</obj_property>
+                  <wvobject type="logic" fp_name="/apatb_pair_processor_kernel_top/AESL_inst_pair_processor_kernel/grp_pair_pipeline_fu_218/pair_picker_U0/p_ZL25kDopplerDiagonalFirstCell_1_address0">
+                  </wvobject>
+                  <wvobject type="logic" fp_name="/apatb_pair_processor_kernel_top/AESL_inst_pair_processor_kernel/grp_pair_pipeline_fu_218/pair_picker_U0/p_ZL25kDopplerDiagonalFirstCell_1_q0">
+                  </wvobject>
+                  <wvobject type="logic" fp_name="/apatb_pair_processor_kernel_top/AESL_inst_pair_processor_kernel/grp_pair_pipeline_fu_218/pair_picker_U0/p_ZL25kDopplerDiagonalFirstCell_1_ce0">
+                     <obj_property name="ElementShortName">p_ZL25kDopplerDiagonalFirstCell_1_ce0</obj_property>
+                     <obj_property name="ObjectShortName">p_ZL25kDopplerDiagonalFirstCell_1_ce0</obj_property>
+                  </wvobject>
+                  <wvobject type="logic" fp_name="/apatb_pair_processor_kernel_top/AESL_inst_pair_processor_kernel/grp_pair_pipeline_fu_218/pair_picker_U0/ap_ready">
+                     <obj_property name="ElementShortName">ap_ready</obj_property>
+                     <obj_property name="ObjectShortName">ap_ready</obj_property>
+                     <obj_property name="label">ap_ready(t_read)</obj_property>
+                     <obj_property name="DisplayName">label</obj_property>
+                  </wvobject>
+               </wvobject>
+            </wvobject>
+            <wvobject type="group" fp_name="pair_picker_U0_Handshake_group">
+               <obj_property name="label">Block-level handshake</obj_property>
+               <obj_property name="DisplayName">label</obj_property>
+               <wvobject type="logic" fp_name="/apatb_pair_processor_kernel_top/AESL_inst_pair_processor_kernel/grp_pair_pipeline_fu_218/pair_picker_U0/ap_start">
+                  <obj_property name="ElementShortName">ap_start</obj_property>
+                  <obj_property name="ObjectShortName">ap_start</obj_property>
+               </wvobject>
+               <wvobject type="logic" fp_name="/apatb_pair_processor_kernel_top/AESL_inst_pair_processor_kernel/grp_pair_pipeline_fu_218/pair_picker_U0/real_start">
+                  <obj_property name="ElementShortName">real_start</obj_property>
+                  <obj_property name="ObjectShortName">real_start</obj_property>
+               </wvobject>
+               <wvobject type="logic" fp_name="/apatb_pair_processor_kernel_top/AESL_inst_pair_processor_kernel/grp_pair_pipeline_fu_218/pair_picker_U0/ap_ready">
+                  <obj_property name="ElementShortName">ap_ready</obj_property>
+                  <obj_property name="ObjectShortName">ap_ready</obj_property>
+               </wvobject>
+               <wvobject type="logic" fp_name="/apatb_pair_processor_kernel_top/AESL_inst_pair_processor_kernel/grp_pair_pipeline_fu_218/pair_picker_U0/ap_done">
+                  <obj_property name="ElementShortName">ap_done</obj_property>
+                  <obj_property name="ObjectShortName">ap_done</obj_property>
+               </wvobject>
+               <wvobject type="logic" fp_name="/apatb_pair_processor_kernel_top/AESL_inst_pair_processor_kernel/grp_pair_pipeline_fu_218/pair_picker_U0/ap_continue">
+                  <obj_property name="ElementShortName">ap_continue</obj_property>
+                  <obj_property name="ObjectShortName">ap_continue</obj_property>
+               </wvobject>
+            </wvobject>
+            <wvobject type="group" fp_name="pair_picker_U0_Output_group">
+               <obj_property name="label">Output Channels</obj_property>
+               <obj_property name="DisplayName">label</obj_property>
+               <wvobject type="group" fp_name="pair_angle_group">
+                  <obj_property name="label">pair_angle(pair_angle_U, FIFO)</obj_property>
+                  <obj_property name="DisplayName">label</obj_property>
+                  <wvobject type="logic" fp_name="/apatb_pair_processor_kernel_top/AESL_inst_pair_processor_kernel/grp_pair_pipeline_fu_218/pair_picker_U0/pair_angle_blk_n">
+                     <obj_property name="ElementShortName">pair_angle_blk_n</obj_property>
+                     <obj_property name="ObjectShortName">pair_angle_blk_n</obj_property>
+                  </wvobject>
+                  <wvobject type="logic" fp_name="/apatb_pair_processor_kernel_top/AESL_inst_pair_processor_kernel/grp_pair_pipeline_fu_218/pair_picker_U0/pair_angle_din">
+                  </wvobject>
+                  <wvobject type="logic" fp_name="/apatb_pair_processor_kernel_top/AESL_inst_pair_processor_kernel/grp_pair_pipeline_fu_218/pair_picker_U0/pair_angle_full_n">
+                     <obj_property name="ElementShortName">pair_angle_full_n</obj_property>
+                     <obj_property name="ObjectShortName">pair_angle_full_n</obj_property>
+                  </wvobject>
+                  <wvobject type="logic" fp_name="/apatb_pair_processor_kernel_top/AESL_inst_pair_processor_kernel/grp_pair_pipeline_fu_218/pair_picker_U0/pair_angle_write">
+                     <obj_property name="ElementShortName">pair_angle_write</obj_property>
+                     <obj_property name="ObjectShortName">pair_angle_write</obj_property>
+                  </wvobject>
+               </wvobject>
+               <wvobject type="group" fp_name="pair_corr_group">
+                  <obj_property name="label">pair_corr(pair_corr_U, FIFO)</obj_property>
+                  <obj_property name="DisplayName">label</obj_property>
+                  <wvobject type="logic" fp_name="/apatb_pair_processor_kernel_top/AESL_inst_pair_processor_kernel/grp_pair_pipeline_fu_218/pair_picker_U0/pair_corr_blk_n">
+                     <obj_property name="ElementShortName">pair_corr_blk_n</obj_property>
+                     <obj_property name="ObjectShortName">pair_corr_blk_n</obj_property>
+                  </wvobject>
+                  <wvobject type="logic" fp_name="/apatb_pair_processor_kernel_top/AESL_inst_pair_processor_kernel/grp_pair_pipeline_fu_218/pair_picker_U0/pair_corr_din">
+                  </wvobject>
+                  <wvobject type="logic" fp_name="/apatb_pair_processor_kernel_top/AESL_inst_pair_processor_kernel/grp_pair_pipeline_fu_218/pair_picker_U0/pair_corr_full_n">
+                     <obj_property name="ElementShortName">pair_corr_full_n</obj_property>
+                     <obj_property name="ObjectShortName">pair_corr_full_n</obj_property>
+                  </wvobject>
+                  <wvobject type="logic" fp_name="/apatb_pair_processor_kernel_top/AESL_inst_pair_processor_kernel/grp_pair_pipeline_fu_218/pair_picker_U0/pair_corr_write">
+                     <obj_property name="ElementShortName">pair_corr_write</obj_property>
+                     <obj_property name="ObjectShortName">pair_corr_write</obj_property>
+                  </wvobject>
+               </wvobject>
+               <wvobject type="group" fp_name="pair_amp_group">
+                  <obj_property name="label">pair_amp(pair_amp_U, FIFO)</obj_property>
+                  <obj_property name="DisplayName">label</obj_property>
+                  <wvobject type="logic" fp_name="/apatb_pair_processor_kernel_top/AESL_inst_pair_processor_kernel/grp_pair_pipeline_fu_218/pair_picker_U0/pair_amp_blk_n">
+                     <obj_property name="ElementShortName">pair_amp_blk_n</obj_property>
+                     <obj_property name="ObjectShortName">pair_amp_blk_n</obj_property>
+                  </wvobject>
+                  <wvobject type="logic" fp_name="/apatb_pair_processor_kernel_top/AESL_inst_pair_processor_kernel/grp_pair_pipeline_fu_218/pair_picker_U0/pair_amp_din">
+                  </wvobject>
+                  <wvobject type="logic" fp_name="/apatb_pair_processor_kernel_top/AESL_inst_pair_processor_kernel/grp_pair_pipeline_fu_218/pair_picker_U0/pair_amp_full_n">
+                     <obj_property name="ElementShortName">pair_amp_full_n</obj_property>
+                     <obj_property name="ObjectShortName">pair_amp_full_n</obj_property>
+                  </wvobject>
+                  <wvobject type="logic" fp_name="/apatb_pair_processor_kernel_top/AESL_inst_pair_processor_kernel/grp_pair_pipeline_fu_218/pair_picker_U0/pair_amp_write">
+                     <obj_property name="ElementShortName">pair_amp_write</obj_property>
+                     <obj_property name="ObjectShortName">pair_amp_write</obj_property>
+                  </wvobject>
+               </wvobject>
+            </wvobject>
+            <wvobject type="group" fp_name="grp_pair_picker_Pipeline_VITIS_LOOP_174_2_fu_138_group">
+               <obj_property name="label">grp_pair_picker_Pipeline_VITIS_LOOP_174_2_fu_138</obj_property>
+               <obj_property name="DisplayName">label</obj_property>
+               <wvobject type="group" fp_name="grp_pair_picker_Pipeline_VITIS_LOOP_174_2_fu_138_Handshake_group">
+                  <obj_property name="label">Block-level handshake</obj_property>
+                  <obj_property name="DisplayName">label</obj_property>
+                  <wvobject type="logic" fp_name="/apatb_pair_processor_kernel_top/AESL_inst_pair_processor_kernel/grp_pair_pipeline_fu_218/pair_picker_U0/grp_pair_picker_Pipeline_VITIS_LOOP_174_2_fu_138/ap_start">
+                     <obj_property name="ElementShortName">ap_start</obj_property>
+                     <obj_property name="ObjectShortName">ap_start</obj_property>
+                  </wvobject>
+                  <wvobject type="logic" fp_name="/apatb_pair_processor_kernel_top/AESL_inst_pair_processor_kernel/grp_pair_pipeline_fu_218/pair_picker_U0/grp_pair_picker_Pipeline_VITIS_LOOP_174_2_fu_138/ap_ready">
+                     <obj_property name="ElementShortName">ap_ready</obj_property>
+                     <obj_property name="ObjectShortName">ap_ready</obj_property>
+                  </wvobject>
+                  <wvobject type="logic" fp_name="/apatb_pair_processor_kernel_top/AESL_inst_pair_processor_kernel/grp_pair_pipeline_fu_218/pair_picker_U0/grp_pair_picker_Pipeline_VITIS_LOOP_174_2_fu_138/ap_done">
+                     <obj_property name="ElementShortName">ap_done</obj_property>
+                     <obj_property name="ObjectShortName">ap_done</obj_property>
+                  </wvobject>
+               </wvobject>
+            </wvobject>
+         </wvobject>
+         <wvobject type="group" fp_name="anglefft_chooser_U0_group">
+            <obj_property name="label">anglefft_chooser_U0</obj_property>
+            <obj_property name="DisplayName">label</obj_property>
+            <wvobject type="protoinst" fp_name="/apatb_pair_processor_kernel_top/AESL_inst_pair_processor_kernel/grp_pair_pipeline_fu_218/anglefft_chooser_U0/grp_anglefft_chooser_Pipeline_VITIS_LOOP_125_1_fu_52/grp_anglefft_chooser_Pipeline_VITIS_LOOP_125_1_fu_52_activity">
+               <obj_property name="ElementShortName">grp_anglefft_chooser_Pipeline_VITIS_LOOP_125_1_fu_52_activity</obj_property>
+               <obj_property name="ObjectShortName">grp_anglefft_chooser_Pipeline_VITIS_LOOP_125_1_fu_52_activity</obj_property>
+            </wvobject>
+            <wvobject type="group" fp_name="anglefft_chooser_U0_Input_group">
+               <obj_property name="label">Input Channels</obj_property>
+               <obj_property name="DisplayName">label</obj_property>
+            </wvobject>
+            <wvobject type="group" fp_name="anglefft_chooser_U0_Handshake_group">
+               <obj_property name="label">Block-level handshake</obj_property>
+               <obj_property name="DisplayName">label</obj_property>
+               <wvobject type="logic" fp_name="/apatb_pair_processor_kernel_top/AESL_inst_pair_processor_kernel/grp_pair_pipeline_fu_218/anglefft_chooser_U0/ap_start">
+                  <obj_property name="ElementShortName">ap_start</obj_property>
+                  <obj_property name="ObjectShortName">ap_start</obj_property>
+               </wvobject>
+               <wvobject type="logic" fp_name="/apatb_pair_processor_kernel_top/AESL_inst_pair_processor_kernel/grp_pair_pipeline_fu_218/anglefft_chooser_U0/ap_ready">
+                  <obj_property name="ElementShortName">ap_ready</obj_property>
+                  <obj_property name="ObjectShortName">ap_ready</obj_property>
+               </wvobject>
+               <wvobject type="logic" fp_name="/apatb_pair_processor_kernel_top/AESL_inst_pair_processor_kernel/grp_pair_pipeline_fu_218/anglefft_chooser_U0/ap_done">
+                  <obj_property name="ElementShortName">ap_done</obj_property>
+                  <obj_property name="ObjectShortName">ap_done</obj_property>
+               </wvobject>
+               <wvobject type="logic" fp_name="/apatb_pair_processor_kernel_top/AESL_inst_pair_processor_kernel/grp_pair_pipeline_fu_218/anglefft_chooser_U0/ap_continue">
+                  <obj_property name="ElementShortName">ap_continue</obj_property>
+                  <obj_property name="ObjectShortName">ap_continue</obj_property>
+               </wvobject>
+            </wvobject>
+            <wvobject type="group" fp_name="anglefft_chooser_U0_Output_group">
+               <obj_property name="label">Output Channels</obj_property>
+               <obj_property name="DisplayName">label</obj_property>
+            </wvobject>
+            <wvobject type="group" fp_name="grp_anglefft_chooser_Pipeline_VITIS_LOOP_125_1_fu_52_group">
+               <obj_property name="label">grp_anglefft_chooser_Pipeline_VITIS_LOOP_125_1_fu_52</obj_property>
+               <obj_property name="DisplayName">label</obj_property>
+               <wvobject type="group" fp_name="grp_anglefft_chooser_Pipeline_VITIS_LOOP_125_1_fu_52_Handshake_group">
+                  <obj_property name="label">Block-level handshake</obj_property>
+                  <obj_property name="DisplayName">label</obj_property>
+                  <wvobject type="logic" fp_name="/apatb_pair_processor_kernel_top/AESL_inst_pair_processor_kernel/grp_pair_pipeline_fu_218/anglefft_chooser_U0/grp_anglefft_chooser_Pipeline_VITIS_LOOP_125_1_fu_52/ap_start">
+                     <obj_property name="ElementShortName">ap_start</obj_property>
+                     <obj_property name="ObjectShortName">ap_start</obj_property>
+                  </wvobject>
+                  <wvobject type="logic" fp_name="/apatb_pair_processor_kernel_top/AESL_inst_pair_processor_kernel/grp_pair_pipeline_fu_218/anglefft_chooser_U0/grp_anglefft_chooser_Pipeline_VITIS_LOOP_125_1_fu_52/ap_ready">
+                     <obj_property name="ElementShortName">ap_ready</obj_property>
+                     <obj_property name="ObjectShortName">ap_ready</obj_property>
+                  </wvobject>
+                  <wvobject type="logic" fp_name="/apatb_pair_processor_kernel_top/AESL_inst_pair_processor_kernel/grp_pair_pipeline_fu_218/anglefft_chooser_U0/grp_anglefft_chooser_Pipeline_VITIS_LOOP_125_1_fu_52/ap_done">
+                     <obj_property name="ElementShortName">ap_done</obj_property>
+                     <obj_property name="ObjectShortName">ap_done</obj_property>
+                  </wvobject>
+               </wvobject>
+            </wvobject>
+         </wvobject>
+         <wvobject type="group" fp_name="angle_cost_processor_U0_group">
+            <obj_property name="label">angle_cost_processor_U0</obj_property>
+            <obj_property name="DisplayName">label</obj_property>
+            <wvobject type="protoinst" fp_name="/apatb_pair_processor_kernel_top/AESL_inst_pair_processor_kernel/grp_pair_pipeline_fu_218/angle_cost_processor_U0/grp_angle_cost_processor_Pipeline_VITIS_LOOP_159_3_fu_155/grp_angle_cost_processor_Pipeline_VITIS_LOOP_159_3_fu_155_activity">
+               <obj_property name="ElementShortName">grp_angle_cost_processor_Pipeline_VITIS_LOOP_159_3_fu_155_activity</obj_property>
+               <obj_property name="ObjectShortName">grp_angle_cost_processor_Pipeline_VITIS_LOOP_159_3_fu_155_activity</obj_property>
+            </wvobject>
+            <wvobject type="group" fp_name="angle_cost_processor_U0_Input_group">
+               <obj_property name="label">Input Channels</obj_property>
+               <obj_property name="DisplayName">label</obj_property>
+               <wvobject type="group" fp_name="pair_angle_group">
+                  <obj_property name="label">pair_angle(pair_angle_U, FIFO)</obj_property>
+                  <obj_property name="DisplayName">label</obj_property>
+                  <wvobject type="logic" fp_name="/apatb_pair_processor_kernel_top/AESL_inst_pair_processor_kernel/grp_pair_pipeline_fu_218/angle_cost_processor_U0/pair_angle_blk_n">
+                     <obj_property name="ElementShortName">pair_angle_blk_n</obj_property>
+                     <obj_property name="ObjectShortName">pair_angle_blk_n</obj_property>
+                  </wvobject>
+                  <wvobject type="logic" fp_name="/apatb_pair_processor_kernel_top/AESL_inst_pair_processor_kernel/grp_pair_pipeline_fu_218/angle_cost_processor_U0/pair_angle_dout">
+                     <obj_property name="ElementShortName">pair_angle_dout[31:0]</obj_property>
+                     <obj_property name="ObjectShortName">pair_angle_dout[31:0]</obj_property>
+                  </wvobject>
+                  <wvobject type="logic" fp_name="/apatb_pair_processor_kernel_top/AESL_inst_pair_processor_kernel/grp_pair_pipeline_fu_218/angle_cost_processor_U0/pair_angle_empty_n">
+                     <obj_property name="ElementShortName">pair_angle_empty_n</obj_property>
+                     <obj_property name="ObjectShortName">pair_angle_empty_n</obj_property>
+                  </wvobject>
+                  <wvobject type="logic" fp_name="/apatb_pair_processor_kernel_top/AESL_inst_pair_processor_kernel/grp_pair_pipeline_fu_218/angle_cost_processor_U0/pair_angle_read">
+                     <obj_property name="ElementShortName">pair_angle_read</obj_property>
+                     <obj_property name="ObjectShortName">pair_angle_read</obj_property>
+                  </wvobject>
+               </wvobject>
+            </wvobject>
+            <wvobject type="group" fp_name="angle_cost_processor_U0_Handshake_group">
+               <obj_property name="label">Block-level handshake</obj_property>
+               <obj_property name="DisplayName">label</obj_property>
+               <wvobject type="logic" fp_name="/apatb_pair_processor_kernel_top/AESL_inst_pair_processor_kernel/grp_pair_pipeline_fu_218/angle_cost_processor_U0/ap_start">
+                  <obj_property name="ElementShortName">ap_start</obj_property>
+                  <obj_property name="ObjectShortName">ap_start</obj_property>
+               </wvobject>
+               <wvobject type="logic" fp_name="/apatb_pair_processor_kernel_top/AESL_inst_pair_processor_kernel/grp_pair_pipeline_fu_218/angle_cost_processor_U0/real_start">
+                  <obj_property name="ElementShortName">real_start</obj_property>
+                  <obj_property name="ObjectShortName">real_start</obj_property>
+               </wvobject>
+               <wvobject type="logic" fp_name="/apatb_pair_processor_kernel_top/AESL_inst_pair_processor_kernel/grp_pair_pipeline_fu_218/angle_cost_processor_U0/ap_ready">
+                  <obj_property name="ElementShortName">ap_ready</obj_property>
+                  <obj_property name="ObjectShortName">ap_ready</obj_property>
+               </wvobject>
+               <wvobject type="logic" fp_name="/apatb_pair_processor_kernel_top/AESL_inst_pair_processor_kernel/grp_pair_pipeline_fu_218/angle_cost_processor_U0/ap_done">
+                  <obj_property name="ElementShortName">ap_done</obj_property>
+                  <obj_property name="ObjectShortName">ap_done</obj_property>
+               </wvobject>
+               <wvobject type="logic" fp_name="/apatb_pair_processor_kernel_top/AESL_inst_pair_processor_kernel/grp_pair_pipeline_fu_218/angle_cost_processor_U0/ap_continue">
+                  <obj_property name="ElementShortName">ap_continue</obj_property>
+                  <obj_property name="ObjectShortName">ap_continue</obj_property>
+               </wvobject>
+            </wvobject>
+            <wvobject type="group" fp_name="angle_cost_processor_U0_Output_group">
+               <obj_property name="label">Output Channels</obj_property>
+               <obj_property name="DisplayName">label</obj_property>
+               <wvobject type="group" fp_name="cost_angle_group">
+                  <obj_property name="label">cost_angle(cost_angle_U, FIFO)</obj_property>
+                  <obj_property name="DisplayName">label</obj_property>
+                  <wvobject type="logic" fp_name="/apatb_pair_processor_kernel_top/AESL_inst_pair_processor_kernel/grp_pair_pipeline_fu_218/angle_cost_processor_U0/cost_angle_blk_n">
+                     <obj_property name="ElementShortName">cost_angle_blk_n</obj_property>
+                     <obj_property name="ObjectShortName">cost_angle_blk_n</obj_property>
+                  </wvobject>
+                  <wvobject type="logic" fp_name="/apatb_pair_processor_kernel_top/AESL_inst_pair_processor_kernel/grp_pair_pipeline_fu_218/angle_cost_processor_U0/cost_angle_din">
+                  </wvobject>
+                  <wvobject type="logic" fp_name="/apatb_pair_processor_kernel_top/AESL_inst_pair_processor_kernel/grp_pair_pipeline_fu_218/angle_cost_processor_U0/cost_angle_full_n">
+                     <obj_property name="ElementShortName">cost_angle_full_n</obj_property>
+                     <obj_property name="ObjectShortName">cost_angle_full_n</obj_property>
+                  </wvobject>
+                  <wvobject type="logic" fp_name="/apatb_pair_processor_kernel_top/AESL_inst_pair_processor_kernel/grp_pair_pipeline_fu_218/angle_cost_processor_U0/cost_angle_write">
+                     <obj_property name="ElementShortName">cost_angle_write</obj_property>
+                     <obj_property name="ObjectShortName">cost_angle_write</obj_property>
+                  </wvobject>
+               </wvobject>
+            </wvobject>
+            <wvobject type="group" fp_name="grp_angle_cost_processor_Pipeline_VITIS_LOOP_159_3_fu_155_group">
+               <obj_property name="label">grp_angle_cost_processor_Pipeline_VITIS_LOOP_159_3_fu_155</obj_property>
+               <obj_property name="DisplayName">label</obj_property>
+               <wvobject type="group" fp_name="grp_angle_cost_processor_Pipeline_VITIS_LOOP_159_3_fu_155_Handshake_group">
+                  <obj_property name="label">Block-level handshake</obj_property>
+                  <obj_property name="DisplayName">label</obj_property>
+                  <wvobject type="logic" fp_name="/apatb_pair_processor_kernel_top/AESL_inst_pair_processor_kernel/grp_pair_pipeline_fu_218/angle_cost_processor_U0/grp_angle_cost_processor_Pipeline_VITIS_LOOP_159_3_fu_155/ap_start">
+                     <obj_property name="ElementShortName">ap_start</obj_property>
+                     <obj_property name="ObjectShortName">ap_start</obj_property>
+                  </wvobject>
+                  <wvobject type="logic" fp_name="/apatb_pair_processor_kernel_top/AESL_inst_pair_processor_kernel/grp_pair_pipeline_fu_218/angle_cost_processor_U0/grp_angle_cost_processor_Pipeline_VITIS_LOOP_159_3_fu_155/ap_ready">
+                     <obj_property name="ElementShortName">ap_ready</obj_property>
+                     <obj_property name="ObjectShortName">ap_ready</obj_property>
+                  </wvobject>
+                  <wvobject type="logic" fp_name="/apatb_pair_processor_kernel_top/AESL_inst_pair_processor_kernel/grp_pair_pipeline_fu_218/angle_cost_processor_U0/grp_angle_cost_processor_Pipeline_VITIS_LOOP_159_3_fu_155/ap_done">
+                     <obj_property name="ElementShortName">ap_done</obj_property>
+                     <obj_property name="ObjectShortName">ap_done</obj_property>
+                  </wvobject>
+               </wvobject>
+            </wvobject>
+         </wvobject>
+         <wvobject type="group" fp_name="correlation_cost_processor_U0_group">
+            <obj_property name="label">correlation_cost_processor_U0</obj_property>
+            <obj_property name="DisplayName">label</obj_property>
+            <wvobject type="protoinst" fp_name="/apatb_pair_processor_kernel_top/AESL_inst_pair_processor_kernel/grp_pair_pipeline_fu_218/correlation_cost_processor_U0/grp_correlation_cost_processor_Pipeline_VITIS_LOOP_202_1_fu_63/grp_correlation_cost_processor_Pipeline_VITIS_LOOP_202_1_fu_63_activity">
+               <obj_property name="ElementShortName">grp_correlation_cost_processor_Pipeline_VITIS_LOOP_202_1_fu_63_activity</obj_property>
+               <obj_property name="ObjectShortName">grp_correlation_cost_processor_Pipeline_VITIS_LOOP_202_1_fu_63_activity</obj_property>
+            </wvobject>
+            <wvobject type="group" fp_name="correlation_cost_processor_U0_Input_group">
+               <obj_property name="label">Input Channels</obj_property>
+               <obj_property name="DisplayName">label</obj_property>
+               <wvobject type="group" fp_name="pair_corr_group">
+                  <obj_property name="label">pair_corr(pair_corr_U, FIFO)</obj_property>
+                  <obj_property name="DisplayName">label</obj_property>
+                  <wvobject type="logic" fp_name="/apatb_pair_processor_kernel_top/AESL_inst_pair_processor_kernel/grp_pair_pipeline_fu_218/correlation_cost_processor_U0/pair_corr_dout">
+                     <obj_property name="ElementShortName">pair_corr_dout[31:0]</obj_property>
+                     <obj_property name="ObjectShortName">pair_corr_dout[31:0]</obj_property>
+                  </wvobject>
+                  <wvobject type="logic" fp_name="/apatb_pair_processor_kernel_top/AESL_inst_pair_processor_kernel/grp_pair_pipeline_fu_218/correlation_cost_processor_U0/pair_corr_empty_n">
+                     <obj_property name="ElementShortName">pair_corr_empty_n</obj_property>
+                     <obj_property name="ObjectShortName">pair_corr_empty_n</obj_property>
+                  </wvobject>
+                  <wvobject type="logic" fp_name="/apatb_pair_processor_kernel_top/AESL_inst_pair_processor_kernel/grp_pair_pipeline_fu_218/correlation_cost_processor_U0/pair_corr_read">
+                     <obj_property name="ElementShortName">pair_corr_read</obj_property>
+                     <obj_property name="ObjectShortName">pair_corr_read</obj_property>
+                  </wvobject>
+               </wvobject>
+            </wvobject>
+            <wvobject type="group" fp_name="correlation_cost_processor_U0_Handshake_group">
+               <obj_property name="label">Block-level handshake</obj_property>
+               <obj_property name="DisplayName">label</obj_property>
+               <wvobject type="logic" fp_name="/apatb_pair_processor_kernel_top/AESL_inst_pair_processor_kernel/grp_pair_pipeline_fu_218/correlation_cost_processor_U0/ap_start">
+                  <obj_property name="ElementShortName">ap_start</obj_property>
+                  <obj_property name="ObjectShortName">ap_start</obj_property>
+               </wvobject>
+               <wvobject type="logic" fp_name="/apatb_pair_processor_kernel_top/AESL_inst_pair_processor_kernel/grp_pair_pipeline_fu_218/correlation_cost_processor_U0/ap_ready">
+                  <obj_property name="ElementShortName">ap_ready</obj_property>
+                  <obj_property name="ObjectShortName">ap_ready</obj_property>
+               </wvobject>
+               <wvobject type="logic" fp_name="/apatb_pair_processor_kernel_top/AESL_inst_pair_processor_kernel/grp_pair_pipeline_fu_218/correlation_cost_processor_U0/ap_done">
+                  <obj_property name="ElementShortName">ap_done</obj_property>
+                  <obj_property name="ObjectShortName">ap_done</obj_property>
+               </wvobject>
+               <wvobject type="logic" fp_name="/apatb_pair_processor_kernel_top/AESL_inst_pair_processor_kernel/grp_pair_pipeline_fu_218/correlation_cost_processor_U0/ap_continue">
+                  <obj_property name="ElementShortName">ap_continue</obj_property>
+                  <obj_property name="ObjectShortName">ap_continue</obj_property>
+               </wvobject>
+            </wvobject>
+            <wvobject type="group" fp_name="correlation_cost_processor_U0_Output_group">
+               <obj_property name="label">Output Channels</obj_property>
+               <obj_property name="DisplayName">label</obj_property>
+               <wvobject type="group" fp_name="cost_corr_group">
+                  <obj_property name="label">cost_corr(cost_corr_U, FIFO)</obj_property>
+                  <obj_property name="DisplayName">label</obj_property>
+                  <wvobject type="logic" fp_name="/apatb_pair_processor_kernel_top/AESL_inst_pair_processor_kernel/grp_pair_pipeline_fu_218/correlation_cost_processor_U0/cost_corr_blk_n">
+                     <obj_property name="ElementShortName">cost_corr_blk_n</obj_property>
+                     <obj_property name="ObjectShortName">cost_corr_blk_n</obj_property>
+                  </wvobject>
+                  <wvobject type="logic" fp_name="/apatb_pair_processor_kernel_top/AESL_inst_pair_processor_kernel/grp_pair_pipeline_fu_218/correlation_cost_processor_U0/cost_corr_din">
+                  </wvobject>
+                  <wvobject type="logic" fp_name="/apatb_pair_processor_kernel_top/AESL_inst_pair_processor_kernel/grp_pair_pipeline_fu_218/correlation_cost_processor_U0/cost_corr_full_n">
+                     <obj_property name="ElementShortName">cost_corr_full_n</obj_property>
+                     <obj_property name="ObjectShortName">cost_corr_full_n</obj_property>
+                  </wvobject>
+                  <wvobject type="logic" fp_name="/apatb_pair_processor_kernel_top/AESL_inst_pair_processor_kernel/grp_pair_pipeline_fu_218/correlation_cost_processor_U0/cost_corr_write">
+                     <obj_property name="ElementShortName">cost_corr_write</obj_property>
+                     <obj_property name="ObjectShortName">cost_corr_write</obj_property>
+                  </wvobject>
+               </wvobject>
+            </wvobject>
+            <wvobject type="group" fp_name="grp_correlation_cost_processor_Pipeline_VITIS_LOOP_202_1_fu_63_group">
+               <obj_property name="label">grp_correlation_cost_processor_Pipeline_VITIS_LOOP_202_1_fu_63</obj_property>
+               <obj_property name="DisplayName">label</obj_property>
+               <wvobject type="group" fp_name="grp_correlation_cost_processor_Pipeline_VITIS_LOOP_202_1_fu_63_Handshake_group">
+                  <obj_property name="label">Block-level handshake</obj_property>
+                  <obj_property name="DisplayName">label</obj_property>
+                  <wvobject type="logic" fp_name="/apatb_pair_processor_kernel_top/AESL_inst_pair_processor_kernel/grp_pair_pipeline_fu_218/correlation_cost_processor_U0/grp_correlation_cost_processor_Pipeline_VITIS_LOOP_202_1_fu_63/ap_start">
+                     <obj_property name="ElementShortName">ap_start</obj_property>
+                     <obj_property name="ObjectShortName">ap_start</obj_property>
+                  </wvobject>
+                  <wvobject type="logic" fp_name="/apatb_pair_processor_kernel_top/AESL_inst_pair_processor_kernel/grp_pair_pipeline_fu_218/correlation_cost_processor_U0/grp_correlation_cost_processor_Pipeline_VITIS_LOOP_202_1_fu_63/ap_ready">
+                     <obj_property name="ElementShortName">ap_ready</obj_property>
+                     <obj_property name="ObjectShortName">ap_ready</obj_property>
+                  </wvobject>
+                  <wvobject type="logic" fp_name="/apatb_pair_processor_kernel_top/AESL_inst_pair_processor_kernel/grp_pair_pipeline_fu_218/correlation_cost_processor_U0/grp_correlation_cost_processor_Pipeline_VITIS_LOOP_202_1_fu_63/ap_done">
+                     <obj_property name="ElementShortName">ap_done</obj_property>
+                     <obj_property name="ObjectShortName">ap_done</obj_property>
+                  </wvobject>
+               </wvobject>
+            </wvobject>
+         </wvobject>
+         <wvobject type="group" fp_name="amplitude_cost_processor_U0_group">
+            <obj_property name="label">amplitude_cost_processor_U0</obj_property>
+            <obj_property name="DisplayName">label</obj_property>
+            <wvobject type="protoinst" fp_name="/apatb_pair_processor_kernel_top/AESL_inst_pair_processor_kernel/grp_pair_pipeline_fu_218/amplitude_cost_processor_U0/grp_amplitude_cost_processor_Pipeline_VITIS_LOOP_238_1_fu_47/grp_amplitude_cost_processor_Pipeline_VITIS_LOOP_238_1_fu_47_activity">
+               <obj_property name="ElementShortName">grp_amplitude_cost_processor_Pipeline_VITIS_LOOP_238_1_fu_47_activity</obj_property>
+               <obj_property name="ObjectShortName">grp_amplitude_cost_processor_Pipeline_VITIS_LOOP_238_1_fu_47_activity</obj_property>
+            </wvobject>
+            <wvobject type="group" fp_name="amplitude_cost_processor_U0_Input_group">
+               <obj_property name="label">Input Channels</obj_property>
+               <obj_property name="DisplayName">label</obj_property>
+               <wvobject type="group" fp_name="pair_amp_group">
+                  <obj_property name="label">pair_amp(pair_amp_U, FIFO)</obj_property>
+                  <obj_property name="DisplayName">label</obj_property>
+                  <wvobject type="logic" fp_name="/apatb_pair_processor_kernel_top/AESL_inst_pair_processor_kernel/grp_pair_pipeline_fu_218/amplitude_cost_processor_U0/pair_amp_dout">
+                     <obj_property name="ElementShortName">pair_amp_dout[31:0]</obj_property>
+                     <obj_property name="ObjectShortName">pair_amp_dout[31:0]</obj_property>
+                  </wvobject>
+                  <wvobject type="logic" fp_name="/apatb_pair_processor_kernel_top/AESL_inst_pair_processor_kernel/grp_pair_pipeline_fu_218/amplitude_cost_processor_U0/pair_amp_empty_n">
+                     <obj_property name="ElementShortName">pair_amp_empty_n</obj_property>
+                     <obj_property name="ObjectShortName">pair_amp_empty_n</obj_property>
+                  </wvobject>
+                  <wvobject type="logic" fp_name="/apatb_pair_processor_kernel_top/AESL_inst_pair_processor_kernel/grp_pair_pipeline_fu_218/amplitude_cost_processor_U0/pair_amp_read">
+                     <obj_property name="ElementShortName">pair_amp_read</obj_property>
+                     <obj_property name="ObjectShortName">pair_amp_read</obj_property>
+                  </wvobject>
+               </wvobject>
+            </wvobject>
+            <wvobject type="group" fp_name="amplitude_cost_processor_U0_Handshake_group">
+               <obj_property name="label">Block-level handshake</obj_property>
+               <obj_property name="DisplayName">label</obj_property>
+               <wvobject type="logic" fp_name="/apatb_pair_processor_kernel_top/AESL_inst_pair_processor_kernel/grp_pair_pipeline_fu_218/amplitude_cost_processor_U0/ap_start">
+                  <obj_property name="ElementShortName">ap_start</obj_property>
+                  <obj_property name="ObjectShortName">ap_start</obj_property>
+               </wvobject>
+               <wvobject type="logic" fp_name="/apatb_pair_processor_kernel_top/AESL_inst_pair_processor_kernel/grp_pair_pipeline_fu_218/amplitude_cost_processor_U0/ap_ready">
+                  <obj_property name="ElementShortName">ap_ready</obj_property>
+                  <obj_property name="ObjectShortName">ap_ready</obj_property>
+               </wvobject>
+               <wvobject type="logic" fp_name="/apatb_pair_processor_kernel_top/AESL_inst_pair_processor_kernel/grp_pair_pipeline_fu_218/amplitude_cost_processor_U0/ap_done">
+                  <obj_property name="ElementShortName">ap_done</obj_property>
+                  <obj_property name="ObjectShortName">ap_done</obj_property>
+               </wvobject>
+               <wvobject type="logic" fp_name="/apatb_pair_processor_kernel_top/AESL_inst_pair_processor_kernel/grp_pair_pipeline_fu_218/amplitude_cost_processor_U0/ap_continue">
+                  <obj_property name="ElementShortName">ap_continue</obj_property>
+                  <obj_property name="ObjectShortName">ap_continue</obj_property>
+               </wvobject>
+            </wvobject>
+            <wvobject type="group" fp_name="amplitude_cost_processor_U0_Output_group">
+               <obj_property name="label">Output Channels</obj_property>
+               <obj_property name="DisplayName">label</obj_property>
+               <wvobject type="group" fp_name="cost_amp_group">
+                  <obj_property name="label">cost_amp(cost_amp_U, FIFO)</obj_property>
+                  <obj_property name="DisplayName">label</obj_property>
+                  <wvobject type="logic" fp_name="/apatb_pair_processor_kernel_top/AESL_inst_pair_processor_kernel/grp_pair_pipeline_fu_218/amplitude_cost_processor_U0/cost_amp_blk_n">
+                     <obj_property name="ElementShortName">cost_amp_blk_n</obj_property>
+                     <obj_property name="ObjectShortName">cost_amp_blk_n</obj_property>
+                  </wvobject>
+                  <wvobject type="logic" fp_name="/apatb_pair_processor_kernel_top/AESL_inst_pair_processor_kernel/grp_pair_pipeline_fu_218/amplitude_cost_processor_U0/cost_amp_din">
+                  </wvobject>
+                  <wvobject type="logic" fp_name="/apatb_pair_processor_kernel_top/AESL_inst_pair_processor_kernel/grp_pair_pipeline_fu_218/amplitude_cost_processor_U0/cost_amp_full_n">
+                     <obj_property name="ElementShortName">cost_amp_full_n</obj_property>
+                     <obj_property name="ObjectShortName">cost_amp_full_n</obj_property>
+                  </wvobject>
+                  <wvobject type="logic" fp_name="/apatb_pair_processor_kernel_top/AESL_inst_pair_processor_kernel/grp_pair_pipeline_fu_218/amplitude_cost_processor_U0/cost_amp_write">
+                     <obj_property name="ElementShortName">cost_amp_write</obj_property>
+                     <obj_property name="ObjectShortName">cost_amp_write</obj_property>
+                  </wvobject>
+               </wvobject>
+            </wvobject>
+            <wvobject type="group" fp_name="grp_amplitude_cost_processor_Pipeline_VITIS_LOOP_238_1_fu_47_group">
+               <obj_property name="label">grp_amplitude_cost_processor_Pipeline_VITIS_LOOP_238_1_fu_47</obj_property>
+               <obj_property name="DisplayName">label</obj_property>
+               <wvobject type="group" fp_name="grp_amplitude_cost_processor_Pipeline_VITIS_LOOP_238_1_fu_47_Handshake_group">
+                  <obj_property name="label">Block-level handshake</obj_property>
+                  <obj_property name="DisplayName">label</obj_property>
+                  <wvobject type="logic" fp_name="/apatb_pair_processor_kernel_top/AESL_inst_pair_processor_kernel/grp_pair_pipeline_fu_218/amplitude_cost_processor_U0/grp_amplitude_cost_processor_Pipeline_VITIS_LOOP_238_1_fu_47/ap_start">
+                     <obj_property name="ElementShortName">ap_start</obj_property>
+                     <obj_property name="ObjectShortName">ap_start</obj_property>
+                  </wvobject>
+                  <wvobject type="logic" fp_name="/apatb_pair_processor_kernel_top/AESL_inst_pair_processor_kernel/grp_pair_pipeline_fu_218/amplitude_cost_processor_U0/grp_amplitude_cost_processor_Pipeline_VITIS_LOOP_238_1_fu_47/ap_ready">
+                     <obj_property name="ElementShortName">ap_ready</obj_property>
+                     <obj_property name="ObjectShortName">ap_ready</obj_property>
+                  </wvobject>
+                  <wvobject type="logic" fp_name="/apatb_pair_processor_kernel_top/AESL_inst_pair_processor_kernel/grp_pair_pipeline_fu_218/amplitude_cost_processor_U0/grp_amplitude_cost_processor_Pipeline_VITIS_LOOP_238_1_fu_47/ap_done">
+                     <obj_property name="ElementShortName">ap_done</obj_property>
+                     <obj_property name="ObjectShortName">ap_done</obj_property>
+                  </wvobject>
+               </wvobject>
+            </wvobject>
+         </wvobject>
+         <wvobject type="group" fp_name="storeback_U0_group">
+            <obj_property name="label">storeback_U0</obj_property>
+            <obj_property name="DisplayName">label</obj_property>
+            <wvobject type="group" fp_name="storeback_U0_Input_group">
+               <obj_property name="label">Input Channels</obj_property>
+               <obj_property name="DisplayName">label</obj_property>
+               <wvobject type="group" fp_name="cost_angle_group">
+                  <obj_property name="label">cost_angle(cost_angle_U, FIFO)</obj_property>
+                  <obj_property name="DisplayName">label</obj_property>
+                  <wvobject type="logic" fp_name="/apatb_pair_processor_kernel_top/AESL_inst_pair_processor_kernel/grp_pair_pipeline_fu_218/storeback_U0/cost_angle_blk_n">
+                     <obj_property name="ElementShortName">cost_angle_blk_n</obj_property>
+                     <obj_property name="ObjectShortName">cost_angle_blk_n</obj_property>
+                  </wvobject>
+                  <wvobject type="logic" fp_name="/apatb_pair_processor_kernel_top/AESL_inst_pair_processor_kernel/grp_pair_pipeline_fu_218/storeback_U0/cost_angle_dout">
+                     <obj_property name="ElementShortName">cost_angle_dout[63:0]</obj_property>
+                     <obj_property name="ObjectShortName">cost_angle_dout[63:0]</obj_property>
+                  </wvobject>
+                  <wvobject type="logic" fp_name="/apatb_pair_processor_kernel_top/AESL_inst_pair_processor_kernel/grp_pair_pipeline_fu_218/storeback_U0/cost_angle_empty_n">
+                     <obj_property name="ElementShortName">cost_angle_empty_n</obj_property>
+                     <obj_property name="ObjectShortName">cost_angle_empty_n</obj_property>
+                  </wvobject>
+                  <wvobject type="logic" fp_name="/apatb_pair_processor_kernel_top/AESL_inst_pair_processor_kernel/grp_pair_pipeline_fu_218/storeback_U0/cost_angle_read">
+                     <obj_property name="ElementShortName">cost_angle_read</obj_property>
+                     <obj_property name="ObjectShortName">cost_angle_read</obj_property>
+                  </wvobject>
+               </wvobject>
+               <wvobject type="group" fp_name="cost_corr_group">
+                  <obj_property name="label">cost_corr(cost_corr_U, FIFO)</obj_property>
+                  <obj_property name="DisplayName">label</obj_property>
+                  <wvobject type="logic" fp_name="/apatb_pair_processor_kernel_top/AESL_inst_pair_processor_kernel/grp_pair_pipeline_fu_218/storeback_U0/cost_corr_blk_n">
+                     <obj_property name="ElementShortName">cost_corr_blk_n</obj_property>
+                     <obj_property name="ObjectShortName">cost_corr_blk_n</obj_property>
+                  </wvobject>
+                  <wvobject type="logic" fp_name="/apatb_pair_processor_kernel_top/AESL_inst_pair_processor_kernel/grp_pair_pipeline_fu_218/storeback_U0/cost_corr_dout">
+                     <obj_property name="ElementShortName">cost_corr_dout[63:0]</obj_property>
+                     <obj_property name="ObjectShortName">cost_corr_dout[63:0]</obj_property>
+                  </wvobject>
+                  <wvobject type="logic" fp_name="/apatb_pair_processor_kernel_top/AESL_inst_pair_processor_kernel/grp_pair_pipeline_fu_218/storeback_U0/cost_corr_empty_n">
+                     <obj_property name="ElementShortName">cost_corr_empty_n</obj_property>
+                     <obj_property name="ObjectShortName">cost_corr_empty_n</obj_property>
+                  </wvobject>
+                  <wvobject type="logic" fp_name="/apatb_pair_processor_kernel_top/AESL_inst_pair_processor_kernel/grp_pair_pipeline_fu_218/storeback_U0/cost_corr_read">
+                     <obj_property name="ElementShortName">cost_corr_read</obj_property>
+                     <obj_property name="ObjectShortName">cost_corr_read</obj_property>
+                  </wvobject>
+               </wvobject>
+               <wvobject type="group" fp_name="cost_amp_group">
+                  <obj_property name="label">cost_amp(cost_amp_U, FIFO)</obj_property>
+                  <obj_property name="DisplayName">label</obj_property>
+                  <wvobject type="logic" fp_name="/apatb_pair_processor_kernel_top/AESL_inst_pair_processor_kernel/grp_pair_pipeline_fu_218/storeback_U0/cost_amp_blk_n">
+                     <obj_property name="ElementShortName">cost_amp_blk_n</obj_property>
+                     <obj_property name="ObjectShortName">cost_amp_blk_n</obj_property>
+                  </wvobject>
+                  <wvobject type="logic" fp_name="/apatb_pair_processor_kernel_top/AESL_inst_pair_processor_kernel/grp_pair_pipeline_fu_218/storeback_U0/cost_amp_dout">
+                     <obj_property name="ElementShortName">cost_amp_dout[63:0]</obj_property>
+                     <obj_property name="ObjectShortName">cost_amp_dout[63:0]</obj_property>
+                  </wvobject>
+                  <wvobject type="logic" fp_name="/apatb_pair_processor_kernel_top/AESL_inst_pair_processor_kernel/grp_pair_pipeline_fu_218/storeback_U0/cost_amp_empty_n">
+                     <obj_property name="ElementShortName">cost_amp_empty_n</obj_property>
+                     <obj_property name="ObjectShortName">cost_amp_empty_n</obj_property>
+                  </wvobject>
+                  <wvobject type="logic" fp_name="/apatb_pair_processor_kernel_top/AESL_inst_pair_processor_kernel/grp_pair_pipeline_fu_218/storeback_U0/cost_amp_read">
+                     <obj_property name="ElementShortName">cost_amp_read</obj_property>
+                     <obj_property name="ObjectShortName">cost_amp_read</obj_property>
+                  </wvobject>
+               </wvobject>
+            </wvobject>
+            <wvobject type="group" fp_name="storeback_U0_Handshake_group">
+               <obj_property name="label">Block-level handshake</obj_property>
+               <obj_property name="DisplayName">label</obj_property>
+               <wvobject type="logic" fp_name="/apatb_pair_processor_kernel_top/AESL_inst_pair_processor_kernel/grp_pair_pipeline_fu_218/storeback_U0/ap_start">
+                  <obj_property name="ElementShortName">ap_start</obj_property>
+                  <obj_property name="ObjectShortName">ap_start</obj_property>
+               </wvobject>
+               <wvobject type="logic" fp_name="/apatb_pair_processor_kernel_top/AESL_inst_pair_processor_kernel/grp_pair_pipeline_fu_218/storeback_U0/ap_ready">
+                  <obj_property name="ElementShortName">ap_ready</obj_property>
+                  <obj_property name="ObjectShortName">ap_ready</obj_property>
+               </wvobject>
+               <wvobject type="logic" fp_name="/apatb_pair_processor_kernel_top/AESL_inst_pair_processor_kernel/grp_pair_pipeline_fu_218/storeback_U0/ap_done">
+                  <obj_property name="ElementShortName">ap_done</obj_property>
+                  <obj_property name="ObjectShortName">ap_done</obj_property>
+               </wvobject>
+               <wvobject type="logic" fp_name="/apatb_pair_processor_kernel_top/AESL_inst_pair_processor_kernel/grp_pair_pipeline_fu_218/storeback_U0/ap_continue">
+                  <obj_property name="ElementShortName">ap_continue</obj_property>
+                  <obj_property name="ObjectShortName">ap_continue</obj_property>
+               </wvobject>
+            </wvobject>
+            <wvobject type="group" fp_name="storeback_U0_Output_group">
+               <obj_property name="label">Output Channels</obj_property>
+               <obj_property name="DisplayName">label</obj_property>
+            </wvobject>
+         </wvobject>
+      </wvobject>
+   </wvobject>
+</wave_config>

@@ -1,0 +1,156 @@
+
+
+================================================================
+== Vitis HLS Report for 'amplitude_cost_processor'
+================================================================
+* Date:           Sun Dec 27 16:30:31 2026
+
+* Version:        2026.1 (Build 6493734 on Jun 16 2026)
+* Project:        PairProcessorComponent
+* Solution:       hls (Vitis Kernel Flow Target)
+* Product family: versalaiedge
+* Target device:  xcve2802-vsvh1760-2MP-e-S
+
+
+================================================================
+== Performance Estimates
+================================================================
++ Timing: 
+    * Summary: 
+    +--------+---------+----------+------------+
+    |  Clock |  Target | Estimated| Uncertainty|
+    +--------+---------+----------+------------+
+    |ap_clk  |  4.00 ns|  2.999 ns|     1.08 ns|
+    +--------+---------+----------+------------+
+
++ Latency: 
+    * Summary: 
+    +---------+---------+----------+----------+-----+-----+---------+
+    |  Latency (cycles) |  Latency (absolute) |  Interval | Pipeline|
+    |   min   |   max   |    min   |    max   | min | max |   Type  |
+    +---------+---------+----------+----------+-----+-----+---------+
+    |        ?|        ?|         ?|         ?|    ?|    ?|       no|
+    +---------+---------+----------+----------+-----+-----+---------+
+
+    + Detail: 
+        * Instance: 
+        +--------------------------------------------------------------+----------------------------------------------------+---------+---------+----------+----------+-----+-----+-------------------+
+        |                                                              |                                                    |  Latency (cycles) |  Latency (absolute) |  Interval |      Pipeline     |
+        |                           Instance                           |                       Module                       |   min   |   max   |    min   |    max   | min | max |        Type       |
+        +--------------------------------------------------------------+----------------------------------------------------+---------+---------+----------+----------+-----+-----+-------------------+
+        |grp_amplitude_cost_processor_Pipeline_VITIS_LOOP_238_1_fu_47  |amplitude_cost_processor_Pipeline_VITIS_LOOP_238_1  |        ?|        ?|         ?|         ?|    0|    0|  loop pipeline stp|
+        +--------------------------------------------------------------+----------------------------------------------------+---------+---------+----------+----------+-----+-----+-------------------+
+
+        * Loop: 
+        N/A
+
+
+
+================================================================
+== Utilization Estimates
+================================================================
+* Summary: 
++-----------------+---------+------+---------+--------+-----+
+|       Name      | BRAM_18K|  DSP |    FF   |   LUT  | URAM|
++-----------------+---------+------+---------+--------+-----+
+|DSP              |        -|     -|        -|       -|    -|
+|Expression       |        -|     -|        0|       2|    -|
+|FIFO             |        -|     -|        -|       -|    -|
+|Instance         |        -|     2|      326|     330|    -|
+|Memory           |        -|     -|        -|       -|    -|
+|Multiplexer      |        -|     -|        0|      67|    -|
+|Register         |        -|     -|        5|       -|    -|
++-----------------+---------+------+---------+--------+-----+
+|Total            |        0|     2|      331|     399|    0|
++-----------------+---------+------+---------+--------+-----+
+|Available        |     1200|  1312|  1041408|  520704|  264|
++-----------------+---------+------+---------+--------+-----+
+|Utilization (%)  |        0|    ~0|       ~0|      ~0|    0|
++-----------------+---------+------+---------+--------+-----+
+
++ Detail: 
+    * Instance: 
+    +--------------------------------------------------------------+----------------------------------------------------+---------+----+-----+-----+-----+
+    |                           Instance                           |                       Module                       | BRAM_18K| DSP|  FF | LUT | URAM|
+    +--------------------------------------------------------------+----------------------------------------------------+---------+----+-----+-----+-----+
+    |grp_amplitude_cost_processor_Pipeline_VITIS_LOOP_238_1_fu_47  |amplitude_cost_processor_Pipeline_VITIS_LOOP_238_1  |        0|   2|  326|  330|    0|
+    +--------------------------------------------------------------+----------------------------------------------------+---------+----+-----+-----+-----+
+    |Total                                                         |                                                    |        0|   2|  326|  330|    0|
+    +--------------------------------------------------------------+----------------------------------------------------+---------+----+-----+-----+-----+
+
+    * DSP: 
+    N/A
+
+    * Memory: 
+    N/A
+
+    * FIFO: 
+    N/A
+
+    * Expression: 
+    +-----------------+----------+----+---+----+------------+------------+
+    |  Variable Name  | Operation| DSP| FF| LUT| Bitwidth P0| Bitwidth P1|
+    +-----------------+----------+----+---+----+------------+------------+
+    |ap_block_state1  |        or|   0|  0|   2|           1|           1|
+    +-----------------+----------+----+---+----+------------+------------+
+    |Total            |          |   0|  0|   2|           1|           1|
+    +-----------------+----------+----+---+----+------------+------------+
+
+    * Multiplexer: 
+    +----------------+----+-----------+-----+-----------+
+    |      Name      | LUT| Input Size| Bits| Total Bits|
+    +----------------+----+-----------+-----+-----------+
+    |ap_NS_fsm       |   1|          4|    1|          4|
+    |ap_done         |   1|          2|    1|          2|
+    |cost_amp_blk_n  |   1|          2|    1|          2|
+    |cost_amp_din    |  63|          2|   64|        128|
+    |cost_amp_write  |   1|          2|    1|          2|
+    +----------------+----+-----------+-----+-----------+
+    |Total           |  67|         12|   68|        138|
+    +----------------+----+-----------+-----+-----------+
+
+    * Register: 
+    +---------------------------------------------------------------------------+---+----+-----+-----------+
+    |                                    Name                                   | FF| LUT| Bits| Const Bits|
+    +---------------------------------------------------------------------------+---+----+-----+-----------+
+    |ap_CS_fsm                                                                  |  3|   0|    3|          0|
+    |ap_done_reg                                                                |  1|   0|    1|          0|
+    |grp_amplitude_cost_processor_Pipeline_VITIS_LOOP_238_1_fu_47_ap_start_reg  |  1|   0|    1|          0|
+    +---------------------------------------------------------------------------+---+----+-----+-----------+
+    |Total                                                                      |  5|   0|    5|          0|
+    +---------------------------------------------------------------------------+---+----+-----+-----------+
+
+
+
+================================================================
+== Interface
+================================================================
+* Summary: 
++-------------------------+-----+-----+------------+--------------------------+--------------+
+|        RTL Ports        | Dir | Bits|  Protocol  |       Source Object      |    C Type    |
++-------------------------+-----+-----+------------+--------------------------+--------------+
+|ap_clk                   |   in|    1|  ap_ctrl_hs|  amplitude_cost_processor|  return value|
+|ap_rst                   |   in|    1|  ap_ctrl_hs|  amplitude_cost_processor|  return value|
+|ap_start                 |   in|    1|  ap_ctrl_hs|  amplitude_cost_processor|  return value|
+|ap_done                  |  out|    1|  ap_ctrl_hs|  amplitude_cost_processor|  return value|
+|ap_continue              |   in|    1|  ap_ctrl_hs|  amplitude_cost_processor|  return value|
+|ap_idle                  |  out|    1|  ap_ctrl_hs|  amplitude_cost_processor|  return value|
+|ap_ready                 |  out|    1|  ap_ctrl_hs|  amplitude_cost_processor|  return value|
+|up_powers_address0       |  out|   11|   ap_stable|                 up_powers|         array|
+|up_powers_ce0            |  out|    1|   ap_stable|                 up_powers|         array|
+|up_powers_q0             |   in|   32|   ap_stable|                 up_powers|         array|
+|down_powers_address0     |  out|   11|   ap_stable|               down_powers|         array|
+|down_powers_ce0          |  out|    1|   ap_stable|               down_powers|         array|
+|down_powers_q0           |   in|   32|   ap_stable|               down_powers|         array|
+|pair_amp_dout            |   in|   32|     ap_fifo|                  pair_amp|       pointer|
+|pair_amp_empty_n         |   in|    1|     ap_fifo|                  pair_amp|       pointer|
+|pair_amp_read            |  out|    1|     ap_fifo|                  pair_amp|       pointer|
+|pair_amp_num_data_valid  |   in|    5|     ap_fifo|                  pair_amp|       pointer|
+|pair_amp_fifo_cap        |   in|    5|     ap_fifo|                  pair_amp|       pointer|
+|cost_amp_din             |  out|   64|     ap_fifo|                  cost_amp|       pointer|
+|cost_amp_full_n          |   in|    1|     ap_fifo|                  cost_amp|       pointer|
+|cost_amp_write           |  out|    1|     ap_fifo|                  cost_amp|       pointer|
+|cost_amp_num_data_valid  |   in|   32|     ap_fifo|                  cost_amp|       pointer|
+|cost_amp_fifo_cap        |   in|   32|     ap_fifo|                  cost_amp|       pointer|
++-------------------------+-----+-----+------------+--------------------------+--------------+
+

@@ -438,14 +438,14 @@ void fft_manager(cint16* buffer_up,
   // still feeding the other lanes.  The out FIFOs must be able to hold the
   // whole 4-word mask so no fft_rx stalls the feed phase (avoids deadlock
   // with the controller's blocking request writes).  Depth 8 leaves margin.
-#pragma HLS STREAM variable = out_up0 depth = 8
-#pragma HLS STREAM variable = out_up1 depth = 8
-#pragma HLS STREAM variable = out_up2 depth = 8
-#pragma HLS STREAM variable = out_up3 depth = 8
-#pragma HLS STREAM variable = out_dn0 depth = 8
-#pragma HLS STREAM variable = out_dn1 depth = 8
-#pragma HLS STREAM variable = out_dn2 depth = 8
-#pragma HLS STREAM variable = out_dn3 depth = 8
+#pragma HLS STREAM variable = out_up0 depth = 128
+#pragma HLS STREAM variable = out_up1 depth = 128
+#pragma HLS STREAM variable = out_up2 depth = 128
+#pragma HLS STREAM variable = out_up3 depth = 128
+#pragma HLS STREAM variable = out_dn0 depth = 128
+#pragma HLS STREAM variable = out_dn1 depth = 128
+#pragma HLS STREAM variable = out_dn2 depth = 128
+#pragma HLS STREAM variable = out_dn3 depth = 128
 
 #pragma HLS DATAFLOW
 
@@ -467,4 +467,6 @@ void fft_manager(cint16* buffer_up,
   fft(out_fft_05, in_fft_05, req_dn1, out_dn1);
   fft(out_fft_06, in_fft_06, req_dn2, out_dn2);
   fft(out_fft_07, in_fft_07, req_dn3, out_dn3);
+
+
 }

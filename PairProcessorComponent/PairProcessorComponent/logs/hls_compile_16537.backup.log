@@ -1,0 +1,146 @@
+  **** HLS Build v2026.1 6493734
+INFO: [HLS 200-2005] Using work_dir /home/light/MajorProject/TrapezoidAlgorithm/PairProcessorComponent/PairProcessorComponent 
+INFO: [HLS 200-2176] Writing Vitis IDE component file /home/light/MajorProject/TrapezoidAlgorithm/PairProcessorComponent/PairProcessorComponent/vitis-comp.json
+INFO: [HLS 200-10] Creating and opening component '/home/light/MajorProject/TrapezoidAlgorithm/PairProcessorComponent/PairProcessorComponent'.
+INFO: [HLS 200-2174] Applying component config ini file hls_config.cfg
+INFO: [HLS 200-1465] Applying config ini 'syn.file=./src/main.h' from hls_config.cfg(6)
+INFO: [HLS 200-10] Adding design file '/home/light/MajorProject/TrapezoidAlgorithm/PairProcessorComponent/src/main.h' to the project
+INFO: [HLS 200-1465] Applying config ini 'syn.file=./src/main.cpp' from hls_config.cfg(7)
+INFO: [HLS 200-10] Adding design file '/home/light/MajorProject/TrapezoidAlgorithm/PairProcessorComponent/src/main.cpp' to the project
+INFO: [HLS 200-1465] Applying config ini 'syn.file=./src/processing.cpp' from hls_config.cfg(8)
+INFO: [HLS 200-10] Adding design file '/home/light/MajorProject/TrapezoidAlgorithm/PairProcessorComponent/src/processing.cpp' to the project
+INFO: [HLS 200-1465] Applying config ini 'syn.file=./src/cost_processors.cpp' from hls_config.cfg(9)
+INFO: [HLS 200-10] Adding design file '/home/light/MajorProject/TrapezoidAlgorithm/PairProcessorComponent/src/cost_processors.cpp' to the project
+INFO: [HLS 200-1465] Applying config ini 'syn.top=pair_processor_kernel' from hls_config.cfg(10)
+INFO: [HLS 200-1465] Applying config ini 'part=xcve2802-vsvh1760-2MP-e-S' from hls_config.cfg(1)
+INFO: [HLS 200-1611] Setting target device to 'xcve2802-vsvh1760-2MP-e-S'
+INFO: [HLS 200-1465] Applying config ini 'clock=4' from hls_config.cfg(11)
+INFO: [SYN 201-201] Setting up clock 'default' with a period of 4ns.
+INFO: [HLS 200-1465] Applying config ini 'package.output.format=ip_catalog' from hls_config.cfg(4)
+INFO: [HLS 200-2176] Writing Vitis IDE component file /home/light/MajorProject/TrapezoidAlgorithm/PairProcessorComponent/PairProcessorComponent/vitis-comp.json
+INFO: [HLS 200-111] Finished File checks and directory preparation: CPU user time: 16.11 seconds. CPU system time: 1.15 seconds. Elapsed time: 17.33 seconds; current allocated memory: 381.191 MB.
+INFO: [HLS 200-2191] C-Synthesis will use clang-16 as the compiler
+INFO: [HLS 200-10] Analyzing design file 'src/cost_processors.cpp' ... 
+INFO: [HLS 200-10] Analyzing design file 'src/processing.cpp' ... 
+INFO: [HLS 200-10] Analyzing design file 'src/main.cpp' ... 
+WARNING: [HLS 214-111] Static scalars and arrays declared inside a dataflow region will be treated like local variables (src/main.cpp:48:22)
+Resolution: For help on HLS 214-111 see docs.amd.com/access/sources/dita/topic?Doc_Version=2026.1%20English&url=ug1448-hls-guidance&resourceid=214-111.html
+WARNING: [HLS 214-111] Static scalars and arrays declared inside a dataflow region will be treated like local variables (src/main.cpp:49:22)
+Resolution: For help on HLS 214-111 see docs.amd.com/access/sources/dita/topic?Doc_Version=2026.1%20English&url=ug1448-hls-guidance&resourceid=214-111.html
+WARNING: [HLS 214-111] Static scalars and arrays declared inside a dataflow region will be treated like local variables (src/main.cpp:50:22)
+Resolution: For help on HLS 214-111 see docs.amd.com/access/sources/dita/topic?Doc_Version=2026.1%20English&url=ug1448-hls-guidance&resourceid=214-111.html
+WARNING: [HLS 214-111] Static scalars and arrays declared inside a dataflow region will be treated like local variables (src/main.cpp:51:22)
+Resolution: For help on HLS 214-111 see docs.amd.com/access/sources/dita/topic?Doc_Version=2026.1%20English&url=ug1448-hls-guidance&resourceid=214-111.html
+WARNING: [HLS 214-111] Static scalars and arrays declared inside a dataflow region will be treated like local variables (src/main.cpp:52:22)
+Resolution: For help on HLS 214-111 see docs.amd.com/access/sources/dita/topic?Doc_Version=2026.1%20English&url=ug1448-hls-guidance&resourceid=214-111.html
+WARNING: [HLS 214-111] Static scalars and arrays declared inside a dataflow region will be treated like local variables (src/main.cpp:53:22)
+Resolution: For help on HLS 214-111 see docs.amd.com/access/sources/dita/topic?Doc_Version=2026.1%20English&url=ug1448-hls-guidance&resourceid=214-111.html
+WARNING: [HLS 214-111] Static scalars and arrays declared inside a dataflow region will be treated like local variables (src/main.cpp:56:22)
+Resolution: For help on HLS 214-111 see docs.amd.com/access/sources/dita/topic?Doc_Version=2026.1%20English&url=ug1448-hls-guidance&resourceid=214-111.html
+WARNING: [HLS 214-111] Static scalars and arrays declared inside a dataflow region will be treated like local variables (src/main.cpp:57:22)
+Resolution: For help on HLS 214-111 see docs.amd.com/access/sources/dita/topic?Doc_Version=2026.1%20English&url=ug1448-hls-guidance&resourceid=214-111.html
+WARNING: [HLS 214-111] Static scalars and arrays declared inside a dataflow region will be treated like local variables (src/main.cpp:58:22)
+Resolution: For help on HLS 214-111 see docs.amd.com/access/sources/dita/topic?Doc_Version=2026.1%20English&url=ug1448-hls-guidance&resourceid=214-111.html
+WARNING: [HLS 214-111] Static scalars and arrays declared inside a dataflow region will be treated like local variables (src/main.cpp:59:22)
+Resolution: For help on HLS 214-111 see docs.amd.com/access/sources/dita/topic?Doc_Version=2026.1%20English&url=ug1448-hls-guidance&resourceid=214-111.html
+WARNING: [HLS 214-114] Since the only kind of statements allowed in a canonical dataflow region are variable declarations and function calls, the compiler may not be able to correctly handle the region (src/main.cpp:113:9)
+Resolution: For help on HLS 214-114 see docs.amd.com/access/sources/dita/topic?Doc_Version=2026.1%20English&url=ug1448-hls-guidance&resourceid=214-114.html
+WARNING: [HLS 200-471] Dataflow form checks found 11 issue(s) in file src/main.cpp
+Resolution: For help on HLS 200-471 see docs.amd.com/access/sources/dita/topic?Doc_Version=2026.1%20English&url=ug1448-hls-guidance&resourceid=200-471.html
+INFO: [HLS 200-111] Finished Source Code Analysis and Preprocessing: CPU user time: 88.12 seconds. CPU system time: 4.41 seconds. Elapsed time: 93.33 seconds; current allocated memory: 394.398 MB.
+INFO: [HLS 200-1995] There were 11,062 instructions in the design after the 'Compile/Link' phase of compilation. See the Design Size Report for more details (/home/light/MajorProject/TrapezoidAlgorithm/PairProcessorComponent/PairProcessorComponent/hls/syn/report/csynth_design_size.rpt:2)
+WARNING: [HLS 214-273] In function 'ssdm_int<8, false>::ssdm_int(unsigned char)', INLINE (FPGA/2026.1/Vitis/common/technology/autopilot/etc/ap_common.h:530:39) of a non dataflow function into a region with DATAFLOW (src/main.cpp:113:1) may break the canonical form (FPGA/2026.1/Vitis/common/technology/autopilot/etc/ap_common.h:530:0)
+INFO: [HLS 214-131] Inlining function 'correlation_zero(ap_uint<32>*, ap_uint<32>*)' into 'angle_cost_processor(hls::stream<RequestIn, 0>&, hls::stream<ap_uint<32>, 0>&, hls::stream<Pair, 0>&, hls::stream<PairCost, 0>&)' (src/cost_processors.cpp:174:21)
+INFO: [HLS 214-131] Inlining function 'correlation_zero(ap_uint<32>*, ap_uint<32>*)' into 'correlation_cost_processor(ap_uint<32>*, ap_uint<32>*, hls::stream<Pair, 0>&, hls::stream<PairCost, 0>&)' (src/cost_processors.cpp:228:22)
+INFO: [HLS 214-291] Loop 'VITIS_LOOP_218_2' is marked as complete unroll implied by the pipeline pragma (src/cost_processors.cpp:218:23)
+INFO: [HLS 214-291] Loop 'VITIS_LOOP_163_1' is marked as complete unroll implied by the pipeline pragma (src/main.h:163:21)
+INFO: [HLS 214-186] Unrolling loop 'VITIS_LOOP_218_2' (src/cost_processors.cpp:218:23) in function 'correlation_cost_processor' completely with a factor of 5 (src/cost_processors.cpp:201:0)
+INFO: [HLS 214-186] Unrolling loop 'VITIS_LOOP_163_1' (src/main.h:163:21) in function 'correlation_cost_processor' completely with a factor of 5 (src/cost_processors.cpp:201:0)
+INFO: [HLS 214-186] Unrolling loop 'VITIS_LOOP_163_1' (src/main.h:163:21) in function 'angle_cost_processor' completely with a factor of 5 (src/cost_processors.cpp:127:0)
+INFO: [HLS 214-186] Unrolling loop 'VITIS_LOOP_58_2' (src/processing.cpp:58:20) in function 'mask_generator' completely with a factor of 100 (src/processing.cpp:40:0)
+INFO: [HLS 200-1995] There were 2,285 instructions in the design after the 'Unroll/Inline' phase of compilation. See the Design Size Report for more details (/home/light/MajorProject/TrapezoidAlgorithm/PairProcessorComponent/PairProcessorComponent/hls/syn/report/csynth_design_size.rpt:2)
+INFO: [HLS 200-1995] There were 1,930 instructions in the design after the 'Unroll/Inline (step 2)' phase of compilation. See the Design Size Report for more details (/home/light/MajorProject/TrapezoidAlgorithm/PairProcessorComponent/PairProcessorComponent/hls/syn/report/csynth_design_size.rpt:2)
+INFO: [HLS 214-178] Inlining function 'angle_mask_request(bool, int)' into 'angle_cost_processor(hls::stream<RequestIn, 0>&, hls::stream<ap_uint<32>, 0>&, hls::stream<Pair, 0>&, hls::stream<PairCost, 0>&)' (src/cost_processors.cpp:127:0)
+INFO: [HLS 214-178] Inlining function 'read_angle_mask_response(hls::stream<ap_uint<32>, 0>&)' into 'angle_cost_processor(hls::stream<RequestIn, 0>&, hls::stream<ap_uint<32>, 0>&, hls::stream<Pair, 0>&, hls::stream<PairCost, 0>&)' (src/cost_processors.cpp:127:0)
+INFO: [HLS 214-178] Inlining function 'angle_values_request(bool, int, int)' into 'angle_cost_processor(hls::stream<RequestIn, 0>&, hls::stream<ap_uint<32>, 0>&, hls::stream<Pair, 0>&, hls::stream<PairCost, 0>&)' (src/cost_processors.cpp:127:0)
+INFO: [HLS 214-178] Inlining function 'angle_sample_power(ap_uint<32>)' into 'angle_cost_processor(hls::stream<RequestIn, 0>&, hls::stream<ap_uint<32>, 0>&, hls::stream<Pair, 0>&, hls::stream<PairCost, 0>&)' (src/cost_processors.cpp:127:0)
+INFO: [HLS 214-178] Inlining function 'hls::sqrt(float)' into 'angle_cost_processor(hls::stream<RequestIn, 0>&, hls::stream<ap_uint<32>, 0>&, hls::stream<Pair, 0>&, hls::stream<PairCost, 0>&)' (src/cost_processors.cpp:127:0)
+INFO: [HLS 214-178] Inlining function 'ind_legal(int)' into 'correlation_cost_processor(ap_uint<32>*, ap_uint<32>*, hls::stream<Pair, 0>&, hls::stream<PairCost, 0>&)' (src/cost_processors.cpp:201:0)
+INFO: [HLS 214-178] Inlining function 'hls::sqrt(float)' into 'correlation_cost_processor(ap_uint<32>*, ap_uint<32>*, hls::stream<Pair, 0>&, hls::stream<PairCost, 0>&)' (src/cost_processors.cpp:201:0)
+INFO: [HLS 214-178] Inlining function 'ind_legal(int)' into 'amplitude_cost_processor(ap_uint<32>*, ap_uint<32>*, hls::stream<Pair, 0>&, hls::stream<PairCost, 0>&)' (src/cost_processors.cpp:236:0)
+INFO: [HLS 214-178] Inlining function 'float_to_bits(float)' into 'storeback(hls::stream<PairCost, 0>&, hls::stream<PairCost, 0>&, hls::stream<PairCost, 0>&, ap_uint<32>*)' (src/cost_processors.cpp:34:0)
+INFO: [HLS 200-1995] There were 1,830 instructions in the design after the 'Unroll/Inline (step 3)' phase of compilation. See the Design Size Report for more details (/home/light/MajorProject/TrapezoidAlgorithm/PairProcessorComponent/PairProcessorComponent/hls/syn/report/csynth_design_size.rpt:2)
+INFO: [HLS 200-1995] There were 1,665 instructions in the design after the 'Unroll/Inline (step 4)' phase of compilation. See the Design Size Report for more details (/home/light/MajorProject/TrapezoidAlgorithm/PairProcessorComponent/PairProcessorComponent/hls/syn/report/csynth_design_size.rpt:2)
+WARNING: [HLS 214-464] Skipping array undecay on variable length array 'mm'. (src/main.cpp:27:0)
+INFO: [HLS 200-1995] There were 1,628 instructions in the design after the 'Array/Struct' phase of compilation. See the Design Size Report for more details (/home/light/MajorProject/TrapezoidAlgorithm/PairProcessorComponent/PairProcessorComponent/hls/syn/report/csynth_design_size.rpt:2)
+INFO: [HLS 200-1995] There were 1,628 instructions in the design after the 'Array/Struct (step 2)' phase of compilation. See the Design Size Report for more details (/home/light/MajorProject/TrapezoidAlgorithm/PairProcessorComponent/PairProcessorComponent/hls/syn/report/csynth_design_size.rpt:2)
+INFO: [HLS 214-241] Aggregating fifo (hls::stream) variable 'cost_amp' with compact=bit mode in 64-bits (src/main.cpp:101:25)
+INFO: [HLS 214-241] Aggregating fifo (hls::stream) variable 'cost_corr' with compact=bit mode in 64-bits (src/main.cpp:100:25)
+INFO: [HLS 214-241] Aggregating fifo (hls::stream) variable 'cost_angle' with compact=bit mode in 64-bits (src/main.cpp:99:25)
+INFO: [HLS 214-241] Aggregating fifo (hls::stream) variable 'pair_angle' with compact=bit mode in 32-bits (src/main.cpp:96:21)
+INFO: [HLS 214-241] Aggregating fifo (hls::stream) variable 'pair_corr' with compact=bit mode in 32-bits (src/main.cpp:97:21)
+INFO: [HLS 214-241] Aggregating fifo (hls::stream) variable 'pair_amp' with compact=bit mode in 32-bits (src/main.cpp:98:21)
+INFO: [HLS 200-1995] There were 1,652 instructions in the design after the 'Array/Struct (step 3)' phase of compilation. See the Design Size Report for more details (/home/light/MajorProject/TrapezoidAlgorithm/PairProcessorComponent/PairProcessorComponent/hls/syn/report/csynth_design_size.rpt:2)
+INFO: [HLS 200-1995] There were 1,866 instructions in the design after the 'Array/Struct (step 4)' phase of compilation. See the Design Size Report for more details (/home/light/MajorProject/TrapezoidAlgorithm/PairProcessorComponent/PairProcessorComponent/hls/syn/report/csynth_design_size.rpt:2)
+INFO: [HLS 200-1995] There were 1,874 instructions in the design after the 'Array/Struct (step 5)' phase of compilation. See the Design Size Report for more details (/home/light/MajorProject/TrapezoidAlgorithm/PairProcessorComponent/PairProcessorComponent/hls/syn/report/csynth_design_size.rpt:2)
+INFO: [HLS 200-1995] There were 1,835 instructions in the design after the 'Performance' phase of compilation. See the Design Size Report for more details (/home/light/MajorProject/TrapezoidAlgorithm/PairProcessorComponent/PairProcessorComponent/hls/syn/report/csynth_design_size.rpt:2)
+INFO: [HLS 214-376] Pipelining loop< VITIS_LOOP_37_1> at src/cost_processors.cpp:37:20 due to pipeline_loops threshold
+INFO: [HLS 214-376] Pipelining loop< VITIS_LOOP_159_3> at src/cost_processors.cpp:159:25 due to pipeline_loops threshold
+INFO: [HLS 214-376] Pipelining loop< VITIS_LOOP_174_2> at src/processing.cpp:174:23 due to pipeline_loops threshold
+INFO: [HLS 214-376] Pipelining loop< VITIS_LOOP_63_3> at src/processing.cpp:63:20 due to pipeline_loops threshold
+INFO: [HLS 214-376] Pipelining loop< VITIS_LOOP_95_5> at src/processing.cpp:95:20 due to pipeline_loops threshold
+INFO: [HLS 214-291] Loop 'VITIS_LOOP_166_4' is marked as complete unroll implied by the pipeline pragma (src/cost_processors.cpp:166:27)
+INFO: [HLS 214-291] Loop 'VITIS_LOOP_171_5' is marked as complete unroll implied by the pipeline pragma (src/cost_processors.cpp:171:27)
+INFO: [HLS 214-186] Unrolling loop 'VITIS_LOOP_166_4' (src/cost_processors.cpp:166:27) in function 'angle_cost_processor' completely with a factor of 5 (src/cost_processors.cpp:127:0)
+INFO: [HLS 214-186] Unrolling loop 'VITIS_LOOP_171_5' (src/cost_processors.cpp:171:27) in function 'angle_cost_processor' completely with a factor of 5 (src/cost_processors.cpp:127:0)
+INFO: [HLS 214-437] Disabling loop flattening for loop 'VITIS_LOOP_128_1'. (src/cost_processors.cpp:128:21)
+INFO: [HLS 200-1995] There were 1,852 instructions in the design after the 'Performance (step 2)' phase of compilation. See the Design Size Report for more details (/home/light/MajorProject/TrapezoidAlgorithm/PairProcessorComponent/PairProcessorComponent/hls/syn/report/csynth_design_size.rpt:2)
+INFO: [HLS 214-449] Partitioning array 'kDopplerDiagonalFirstCell' dimension 2 due to constant index. (src/doppler_diagonals.h:147:0)
+INFO: [HLS 214-449] Partitioning array 'up_window' dimension 1 due to constant index. (src/cost_processors.cpp:165:21)
+INFO: [HLS 214-449] Partitioning array 'down_window' dimension 1 due to constant index. (src/cost_processors.cpp:170:21)
+INFO: [HLS 214-270] Inferring pragma 'array_partition type=cyclic factor=5 dim=1' for array 'pair_processor_kernel(hls::stream<ap_uint<32>, 0>&, hls::stream<ap_uint<32>, 0>&, hls::stream<ap_uint<32>, 0>&, hls::stream<ap_uint<16>, 0>&, hls::stream<RequestIn, 0>&, hls::stream<ap_uint<32>, 0>&, ap_uint<32>*)::up_powers_corr' due to pipeline pragma (src/cost_processors.cpp:203:1)
+INFO: [HLS 214-270] Inferring pragma 'array_partition type=cyclic factor=5 dim=1' for array 'pair_processor_kernel(hls::stream<ap_uint<32>, 0>&, hls::stream<ap_uint<32>, 0>&, hls::stream<ap_uint<32>, 0>&, hls::stream<ap_uint<16>, 0>&, hls::stream<RequestIn, 0>&, hls::stream<ap_uint<32>, 0>&, ap_uint<32>*)::down_powers_corr' due to pipeline pragma (src/cost_processors.cpp:203:1)
+INFO: [HLS 214-248] Applying array_partition to '_ZZ21pair_processor_kernelRN3hls6streamI7ap_uintILi32EELi0EEES4_S4_RNS0_IS1_ILi16EELi0EEERNS0_I9RequestInLi0EEES4_PS2_E16down_powers_corr': Cyclic partitioning with factor 5 on dimension 1. (src/main.cpp:57:0)
+INFO: [HLS 214-248] Applying array_partition to '_ZZ21pair_processor_kernelRN3hls6streamI7ap_uintILi32EELi0EEES4_S4_RNS0_IS1_ILi16EELi0EEERNS0_I9RequestInLi0EEES4_PS2_E14up_powers_corr': Cyclic partitioning with factor 5 on dimension 1. (src/main.cpp:56:0)
+INFO: [HLS 214-248] Applying array_partition to '_ZL25kDopplerDiagonalFirstCell': Complete partitioning on dimension 2. (src/doppler_diagonals.h:147:0)
+INFO: [HLS 214-248] Applying array_partition to 'up_window': Complete partitioning on dimension 1. (src/cost_processors.cpp:165:21)
+INFO: [HLS 214-248] Applying array_partition to 'down_window': Complete partitioning on dimension 1. (src/cost_processors.cpp:170:21)
+WARNING: [HLS 214-358] Array transformation on index using bit extension logic may lead to poor performance. Please use int or long for array index computation to benefit from optimizations. (src/cost_processors.cpp:221:27)
+WARNING: [HLS 214-358] Array transformation on index using bit extension logic may lead to poor performance. Please use int or long for array index computation to benefit from optimizations. (src/cost_processors.cpp:220:25)
+INFO: [HLS 200-1995] There were 2,084 instructions in the design after the 'Performance (step 3)' phase of compilation. See the Design Size Report for more details (/home/light/MajorProject/TrapezoidAlgorithm/PairProcessorComponent/PairProcessorComponent/hls/syn/report/csynth_design_size.rpt:2)
+INFO: [HLS 200-1995] There were 1,976 instructions in the design after the 'Performance (step 4)' phase of compilation. See the Design Size Report for more details (/home/light/MajorProject/TrapezoidAlgorithm/PairProcessorComponent/PairProcessorComponent/hls/syn/report/csynth_design_size.rpt:2)
+INFO: [HLS 214-115] Multiple burst writes of length 2 and bit width 32 has been inferred on bundle 'gmem'. These burst requests might be further partitioned into multiple requests during RTL generation, based on max_read_burst_length or max_write_burst_length settings. (src/cost_processors.cpp:52:8)
+INFO: [HLS 200-1995] There were 1,954 instructions in the design after the 'HW Transforms' phase of compilation. See the Design Size Report for more details (/home/light/MajorProject/TrapezoidAlgorithm/PairProcessorComponent/PairProcessorComponent/hls/syn/report/csynth_design_size.rpt:2)
+INFO: [HLS 214-455] Changing loop 'Loop_VITIS_LOOP_66_1_proc' (src/main.cpp:66:20) to a process function for dataflow in function 'pair_processor_kernel' (src/main.cpp:66:20)
+INFO: [HLS 200-1995] There were 2,044 instructions in the design after the 'HW Transforms (step 2)' phase of compilation. See the Design Size Report for more details (/home/light/MajorProject/TrapezoidAlgorithm/PairProcessorComponent/PairProcessorComponent/hls/syn/report/csynth_design_size.rpt:2)
+INFO: [HLS 200-111] Finished Compiling Optimization and Transform: CPU user time: 6.46 seconds. CPU system time: 0.8 seconds. Elapsed time: 10.43 seconds; current allocated memory: 402.457 MB.
+INFO: [HLS 200-111] Finished Checking Pragmas: CPU user time: 0 seconds. CPU system time: 0 seconds. Elapsed time: 0 seconds; current allocated memory: 402.457 MB.
+INFO: [HLS 200-10] Starting code transformations ...
+INFO: [HLS 200-111] Finished Standard Transforms: CPU user time: 0.11 seconds. CPU system time: 0 seconds. Elapsed time: 0.11 seconds; current allocated memory: 405.109 MB.
+INFO: [HLS 200-10] Checking synthesizability ...
+WARNING: [SYNCHK 200-23] src/processing.cpp:164: variable-indexed range selection may cause suboptimal QoR.
+INFO: [SYNCHK 200-10] 0 error(s), 1 warning(s).
+INFO: [HLS 200-111] Finished Checking Synthesizability: CPU user time: 0.11 seconds. CPU system time: 0 seconds. Elapsed time: 0.12 seconds; current allocated memory: 408.293 MB.
+WARNING: [XFORM 203-561] Updating loop trip count lower bound from 0 to 2048 for loop 'VITIS_LOOP_163_1' (src/processing.cpp:163:30) in function 'pair_picker'.
+WARNING: [XFORM 203-561] Updating loop trip count lower bound from 0 to 2048 for loop 'VITIS_LOOP_95_5' (src/processing.cpp:95:29) in function 'mask_generator.2'.
+WARNING: [XFORM 203-561] Updating loop trip count lower bound from 0 to 2048 for loop 'VITIS_LOOP_95_5' (src/processing.cpp:95:29) in function 'mask_generator.1'.
+WARNING: [XFORM 203-561] Updating loop trip count lower bound from 0 to 2048 for loop 'VITIS_LOOP_95_5' (src/processing.cpp:95:29) in function 'mask_generator'.
+ERROR: [HLS 200-968] Internal global variable 'up_acc' failed dataflow checking: it can only be read in one process function.
+INFO: [HLS 200-992] Internal global variable 'up_acc' has read and write operations in process function 'accumulate_power' (src/processing.cpp:12:22) (around src/main.cpp:62).
+Resolution: For help on HLS 200-992 see docs.amd.com/access/sources/dita/topic?Doc_Version=2026.1%20English&url=ug1448-hls-guidance&resourceid=200-992.html
+INFO: [HLS 200-992] Internal global variable 'up_acc' has read operations in process function 'Loop_VITIS_LOOP_66_1_proc' (src/main.cpp:66:20) (around src/main.cpp:66).
+Resolution: For help on HLS 200-992 see docs.amd.com/access/sources/dita/topic?Doc_Version=2026.1%20English&url=ug1448-hls-guidance&resourceid=200-992.html
+ERROR: [HLS 200-968] Internal global variable 'cw_acc' failed dataflow checking: it can only be read in one process function.
+INFO: [HLS 200-992] Internal global variable 'cw_acc' has read and write operations in process function 'accumulate_power.3' (src/processing.cpp:12:22) (around src/main.cpp:63).
+Resolution: For help on HLS 200-992 see docs.amd.com/access/sources/dita/topic?Doc_Version=2026.1%20English&url=ug1448-hls-guidance&resourceid=200-992.html
+INFO: [HLS 200-992] Internal global variable 'cw_acc' has read operations in process function 'Loop_VITIS_LOOP_66_1_proc' (src/main.cpp:66:20) (around src/main.cpp:66).
+Resolution: For help on HLS 200-992 see docs.amd.com/access/sources/dita/topic?Doc_Version=2026.1%20English&url=ug1448-hls-guidance&resourceid=200-992.html
+ERROR: [HLS 200-968] Internal global variable 'down_acc' failed dataflow checking: it can only be read in one process function.
+INFO: [HLS 200-992] Internal global variable 'down_acc' has read and write operations in process function 'accumulate_power.4' (src/processing.cpp:12:22) (around src/main.cpp:64).
+Resolution: For help on HLS 200-992 see docs.amd.com/access/sources/dita/topic?Doc_Version=2026.1%20English&url=ug1448-hls-guidance&resourceid=200-992.html
+INFO: [HLS 200-992] Internal global variable 'down_acc' has read operations in process function 'Loop_VITIS_LOOP_66_1_proc' (src/main.cpp:66:20) (around src/main.cpp:66).
+Resolution: For help on HLS 200-992 see docs.amd.com/access/sources/dita/topic?Doc_Version=2026.1%20English&url=ug1448-hls-guidance&resourceid=200-992.html
+ERROR: [HLS 200-1715] Encountered problem during source synthesis
+ERROR: [HLS 200-70] Pre-synthesis failed.
+ERROR: 
+INFO: [HLS 200-112] Total CPU user time: 111.23 seconds. Total CPU system time: 6.37 seconds. Total elapsed time: 121.66 seconds; peak allocated memory: 412.062 MB.

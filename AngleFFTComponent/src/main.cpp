@@ -70,7 +70,7 @@ void writeback(ap_uint<32>* mm,
   }
 }
 
-void kernel(hls::stream<ap_uint<32>> &in_u32_00,
+void angle_fft_kernel(hls::stream<ap_uint<32>> &in_u32_00,
             hls::stream<ap_uint<32>> &in_u32_01,
             ap_uint<32> *mm,
             hls::stream<ap_uint<16>> &valid_in,

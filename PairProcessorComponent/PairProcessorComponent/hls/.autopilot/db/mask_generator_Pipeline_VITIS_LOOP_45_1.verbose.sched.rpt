@@ -1,0 +1,155 @@
+
+
+================================================================
+== Vitis HLS Report for 'mask_generator_Pipeline_VITIS_LOOP_45_1'
+================================================================
+* Date:           Sun Dec 27 16:30:06 2026
+
+* Version:        2026.1 (Build 6493734 on Jun 16 2026)
+* Project:        PairProcessorComponent
+* Solution:       hls (Vitis Kernel Flow Target)
+* Product family: versalaiedge
+* Target device:  xcve2802-vsvh1760-2MP-e-S
+
+
+================================================================
+== Performance Estimates
+================================================================
++ Timing: 
+    * Summary: 
+    +--------+---------+----------+------------+
+    |  Clock |  Target | Estimated| Uncertainty|
+    +--------+---------+----------+------------+
+    |ap_clk  |  4.00 ns|  2.566 ns|     1.08 ns|
+    +--------+---------+----------+------------+
+
++ Latency: 
+    * Summary: 
+    +---------+---------+----------+----------+-----+-----+-------------------+
+    |  Latency (cycles) |  Latency (absolute) |  Interval |      Pipeline     |
+    |   min   |   max   |    min   |    max   | min | max |        Type       |
+    +---------+---------+----------+----------+-----+-----+-------------------+
+    |     2050|     2050|  8.200 us|  8.200 us|    0|    0|  loop pipeline stp|
+    +---------+---------+----------+----------+-----+-----+-------------------+
+
+    + Detail: 
+        * Instance: 
+        N/A
+
+        * Loop: 
+        +-------------------+---------+---------+----------+-----------+-----------+------+----------+
+        |                   |  Latency (cycles) | Iteration|  Initiation Interval  | Trip |          |
+        |     Loop Name     |   min   |   max   |  Latency |  achieved |   target  | Count| Pipelined|
+        +-------------------+---------+---------+----------+-----------+-----------+------+----------+
+        |- VITIS_LOOP_45_1  |     2048|     2048|         2|          1|          1|  2048|       yes|
+        +-------------------+---------+---------+----------+-----------+-----------+------+----------+
+
+============================================================
++ Verbose Summary: Synthesis Manager
+============================================================
+InlineROM: 1
+ExposeGlobal: 0
+============================================================
++ Verbose Summary: CDFG Model
+============================================================
+IsTopModel: 0
+ResetActiveHigh: 1
+IsCombinational: 0
+IsDatapathOnly: 0
+HasWiredReturn: 1
+HasMFsm: 2
+HasVarLatency: 1
+IsPipeline: 0
+IsRtlPipelined: 0
+IsInstanceOverlapped: 0
+IsDontTouch: 0
+HasImplIP: 0
+IsGatedGlobalClock: 0
+
++ Individual pipeline summary: 
+  * Pipeline-0: initiation interval (II) = 1, depth = 2
+
+
+============================================================
++ Verbose Summary: Schedule
+============================================================
+* Number of FSM states : 2
+* Pipeline : 1
+  Pipeline-0 : II = 1, D = 2, States = { 1 2 }
+* Dataflow Pipeline: 0
+
+* FSM state transitions: 
+1 --> 2 
+2 --> 
+
+* FSM state operations: 
+
+State 1 <SV = 0> <Delay = 2.48>
+ST_1 : Operation 5 [1/1] (0.00ns)   --->   "%sum = alloca i32 1" [src/processing.cpp:44]   --->   Operation 5 'alloca' 'sum' <Predicate = true> <Delay = 0.00>
+ST_1 : Operation 6 [1/1] (0.00ns)   --->   "%i = alloca i32 1" [src/processing.cpp:45]   --->   Operation 6 'alloca' 'i' <Predicate = true> <Delay = 0.00>
+ST_1 : Operation 7 [1/1] (0.39ns)   --->   "%store_ln45 = store i12 0, i12 %i" [src/processing.cpp:45]   --->   Operation 7 'store' 'store_ln45' <Predicate = true> <Delay = 0.39>
+ST_1 : Operation 8 [1/1] (0.46ns)   --->   "%store_ln44 = store i43 0, i43 %sum" [src/processing.cpp:44]   --->   Operation 8 'store' 'store_ln44' <Predicate = true> <Delay = 0.46>
+ST_1 : Operation 9 [1/1] (0.00ns)   --->   "%br_ln0 = br void %for.inc"   --->   Operation 9 'br' 'br_ln0' <Predicate = true> <Delay = 0.00>
+ST_1 : Operation 10 [1/1] (0.00ns)   --->   "%i_3 = load i12 %i" [src/processing.cpp:45]   --->   Operation 10 'load' 'i_3' <Predicate = true> <Delay = 0.00>
+ST_1 : Operation 11 [1/1] (0.77ns)   --->   "%add_ln45 = add i12 %i_3, i12 1" [src/processing.cpp:45]   --->   Operation 11 'add' 'add_ln45' <Predicate = true> <Delay = 0.77> <CoreInst = "Adder">   --->   Core 1 'Adder' <Latency = 0> <II = 1> <Delay = 0.77> <FuncUnit> <Opcode : 'add' 'sub'> <InPorts = 2> <OutPorts = 1>
+ST_1 : Operation 12 [1/1] (0.62ns)   --->   "%icmp_ln45 = icmp_eq  i12 %i_3, i12 2048" [src/processing.cpp:45]   --->   Operation 12 'icmp' 'icmp_ln45' <Predicate = true> <Delay = 0.62> <CoreInst = "ICmp_EQ">   --->   Core 156 'ICmp_EQ' <Latency = 0> <II = 1> <Delay = 0.62> <FuncUnit> <Opcode : 'seteq' 'setne'> <InPorts = 2> <OutPorts = 1>
+ST_1 : Operation 13 [1/1] (0.00ns)   --->   "%br_ln45 = br i1 %icmp_ln45, void %for.inc.split, void %for.end.exitStub" [src/processing.cpp:45]   --->   Operation 13 'br' 'br_ln45' <Predicate = true> <Delay = 0.00>
+ST_1 : Operation 14 [1/1] (0.00ns)   --->   "%zext_ln45 = zext i12 %i_3" [src/processing.cpp:45]   --->   Operation 14 'zext' 'zext_ln45' <Predicate = (!icmp_ln45)> <Delay = 0.00>
+ST_1 : Operation 15 [1/1] (0.00ns)   --->   "%powers_addr = getelementptr i32 %powers, i64 0, i64 %zext_ln45" [src/processing.cpp:47]   --->   Operation 15 'getelementptr' 'powers_addr' <Predicate = (!icmp_ln45)> <Delay = 0.00>
+ST_1 : Operation 16 [1/1] (0.42ns) (share mux size 2)   --->   "%muxLogicRAMAddr_to_powers_load = muxlogic i11 %powers_addr"   --->   Operation 16 'muxlogic' 'muxLogicRAMAddr_to_powers_load' <Predicate = (!icmp_ln45)> <Delay = 0.42>
+ST_1 : Operation 17 [2/2] (0.74ns)   --->   "%powers_load = load i11 %powers_addr" [src/processing.cpp:47]   --->   Operation 17 'load' 'powers_load' <Predicate = (!icmp_ln45)> <Delay = 0.74> <CoreInst = "RAM">   --->   Core 86 'RAM' <Latency = 1> <II = 1> <Delay = 0.87> <Storage> <Opcode : 'load' 'store'> <Ports = 2> <Width = 32> <Depth = 2048> <RAM>
+ST_1 : Operation 18 [1/1] (0.39ns)   --->   "%store_ln45 = store i12 %add_ln45, i12 %i" [src/processing.cpp:45]   --->   Operation 18 'store' 'store_ln45' <Predicate = (!icmp_ln45)> <Delay = 0.39>
+ST_1 : Operation 28 [1/1] (0.00ns)   --->   "%sum_load_1 = load i43 %sum"   --->   Operation 28 'load' 'sum_load_1' <Predicate = (icmp_ln45)> <Delay = 0.00>
+ST_1 : Operation 29 [1/1] (0.00ns)   --->   "%write_ln0 = write void @_ssdm_op_Write.ap_auto.i43P0A, i43 %sum_out, i43 %sum_load_1"   --->   Operation 29 'write' 'write_ln0' <Predicate = (icmp_ln45)> <Delay = 0.00>
+ST_1 : Operation 30 [1/1] (0.28ns)   --->   "%ret_ln0 = ret"   --->   Operation 30 'ret' 'ret_ln0' <Predicate = (icmp_ln45)> <Delay = 0.28>
+
+State 2 <SV = 1> <Delay = 2.56>
+ST_2 : Operation 19 [1/1] (0.00ns)   --->   "%sum_load = load i43 %sum" [src/processing.cpp:47]   --->   Operation 19 'load' 'sum_load' <Predicate = true> <Delay = 0.00>
+ST_2 : Operation 20 [1/1] (0.00ns)   --->   "%specpipeline_ln46 = specpipeline void @_ssdm_op_SpecPipeline, i32 1, i32 0, i32 0, i32 0, i32 4294967295, void @empty_26" [src/processing.cpp:46]   --->   Operation 20 'specpipeline' 'specpipeline_ln46' <Predicate = true> <Delay = 0.00>
+ST_2 : Operation 21 [1/1] (0.00ns)   --->   "%speclooptripcount_ln44 = speclooptripcount void @_ssdm_op_SpecLoopTripCount, i64 2048, i64 2048, i64 2048" [src/processing.cpp:44]   --->   Operation 21 'speclooptripcount' 'speclooptripcount_ln44' <Predicate = true> <Delay = 0.00>
+ST_2 : Operation 22 [1/1] (0.00ns)   --->   "%specloopname_ln45 = specloopname void @_ssdm_op_SpecLoopName, void @empty_10" [src/processing.cpp:45]   --->   Operation 22 'specloopname' 'specloopname_ln45' <Predicate = true> <Delay = 0.00>
+ST_2 : Operation 23 [1/2] ( I:0.87ns O:0.87ns )   --->   "%powers_load = load i11 %powers_addr" [src/processing.cpp:47]   --->   Operation 23 'load' 'powers_load' <Predicate = true> <Delay = 0.87> <CoreInst = "RAM">   --->   Core 86 'RAM' <Latency = 1> <II = 1> <Delay = 0.87> <Storage> <Opcode : 'load' 'store'> <Ports = 2> <Width = 32> <Depth = 2048> <RAM>
+ST_2 : Operation 24 [1/1] (0.00ns)   --->   "%zext_ln47 = zext i32 %powers_load" [src/processing.cpp:47]   --->   Operation 24 'zext' 'zext_ln47' <Predicate = true> <Delay = 0.00>
+ST_2 : Operation 25 [1/1] (0.92ns)   --->   "%sum_1 = add i43 %zext_ln47, i43 %sum_load" [src/processing.cpp:47]   --->   Operation 25 'add' 'sum_1' <Predicate = true> <Delay = 0.92> <CoreInst = "Adder">   --->   Core 1 'Adder' <Latency = 0> <II = 1> <Delay = 0.92> <FuncUnit> <Opcode : 'add' 'sub'> <InPorts = 2> <OutPorts = 1>
+ST_2 : Operation 26 [1/1] (0.46ns)   --->   "%store_ln44 = store i43 %sum_1, i43 %sum" [src/processing.cpp:44]   --->   Operation 26 'store' 'store_ln44' <Predicate = true> <Delay = 0.46>
+ST_2 : Operation 27 [1/1] (0.00ns)   --->   "%br_ln45 = br void %for.inc" [src/processing.cpp:45]   --->   Operation 27 'br' 'br_ln45' <Predicate = true> <Delay = 0.00>
+
+
+============================================================
++ Verbose Summary: Timing violations
+============================================================
+Target clock period: 4.000ns, clock uncertainty: 1.080ns.
+
+ <State 1>: 2.483ns
+The critical path consists of the following:
+	'store' operation ('store_ln45', src/processing.cpp:45) of constant 0 12 bit on local variable 'i', src/processing.cpp:45 [5]  (0.393 ns)
+	'load' operation 12 bit ('i', src/processing.cpp:45) on local variable 'i', src/processing.cpp:45 [9]  (0.000 ns)
+	'icmp' operation 1 bit ('icmp_ln45', src/processing.cpp:45) [11]  (0.623 ns)
+	'muxlogic' operation 32 bit ('muxLogicRAMAddr_to_powers_load') [20]  (0.421 ns)
+		interconnect muxlogic --> load (0.299 ns)
+	'load' operation 32 bit ('powers_load', src/processing.cpp:47) on array 'powers' [21]  (0.747 ns)
+
+ <State 2>: 2.566ns
+The critical path consists of the following:
+	'load' operation 32 bit ('powers_load', src/processing.cpp:47) on array 'powers' [21]  (0.873 ns)
+	'add' operation 43 bit ('sum', src/processing.cpp:47) [23]  (0.923 ns)
+	'store' operation ('store_ln44', src/processing.cpp:44) of variable 'sum', src/processing.cpp:47 43 bit on local variable 'sum', src/processing.cpp:44 [25]  (0.460 ns)
+	blocking operation 0.31 ns on control path)
+
+
+============================================================
++ Verbose Summary: Binding
+============================================================
+N/A
+* FSMD analyzer results:
+  - Output states:
+ - Input state : 
+  - Chain level:
+	State 1
+	State 2
+
+
+============================================================
++ Verbose Summary: Datapath Resource usage 
+============================================================
+N/A

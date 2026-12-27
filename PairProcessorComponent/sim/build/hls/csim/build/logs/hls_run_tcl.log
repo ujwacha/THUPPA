@@ -72,6 +72,6 @@ Detection points: 123
   pt 12: up   76 dn 1972 cost 0.000 range    7.60 m v   +0.00 m/s angle -11.56 deg (corr 1.000)
 PASS: 0 infrastructure errors
 INFO [HLS SIM]: The maximum depth reached by any hls::stream() instance in the design is 262144
-INFO: [HLS 200-112] Total CPU user time: 32.36 seconds. Total CPU system time: 5.3 seconds. Total elapsed time: 19.91 seconds; peak allocated memory: 133.535 MB.
-INFO: [vitis-run 60-791] Total elapsed time: 0h 0m 21s
+INFO: [HLS 200-112] Total CPU user time: 33.2 seconds. Total CPU system time: 5.27 seconds. Total elapsed time: 20.87 seconds; peak allocated memory: 130.418 MB.
+INFO: [vitis-run 60-791] Total elapsed time: 0h 0m 22s
 INFO: [vitis-run 60-1662] Stopping dispatch session having empty uuid.

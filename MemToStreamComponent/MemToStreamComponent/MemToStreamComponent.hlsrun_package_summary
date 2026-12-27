@@ -1,0 +1,157 @@
+<ENTRY>
+{
+ "thisFile": "/home/light/MajorProject/TrapezoidAlgorithm/MemToStreamComponent/MemToStreamComponent/MemToStreamComponent.hlsrun_package_summary",
+ "connectId": "",
+ "serverToken": "",
+ "timestamp": "0"
+}
+</ENTRY>
+<ENTRY>
+{
+ "type": "ET_CmdStep",
+ "dateTimestamp": "Sun Dec 27 16:27:39 2026",
+ "timestampMillis": "1798368159908",
+ "buildStep": {
+  "cmdId": "34a8b434-10f3-4bf1-a8c1-a799489f6dbb",
+  "name": "vitis-run",
+  "logFile": "/home/light/MajorProject/TrapezoidAlgorithm/MemToStreamComponent/MemToStreamComponent/logs/MemToStreamComponent.steps.log",
+  "commandLine": "/home/light/FPGA/2026.1/Vitis/bin/unwrapped/lnx64.o/vitis-run  --mode hls --package --config /home/light/MajorProject/TrapezoidAlgorithm/MemToStreamComponent/hls_config.cfg --work_dir MemToStreamComponent ",
+  "args": [
+   "--mode",
+   "hls",
+   "--package",
+   "--config",
+   "/home/light/MajorProject/TrapezoidAlgorithm/MemToStreamComponent/hls_config.cfg",
+   "--work_dir",
+   "MemToStreamComponent"
+  ],
+  "iniFiles": [],
+  "cwd": "/home/light/MajorProject/TrapezoidAlgorithm/MemToStreamComponent"
+ }
+}
+</ENTRY>
+<ENTRY>
+{
+ "type": "ET_Status",
+ "dateTimestamp": "Sun Dec 27 16:27:39 2026",
+ "timestampMillis": "1798368159909",
+ "status": {
+  "cmdId": "34a8b434-10f3-4bf1-a8c1-a799489f6dbb",
+  "state": "CS_RUNNING"
+ }
+}
+</ENTRY>
+<ENTRY>
+{
+ "type": "ET_FlowMetaData",
+ "dateTimestamp": "Sun Dec 27 16:27:45 2026",
+ "timestampMillis": "1798368165778",
+ "buildSummary": {
+  "hardwarePlatform": "",
+  "hardwareDsa": "",
+  "platformDirectory": "",
+  "runtime": "",
+  "systemConfig": "",
+  "flow": "BF_RUN",
+  "target": "TT_HLS_XO",
+  "kernels": [
+   {
+    "base": {
+     "type": "KERNEL",
+     "name": "mem_to_stream_kernel",
+     "file": "/home/light/MajorProject/TrapezoidAlgorithm/MemToStreamComponent/MemToStreamComponent/mem_to_stream_kernel.xo",
+     "reports": [],
+     "uuid": ""
+    },
+    "sources": [
+     "/home/light/MajorProject/TrapezoidAlgorithm/MemToStreamComponent/src/main.h",
+     "/home/light/MajorProject/TrapezoidAlgorithm/MemToStreamComponent/src/main.cpp"
+    ],
+    "psSources": [],
+    "cuNames": [],
+    "type": "HLS",
+    "frequency": 0,
+    "freqUnits": ""
+   }
+  ],
+  "toolVersion": "2026.1"
+ }
+}
+</ENTRY>
+<ENTRY>
+{
+ "type": "ET_SubCmdStep",
+ "dateTimestamp": "Sun Dec 27 16:27:45 2026",
+ "timestampMillis": "1798368165780",
+ "buildStep": {
+  "cmdId": "6dcdd20a-df2d-4b35-a87e-f1535022fc70",
+  "name": "",
+  "logFile": "/home/light/MajorProject/TrapezoidAlgorithm/MemToStreamComponent/MemToStreamComponent/hls/hls.log",
+  "commandLine": "",
+  "args": [],
+  "iniFiles": [],
+  "cwd": "/home/light/MajorProject/TrapezoidAlgorithm/MemToStreamComponent"
+ }
+}
+</ENTRY>
+<ENTRY>
+{
+ "type": "ET_Status",
+ "dateTimestamp": "Sun Dec 27 16:27:45 2026",
+ "timestampMillis": "1798368165780",
+ "status": {
+  "cmdId": "6dcdd20a-df2d-4b35-a87e-f1535022fc70",
+  "state": "CS_RUNNING"
+ }
+}
+</ENTRY>
+<ENTRY>
+{
+ "type": "ET_Status",
+ "dateTimestamp": "Sun Dec 27 16:27:56 2026",
+ "timestampMillis": "1798368176700",
+ "status": {
+  "cmdId": "6dcdd20a-df2d-4b35-a87e-f1535022fc70",
+  "state": "CS_PASSED"
+ }
+}
+</ENTRY>
+<ENTRY>
+{
+ "type": "ET_Status",
+ "dateTimestamp": "Sun Dec 27 16:27:56 2026",
+ "timestampMillis": "1798368176890",
+ "status": {
+  "cmdId": "34a8b434-10f3-4bf1-a8c1-a799489f6dbb",
+  "state": "CS_PASSED"
+ }
+}
+</ENTRY>
+<ENTRY>
+{
+ "type": "ET_Report",
+ "dateTimestamp": "Sun Dec 27 16:27:56 2026",
+ "timestampMillis": "1798368176890",
+ "report": {
+  "path": "",
+  "name": "",
+  "fileType": "HTML",
+  "reportType": "GLOBAL_RULECHECK_GUIDANCE",
+  "cmdId": ""
+ }
+}
+</ENTRY>
+<ENTRY>
+{
+ "type": "ET_Report",
+ "dateTimestamp": "Sun Dec 27 16:27:56 2026",
+ "timestampMillis": "1798368176890",
+ "report": {
+  "path": "",
+  "name": "",
+  "fileType": "BINARY_PROTOBUF",
+  "reportType": "GLOBAL_RULECHECK_GUIDANCE",
+  "cmdId": ""
+ }
+}
+</ENTRY>

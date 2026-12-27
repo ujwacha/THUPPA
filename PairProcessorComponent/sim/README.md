@@ -1,7 +1,7 @@
 # PairProcessorComponent csim end-to-end test
 
 Functional, csim-only flow for `PairProcessorComponent`. It exercises the real
-`PairProcessorComponent::kernel` together with `AngleFFTComponent` and the
+`PairProcessorComponent::pair_processor_kernel` together with `AngleFFTComponent` and the
 actual AIE 128-point angle FFT graph (via `x86simulator`). It is an
 infrastructure/flow test, not an accuracy check; RTL/co-sim is not used.
 
@@ -26,7 +26,7 @@ infrastructure/flow test, not an accuracy check; RTL/co-sim is not used.
      `run_aie_angle_fft.py` to run them through the real AIE angle FFTs.
    - Loads the AIE result beats from `out/angle_fft_results.txt` and feeds
      them into `AngleFFTComponent::fft()` / `writeback()`.
-   - Runs `PairProcessorComponent::kernel` end to end. A synchronous stream
+   - Runs `PairProcessorComponent::pair_processor_kernel` end to end. A synchronous stream
      delegate on `request_out` serves mask/value requests from the AngleFFT
      writeback image (the AngleFFT communicator model).
    - Reads accepted pairs and float costs from `mm`, sorts by combined cost,
@@ -104,7 +104,7 @@ the simulator fails.
 | `export_input.m` | MATLAB input export / quantization |
 | `tb_e2e.cpp` | csim end-to-end testbench |
 | `run_aie_angle_fft.py` | AIE x86sim angle-FFT batch runner |
-| `hls_config.cfg` | Vitis HLS csim configuration (`syn.top=kernel`) |
+| `hls_config.cfg` | Vitis HLS csim configuration (`syn.top=pair_processor_kernel`) |
 | `plot_output.m` | MATLAB CSV plotting |
 | `run_e2e.sh` (project root) | Full pipeline wrapper |
 | `data/` | Generated input CSV/params |

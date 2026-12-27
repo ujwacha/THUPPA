@@ -1,0 +1,134 @@
+
+
+================================================================
+== Vitis HLS Report for 'amplitude_cost_processor'
+================================================================
+* Date:           Sun Dec 27 16:30:12 2026
+
+* Version:        2026.1 (Build 6493734 on Jun 16 2026)
+* Project:        PairProcessorComponent
+* Solution:       hls (Vitis Kernel Flow Target)
+* Product family: versalaiedge
+* Target device:  xcve2802-vsvh1760-2MP-e-S
+
+
+================================================================
+== Performance Estimates
+================================================================
++ Timing: 
+    * Summary: 
+    +--------+---------+----------+------------+
+    |  Clock |  Target | Estimated| Uncertainty|
+    +--------+---------+----------+------------+
+    |ap_clk  |  4.00 ns|  2.999 ns|     1.08 ns|
+    +--------+---------+----------+------------+
+
++ Latency: 
+    * Summary: 
+    +---------+---------+----------+----------+-----+-----+---------+
+    |  Latency (cycles) |  Latency (absolute) |  Interval | Pipeline|
+    |   min   |   max   |    min   |    max   | min | max |   Type  |
+    +---------+---------+----------+----------+-----+-----+---------+
+    |        ?|        ?|         ?|         ?|    ?|    ?|       no|
+    +---------+---------+----------+----------+-----+-----+---------+
+
+    + Detail: 
+        * Instance: 
+        N/A
+
+        * Loop: 
+        N/A
+
+============================================================
++ Verbose Summary: Synthesis Manager
+============================================================
+InlineROM: 1
+ExposeGlobal: 0
+============================================================
++ Verbose Summary: CDFG Model
+============================================================
+IsTopModel: 0
+ResetActiveHigh: 1
+IsCombinational: 2
+IsDatapathOnly: 0
+HasWiredReturn: 1
+HasMFsm: 0
+HasVarLatency: 1
+IsPipeline: 0
+IsRtlPipelined: 0
+IsInstanceOverlapped: 0
+IsDontTouch: 0
+HasImplIP: 0
+IsGatedGlobalClock: 0
+
+
+============================================================
++ Verbose Summary: Schedule
+============================================================
+* Number of FSM states : 3
+* Pipeline : 0
+* Dataflow Pipeline: 0
+
+* FSM state transitions: 
+1 --> 2 
+2 --> 3 
+3 --> 
+
+* FSM state operations: 
+
+State 1 <SV = 0> <Delay = 0.00>
+ST_1 : Operation 4 [1/1] (0.00ns)   --->   "%p_down_loc = alloca i64 1"   --->   Operation 4 'alloca' 'p_down_loc' <Predicate = true> <Delay = 0.00>
+ST_1 : Operation 5 [2/2] (0.00ns)   --->   "%call_ln0 = call void @amplitude_cost_processor_Pipeline_VITIS_LOOP_238_1, i32 %pair_amp, i32 %up_powers, i32 %down_powers, i64 %cost_amp, i16 %p_down_loc"   --->   Operation 5 'call' 'call_ln0' <Predicate = true> <Delay = 0.00> <CoreType = "Generic">   --->   Generic Core
+
+State 2 <SV = 1> <Delay = 0.00>
+ST_2 : Operation 6 [1/2] (0.00ns)   --->   "%call_ln0 = call void @amplitude_cost_processor_Pipeline_VITIS_LOOP_238_1, i32 %pair_amp, i32 %up_powers, i32 %down_powers, i64 %cost_amp, i16 %p_down_loc"   --->   Operation 6 'call' 'call_ln0' <Predicate = true> <Delay = 0.00> <CoreType = "Generic">   --->   Generic Core
+
+State 3 <SV = 2> <Delay = 1.08>
+ST_3 : Operation 7 [1/1] (0.00ns)   --->   "%specstablecontent_ln0 = specstablecontent void @_ssdm_op_SpecStableContent, i32 %down_powers, i1 1, void @p_str"   --->   Operation 7 'specstablecontent' 'specstablecontent_ln0' <Predicate = true> <Delay = 0.00>
+ST_3 : Operation 8 [1/1] (0.00ns)   --->   "%specstablecontent_ln0 = specstablecontent void @_ssdm_op_SpecStableContent, i32 %up_powers, i1 1, void @p_str"   --->   Operation 8 'specstablecontent' 'specstablecontent_ln0' <Predicate = true> <Delay = 0.00>
+ST_3 : Operation 9 [1/1] (0.00ns)   --->   "%specinterface_ln0 = specinterface void @_ssdm_op_SpecInterface, i64 %cost_amp, void @empty_3, i32 0, i32 0, void @empty_26, i32 0, i32 0, void @empty_26, void @empty_26, void @empty_26, i32 0, i32 0, i32 0, i32 0, void @empty_26, void @empty_26, i32 4294967295, i32 0, i32 0, i32 0"   --->   Operation 9 'specinterface' 'specinterface_ln0' <Predicate = true> <Delay = 0.00>
+ST_3 : Operation 10 [1/1] (0.00ns)   --->   "%specinterface_ln0 = specinterface void @_ssdm_op_SpecInterface, i32 %pair_amp, void @empty_3, i32 0, i32 0, void @empty_26, i32 0, i32 0, void @empty_26, void @empty_26, void @empty_26, i32 0, i32 0, i32 0, i32 0, void @empty_26, void @empty_26, i32 4294967295, i32 0, i32 0, i32 0"   --->   Operation 10 'specinterface' 'specinterface_ln0' <Predicate = true> <Delay = 0.00>
+ST_3 : Operation 11 [1/1] (0.00ns)   --->   "%fence_ln247 = fence void @_ssdm_op_Fence, i32 %pair_amp, i64 %cost_amp, i32 4294967295, i64 %cost_amp, i32 0" [src/cost_processors.cpp:247]   --->   Operation 11 'fence' 'fence_ln247' <Predicate = true> <Delay = 0.00>
+ST_3 : Operation 12 [1/1] (0.00ns)   --->   "%p_down_loc_load = load i16 %p_down_loc"   --->   Operation 12 'load' 'p_down_loc_load' <Predicate = true> <Delay = 0.00>
+ST_3 : Operation 13 [1/1] (0.00ns)   --->   "%or_ln247_1 = bitconcatenate i32 @_ssdm_op_BitConcatenate.i32.i16.i16, i16 %p_down_loc_load, i16 65535" [src/cost_processors.cpp:247]   --->   Operation 13 'bitconcatenate' 'or_ln247_1' <Predicate = true> <Delay = 0.00>
+ST_3 : Operation 14 [1/1] (0.00ns)   --->   "%zext_ln247 = zext i32 %or_ln247_1" [src/cost_processors.cpp:247]   --->   Operation 14 'zext' 'zext_ln247' <Predicate = true> <Delay = 0.00>
+ST_3 : Operation 15 [1/1] (0.28ns) (share mux size 2)   --->   "%muxLogicFIFOData_to_write_ln247 = muxlogic i64 %zext_ln247"   --->   Operation 15 'muxlogic' 'muxLogicFIFOData_to_write_ln247' <Predicate = true> <Delay = 0.28>
+ST_3 : Operation 16 [1/1] ( I:0.79ns O:0.79ns )   --->   "%write_ln247 = write void @_ssdm_op_Write.ap_fifo.volatile.i64P0A, i64 %cost_amp, i64 %zext_ln247" [src/cost_processors.cpp:247]   --->   Operation 16 'write' 'write_ln247' <Predicate = true> <Delay = 0.79> <CoreInst = "FIFO_SRL">   --->   Core 84 'FIFO_SRL' <Latency = 0> <II = 1> <Delay = 0.86> <Storage> <Opcode : 'read' 'write' 'nbread' 'nbwrite'> <Ports = 0> <Width = 64> <Depth = 16> <FIFO>
+ST_3 : Operation 17 [1/1] (0.00ns)   --->   "%ret_ln267 = ret" [src/cost_processors.cpp:267]   --->   Operation 17 'ret' 'ret_ln267' <Predicate = true> <Delay = 0.00>
+
+
+============================================================
++ Verbose Summary: Timing violations
+============================================================
+Target clock period: 4.000ns, clock uncertainty: 1.080ns.
+
+ <State 1>: 0.000ns
+The critical path consists of the following:
+
+ <State 2>: 0.000ns
+The critical path consists of the following:
+
+ <State 3>: 1.083ns
+The critical path consists of the following:
+	'load' operation 16 bit ('p_down_loc_load') on local variable 'p_down_loc' [12]  (0.000 ns)
+	'muxlogic' operation ('muxLogicFIFOData_to_write_ln247') [15]  (0.284 ns)
+	fifo write operation ('write_ln247', src/cost_processors.cpp:247) on port 'cost_amp' (src/cost_processors.cpp:247) [16]  (0.799 ns)
+
+
+============================================================
++ Verbose Summary: Binding
+============================================================
+N/A
+* FSMD analyzer results:
+  - Output states:
+ - Input state : 
+  - Chain level:
+	State 1
+	State 2
+	State 3
+
+
+============================================================
++ Verbose Summary: Datapath Resource usage 
+============================================================
+N/A

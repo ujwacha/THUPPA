@@ -1,0 +1,452 @@
+\documentclass[tikz,border=12pt]{standalone}
+\usepackage[T1]{fontenc}
+\usepackage[scaled=0.95]{helvet}
+\renewcommand{\familydefault}{\sfdefault}
+\usetikzlibrary{arrows.meta,calc,positioning,fit,backgrounds,shapes.geometric,decorations.pathreplacing}
+
+% ---------------------------------------------------------------------------
+% Palette
+% ---------------------------------------------------------------------------
+\definecolor{navy}{RGB}{24,49,88}
+\definecolor{axisblue}{RGB}{26,104,184}
+\definecolor{teal}{RGB}{0,122,116}
+\definecolor{orangemem}{RGB}{196,103,18}
+\definecolor{reqred}{RGB}{170,48,48}
+\definecolor{respgreen}{RGB}{30,124,72}
+\definecolor{hostviolet}{RGB}{92,64,146}
+\definecolor{slate}{RGB}{72,80,92}
+\definecolor{lightmist}{RGB}{246,248,251}
+
+% ---------------------------------------------------------------------------
+% Compact font sizes for the dense A3 overview
+% ---------------------------------------------------------------------------
+\newcommand{\fsix}{\fontsize{6.4}{7.6}\selectfont}
+\newcommand{\fseven}{\fontsize{7.1}{8.5}\selectfont}
+
+% ---------------------------------------------------------------------------
+% Styles
+% ---------------------------------------------------------------------------
+\tikzset{
+  panel/.style={draw=#1!65!black, fill=#1!4, rounded corners=5pt, line width=1.0pt},
+  lane/.style={draw=#1!45!black, fill=white, rounded corners=2.5pt, line width=0.55pt},
+  innerbox/.style={draw=#1!55!black, fill=#1!3, rounded corners=2.5pt, line width=0.55pt},
+  axis32/.style={->,>={Latex[length=2.0mm,width=1.35mm]},line width=0.85pt,draw=axisblue},
+  plio/.style={->,>={Latex[length=2.5mm,width=1.8mm]},line width=1.85pt,draw=teal!85!black},
+  plioRX/.style={->,>={Latex[length=2.5mm,width=1.8mm]},line width=1.85pt,draw=axisblue!85!teal},
+  axi/.style={->,>={Latex[length=2.3mm,width=1.6mm]},line width=1.35pt,draw=orangemem!92!black,dashed,dash pattern=on 4pt off 2pt},
+  req/.style={->,>={Latex[length=2.0mm,width=1.35mm]},line width=0.95pt,draw=reqred,dashed,dash pattern=on 3pt off 1.5pt},
+  resp/.style={->,>={Latex[length=2.0mm,width=1.35mm]},line width=0.95pt,draw=respgreen},
+  ctrl/.style={->,>={Latex[length=1.7mm,width=1.15mm]},line width=0.65pt,draw=hostviolet,densely dotted},
+  flow/.style={->,>={Latex[length=1.6mm,width=1.05mm]},line width=0.55pt,draw=slate!85!black},
+  memoryroute/.style={->,>={Latex[length=1.5mm,width=1.0mm]},line width=0.6pt,draw=slate},
+}
+
+\begin{document}
+\begin{tikzpicture}[x=1cm,y=1cm,line cap=round,line join=round]
+
+% ===========================================================================
+% TITLE
+% ===========================================================================
+\node[anchor=center, font=\fontsize{18}{21}\selectfont\bfseries, text=navy]
+  at (23.4,30.05) {THUPPA --- Top-Down System Overview};
+\node[anchor=center, font=\fontsize{9.4}{11}\selectfont, text=slate]
+  at (23.4,29.55) {Trapezoidal FMCW LiDAR pairing architecture --- one UP chirp + CW plateau + DOWN chirp per frame};
+
+% ---------------------------------------------------------------------------
+% LEFT PANELS: LEGEND + KEY FACTS
+% ---------------------------------------------------------------------------
+\filldraw[panel=slate] (0.6,1.0) rectangle (5.75,9.65);
+\node[anchor=north, font=\fseven\bfseries, text=navy] at (3.175,9.45) {Legend \& data conventions};
+\draw[slate!40] (0.78,9.20) -- (5.57,9.20);
+
+\node[anchor=west, font=\fseven] at (0.80,8.78) {Streams and interfaces};
+\draw[axis32] (0.95,8.38) -- (2.25,8.38);
+\node[anchor=west, font=\fseven] at (2.40,8.38) {32-bit AXIS stream};
+\draw[plio] (0.95,7.95) -- (2.25,7.95);
+\node[anchor=west, font=\fseven] at (2.40,7.95) {128-bit PLIO (4$\times$cint16)};
+\draw[axi] (0.95,7.52) -- (2.25,7.52);
+\node[anchor=west, font=\fseven] at (2.40,7.50) {32-bit AXI-MM memory};
+\draw[req] (0.95,7.09) -- (2.25,7.09);
+\node[anchor=west, font=\fseven] at (2.40,7.09) {request stream};
+\draw[resp] (0.95,6.66) -- (2.25,6.66);
+\node[anchor=west, font=\fseven] at (2.40,6.66) {response stream};
+\draw[ctrl] (0.95,6.23) -- (2.25,6.23);
+\node[anchor=west, font=\fseven] at (2.40,6.23) {AXI-Lite control tag};
+\draw[flow] (0.95,5.80) -- (2.25,5.80);
+\node[anchor=west, font=\fseven] at (2.40,5.80) {internal dataflow / handshake};
+
+\draw[slate!40] (0.78,5.48) -- (5.57,5.48);
+\node[anchor=north west, align=left, font=\fseven, text width=4.85cm] at (0.80,5.34) {%
+  \textbf{Packed cint16 word (32 bits):}\\
+  real $=$ bits [15:0], imag $=$ bits [31:16].\\[2pt]
+  \textbf{128-bit PLIO beat:}\\
+  sample 0 in [31:0], sample 1 in [63:32],\\
+  sample 2 in [95:64], sample 3 in [127:96].\\[2pt]
+  \textbf{Scales:} 128 RX channels; 2048 range bins;\\
+  128 angle bins; masks are 2048-bit (range) and\\
+  128-bit (angle). Costs are IEEE-754 float32.};
+\node[anchor=south west, font=\fsix\itshape, text=slate] at (0.80,1.14) {All buses are little-endian lane order};
+
+% ---------------------------------------------------------------------------
+\filldraw[panel=slate] (0.6,10.35) rectangle (5.75,20.90);
+\node[anchor=north, font=\fseven\bfseries, text=navy] at (3.175,20.70) {Key facts};
+\draw[slate!40] (0.78,20.45) -- (5.57,20.45);
+\node[anchor=north west, align=left, font=\fseven, text width=4.88cm] at (0.80,20.25) {%
+  $\bullet$ One frame $=$ UP chirp, CW plateau, DOWN chirp; no range--Doppler cube.\\[2.5pt]
+  $\bullet$ Range: 3 $\times$ 2048-point DIT FFT (UP/CW/DOWN), 4 cascades, TP\_SHIFT$=$11, window API with ping-pong buffers.\\[2.5pt]
+  $\bullet$ Angle: 8 $\times$ 128-point DIT FFT, TP\_SHIFT$=$7, streaming API; 4 UP lanes (PLIO 3--6) + 4 DOWN lanes (PLIO 7--10).\\[2.5pt]
+  $\bullet$ Transmit-path windows: Q15 Hamming-2048 in RangeFFT tx; Q15 Hamming-128 in AngleFFT fft\_tx (restarts per row).\\[2.5pt]
+  $\bullet$ Range masks and angle masks use linear-power histogram floor threshold plus local maximum over $\pm$ half\_width (edges truncated).\\[2.5pt]
+  $\bullet$ PairProcessor combines angle, correlation, and amplitude costs with configurable float weights and writes accepted pairs to \mbox{AXI-MM}.\\[2.5pt]
+  $\bullet$ Host/software performs greedy cost-sorted matching and $(R,v,\theta)$ point reconstruction.\\[2.5pt]
+  $\bullet$ csim E2E: MATLAB-exported range-FFT inputs + actual AIE x86sim angle FFTs; no hand-written FFT; matching/reconstruction in TB.};
+
+% ===========================================================================
+% TOP LEFT: FRONT END RAW STREAMS
+% ===========================================================================
+\filldraw[panel=navy] (0.6,21.55) rectangle (7.50,28.60);
+\node[anchor=north, font=\fontsize{10.2}{12}\selectfont\bfseries, text=navy] at (4.05,28.42) {Front end / PL};
+\node[anchor=north, font=\fsix, text=slate] at (4.05,28.05) {3 $\times$ 32-bit AXIS raw beat streams};
+\draw[navy!40] (0.78,27.86) -- (7.32,27.86);
+
+% three input rows aligned with RangeFFT lanes
+% centers: UP=27.25, CW=26.25, DOWN=25.25
+\filldraw[lane=axisblue] (0.85,26.95) rectangle (7.25,27.55);
+\node[anchor=west, font=\fsix] at (0.95,27.25) {\textbf{\color{axisblue}UP}\quad in\_beat\_00};
+\node[anchor=east, font=\fsix] at (7.15,27.25) {128 RX $\times$ 2048};
+\filldraw[lane=axisblue] (0.85,25.95) rectangle (7.25,26.55);
+\node[anchor=west, font=\fsix] at (0.95,26.25) {\textbf{\color{axisblue}CW}\quad in\_beat\_01};
+\node[anchor=east, font=\fsix] at (7.15,26.25) {128 RX $\times$ 2048};
+\filldraw[lane=axisblue] (0.85,24.95) rectangle (7.25,25.55);
+\node[anchor=west, font=\fsix] at (0.95,25.25) {\textbf{\color{axisblue}DOWN}\quad in\_beat\_02};
+\node[anchor=east, font=\fsix] at (7.15,25.25) {128 RX $\times$ 2048};
+
+\filldraw[innerbox=navy] (0.85,21.85) rectangle (7.25,24.15);
+\node[anchor=north, align=center, font=\fsix, text width=6.0cm] at (4.05,23.98) {%
+  \textbf{Per segment}\\
+  128 RX channels $\times$ 2048 complex samples\\
+  channel-major packed cint16 words\\
+  real [15:0] $\cdot$ imag [31:16]\\[2pt]
+  \textit{raw beat samples enter the range TX path}};
+
+% ===========================================================================
+% TOP CENTER: RANGE FFT COMPONENT
+% ===========================================================================
+\filldraw[panel=axisblue] (8.8,21.9) rectangle (22.4,28.6);
+\node[anchor=north, font=\fontsize{10.2}{12}\selectfont\bfseries, text=navy] at (15.6,28.42) {RangeFFTComponent};
+\node[anchor=north, font=\fsix, text=slate] at (15.6,28.05) {PL / HLS --- 3 parallel range-FFT lanes (UP / CW / DOWN)};
+\draw[axisblue!40] (8.98,27.86) -- (22.22,27.86);
+
+% Input arrows (before lanes? drawn here, lanes on top later if needed)
+\draw[axis32] (7.50,27.25) -- (8.80,27.25);
+\draw[axis32] (7.50,26.25) -- (8.80,26.25);
+\draw[axis32] (7.50,25.25) -- (8.80,25.25);
+
+% Lane UP: center 27.25
+\filldraw[lane=axisblue] (9.05,26.85) rectangle (22.15,27.65);
+\node[anchor=west, font=\fsix] at (9.18,27.43) {\textbf{\color{axisblue}UP}\quad TX: Hamming-2048 (Q15) $\to$ pack 4$\times$cint16 $\to$ out\_fft\_00};
+\node[anchor=west, font=\fsix] at (9.68,27.07) {RX: in\_fft\_00 $\to$ unpack 128-bit beat $\to$ out\_00 / out\_01 (mirrored)};
+% Lane CW: center 26.25
+\filldraw[lane=axisblue] (9.05,25.85) rectangle (22.15,26.65);
+\node[anchor=west, font=\fsix] at (9.18,26.43) {\textbf{\color{axisblue}CW}\quad TX: Hamming-2048 (Q15) $\to$ pack 4$\times$cint16 $\to$ out\_fft\_01};
+\node[anchor=west, font=\fsix] at (9.68,26.07) {RX: in\_fft\_01 $\to$ unpack 128-bit beat $\to$ out\_02 / out\_03 (mirrored)};
+% Lane DOWN: center 25.25
+\filldraw[lane=axisblue] (9.05,24.85) rectangle (22.15,25.65);
+\node[anchor=west, font=\fsix] at (9.18,25.43) {\textbf{\color{axisblue}DOWN}\quad TX: Hamming-2048 (Q15) $\to$ pack 4$\times$cint16 $\to$ out\_fft\_02};
+\node[anchor=west, font=\fsix] at (9.68,25.07) {RX: in\_fft\_02 $\to$ unpack 128-bit beat $\to$ out\_04 / out\_05 (mirrored)};
+
+\node[anchor=center, font=\fsix, text=slate] at (15.6,24.35)
+  {128 RX $\times$ 2048 samples/segment \quad$\cdot$\quad 512 $\times$ 128-bit beats/RX \quad$\cdot$\quad Q15 window restarts each RX channel};
+
+\filldraw[innerbox=axisblue] (9.05,22.15) rectangle (22.15,23.62);
+\node[anchor=north, align=center, font=\fsix, text width=12.75cm] at (15.6,23.48) {%
+  \textbf{32-bit AXIS outputs: two mirrored copies per segment}\\
+  UP: out\_00 / out\_01 \quad CW: out\_02 / out\_03 \quad DOWN: out\_04 / out\_05\\
+  PairProcessor gets one copy of each segment; AngleFFT gets the UP and DOWN copies};
+
+% ===========================================================================
+% RANGE FFT <-> AIE RANGE FFT PLIO PAIRS
+% ===========================================================================
+% AIE range FFT centers: 27.25 (UP), 26.25 (CW), 25.25 (DOWN)
+\foreach \y/\lab in {27.25/UP, 26.25/CW, 25.25/DOWN} {
+  \draw[plio] (22.40,\y+0.14) -- (26.95,\y+0.14);
+  \draw[plioRX] (26.95,\y-0.14) -- (22.40,\y-0.14);
+}
+\node[anchor=south, align=center, font=\fsix, text=navy]
+  at (24.65,27.55) {3 $\times$ 128-bit PLIO pairs\\TX $\to$ AIE (upper)\\RX $\leftarrow$ AIE (lower)};
+
+% ===========================================================================
+% RANGE FFT OUTPUTS TO PAIRPROCESSOR AND ANGLEFFT
+% ===========================================================================
+% Bundle down into PairProcessor (3 copies)
+\draw[axis32,line width=1.45pt] (14.0,21.90) -- (14.0,19.20);
+\node[anchor=west, align=left, font=\fsix, text=navy] at (14.35,20.72)
+  {UP / CW / DOWN\\32-bit AXIS copies\\$\to$ PairProcessor};
+
+% Branch to AngleFFT collector: UP & DOWN copies
+\draw[axis32,line width=1.45pt] (20.5,21.90) -- (20.5,20.88) -- (23.2,20.88) -- (23.2,16.55) -- (24.85,16.55);
+\node[anchor=west, align=left, font=\fsix, text=navy] at (21.55,21.20)
+  {UP \& DOWN copies\\$\to$ AngleFFT collector};
+
+% ===========================================================================
+% PAIR PROCESSOR COMPONENT
+% ===========================================================================
+\filldraw[panel=axisblue] (6.2,9.0) rectangle (21.8,19.2);
+\node[anchor=north, font=\fontsize{10.2}{12}\selectfont\bfseries, text=navy] at (14.0,19.08) {PairProcessorComponent};
+\node[anchor=north, font=\fsix, text=slate] at (14.0,18.64) {PL / HLS --- power spectra $\to$ range masks $\to$ pair costs $\to$ storeback};
+\draw[axisblue!40] (6.38,18.36) -- (21.62,18.36);
+
+% Row 1: accumulate_power -> mask_generator
+\filldraw[innerbox=axisblue] (6.45,16.75) rectangle (12.70,18.10);
+\node[anchor=center, align=center, font=\fsix, text width=5.95cm] at (9.575,17.425) {%
+  \textbf{accumulate\_power $\times$3}\\
+  128 RX $\times$ 2048 bins $\cdot$ $|\mathrm{cint16}|^2$\\
+  64-bit channel sum $\to$ 32-bit linear power ($\gg$8)};
+\filldraw[innerbox=axisblue] (13.55,16.75) rectangle (21.55,18.10);
+\node[anchor=center, align=center, font=\fsix, text width=7.65cm] at (17.55,17.425) {%
+  \textbf{mask\_generator $\times$3 (UP / CW / DOWN)}\\
+  100-bin linear-power histogram over $[0,4\,\mathrm{mean}]$\\
+  mode-bin floor $\cdot$ threshold $=$ noise\_factor $\times$ floor\\
+  keep if above threshold and local max over $\pm$ half\_width};
+\draw[flow] (12.70,17.425) -- (13.55,17.425);
+
+% Row 2: pair_picker + anglefft_chooser
+\filldraw[innerbox=axisblue] (6.45,13.95) rectangle (13.40,16.30);
+\node[anchor=center, align=center, font=\fsix, text width=6.55cm] at (9.925,15.125) {%
+  \textbf{pair\_picker}\\
+  each CW peak selects a Doppler diagonal\\
+  via kDopplerDiagonal* lookup tables\\
+  walk $(i,j)\!\to\!(i\!+\!1,j\!+\!1)$ in positive beat grid\\
+  emit Pair when raw UP \& DOWN masks are set};
+\filldraw[innerbox=axisblue] (14.10,13.95) rectangle (21.55,16.30);
+\node[anchor=center, align=center, font=\fsix, text width=7.05cm] at (17.825,15.125) {%
+  \textbf{anglefft\_chooser}\\
+  scan UP/DOWN masks in ascending bin order\\
+  emit 16-bit work: bit15 $=$ DOWN, bits [10:0] $=$ row\\
+  0xFFFF terminates the work list $\to$ valid\_in};
+\draw[flow] (10.0,16.75) -- (10.0,16.30);
+\draw[flow] (18.0,16.75) -- (18.0,16.30);
+
+% Pair broadcast to three cost processors
+\draw[flow] (9.925,13.95) -- (9.925,13.65);
+\draw[flow] (8.70,13.65) -- (19.25,13.65);
+\draw[flow] (8.70,13.65) -- (8.70,13.35);
+\draw[flow] (13.95,13.65) -- (13.95,13.35);
+\draw[flow] (19.25,13.65) -- (19.25,13.35);
+
+% Row 3: three parallel cost processors
+\filldraw[innerbox=axisblue] (6.45,10.55) rectangle (10.95,13.35);
+\node[anchor=center, align=center, font=\fsix, text width=4.15cm] at (8.70,11.95) {%
+  \textbf{amplitude\_cost}\\[1pt]
+  UP/DOWN range powers $p_u,p_d$\\
+  $|p_u-p_d|/(p_u+p_d)$\\
+  clipped to $[0,1]$};
+\filldraw[innerbox=axisblue] (11.55,10.55) rectangle (16.35,13.35);
+\node[anchor=center, align=center, font=\fsix, text width=4.45cm] at (13.95,11.95) {%
+  \textbf{correlation\_cost}\\[1pt]
+  5-bin power window in UP \& DOWN\\
+  cosine similarity\\
+  cost $=1-\mathrm{corr}$};
+\filldraw[innerbox=axisblue] (16.95,10.55) rectangle (21.55,13.35);
+\node[anchor=center, align=center, font=\fsix, text width=4.30cm] at (19.25,11.95) {%
+  \textbf{angle\_cost\_processor}\\[1pt]
+  queries AngleFFT masks and\\
+  5-bin angle windows over streams\\
+  cost $=1-\max\mathrm{cosine}$};
+
+% Row 4: storeback
+\filldraw[innerbox=axisblue] (6.45,9.12) rectangle (21.55,10.18);
+\node[anchor=center, align=center, font=\fsix, text width=14.55cm] at (14.0,9.65) {%
+  \textbf{storeback} --- combine float costs with configured weights; accept when total $\le$ threshold\\
+  AXI-MM: mm[0] $=$ count \quad mm[1+2i] $=$ UP/DOWN pair word \quad mm[2+2i] $=$ cost (float bits)};
+\draw[flow] (8.70,10.55) -- (8.70,10.18);
+\draw[flow] (13.95,10.55) -- (13.95,10.18);
+\draw[flow] (19.25,10.55) -- (19.25,10.18);
+
+% PairProcessor AXI-MM master down to memory
+\draw[axi] (14.0,9.12) -- (14.0,5.20);
+\node[anchor=west, align=left, font=\fsix, text=orangemem!85!black] at (14.35,7.25)
+  {32-bit AXI-MM\\accepted pairs\\$\to$ shared memory};
+
+% ===========================================================================
+% AI ENGINE ARRAY
+% ===========================================================================
+\filldraw[panel=teal] (26.6,21.4) rectangle (41.6,28.8);
+\node[anchor=north, font=\fontsize{10.2}{12}\selectfont\bfseries, text=navy] at (34.1,28.72) {AI Engine array (Versal AIE)};
+\node[anchor=north, font=\fsix, text=slate] at (34.1,28.38) {3 $\times$ 2048-point range FFTs + 8 $\times$ 128-point angle FFTs};
+\draw[teal!40] (26.78,28.15) -- (41.42,28.15);
+
+% 3 range FFT blocks (vertically aligned with RangeFFT lanes)
+\foreach \y/\seg in {27.25/UP, 26.25/CW, 25.25/DOWN} {
+  \filldraw[lane=teal] (26.98,\y-0.37) rectangle (34.10,\y+0.37);
+  \node[anchor=center, align=center, font=\fsix] at (30.54,\y) {%
+    \textbf{2048-pt FFT --- \seg}\\
+    TP\_SHIFT$=$11 $\cdot$ 4 cascades};
+}
+
+% PLIO / API note box
+\filldraw[innerbox=teal] (34.50,24.88) rectangle (41.25,27.62);
+\node[anchor=center, align=center, font=\fsix, text width=6.4cm] at (37.875,26.25) {%
+  \textbf{128-bit PLIO convention}\\
+  4 $\times$ cint16 per beat\\
+  lane 0 $=$ [31:0], lane 3 $=$ [127:96]\\[2pt]
+  range FFTs: window API, ping-pong buffers\\
+  angle FFTs: streaming API, single buffer};
+
+% 8 angle FFT blocks in one row
+\foreach \i/\lab/\pl in {%
+  0/UP lane 0/3, 1/UP lane 1/4, 2/UP lane 2/5, 3/UP lane 3/6,%
+  4/DOWN lane 0/7, 5/DOWN lane 1/8, 6/DOWN lane 2/9, 7/DOWN lane 3/10} {
+  \pgfmathsetmacro{\xx}{26.98+\i*1.79}
+  \filldraw[lane=teal] (\xx,22.92) rectangle (\xx+1.64,24.45);
+  \node[anchor=center, align=center, font=\fontsize{6.0}{7.1}\selectfont] at (\xx+0.82,23.685) {%
+    \textbf{128-pt}\\\lab\\PLIO \pl};
+}
+\node[anchor=center, font=\fsix, text=slate] at (34.1,22.24)
+  {8 $\times$ 128-point DIT FFT \quad$\cdot$\quad TP\_SHIFT$=$7 \quad$\cdot$\quad streaming API \quad$\cdot$\quad 4 UP + 4 DOWN lanes};
+
+% ===========================================================================
+% ANGLE FFT COMPONENT
+% ===========================================================================
+\filldraw[panel=teal] (24.6,7.65) rectangle (37.2,18.25);
+\node[anchor=north, font=\fontsize{10.2}{12}\selectfont\bfseries, text=navy] at (30.9,18.16) {AngleFFTComponent};
+\node[anchor=north, font=\fsix, text=slate] at (30.9,17.81) {PL / HLS --- collector, angle FFT dispatch, masks, query server, writeback};
+\draw[teal!40] (24.78,17.55) -- (37.02,17.55);
+
+% --- collector
+\filldraw[innerbox=teal] (24.85,15.75) rectangle (36.95,17.15);
+\node[anchor=center, align=center, font=\fsix, text width=11.65cm] at (30.9,16.45) {%
+  \textbf{collector} --- transpose UP/DOWN 32-bit range streams (channel-major)\\
+  buffer\_up / buffer\_down: 2048 range rows $\times$ 128 RX channels (cint16)\\
+  each row becomes one contiguous 128-sample angle-FFT frame};
+\draw[flow] (30.90,15.75) -- (30.90,15.55);
+
+% --- fft_manager group
+\filldraw[draw=teal!60!black, fill=white, rounded corners=3pt, line width=0.65pt]
+  (24.85,11.45) rectangle (36.95,15.55);
+\node[anchor=west, font=\fseven\bfseries, text=navy] at (25.02,15.35) {fft\_manager (DATAFLOW)};
+
+\filldraw[innerbox=teal] (25.05,14.42) rectangle (28.25,15.17);
+\node[anchor=center, align=center, font=\fsix, text width=3.0cm] at (26.65,14.795) {%
+  \textbf{valid\_splitter}\\
+  bit15: 0 $=$ UP, 1 $=$ DOWN};
+\filldraw[innerbox=teal] (28.55,14.42) rectangle (36.75,15.17);
+\node[anchor=center, align=center, font=\fsix, text width=8.0cm] at (32.65,14.795) {%
+  \textbf{2 $\times$ fft\_controller}\\
+  batch $\le$ 4 range rows per direction $\cdot$ 4 lanes each};
+\draw[flow] (28.25,14.795) -- (28.55,14.795);
+\draw[flow] (30.90,14.42) -- (30.90,14.18);
+
+\filldraw[innerbox=teal] (25.05,11.62) rectangle (36.75,14.18);
+\node[anchor=center, align=center, font=\fsix, text width=11.25cm] at (30.9,12.90) {%
+  \textbf{8 $\times$ fft() workers} \quad 4 UP lanes (PLIO 3--6) + 4 DOWN lanes (PLIO 7--10)\\[1pt]
+  \textbf{fft\_tx:} Q15 Hamming-128 $\to$ pack 4$\times$cint16 $\to$ 128-bit PLIO $\to$ AIE 128-pt FFT\\
+  \textbf{fft\_rx:} unpack 128 samples $\to$ 100-bin linear-power histogram\\
+  $\to$ noise floor threshold + local max over $\pm$ half\_width $\to$ 128-bit keep mask};
+
+% --- communicator
+\filldraw[innerbox=teal] (24.85,9.75) rectangle (36.95,11.20);
+\node[anchor=center, align=center, font=\fsix, text width=11.65cm] at (30.9,10.475) {%
+  \textbf{communicator} --- serves PairProcessor request\_in / response\_out\\
+  mask request $\to$ 4 $\times$ 32-bit mask words (low word first)\\
+  value request $\to$ 5 $\times$ 32-bit cint16 words at positions $p\!-\!2\dots p\!+\!2$, zero-padded\\
+  end request stops the server (no response)};
+\draw[flow] (30.90,11.45) -- (30.90,11.20);
+
+% --- writeback
+\filldraw[innerbox=teal] (24.85,8.05) rectangle (36.95,9.25);
+\node[anchor=center, align=center, font=\fsix, text width=11.65cm] at (30.9,8.65) {%
+  \textbf{writeback} --- AXI-MM master: UP/DOWN angle buffers (2 $\times$ 2048 $\times$ 128 cint16),\\
+  then UP/DOWN masks (2 $\times$ 2048 $\times$ 128-bit), in that order};
+\draw[flow] (30.90,9.75) -- (30.90,9.25);
+
+% AngleFFT AXI-MM master down to memory
+\draw[axi] (30.90,8.05) -- (30.90,5.20);
+\node[anchor=west, align=left, font=\fsix, text=orangemem!85!black] at (31.25,6.55)
+  {32-bit AXI-MM\\angle buffers + masks\\$\to$ shared memory};
+
+% ===========================================================================
+% PAIRPROCESSOR <-> ANGLEFFT STREAM INTERFACES
+% ===========================================================================
+% valid_in (16-bit work stream) -> valid_splitter
+\draw[axis32] (21.80,14.795) -- (25.05,14.795);
+\node[anchor=south, align=center, font=\fsix, text=navy] at (23.42,14.88)
+  {valid\_in (16 b work)};
+
+% request / response for masks and 5-sample windows
+\draw[req] (21.80,10.80) -- (24.85,10.80);
+\node[anchor=south, font=\fsix, text=reqred] at (23.32,10.90) {request\_out};
+\draw[resp] (24.85,10.25) -- (21.80,10.25);
+\node[anchor=north, font=\fsix, text=respgreen] at (23.32,10.13) {response\_in};
+
+% internal chooser -> component edge (aligned with valid_in)
+\draw[flow] (21.55,14.795) -- (21.80,14.795);
+
+% ===========================================================================
+% ANGLE FFT <-> AIE ANGLE FFT PLIO BUNDLE
+% ===========================================================================
+\draw[plio] (36.75,12.95) -- (37.95,12.95) -- (37.95,21.40);
+\draw[plioRX] (38.75,21.40) -- (38.75,12.65) -- (36.75,12.65);
+\node[anchor=west, align=left, font=\fsix, text=navy] at (39.10,19.20) {%
+  \textbf{8 $\times$ 128-bit PLIO}\\
+  4 $\times$ cint16/beat\\
+  out\_fft\_00..07 $\to$ AIE\\
+  in\_fft\_00..07 $\leftarrow$ AIE\\
+  4 UP + 4 DOWN lanes};
+
+% ===========================================================================
+% AXI-MM SHARED MEMORY
+% ===========================================================================
+\filldraw[panel=orangemem] (6.2,1.0) rectangle (37.2,5.20);
+\node[anchor=north, font=\fontsize{10.2}{12}\selectfont\bfseries, text=navy] at (21.7,5.12) {AXI-MM shared memory};
+\node[anchor=north, font=\fsix, text=slate] at (21.7,4.80) {32-bit word addressing; base addresses programmed over AXI-Lite};
+\draw[orangemem!40] (6.38,4.64) -- (37.02,4.64);
+
+\filldraw[innerbox=orangemem] (6.45,1.25) rectangle (20.80,4.45);
+\node[anchor=center, align=center, font=\fsix, text width=13.85cm] at (13.625,2.85) {%
+  \textbf{PairProcessorComponent write region}\\[1pt]
+  mm[0] $=$ number of accepted pairs\\
+  mm[1+2i] $=$ pair word: UP in [15:0], DOWN in [31:16]\\
+  mm[2+2i] $=$ combined cost (IEEE-754 float bits)\\
+  \textit{only pairs with total $\le$ threshold, up to kMaxStoredPairs}};
+
+\filldraw[innerbox=orangemem] (21.10,1.25) rectangle (36.95,4.45);
+\node[anchor=center, align=center, font=\fsix, text width=15.3cm] at (29.025,2.85) {%
+  \textbf{AngleFFTComponent write region}\\[1pt]
+  buffer\_up: 2048 range bins $\times$ 128 channels (cint16 words)\\
+  buffer\_down: 2048 range bins $\times$ 128 channels (cint16 words)\\
+  mask\_up / mask\_down: 2048 $\times$ 128-bit keep masks\\
+  \textit{written after communicator finishes; order: UP buf, DOWN buf, UP mask, DOWN mask}};
+
+% ===========================================================================
+% HOST / PS SOFTWARE
+% ===========================================================================
+\filldraw[panel=hostviolet] (38.7,1.0) rectangle (46.2,8.50);
+\node[anchor=north, font=\fontsize{10.2}{12}\selectfont\bfseries, text=navy] at (42.45,8.42) {Host / PS software};
+\draw[hostviolet!40] (38.88,8.10) -- (46.02,8.10);
+\node[anchor=north west, align=left, font=\fseven, text width=7.05cm] at (38.93,7.96) {%
+  \textbf{Control (AXI-Lite):} start/done/idle and base addresses for RangeFFT, PairProcessor, and AngleFFT kernels.\\[3pt]
+  \textbf{Read:} accepted pairs from AXI-MM (and optionally angle buffers/masks).\\[3pt]
+  \textbf{Match:} sort candidates by ascending cost; greedy bipartite matching over UP and DOWN resources.\\[3pt]
+  \textbf{Reconstruct:} per match compute\\[1pt]
+  $R=(f_{\rm up}+f_{\rm dn})\,cT_{\rm up}/(4B)$ and $v=\lambda(f_{\rm up}-f_{\rm dn})/4$;\\
+  bearing $\theta$ from the matched angle bins.\\[3pt]
+  \textbf{Output:} point cloud $(R,v,\theta)$ and plots.\\[3pt]
+  \textit{The csim E2E test exercises PairProcessor + AngleFFT with MATLAB-exported range-FFT inputs and real AIE x86sim angle FFTs; matching and reconstruction are performed by the \mbox{testbench}.}};
+
+% Memory -> host read path
+\draw[axi] (37.20,2.90) -- (38.70,2.90);
+\node[anchor=south, font=\fsix, text=orangemem!85!black] at (37.95,2.98) {read};
+
+% ===========================================================================
+% AXI-LITE CONTROL TAGS (no spaghetti control bus)
+% ===========================================================================
+\node[draw=hostviolet,densely dotted,rounded corners=1.5pt,inner sep=1.4pt,font=\fsix,text=hostviolet]
+  at (20.95,28.34) {AXI-Lite ctrl};
+\node[draw=hostviolet,densely dotted,rounded corners=1.5pt,inner sep=1.4pt,font=\fsix,text=hostviolet]
+  at (20.55,18.96) {AXI-Lite ctrl};
+\node[draw=hostviolet,densely dotted,rounded corners=1.5pt,inner sep=1.4pt,font=\fsix,text=hostviolet]
+  at (35.85,17.92) {AXI-Lite ctrl};
+
+\end{tikzpicture}
+\end{document}

@@ -1,0 +1,844 @@
+{
+    "name": "pair_processor_kernel",
+    "type": "function",
+    "pipelined": "yes",
+    "dataflowed": "no",
+    "original_ti": -1,
+    "original_tl": -1,
+    "calculated_ti": -1,
+    "calculated_tl": -1,
+    "assume_ti": -1,
+    "assume_tl": -1,
+    "CIs": [
+        {
+            "ID": 0,
+            "name": "pair_processor_kernel_Pipeline_VITIS_LOOP_14_1_VITIS_LOOP_15_2",
+            "type": "function",
+            "pipelined": "yes",
+            "dataflowed": "no",
+            "original_ti": 262150,
+            "original_tl": 262150,
+            "calculated_ti": -1,
+            "calculated_tl": -1,
+            "assume_ti": -1,
+            "assume_tl": -1,
+            "CIs": [],
+            "loops": [
+                {
+                    "name": "VITIS_LOOP_14_1_VITIS_LOOP_15_2",
+                    "type": "loop",
+                    "trip_count": 262144,
+                    "pipelined": "yes",
+                    "dataflowed": "no",
+                    "original_ti": 262144,
+                    "original_tl": 262149,
+                    "calculated_ti": -1,
+                    "calculated_tl": -1,
+                    "assume_ti": -1,
+                    "assume_tl": -1,
+                    "CIs": [],
+                    "loops": []
+                }
+            ]
+        },
+        {
+            "ID": 1,
+            "name": "pair_processor_kernel_Pipeline_VITIS_LOOP_14_1_VITIS_LOOP_15_21",
+            "type": "function",
+            "pipelined": "yes",
+            "dataflowed": "no",
+            "original_ti": 262150,
+            "original_tl": 262150,
+            "calculated_ti": -1,
+            "calculated_tl": -1,
+            "assume_ti": -1,
+            "assume_tl": -1,
+            "CIs": [],
+            "loops": [
+                {
+                    "name": "VITIS_LOOP_14_1_VITIS_LOOP_15_2",
+                    "type": "loop",
+                    "trip_count": 262144,
+                    "pipelined": "yes",
+                    "dataflowed": "no",
+                    "original_ti": 262144,
+                    "original_tl": 262149,
+                    "calculated_ti": -1,
+                    "calculated_tl": -1,
+                    "assume_ti": -1,
+                    "assume_tl": -1,
+                    "CIs": [],
+                    "loops": []
+                }
+            ]
+        },
+        {
+            "ID": 2,
+            "name": "pair_processor_kernel_Pipeline_VITIS_LOOP_14_1_VITIS_LOOP_15_22",
+            "type": "function",
+            "pipelined": "yes",
+            "dataflowed": "no",
+            "original_ti": 262150,
+            "original_tl": 262150,
+            "calculated_ti": -1,
+            "calculated_tl": -1,
+            "assume_ti": -1,
+            "assume_tl": -1,
+            "CIs": [],
+            "loops": [
+                {
+                    "name": "VITIS_LOOP_14_1_VITIS_LOOP_15_2",
+                    "type": "loop",
+                    "trip_count": 262144,
+                    "pipelined": "yes",
+                    "dataflowed": "no",
+                    "original_ti": 262144,
+                    "original_tl": 262149,
+                    "calculated_ti": -1,
+                    "calculated_tl": -1,
+                    "assume_ti": -1,
+                    "assume_tl": -1,
+                    "CIs": [],
+                    "loops": []
+                }
+            ]
+        },
+        {
+            "ID": 3,
+            "name": "pair_processor_kernel_Pipeline_VITIS_LOOP_103_1",
+            "type": "function",
+            "pipelined": "yes",
+            "dataflowed": "no",
+            "original_ti": 2051,
+            "original_tl": 2051,
+            "calculated_ti": -1,
+            "calculated_tl": -1,
+            "assume_ti": -1,
+            "assume_tl": -1,
+            "CIs": [],
+            "loops": [
+                {
+                    "name": "VITIS_LOOP_103_1",
+                    "type": "loop",
+                    "trip_count": 2048,
+                    "pipelined": "yes",
+                    "dataflowed": "no",
+                    "original_ti": 2048,
+                    "original_tl": 2050,
+                    "calculated_ti": -1,
+                    "calculated_tl": -1,
+                    "assume_ti": -1,
+                    "assume_tl": -1,
+                    "CIs": [],
+                    "loops": []
+                }
+            ]
+        },
+        {
+            "ID": 4,
+            "name": "mask_generator",
+            "type": "function",
+            "pipelined": "yes",
+            "dataflowed": "no",
+            "original_ti": 14528,
+            "original_tl": 14528,
+            "calculated_ti": -1,
+            "calculated_tl": -1,
+            "assume_ti": -1,
+            "assume_tl": -1,
+            "CIs": [
+                {
+                    "ID": 0,
+                    "name": "mask_generator_Pipeline_VITIS_LOOP_45_1",
+                    "type": "function",
+                    "pipelined": "yes",
+                    "dataflowed": "no",
+                    "original_ti": 2050,
+                    "original_tl": 2050,
+                    "calculated_ti": -1,
+                    "calculated_tl": -1,
+                    "assume_ti": -1,
+                    "assume_tl": -1,
+                    "CIs": [],
+                    "loops": [
+                        {
+                            "name": "VITIS_LOOP_45_1",
+                            "type": "loop",
+                            "trip_count": 2048,
+                            "pipelined": "yes",
+                            "dataflowed": "no",
+                            "original_ti": 2048,
+                            "original_tl": 2049,
+                            "calculated_ti": -1,
+                            "calculated_tl": -1,
+                            "assume_ti": -1,
+                            "assume_tl": -1,
+                            "CIs": [],
+                            "loops": []
+                        }
+                    ]
+                },
+                {
+                    "ID": 1,
+                    "name": "mask_generator_Pipeline_VITIS_LOOP_63_3",
+                    "type": "function",
+                    "pipelined": "yes",
+                    "dataflowed": "no",
+                    "original_ti": 6166,
+                    "original_tl": 6166,
+                    "calculated_ti": -1,
+                    "calculated_tl": -1,
+                    "assume_ti": -1,
+                    "assume_tl": -1,
+                    "CIs": [],
+                    "loops": [
+                        {
+                            "name": "VITIS_LOOP_63_3",
+                            "type": "loop",
+                            "trip_count": 2048,
+                            "pipelined": "yes",
+                            "dataflowed": "no",
+                            "original_ti": 6144,
+                            "original_tl": 6165,
+                            "calculated_ti": -1,
+                            "calculated_tl": -1,
+                            "assume_ti": -1,
+                            "assume_tl": -1,
+                            "CIs": [],
+                            "loops": []
+                        }
+                    ]
+                },
+                {
+                    "ID": 2,
+                    "name": "mask_generator_Pipeline_VITIS_LOOP_77_4",
+                    "type": "function",
+                    "pipelined": "yes",
+                    "dataflowed": "no",
+                    "original_ti": 104,
+                    "original_tl": 104,
+                    "calculated_ti": -1,
+                    "calculated_tl": -1,
+                    "assume_ti": -1,
+                    "assume_tl": -1,
+                    "CIs": [],
+                    "loops": [
+                        {
+                            "name": "VITIS_LOOP_77_4",
+                            "type": "loop",
+                            "trip_count": 100,
+                            "pipelined": "yes",
+                            "dataflowed": "no",
+                            "original_ti": 100,
+                            "original_tl": 102,
+                            "calculated_ti": -1,
+                            "calculated_tl": -1,
+                            "assume_ti": -1,
+                            "assume_tl": -1,
+                            "CIs": [],
+                            "loops": []
+                        }
+                    ]
+                }
+            ],
+            "loops": [
+                {
+                    "name": "VITIS_LOOP_95_5",
+                    "type": "loop",
+                    "trip_count": 2048,
+                    "pipelined": "no",
+                    "dataflowed": "no",
+                    "original_ti": 6144,
+                    "original_tl": 6144,
+                    "calculated_ti": -1,
+                    "calculated_tl": -1,
+                    "assume_ti": -1,
+                    "assume_tl": -1,
+                    "CIs": [],
+                    "loops": []
+                }
+            ]
+        },
+        {
+            "ID": 5,
+            "name": "mask_generator",
+            "type": "function",
+            "pipelined": "yes",
+            "dataflowed": "no",
+            "original_ti": 14528,
+            "original_tl": 14528,
+            "calculated_ti": -1,
+            "calculated_tl": -1,
+            "assume_ti": -1,
+            "assume_tl": -1,
+            "CIs": [
+                {
+                    "ID": 0,
+                    "name": "mask_generator_Pipeline_VITIS_LOOP_45_1",
+                    "type": "function",
+                    "pipelined": "yes",
+                    "dataflowed": "no",
+                    "original_ti": 2050,
+                    "original_tl": 2050,
+                    "calculated_ti": -1,
+                    "calculated_tl": -1,
+                    "assume_ti": -1,
+                    "assume_tl": -1,
+                    "CIs": [],
+                    "loops": [
+                        {
+                            "name": "VITIS_LOOP_45_1",
+                            "type": "loop",
+                            "trip_count": 2048,
+                            "pipelined": "yes",
+                            "dataflowed": "no",
+                            "original_ti": 2048,
+                            "original_tl": 2049,
+                            "calculated_ti": -1,
+                            "calculated_tl": -1,
+                            "assume_ti": -1,
+                            "assume_tl": -1,
+                            "CIs": [],
+                            "loops": []
+                        }
+                    ]
+                },
+                {
+                    "ID": 1,
+                    "name": "mask_generator_Pipeline_VITIS_LOOP_63_3",
+                    "type": "function",
+                    "pipelined": "yes",
+                    "dataflowed": "no",
+                    "original_ti": 6166,
+                    "original_tl": 6166,
+                    "calculated_ti": -1,
+                    "calculated_tl": -1,
+                    "assume_ti": -1,
+                    "assume_tl": -1,
+                    "CIs": [],
+                    "loops": [
+                        {
+                            "name": "VITIS_LOOP_63_3",
+                            "type": "loop",
+                            "trip_count": 2048,
+                            "pipelined": "yes",
+                            "dataflowed": "no",
+                            "original_ti": 6144,
+                            "original_tl": 6165,
+                            "calculated_ti": -1,
+                            "calculated_tl": -1,
+                            "assume_ti": -1,
+                            "assume_tl": -1,
+                            "CIs": [],
+                            "loops": []
+                        }
+                    ]
+                },
+                {
+                    "ID": 2,
+                    "name": "mask_generator_Pipeline_VITIS_LOOP_77_4",
+                    "type": "function",
+                    "pipelined": "yes",
+                    "dataflowed": "no",
+                    "original_ti": 104,
+                    "original_tl": 104,
+                    "calculated_ti": -1,
+                    "calculated_tl": -1,
+                    "assume_ti": -1,
+                    "assume_tl": -1,
+                    "CIs": [],
+                    "loops": [
+                        {
+                            "name": "VITIS_LOOP_77_4",
+                            "type": "loop",
+                            "trip_count": 100,
+                            "pipelined": "yes",
+                            "dataflowed": "no",
+                            "original_ti": 100,
+                            "original_tl": 102,
+                            "calculated_ti": -1,
+                            "calculated_tl": -1,
+                            "assume_ti": -1,
+                            "assume_tl": -1,
+                            "CIs": [],
+                            "loops": []
+                        }
+                    ]
+                }
+            ],
+            "loops": [
+                {
+                    "name": "VITIS_LOOP_95_5",
+                    "type": "loop",
+                    "trip_count": 2048,
+                    "pipelined": "no",
+                    "dataflowed": "no",
+                    "original_ti": 6144,
+                    "original_tl": 6144,
+                    "calculated_ti": -1,
+                    "calculated_tl": -1,
+                    "assume_ti": -1,
+                    "assume_tl": -1,
+                    "CIs": [],
+                    "loops": []
+                }
+            ]
+        },
+        {
+            "ID": 6,
+            "name": "mask_generator",
+            "type": "function",
+            "pipelined": "yes",
+            "dataflowed": "no",
+            "original_ti": 14528,
+            "original_tl": 14528,
+            "calculated_ti": -1,
+            "calculated_tl": -1,
+            "assume_ti": -1,
+            "assume_tl": -1,
+            "CIs": [
+                {
+                    "ID": 0,
+                    "name": "mask_generator_Pipeline_VITIS_LOOP_45_1",
+                    "type": "function",
+                    "pipelined": "yes",
+                    "dataflowed": "no",
+                    "original_ti": 2050,
+                    "original_tl": 2050,
+                    "calculated_ti": -1,
+                    "calculated_tl": -1,
+                    "assume_ti": -1,
+                    "assume_tl": -1,
+                    "CIs": [],
+                    "loops": [
+                        {
+                            "name": "VITIS_LOOP_45_1",
+                            "type": "loop",
+                            "trip_count": 2048,
+                            "pipelined": "yes",
+                            "dataflowed": "no",
+                            "original_ti": 2048,
+                            "original_tl": 2049,
+                            "calculated_ti": -1,
+                            "calculated_tl": -1,
+                            "assume_ti": -1,
+                            "assume_tl": -1,
+                            "CIs": [],
+                            "loops": []
+                        }
+                    ]
+                },
+                {
+                    "ID": 1,
+                    "name": "mask_generator_Pipeline_VITIS_LOOP_63_3",
+                    "type": "function",
+                    "pipelined": "yes",
+                    "dataflowed": "no",
+                    "original_ti": 6166,
+                    "original_tl": 6166,
+                    "calculated_ti": -1,
+                    "calculated_tl": -1,
+                    "assume_ti": -1,
+                    "assume_tl": -1,
+                    "CIs": [],
+                    "loops": [
+                        {
+                            "name": "VITIS_LOOP_63_3",
+                            "type": "loop",
+                            "trip_count": 2048,
+                            "pipelined": "yes",
+                            "dataflowed": "no",
+                            "original_ti": 6144,
+                            "original_tl": 6165,
+                            "calculated_ti": -1,
+                            "calculated_tl": -1,
+                            "assume_ti": -1,
+                            "assume_tl": -1,
+                            "CIs": [],
+                            "loops": []
+                        }
+                    ]
+                },
+                {
+                    "ID": 2,
+                    "name": "mask_generator_Pipeline_VITIS_LOOP_77_4",
+                    "type": "function",
+                    "pipelined": "yes",
+                    "dataflowed": "no",
+                    "original_ti": 104,
+                    "original_tl": 104,
+                    "calculated_ti": -1,
+                    "calculated_tl": -1,
+                    "assume_ti": -1,
+                    "assume_tl": -1,
+                    "CIs": [],
+                    "loops": [
+                        {
+                            "name": "VITIS_LOOP_77_4",
+                            "type": "loop",
+                            "trip_count": 100,
+                            "pipelined": "yes",
+                            "dataflowed": "no",
+                            "original_ti": 100,
+                            "original_tl": 102,
+                            "calculated_ti": -1,
+                            "calculated_tl": -1,
+                            "assume_ti": -1,
+                            "assume_tl": -1,
+                            "CIs": [],
+                            "loops": []
+                        }
+                    ]
+                }
+            ],
+            "loops": [
+                {
+                    "name": "VITIS_LOOP_95_5",
+                    "type": "loop",
+                    "trip_count": 2048,
+                    "pipelined": "no",
+                    "dataflowed": "no",
+                    "original_ti": 6144,
+                    "original_tl": 6144,
+                    "calculated_ti": -1,
+                    "calculated_tl": -1,
+                    "assume_ti": -1,
+                    "assume_tl": -1,
+                    "CIs": [],
+                    "loops": []
+                }
+            ]
+        },
+        {
+            "ID": 7,
+            "name": "pair_pipeline",
+            "type": "function",
+            "pipelined": "yes",
+            "dataflowed": "yes",
+            "original_ti": -1,
+            "original_tl": -1,
+            "calculated_ti": -1,
+            "calculated_tl": -1,
+            "assume_ti": -1,
+            "assume_tl": -1,
+            "CIs": [
+                {
+                    "ID": 0,
+                    "name": "pair_picker",
+                    "type": "function",
+                    "pipelined": "yes",
+                    "dataflowed": "no",
+                    "original_ti": -1,
+                    "original_tl": -1,
+                    "calculated_ti": -1,
+                    "calculated_tl": -1,
+                    "assume_ti": -1,
+                    "assume_tl": -1,
+                    "CIs": [],
+                    "loops": [
+                        {
+                            "name": "VITIS_LOOP_163_1",
+                            "type": "loop",
+                            "trip_count": 2048,
+                            "pipelined": "no",
+                            "dataflowed": "no",
+                            "original_ti": -1,
+                            "original_tl": -1,
+                            "calculated_ti": -1,
+                            "calculated_tl": -1,
+                            "assume_ti": -1,
+                            "assume_tl": -1,
+                            "CIs": [
+                                {
+                                    "ID": 0,
+                                    "name": "pair_picker_Pipeline_VITIS_LOOP_174_2",
+                                    "type": "function",
+                                    "pipelined": "yes",
+                                    "dataflowed": "no",
+                                    "original_ti": -1,
+                                    "original_tl": -1,
+                                    "calculated_ti": -1,
+                                    "calculated_tl": -1,
+                                    "assume_ti": -1,
+                                    "assume_tl": -1,
+                                    "CIs": [],
+                                    "loops": [
+                                        {
+                                            "name": "VITIS_LOOP_174_2",
+                                            "type": "loop",
+                                            "trip_count": -1,
+                                            "pipelined": "yes",
+                                            "dataflowed": "no",
+                                            "original_ti": -1,
+                                            "original_tl": -1,
+                                            "calculated_ti": -1,
+                                            "calculated_tl": -1,
+                                            "assume_ti": -1,
+                                            "assume_tl": -1,
+                                            "CIs": [],
+                                            "loops": []
+                                        }
+                                    ]
+                                }
+                            ],
+                            "loops": []
+                        }
+                    ]
+                },
+                {
+                    "ID": 1,
+                    "name": "anglefft_chooser",
+                    "type": "function",
+                    "pipelined": "yes",
+                    "dataflowed": "no",
+                    "original_ti": 4101,
+                    "original_tl": 4101,
+                    "calculated_ti": -1,
+                    "calculated_tl": -1,
+                    "assume_ti": -1,
+                    "assume_tl": -1,
+                    "CIs": [
+                        {
+                            "ID": 0,
+                            "name": "anglefft_chooser_Pipeline_VITIS_LOOP_125_1",
+                            "type": "function",
+                            "pipelined": "yes",
+                            "dataflowed": "no",
+                            "original_ti": 4098,
+                            "original_tl": 4098,
+                            "calculated_ti": -1,
+                            "calculated_tl": -1,
+                            "assume_ti": -1,
+                            "assume_tl": -1,
+                            "CIs": [],
+                            "loops": [
+                                {
+                                    "name": "VITIS_LOOP_125_1",
+                                    "type": "loop",
+                                    "trip_count": 2048,
+                                    "pipelined": "yes",
+                                    "dataflowed": "no",
+                                    "original_ti": 4096,
+                                    "original_tl": 4097,
+                                    "calculated_ti": -1,
+                                    "calculated_tl": -1,
+                                    "assume_ti": -1,
+                                    "assume_tl": -1,
+                                    "CIs": [],
+                                    "loops": []
+                                }
+                            ]
+                        }
+                    ],
+                    "loops": []
+                },
+                {
+                    "ID": 2,
+                    "name": "angle_cost_processor",
+                    "type": "function",
+                    "pipelined": "yes",
+                    "dataflowed": "no",
+                    "original_ti": -1,
+                    "original_tl": -1,
+                    "calculated_ti": -1,
+                    "calculated_tl": -1,
+                    "assume_ti": -1,
+                    "assume_tl": -1,
+                    "CIs": [],
+                    "loops": [
+                        {
+                            "name": "VITIS_LOOP_128_1",
+                            "type": "loop",
+                            "trip_count": -1,
+                            "pipelined": "no",
+                            "dataflowed": "no",
+                            "original_ti": -1,
+                            "original_tl": -1,
+                            "calculated_ti": -1,
+                            "calculated_tl": -1,
+                            "assume_ti": -1,
+                            "assume_tl": -1,
+                            "CIs": [],
+                            "loops": [
+                                {
+                                    "name": "VITIS_LOOP_151_2",
+                                    "type": "loop",
+                                    "trip_count": 128,
+                                    "pipelined": "no",
+                                    "dataflowed": "no",
+                                    "original_ti": -1,
+                                    "original_tl": -1,
+                                    "calculated_ti": -1,
+                                    "calculated_tl": -1,
+                                    "assume_ti": -1,
+                                    "assume_tl": -1,
+                                    "CIs": [
+                                        {
+                                            "ID": 0,
+                                            "name": "angle_cost_processor_Pipeline_VITIS_LOOP_159_3",
+                                            "type": "function",
+                                            "pipelined": "yes",
+                                            "dataflowed": "no",
+                                            "original_ti": -1,
+                                            "original_tl": -1,
+                                            "calculated_ti": -1,
+                                            "calculated_tl": -1,
+                                            "assume_ti": -1,
+                                            "assume_tl": -1,
+                                            "CIs": [],
+                                            "loops": [
+                                                {
+                                                    "name": "VITIS_LOOP_159_3",
+                                                    "type": "loop",
+                                                    "trip_count": -1,
+                                                    "pipelined": "yes",
+                                                    "dataflowed": "no",
+                                                    "original_ti": -1,
+                                                    "original_tl": -1,
+                                                    "calculated_ti": -1,
+                                                    "calculated_tl": -1,
+                                                    "assume_ti": -1,
+                                                    "assume_tl": -1,
+                                                    "CIs": [],
+                                                    "loops": []
+                                                }
+                                            ]
+                                        }
+                                    ],
+                                    "loops": []
+                                }
+                            ]
+                        }
+                    ]
+                },
+                {
+                    "ID": 3,
+                    "name": "correlation_cost_processor",
+                    "type": "function",
+                    "pipelined": "yes",
+                    "dataflowed": "no",
+                    "original_ti": -1,
+                    "original_tl": -1,
+                    "calculated_ti": -1,
+                    "calculated_tl": -1,
+                    "assume_ti": -1,
+                    "assume_tl": -1,
+                    "CIs": [
+                        {
+                            "ID": 0,
+                            "name": "correlation_cost_processor_Pipeline_VITIS_LOOP_202_1",
+                            "type": "function",
+                            "pipelined": "yes",
+                            "dataflowed": "no",
+                            "original_ti": -1,
+                            "original_tl": -1,
+                            "calculated_ti": -1,
+                            "calculated_tl": -1,
+                            "assume_ti": -1,
+                            "assume_tl": -1,
+                            "CIs": [],
+                            "loops": [
+                                {
+                                    "name": "VITIS_LOOP_202_1",
+                                    "type": "loop",
+                                    "trip_count": -1,
+                                    "pipelined": "yes",
+                                    "dataflowed": "no",
+                                    "original_ti": -1,
+                                    "original_tl": -1,
+                                    "calculated_ti": -1,
+                                    "calculated_tl": -1,
+                                    "assume_ti": -1,
+                                    "assume_tl": -1,
+                                    "CIs": [],
+                                    "loops": []
+                                }
+                            ]
+                        }
+                    ],
+                    "loops": []
+                },
+                {
+                    "ID": 4,
+                    "name": "amplitude_cost_processor",
+                    "type": "function",
+                    "pipelined": "yes",
+                    "dataflowed": "no",
+                    "original_ti": -1,
+                    "original_tl": -1,
+                    "calculated_ti": -1,
+                    "calculated_tl": -1,
+                    "assume_ti": -1,
+                    "assume_tl": -1,
+                    "CIs": [
+                        {
+                            "ID": 0,
+                            "name": "amplitude_cost_processor_Pipeline_VITIS_LOOP_238_1",
+                            "type": "function",
+                            "pipelined": "yes",
+                            "dataflowed": "no",
+                            "original_ti": -1,
+                            "original_tl": -1,
+                            "calculated_ti": -1,
+                            "calculated_tl": -1,
+                            "assume_ti": -1,
+                            "assume_tl": -1,
+                            "CIs": [],
+                            "loops": [
+                                {
+                                    "name": "VITIS_LOOP_238_1",
+                                    "type": "loop",
+                                    "trip_count": -1,
+                                    "pipelined": "yes",
+                                    "dataflowed": "no",
+                                    "original_ti": -1,
+                                    "original_tl": -1,
+                                    "calculated_ti": -1,
+                                    "calculated_tl": -1,
+                                    "assume_ti": -1,
+                                    "assume_tl": -1,
+                                    "CIs": [],
+                                    "loops": []
+                                }
+                            ]
+                        }
+                    ],
+                    "loops": []
+                },
+                {
+                    "ID": 5,
+                    "name": "storeback",
+                    "type": "function",
+                    "pipelined": "yes",
+                    "dataflowed": "no",
+                    "original_ti": -1,
+                    "original_tl": -1,
+                    "calculated_ti": -1,
+                    "calculated_tl": -1,
+                    "assume_ti": -1,
+                    "assume_tl": -1,
+                    "CIs": [],
+                    "loops": [
+                        {
+                            "name": "VITIS_LOOP_37_1",
+                            "type": "loop",
+                            "trip_count": -1,
+                            "pipelined": "yes",
+                            "dataflowed": "no",
+                            "original_ti": -1,
+                            "original_tl": -1,
+                            "calculated_ti": -1,
+                            "calculated_tl": -1,
+                            "assume_ti": -1,
+                            "assume_tl": -1,
+                            "CIs": [],
+                            "loops": []
+                        }
+                    ]
+                }
+            ],
+            "loops": []
+        }
+    ],
+    "loops": []
+}

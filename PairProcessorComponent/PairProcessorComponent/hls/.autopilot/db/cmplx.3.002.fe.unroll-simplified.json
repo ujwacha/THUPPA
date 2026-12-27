@@ -1,0 +1,263 @@
+{
+  "0": {
+    "basicblocks": 3,
+    "calls": "16 16 16 10 10 10 6",
+    "control_depth": 0,
+    "def_use_depth": 3,
+    "file": "main.cpp",
+    "fileloc": 60,
+    "instructions": 84,
+    "loads": {
+      "L": 6
+    },
+    "memory_accesses": 10,
+    "name": "pair_processor_kernel",
+    "stores": {
+      "L": 7
+    },
+    "total_instructions": 1934
+  },
+  "1": {
+    "basicblocks": 1,
+    "calls": "",
+    "control_depth": 0,
+    "def_use_depth": 5,
+    "file": "cost_processors.cpp",
+    "fileloc": 98,
+    "instructions": 10,
+    "memory_accesses": 0,
+    "name": "read_angle_mask_response",
+    "stores": {
+      "L": 1
+    },
+    "total_instructions": 10
+  },
+  "10": {
+    "basicblocks": 19,
+    "calls": "",
+    "control_depth": 2,
+    "def_use_depth": 8,
+    "file": "processing.cpp",
+    "fileloc": 38,
+    "instructions": 313,
+    "loads": {
+      "L": 8
+    },
+    "memory_accesses": 6,
+    "name": "mask_generator",
+    "stores": {
+      "L": 103
+    },
+    "total_instructions": 313
+  },
+  "11": {
+    "basicblocks": 1,
+    "calls": "",
+    "control_depth": 0,
+    "def_use_depth": 1,
+    "file": "cost_processors.cpp",
+    "fileloc": 87,
+    "instructions": 9,
+    "memory_accesses": 0,
+    "name": "angle_values_request",
+    "stores": {
+      "L": 5
+    },
+    "total_instructions": 9
+  },
+  "12": {
+    "basicblocks": 11,
+    "calls": "15 15",
+    "control_depth": 3,
+    "def_use_depth": 11,
+    "file": "cost_processors.cpp",
+    "fileloc": 233,
+    "instructions": 52,
+    "loads": {
+      "L": 2
+    },
+    "memory_accesses": 5,
+    "name": "amplitude_cost_processor",
+    "total_instructions": 60
+  },
+  "13": {
+    "basicblocks": 7,
+    "calls": "",
+    "control_depth": 4,
+    "def_use_depth": 3,
+    "file": "processing.cpp",
+    "fileloc": 122,
+    "instructions": 18,
+    "memory_accesses": 2,
+    "name": "anglefft_chooser",
+    "total_instructions": 18
+  },
+  "14": {
+    "basicblocks": 7,
+    "calls": "4",
+    "control_depth": 4,
+    "def_use_depth": 7,
+    "file": "cost_processors.cpp",
+    "fileloc": 31,
+    "instructions": 55,
+    "loads": {
+      "L": 1
+    },
+    "memory_accesses": 7,
+    "name": "storeback",
+    "stores": {
+      "L": 3
+    },
+    "total_instructions": 58
+  },
+  "15": {
+    "basicblocks": 1,
+    "calls": "",
+    "control_depth": 0,
+    "def_use_depth": 2,
+    "file": "cost_processors.cpp",
+    "fileloc": 194,
+    "instructions": 4,
+    "memory_accesses": 0,
+    "name": "ind_legal",
+    "total_instructions": 4
+  },
+  "16": {
+    "basicblocks": 5,
+    "calls": "",
+    "control_depth": 0,
+    "def_use_depth": 5,
+    "file": "processing.cpp",
+    "fileloc": 12,
+    "instructions": 25,
+    "loads": {
+      "L": 1
+    },
+    "memory_accesses": 3,
+    "name": "accumulate_power",
+    "stores": {
+      "L": 1
+    },
+    "total_instructions": 25
+  },
+  "2": {
+    "basicblocks": 12,
+    "calls": "",
+    "control_depth": 3,
+    "def_use_depth": 4,
+    "file": "processing.cpp",
+    "fileloc": 155,
+    "instructions": 50,
+    "loads": {
+      "G": 2
+    },
+    "memory_accesses": 3,
+    "name": "pair_picker",
+    "total_instructions": 50
+  },
+  "3": {
+    "basicblocks": 29,
+    "calls": "15 15 15 15 15 15 15 15 15 15 7",
+    "control_depth": 3,
+    "def_use_depth": 21,
+    "file": "cost_processors.cpp",
+    "fileloc": 198,
+    "instructions": 192,
+    "loads": {
+      "L": 10
+    },
+    "memory_accesses": 23,
+    "name": "correlation_cost_processor",
+    "stores": {
+      "L": 10
+    },
+    "total_instructions": 234
+  },
+  "4": {
+    "basicblocks": 1,
+    "calls": "",
+    "control_depth": 0,
+    "def_use_depth": 1,
+    "file": "cost_processors.cpp",
+    "fileloc": 22,
+    "instructions": 3,
+    "memory_accesses": 0,
+    "name": "float_to_bits",
+    "stores": {
+      "L": 1
+    },
+    "total_instructions": 3
+  },
+  "5": {
+    "basicblocks": 21,
+    "calls": "9 1 9 1 11 8 11 8 7",
+    "control_depth": 0,
+    "def_use_depth": 11,
+    "file": "cost_processors.cpp",
+    "fileloc": 124,
+    "instructions": 317,
+    "loads": {
+      "L": 34
+    },
+    "memory_accesses": 8,
+    "name": "angle_cost_processor",
+    "stores": {
+      "L": 2
+    },
+    "total_instructions": 391
+  },
+  "6": {
+    "basicblocks": 1,
+    "calls": "2 13 5 3 12 14",
+    "control_depth": 0,
+    "def_use_depth": 1,
+    "file": "main.cpp",
+    "fileloc": 22,
+    "instructions": 25,
+    "memory_accesses": 0,
+    "name": "pair_pipeline",
+    "total_instructions": 836
+  },
+  "7": {
+    "basicblocks": 1,
+    "calls": "",
+    "control_depth": 0,
+    "def_use_depth": 1,
+    "file": "sqrtfloat.cpp",
+    "fileloc": 6,
+    "instructions": 2,
+    "memory_accesses": 0,
+    "name": "sqrt",
+    "total_instructions": 2
+  },
+  "8": {
+    "basicblocks": 1,
+    "calls": "",
+    "control_depth": 0,
+    "def_use_depth": 3,
+    "file": "cost_processors.cpp",
+    "fileloc": 114,
+    "instructions": 9,
+    "memory_accesses": 0,
+    "name": "angle_sample_power",
+    "stores": {
+      "L": 1
+    },
+    "total_instructions": 9
+  },
+  "9": {
+    "basicblocks": 1,
+    "calls": "",
+    "control_depth": 0,
+    "def_use_depth": 1,
+    "file": "cost_processors.cpp",
+    "fileloc": 77,
+    "instructions": 8,
+    "memory_accesses": 0,
+    "name": "angle_mask_request",
+    "stores": {
+      "L": 5
+    },
+    "total_instructions": 8
+  }
+}

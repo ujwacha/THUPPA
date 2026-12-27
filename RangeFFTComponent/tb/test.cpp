@@ -13,7 +13,7 @@
 //   2. rx() unpacks a 128-bit beat back into four 32-bit words in that same
 //      lane order and mirrors the sequence to both 32-bit output streams.
 //
-//   3. kernel() drives all three independent channels (UP / CW / DOWN) and
+//   3. range_fft_kernel() drives all three independent channels (UP / CW / DOWN) and
 //      checks every output port for the full 128 x 512-beat frame.
 //
 // The AIE x86sim FFT itself is checked separately by
@@ -203,7 +203,7 @@ bool test_rx_direct() {
 }
 
 bool test_kernel_all_channels() {
-  std::printf("\n[3] kernel() full 3-channel test\n");
+  std::printf("\n[3] range_fft_kernel() full 3-channel test\n");
   hls::stream<ap_uint<32>> in_beat[kSegments];
   hls::stream<ap_uint<128>> out_fft[kSegments];
   hls::stream<ap_uint<128>> in_fft[kSegments];
@@ -216,7 +216,7 @@ bool test_kernel_all_channels() {
       in_fft[s].write(expected_fft_beat(s, b));
   }
 
-  kernel(in_beat[0], in_beat[1], in_beat[2],
+  range_fft_kernel(in_beat[0], in_beat[1], in_beat[2],
          out_fft[0], out_fft[1], out_fft[2],
          in_fft[0], in_fft[1], in_fft[2],
          out[0], out[1], out[2], out[3], out[4], out[5]);

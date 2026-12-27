@@ -1,0 +1,10 @@
+# Inferred from syn.compile.pipeline_loops=64
+set_directive_pipeline storeback/VITIS_LOOP_37_1
+set_directive_pipeline angle_cost_processor/VITIS_LOOP_159_3
+set_directive_pipeline pair_picker/VITIS_LOOP_174_2
+set_directive_pipeline mask_generator/VITIS_LOOP_63_3
+set_directive_pipeline mask_generator/VITIS_LOOP_104_6
+# Inferred from performance & pipeline pragmas/directives
+set_directive_array_partition pair_processor_kernel/up_powers_corr -dim=1 -type=cyclic -factor=5 up_powers_corr
+set_directive_array_partition pair_processor_kernel/down_powers_corr -dim=1 -type=cyclic -factor=5 down_powers_corr
+set_directive_loop_flatten pair_processor_kernel/VITIS_LOOP_15_2

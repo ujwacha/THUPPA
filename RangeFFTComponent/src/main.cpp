@@ -94,7 +94,7 @@ void rx(hls::stream<ap_uint<128>> &in_fft_00, hls::stream<ap_uint<32>> &out_00,
   }
 }
 
-void kernel(
+void range_fft_kernel(
     hls::stream<ap_uint<32>> &in_beat_00, hls::stream<ap_uint<32>> &in_beat_01,
     hls::stream<ap_uint<32>> &in_beat_02, hls::stream<ap_uint<128>> &out_fft_00,
     hls::stream<ap_uint<128>> &out_fft_01,

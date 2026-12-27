@@ -1,0 +1,1274 @@
+
+
+================================================================
+== Vitis HLS Report for 'mask_generator'
+================================================================
+* Date:           Sun Dec 27 16:30:07 2026
+
+* Version:        2026.1 (Build 6493734 on Jun 16 2026)
+* Project:        PairProcessorComponent
+* Solution:       hls (Vitis Kernel Flow Target)
+* Product family: versalaiedge
+* Target device:  xcve2802-vsvh1760-2MP-e-S
+
+
+================================================================
+== Performance Estimates
+================================================================
++ Timing: 
+    * Summary: 
+    +--------+---------+----------+------------+
+    |  Clock |  Target | Estimated| Uncertainty|
+    +--------+---------+----------+------------+
+    |ap_clk  |  4.00 ns|  2.904 ns|     1.08 ns|
+    +--------+---------+----------+------------+
+
++ Latency: 
+    * Summary: 
+    +---------+---------+----------+-----------+------+-------+---------+
+    |  Latency (cycles) |  Latency (absolute)  |   Interval   | Pipeline|
+    |   min   |   max   |    min   |    max    |  min |  max  |   Type  |
+    +---------+---------+----------+-----------+------+-------+---------+
+    |     2053|    14528|  8.212 us|  58.112 us|  2053|  14528|       no|
+    +---------+---------+----------+-----------+------+-------+---------+
+
+    + Detail: 
+        * Instance: 
+        N/A
+
+        * Loop: 
+        +-------------------+---------+---------+----------+-----------+-----------+------+----------+
+        |                   |  Latency (cycles) | Iteration|  Initiation Interval  | Trip |          |
+        |     Loop Name     |   min   |   max   |  Latency |  achieved |   target  | Count| Pipelined|
+        +-------------------+---------+---------+----------+-----------+-----------+------+----------+
+        |- VITIS_LOOP_95_5  |     6144|     6144|         3|          -|          -|  2048|        no|
+        +-------------------+---------+---------+----------+-----------+-----------+------+----------+
+
+============================================================
++ Verbose Summary: Synthesis Manager
+============================================================
+InlineROM: 1
+ExposeGlobal: 0
+============================================================
++ Verbose Summary: CDFG Model
+============================================================
+IsTopModel: 0
+ResetActiveHigh: 1
+IsCombinational: 0
+IsDatapathOnly: 0
+HasWiredReturn: 1
+HasMFsm: 0
+HasVarLatency: 1
+IsPipeline: 0
+IsRtlPipelined: 0
+IsInstanceOverlapped: 0
+IsDontTouch: 0
+HasImplIP: 0
+IsGatedGlobalClock: 0
+
+
+============================================================
++ Verbose Summary: Schedule
+============================================================
+* Number of FSM states : 67
+* Pipeline : 0
+* Dataflow Pipeline: 0
+
+* FSM state transitions: 
+1 --> 2 
+2 --> 3 
+3 --> 4 67 
+4 --> 5 
+5 --> 6 
+6 --> 7 
+7 --> 8 
+8 --> 9 
+9 --> 10 
+10 --> 11 
+11 --> 12 
+12 --> 13 
+13 --> 14 
+14 --> 15 
+15 --> 16 
+16 --> 17 
+17 --> 18 
+18 --> 19 
+19 --> 20 
+20 --> 21 
+21 --> 22 
+22 --> 23 
+23 --> 24 
+24 --> 25 
+25 --> 26 
+26 --> 27 
+27 --> 28 
+28 --> 29 
+29 --> 30 
+30 --> 31 
+31 --> 32 
+32 --> 33 
+33 --> 34 
+34 --> 35 
+35 --> 36 
+36 --> 37 
+37 --> 38 
+38 --> 39 
+39 --> 40 
+40 --> 41 
+41 --> 42 
+42 --> 43 
+43 --> 44 
+44 --> 45 
+45 --> 46 
+46 --> 47 
+47 --> 48 
+48 --> 49 
+49 --> 50 
+50 --> 51 
+51 --> 52 
+52 --> 53 
+53 --> 54 
+54 --> 55 
+55 --> 56 
+56 --> 57 
+57 --> 58 
+58 --> 59 
+59 --> 60 
+60 --> 61 
+61 --> 62 
+62 --> 63 
+63 --> 64 
+64 --> 65 67 
+65 --> 66 
+66 --> 64 
+67 --> 
+
+* FSM state operations: 
+
+State 1 <SV = 0> <Delay = 0.00>
+ST_1 : Operation 68 [1/1] (0.00ns)   --->   "%best_count_loc = alloca i64 1"   --->   Operation 68 'alloca' 'best_count_loc' <Predicate = true> <Delay = 0.00>
+ST_1 : Operation 69 [1/1] (0.00ns)   --->   "%best_bin_loc = alloca i64 1"   --->   Operation 69 'alloca' 'best_bin_loc' <Predicate = true> <Delay = 0.00>
+ST_1 : Operation 70 [1/1] (0.00ns)   --->   "%sum_loc = alloca i64 1"   --->   Operation 70 'alloca' 'sum_loc' <Predicate = true> <Delay = 0.00>
+ST_1 : Operation 71 [1/1] (0.00ns)   --->   "%counts = alloca i64 1" [src/processing.cpp:57]   --->   Operation 71 'alloca' 'counts' <Predicate = true> <Delay = 0.00> <CoreInst = "RAM">   --->   Core 86 'RAM' <Latency = 1> <II = 1> <Delay = 0.88> <Storage> <Opcode : 'load' 'store'> <Ports = 2> <Width = 16> <Depth = 100> <RAM>
+ST_1 : Operation 72 [2/2] (0.00ns)   --->   "%call_ln0 = call void @mask_generator_Pipeline_VITIS_LOOP_45_1, i32 %powers, i43 %sum_loc"   --->   Operation 72 'call' 'call_ln0' <Predicate = true> <Delay = 0.00> <CoreType = "Generic">   --->   Generic Core
+
+State 2 <SV = 1> <Delay = 1.30>
+ST_2 : Operation 73 [1/2] (1.30ns)   --->   "%call_ln0 = call void @mask_generator_Pipeline_VITIS_LOOP_45_1, i32 %powers, i43 %sum_loc"   --->   Operation 73 'call' 'call_ln0' <Predicate = true> <Delay = 1.30> <CoreType = "Generic">   --->   Generic Core
+
+State 3 <SV = 2> <Delay = 2.72>
+ST_3 : Operation 74 [1/1] (0.00ns)   --->   "%sum_loc_load = load i43 %sum_loc"   --->   Operation 74 'load' 'sum_loc_load' <Predicate = true> <Delay = 0.00>
+ST_3 : Operation 75 [1/1] (0.00ns)   --->   "%tmp = partselect i32 @_ssdm_op_PartSelect.i32.i43.i32.i32, i43 %sum_loc_load, i32 11, i32 42" [src/processing.cpp:50]   --->   Operation 75 'partselect' 'tmp' <Predicate = true> <Delay = 0.00>
+ST_3 : Operation 76 [1/1] (0.00ns)   --->   "%hi = bitconcatenate i34 @_ssdm_op_BitConcatenate.i34.i32.i2, i32 %tmp, i2 0" [src/processing.cpp:50]   --->   Operation 76 'bitconcatenate' 'hi' <Predicate = true> <Delay = 0.00>
+ST_3 : Operation 77 [1/1] (0.00ns)   --->   "%zext_ln50 = zext i34 %hi" [src/processing.cpp:50]   --->   Operation 77 'zext' 'zext_ln50' <Predicate = true> <Delay = 0.00>
+ST_3 : Operation 78 [1/1] (0.71ns)   --->   "%icmp_ln53 = icmp_eq  i34 %hi, i34 0" [src/processing.cpp:53]   --->   Operation 78 'icmp' 'icmp_ln53' <Predicate = true> <Delay = 0.71> <CoreInst = "ICmp_EQ">   --->   Core 156 'ICmp_EQ' <Latency = 0> <II = 1> <Delay = 0.71> <FuncUnit> <Opcode : 'seteq' 'setne'> <InPorts = 2> <OutPorts = 1>
+ST_3 : Operation 79 [1/1] (0.62ns)   --->   "%br_ln53 = br i1 %icmp_ln53, void %if.end, void %cleanup118" [src/processing.cpp:53]   --->   Operation 79 'br' 'br_ln53' <Predicate = true> <Delay = 0.62>
+ST_3 : Operation 80 [1/1] (0.00ns)   --->   "%empty = alloca i32 1"   --->   Operation 80 'alloca' 'empty' <Predicate = (!icmp_ln53)> <Delay = 0.00>
+ST_3 : Operation 81 [1/1] (0.00ns)   --->   "%k_1 = alloca i32 1" [src/processing.cpp:95]   --->   Operation 81 'alloca' 'k_1' <Predicate = (!icmp_ln53)> <Delay = 0.00>
+ST_3 : Operation 82 [1/1] (0.00ns)   --->   "%agg_result_0 = alloca i32 1"   --->   Operation 82 'alloca' 'agg_result_0' <Predicate = (!icmp_ln53)> <Delay = 0.00>
+ST_3 : Operation 83 [1/1] (0.00ns)   --->   "%counts_addr = getelementptr i16 %counts, i64 0, i64 0" [src/processing.cpp:60]   --->   Operation 83 'getelementptr' 'counts_addr' <Predicate = (!icmp_ln53)> <Delay = 0.00>
+ST_3 : Operation 84 [1/1] (1.09ns) (share mux size 52)   --->   "%muxLogicRAMData_to_store_ln60 = muxlogic i16 0"   --->   Operation 84 'muxlogic' 'muxLogicRAMData_to_store_ln60' <Predicate = (!icmp_ln53)> <Delay = 1.09>
+ST_3 : Operation 85 [1/1] (1.09ns) (share mux size 52)   --->   "%muxLogicRAMAddr_to_store_ln60 = muxlogic i7 %counts_addr"   --->   Operation 85 'muxlogic' 'muxLogicRAMAddr_to_store_ln60' <Predicate = (!icmp_ln53)> <Delay = 1.09>
+ST_3 : Operation 86 [1/1] ( I:0.62ns O:0.62ns )   --->   "%store_ln60 = store i16 0, i7 %counts_addr" [src/processing.cpp:60]   --->   Operation 86 'store' 'store_ln60' <Predicate = (!icmp_ln53)> <Delay = 0.62> <CoreInst = "RAM">   --->   Core 86 'RAM' <Latency = 1> <II = 1> <Delay = 0.88> <Storage> <Opcode : 'load' 'store'> <Ports = 2> <Width = 16> <Depth = 100> <RAM>
+ST_3 : Operation 87 [1/1] (0.00ns)   --->   "%counts_addr_1 = getelementptr i16 %counts, i64 0, i64 1" [src/processing.cpp:60]   --->   Operation 87 'getelementptr' 'counts_addr_1' <Predicate = (!icmp_ln53)> <Delay = 0.00>
+ST_3 : Operation 88 [1/1] (1.09ns) (share mux size 52)   --->   "%muxLogicRAMData_to_store_ln60 = muxlogic i16 0"   --->   Operation 88 'muxlogic' 'muxLogicRAMData_to_store_ln60' <Predicate = (!icmp_ln53)> <Delay = 1.09>
+ST_3 : Operation 89 [1/1] (1.09ns) (share mux size 52)   --->   "%muxLogicRAMAddr_to_store_ln60 = muxlogic i7 %counts_addr_1"   --->   Operation 89 'muxlogic' 'muxLogicRAMAddr_to_store_ln60' <Predicate = (!icmp_ln53)> <Delay = 1.09>
+ST_3 : Operation 90 [1/1] ( I:0.62ns O:0.62ns )   --->   "%store_ln60 = store i16 0, i7 %counts_addr_1" [src/processing.cpp:60]   --->   Operation 90 'store' 'store_ln60' <Predicate = (!icmp_ln53)> <Delay = 0.62> <CoreInst = "RAM">   --->   Core 86 'RAM' <Latency = 1> <II = 1> <Delay = 0.88> <Storage> <Opcode : 'load' 'store'> <Ports = 2> <Width = 16> <Depth = 100> <RAM>
+ST_3 : Operation 91 [1/1] (0.62ns)   --->   "%store_ln0 = store i2048 0, i2048 %agg_result_0"   --->   Operation 91 'store' 'store_ln0' <Predicate = (!icmp_ln53)> <Delay = 0.62>
+ST_3 : Operation 92 [1/1] (0.39ns)   --->   "%store_ln95 = store i12 0, i12 %k_1" [src/processing.cpp:95]   --->   Operation 92 'store' 'store_ln95' <Predicate = (!icmp_ln53)> <Delay = 0.39>
+ST_3 : Operation 93 [1/1] (0.62ns)   --->   "%store_ln0 = store i2048 0, i2048 %empty"   --->   Operation 93 'store' 'store_ln0' <Predicate = (!icmp_ln53)> <Delay = 0.62>
+
+State 4 <SV = 3> <Delay = 2.40>
+ST_4 : Operation 94 [1/1] (0.00ns)   --->   "%counts_addr_2 = getelementptr i16 %counts, i64 0, i64 2" [src/processing.cpp:60]   --->   Operation 94 'getelementptr' 'counts_addr_2' <Predicate = true> <Delay = 0.00>
+ST_4 : Operation 95 [1/1] (1.09ns) (share mux size 52)   --->   "%muxLogicRAMData_to_store_ln60 = muxlogic i16 0"   --->   Operation 95 'muxlogic' 'muxLogicRAMData_to_store_ln60' <Predicate = true> <Delay = 1.09>
+ST_4 : Operation 96 [1/1] (1.09ns) (share mux size 52)   --->   "%muxLogicRAMAddr_to_store_ln60 = muxlogic i7 %counts_addr_2"   --->   Operation 96 'muxlogic' 'muxLogicRAMAddr_to_store_ln60' <Predicate = true> <Delay = 1.09>
+ST_4 : Operation 97 [1/1] ( I:0.62ns O:0.62ns )   --->   "%store_ln60 = store i16 0, i7 %counts_addr_2" [src/processing.cpp:60]   --->   Operation 97 'store' 'store_ln60' <Predicate = true> <Delay = 0.62> <CoreInst = "RAM">   --->   Core 86 'RAM' <Latency = 1> <II = 1> <Delay = 0.88> <Storage> <Opcode : 'load' 'store'> <Ports = 2> <Width = 16> <Depth = 100> <RAM>
+ST_4 : Operation 98 [1/1] (0.00ns)   --->   "%counts_addr_3 = getelementptr i16 %counts, i64 0, i64 3" [src/processing.cpp:60]   --->   Operation 98 'getelementptr' 'counts_addr_3' <Predicate = true> <Delay = 0.00>
+ST_4 : Operation 99 [1/1] (1.09ns) (share mux size 52)   --->   "%muxLogicRAMData_to_store_ln60 = muxlogic i16 0"   --->   Operation 99 'muxlogic' 'muxLogicRAMData_to_store_ln60' <Predicate = true> <Delay = 1.09>
+ST_4 : Operation 100 [1/1] (1.09ns) (share mux size 52)   --->   "%muxLogicRAMAddr_to_store_ln60 = muxlogic i7 %counts_addr_3"   --->   Operation 100 'muxlogic' 'muxLogicRAMAddr_to_store_ln60' <Predicate = true> <Delay = 1.09>
+ST_4 : Operation 101 [1/1] ( I:0.62ns O:0.62ns )   --->   "%store_ln60 = store i16 0, i7 %counts_addr_3" [src/processing.cpp:60]   --->   Operation 101 'store' 'store_ln60' <Predicate = true> <Delay = 0.62> <CoreInst = "RAM">   --->   Core 86 'RAM' <Latency = 1> <II = 1> <Delay = 0.88> <Storage> <Opcode : 'load' 'store'> <Ports = 2> <Width = 16> <Depth = 100> <RAM>
+
+State 5 <SV = 4> <Delay = 2.40>
+ST_5 : Operation 102 [1/1] (0.00ns)   --->   "%counts_addr_4 = getelementptr i16 %counts, i64 0, i64 4" [src/processing.cpp:60]   --->   Operation 102 'getelementptr' 'counts_addr_4' <Predicate = true> <Delay = 0.00>
+ST_5 : Operation 103 [1/1] (1.09ns) (share mux size 52)   --->   "%muxLogicRAMData_to_store_ln60 = muxlogic i16 0"   --->   Operation 103 'muxlogic' 'muxLogicRAMData_to_store_ln60' <Predicate = true> <Delay = 1.09>
+ST_5 : Operation 104 [1/1] (1.09ns) (share mux size 52)   --->   "%muxLogicRAMAddr_to_store_ln60 = muxlogic i7 %counts_addr_4"   --->   Operation 104 'muxlogic' 'muxLogicRAMAddr_to_store_ln60' <Predicate = true> <Delay = 1.09>
+ST_5 : Operation 105 [1/1] ( I:0.62ns O:0.62ns )   --->   "%store_ln60 = store i16 0, i7 %counts_addr_4" [src/processing.cpp:60]   --->   Operation 105 'store' 'store_ln60' <Predicate = true> <Delay = 0.62> <CoreInst = "RAM">   --->   Core 86 'RAM' <Latency = 1> <II = 1> <Delay = 0.88> <Storage> <Opcode : 'load' 'store'> <Ports = 2> <Width = 16> <Depth = 100> <RAM>
+ST_5 : Operation 106 [1/1] (0.00ns)   --->   "%counts_addr_5 = getelementptr i16 %counts, i64 0, i64 5" [src/processing.cpp:60]   --->   Operation 106 'getelementptr' 'counts_addr_5' <Predicate = true> <Delay = 0.00>
+ST_5 : Operation 107 [1/1] (1.09ns) (share mux size 52)   --->   "%muxLogicRAMData_to_store_ln60 = muxlogic i16 0"   --->   Operation 107 'muxlogic' 'muxLogicRAMData_to_store_ln60' <Predicate = true> <Delay = 1.09>
+ST_5 : Operation 108 [1/1] (1.09ns) (share mux size 52)   --->   "%muxLogicRAMAddr_to_store_ln60 = muxlogic i7 %counts_addr_5"   --->   Operation 108 'muxlogic' 'muxLogicRAMAddr_to_store_ln60' <Predicate = true> <Delay = 1.09>
+ST_5 : Operation 109 [1/1] ( I:0.62ns O:0.62ns )   --->   "%store_ln60 = store i16 0, i7 %counts_addr_5" [src/processing.cpp:60]   --->   Operation 109 'store' 'store_ln60' <Predicate = true> <Delay = 0.62> <CoreInst = "RAM">   --->   Core 86 'RAM' <Latency = 1> <II = 1> <Delay = 0.88> <Storage> <Opcode : 'load' 'store'> <Ports = 2> <Width = 16> <Depth = 100> <RAM>
+
+State 6 <SV = 5> <Delay = 2.40>
+ST_6 : Operation 110 [1/1] (0.00ns)   --->   "%counts_addr_6 = getelementptr i16 %counts, i64 0, i64 6" [src/processing.cpp:60]   --->   Operation 110 'getelementptr' 'counts_addr_6' <Predicate = true> <Delay = 0.00>
+ST_6 : Operation 111 [1/1] (1.09ns) (share mux size 52)   --->   "%muxLogicRAMData_to_store_ln60 = muxlogic i16 0"   --->   Operation 111 'muxlogic' 'muxLogicRAMData_to_store_ln60' <Predicate = true> <Delay = 1.09>
+ST_6 : Operation 112 [1/1] (1.09ns) (share mux size 52)   --->   "%muxLogicRAMAddr_to_store_ln60 = muxlogic i7 %counts_addr_6"   --->   Operation 112 'muxlogic' 'muxLogicRAMAddr_to_store_ln60' <Predicate = true> <Delay = 1.09>
+ST_6 : Operation 113 [1/1] ( I:0.62ns O:0.62ns )   --->   "%store_ln60 = store i16 0, i7 %counts_addr_6" [src/processing.cpp:60]   --->   Operation 113 'store' 'store_ln60' <Predicate = true> <Delay = 0.62> <CoreInst = "RAM">   --->   Core 86 'RAM' <Latency = 1> <II = 1> <Delay = 0.88> <Storage> <Opcode : 'load' 'store'> <Ports = 2> <Width = 16> <Depth = 100> <RAM>
+ST_6 : Operation 114 [1/1] (0.00ns)   --->   "%counts_addr_7 = getelementptr i16 %counts, i64 0, i64 7" [src/processing.cpp:60]   --->   Operation 114 'getelementptr' 'counts_addr_7' <Predicate = true> <Delay = 0.00>
+ST_6 : Operation 115 [1/1] (1.09ns) (share mux size 52)   --->   "%muxLogicRAMData_to_store_ln60 = muxlogic i16 0"   --->   Operation 115 'muxlogic' 'muxLogicRAMData_to_store_ln60' <Predicate = true> <Delay = 1.09>
+ST_6 : Operation 116 [1/1] (1.09ns) (share mux size 52)   --->   "%muxLogicRAMAddr_to_store_ln60 = muxlogic i7 %counts_addr_7"   --->   Operation 116 'muxlogic' 'muxLogicRAMAddr_to_store_ln60' <Predicate = true> <Delay = 1.09>
+ST_6 : Operation 117 [1/1] ( I:0.62ns O:0.62ns )   --->   "%store_ln60 = store i16 0, i7 %counts_addr_7" [src/processing.cpp:60]   --->   Operation 117 'store' 'store_ln60' <Predicate = true> <Delay = 0.62> <CoreInst = "RAM">   --->   Core 86 'RAM' <Latency = 1> <II = 1> <Delay = 0.88> <Storage> <Opcode : 'load' 'store'> <Ports = 2> <Width = 16> <Depth = 100> <RAM>
+
+State 7 <SV = 6> <Delay = 2.40>
+ST_7 : Operation 118 [1/1] (0.00ns)   --->   "%counts_addr_8 = getelementptr i16 %counts, i64 0, i64 8" [src/processing.cpp:60]   --->   Operation 118 'getelementptr' 'counts_addr_8' <Predicate = true> <Delay = 0.00>
+ST_7 : Operation 119 [1/1] (1.09ns) (share mux size 52)   --->   "%muxLogicRAMData_to_store_ln60 = muxlogic i16 0"   --->   Operation 119 'muxlogic' 'muxLogicRAMData_to_store_ln60' <Predicate = true> <Delay = 1.09>
+ST_7 : Operation 120 [1/1] (1.09ns) (share mux size 52)   --->   "%muxLogicRAMAddr_to_store_ln60 = muxlogic i7 %counts_addr_8"   --->   Operation 120 'muxlogic' 'muxLogicRAMAddr_to_store_ln60' <Predicate = true> <Delay = 1.09>
+ST_7 : Operation 121 [1/1] ( I:0.62ns O:0.62ns )   --->   "%store_ln60 = store i16 0, i7 %counts_addr_8" [src/processing.cpp:60]   --->   Operation 121 'store' 'store_ln60' <Predicate = true> <Delay = 0.62> <CoreInst = "RAM">   --->   Core 86 'RAM' <Latency = 1> <II = 1> <Delay = 0.88> <Storage> <Opcode : 'load' 'store'> <Ports = 2> <Width = 16> <Depth = 100> <RAM>
+ST_7 : Operation 122 [1/1] (0.00ns)   --->   "%counts_addr_9 = getelementptr i16 %counts, i64 0, i64 9" [src/processing.cpp:60]   --->   Operation 122 'getelementptr' 'counts_addr_9' <Predicate = true> <Delay = 0.00>
+ST_7 : Operation 123 [1/1] (1.09ns) (share mux size 52)   --->   "%muxLogicRAMData_to_store_ln60 = muxlogic i16 0"   --->   Operation 123 'muxlogic' 'muxLogicRAMData_to_store_ln60' <Predicate = true> <Delay = 1.09>
+ST_7 : Operation 124 [1/1] (1.09ns) (share mux size 52)   --->   "%muxLogicRAMAddr_to_store_ln60 = muxlogic i7 %counts_addr_9"   --->   Operation 124 'muxlogic' 'muxLogicRAMAddr_to_store_ln60' <Predicate = true> <Delay = 1.09>
+ST_7 : Operation 125 [1/1] ( I:0.62ns O:0.62ns )   --->   "%store_ln60 = store i16 0, i7 %counts_addr_9" [src/processing.cpp:60]   --->   Operation 125 'store' 'store_ln60' <Predicate = true> <Delay = 0.62> <CoreInst = "RAM">   --->   Core 86 'RAM' <Latency = 1> <II = 1> <Delay = 0.88> <Storage> <Opcode : 'load' 'store'> <Ports = 2> <Width = 16> <Depth = 100> <RAM>
+
+State 8 <SV = 7> <Delay = 2.40>
+ST_8 : Operation 126 [1/1] (0.00ns)   --->   "%counts_addr_10 = getelementptr i16 %counts, i64 0, i64 10" [src/processing.cpp:60]   --->   Operation 126 'getelementptr' 'counts_addr_10' <Predicate = true> <Delay = 0.00>
+ST_8 : Operation 127 [1/1] (1.09ns) (share mux size 52)   --->   "%muxLogicRAMData_to_store_ln60 = muxlogic i16 0"   --->   Operation 127 'muxlogic' 'muxLogicRAMData_to_store_ln60' <Predicate = true> <Delay = 1.09>
+ST_8 : Operation 128 [1/1] (1.09ns) (share mux size 52)   --->   "%muxLogicRAMAddr_to_store_ln60 = muxlogic i7 %counts_addr_10"   --->   Operation 128 'muxlogic' 'muxLogicRAMAddr_to_store_ln60' <Predicate = true> <Delay = 1.09>
+ST_8 : Operation 129 [1/1] ( I:0.62ns O:0.62ns )   --->   "%store_ln60 = store i16 0, i7 %counts_addr_10" [src/processing.cpp:60]   --->   Operation 129 'store' 'store_ln60' <Predicate = true> <Delay = 0.62> <CoreInst = "RAM">   --->   Core 86 'RAM' <Latency = 1> <II = 1> <Delay = 0.88> <Storage> <Opcode : 'load' 'store'> <Ports = 2> <Width = 16> <Depth = 100> <RAM>
+ST_8 : Operation 130 [1/1] (0.00ns)   --->   "%counts_addr_11 = getelementptr i16 %counts, i64 0, i64 11" [src/processing.cpp:60]   --->   Operation 130 'getelementptr' 'counts_addr_11' <Predicate = true> <Delay = 0.00>
+ST_8 : Operation 131 [1/1] (1.09ns) (share mux size 52)   --->   "%muxLogicRAMData_to_store_ln60 = muxlogic i16 0"   --->   Operation 131 'muxlogic' 'muxLogicRAMData_to_store_ln60' <Predicate = true> <Delay = 1.09>
+ST_8 : Operation 132 [1/1] (1.09ns) (share mux size 52)   --->   "%muxLogicRAMAddr_to_store_ln60 = muxlogic i7 %counts_addr_11"   --->   Operation 132 'muxlogic' 'muxLogicRAMAddr_to_store_ln60' <Predicate = true> <Delay = 1.09>
+ST_8 : Operation 133 [1/1] ( I:0.62ns O:0.62ns )   --->   "%store_ln60 = store i16 0, i7 %counts_addr_11" [src/processing.cpp:60]   --->   Operation 133 'store' 'store_ln60' <Predicate = true> <Delay = 0.62> <CoreInst = "RAM">   --->   Core 86 'RAM' <Latency = 1> <II = 1> <Delay = 0.88> <Storage> <Opcode : 'load' 'store'> <Ports = 2> <Width = 16> <Depth = 100> <RAM>
+
+State 9 <SV = 8> <Delay = 2.40>
+ST_9 : Operation 134 [1/1] (0.00ns)   --->   "%counts_addr_12 = getelementptr i16 %counts, i64 0, i64 12" [src/processing.cpp:60]   --->   Operation 134 'getelementptr' 'counts_addr_12' <Predicate = true> <Delay = 0.00>
+ST_9 : Operation 135 [1/1] (1.09ns) (share mux size 52)   --->   "%muxLogicRAMData_to_store_ln60 = muxlogic i16 0"   --->   Operation 135 'muxlogic' 'muxLogicRAMData_to_store_ln60' <Predicate = true> <Delay = 1.09>
+ST_9 : Operation 136 [1/1] (1.09ns) (share mux size 52)   --->   "%muxLogicRAMAddr_to_store_ln60 = muxlogic i7 %counts_addr_12"   --->   Operation 136 'muxlogic' 'muxLogicRAMAddr_to_store_ln60' <Predicate = true> <Delay = 1.09>
+ST_9 : Operation 137 [1/1] ( I:0.62ns O:0.62ns )   --->   "%store_ln60 = store i16 0, i7 %counts_addr_12" [src/processing.cpp:60]   --->   Operation 137 'store' 'store_ln60' <Predicate = true> <Delay = 0.62> <CoreInst = "RAM">   --->   Core 86 'RAM' <Latency = 1> <II = 1> <Delay = 0.88> <Storage> <Opcode : 'load' 'store'> <Ports = 2> <Width = 16> <Depth = 100> <RAM>
+ST_9 : Operation 138 [1/1] (0.00ns)   --->   "%counts_addr_13 = getelementptr i16 %counts, i64 0, i64 13" [src/processing.cpp:60]   --->   Operation 138 'getelementptr' 'counts_addr_13' <Predicate = true> <Delay = 0.00>
+ST_9 : Operation 139 [1/1] (1.09ns) (share mux size 52)   --->   "%muxLogicRAMData_to_store_ln60 = muxlogic i16 0"   --->   Operation 139 'muxlogic' 'muxLogicRAMData_to_store_ln60' <Predicate = true> <Delay = 1.09>
+ST_9 : Operation 140 [1/1] (1.09ns) (share mux size 52)   --->   "%muxLogicRAMAddr_to_store_ln60 = muxlogic i7 %counts_addr_13"   --->   Operation 140 'muxlogic' 'muxLogicRAMAddr_to_store_ln60' <Predicate = true> <Delay = 1.09>
+ST_9 : Operation 141 [1/1] ( I:0.62ns O:0.62ns )   --->   "%store_ln60 = store i16 0, i7 %counts_addr_13" [src/processing.cpp:60]   --->   Operation 141 'store' 'store_ln60' <Predicate = true> <Delay = 0.62> <CoreInst = "RAM">   --->   Core 86 'RAM' <Latency = 1> <II = 1> <Delay = 0.88> <Storage> <Opcode : 'load' 'store'> <Ports = 2> <Width = 16> <Depth = 100> <RAM>
+
+State 10 <SV = 9> <Delay = 2.40>
+ST_10 : Operation 142 [1/1] (0.00ns)   --->   "%counts_addr_14 = getelementptr i16 %counts, i64 0, i64 14" [src/processing.cpp:60]   --->   Operation 142 'getelementptr' 'counts_addr_14' <Predicate = true> <Delay = 0.00>
+ST_10 : Operation 143 [1/1] (1.09ns) (share mux size 52)   --->   "%muxLogicRAMData_to_store_ln60 = muxlogic i16 0"   --->   Operation 143 'muxlogic' 'muxLogicRAMData_to_store_ln60' <Predicate = true> <Delay = 1.09>
+ST_10 : Operation 144 [1/1] (1.09ns) (share mux size 52)   --->   "%muxLogicRAMAddr_to_store_ln60 = muxlogic i7 %counts_addr_14"   --->   Operation 144 'muxlogic' 'muxLogicRAMAddr_to_store_ln60' <Predicate = true> <Delay = 1.09>
+ST_10 : Operation 145 [1/1] ( I:0.62ns O:0.62ns )   --->   "%store_ln60 = store i16 0, i7 %counts_addr_14" [src/processing.cpp:60]   --->   Operation 145 'store' 'store_ln60' <Predicate = true> <Delay = 0.62> <CoreInst = "RAM">   --->   Core 86 'RAM' <Latency = 1> <II = 1> <Delay = 0.88> <Storage> <Opcode : 'load' 'store'> <Ports = 2> <Width = 16> <Depth = 100> <RAM>
+ST_10 : Operation 146 [1/1] (0.00ns)   --->   "%counts_addr_15 = getelementptr i16 %counts, i64 0, i64 15" [src/processing.cpp:60]   --->   Operation 146 'getelementptr' 'counts_addr_15' <Predicate = true> <Delay = 0.00>
+ST_10 : Operation 147 [1/1] (1.09ns) (share mux size 52)   --->   "%muxLogicRAMData_to_store_ln60 = muxlogic i16 0"   --->   Operation 147 'muxlogic' 'muxLogicRAMData_to_store_ln60' <Predicate = true> <Delay = 1.09>
+ST_10 : Operation 148 [1/1] (1.09ns) (share mux size 52)   --->   "%muxLogicRAMAddr_to_store_ln60 = muxlogic i7 %counts_addr_15"   --->   Operation 148 'muxlogic' 'muxLogicRAMAddr_to_store_ln60' <Predicate = true> <Delay = 1.09>
+ST_10 : Operation 149 [1/1] ( I:0.62ns O:0.62ns )   --->   "%store_ln60 = store i16 0, i7 %counts_addr_15" [src/processing.cpp:60]   --->   Operation 149 'store' 'store_ln60' <Predicate = true> <Delay = 0.62> <CoreInst = "RAM">   --->   Core 86 'RAM' <Latency = 1> <II = 1> <Delay = 0.88> <Storage> <Opcode : 'load' 'store'> <Ports = 2> <Width = 16> <Depth = 100> <RAM>
+
+State 11 <SV = 10> <Delay = 2.40>
+ST_11 : Operation 150 [1/1] (0.00ns)   --->   "%counts_addr_16 = getelementptr i16 %counts, i64 0, i64 16" [src/processing.cpp:60]   --->   Operation 150 'getelementptr' 'counts_addr_16' <Predicate = true> <Delay = 0.00>
+ST_11 : Operation 151 [1/1] (1.09ns) (share mux size 52)   --->   "%muxLogicRAMData_to_store_ln60 = muxlogic i16 0"   --->   Operation 151 'muxlogic' 'muxLogicRAMData_to_store_ln60' <Predicate = true> <Delay = 1.09>
+ST_11 : Operation 152 [1/1] (1.09ns) (share mux size 52)   --->   "%muxLogicRAMAddr_to_store_ln60 = muxlogic i7 %counts_addr_16"   --->   Operation 152 'muxlogic' 'muxLogicRAMAddr_to_store_ln60' <Predicate = true> <Delay = 1.09>
+ST_11 : Operation 153 [1/1] ( I:0.62ns O:0.62ns )   --->   "%store_ln60 = store i16 0, i7 %counts_addr_16" [src/processing.cpp:60]   --->   Operation 153 'store' 'store_ln60' <Predicate = true> <Delay = 0.62> <CoreInst = "RAM">   --->   Core 86 'RAM' <Latency = 1> <II = 1> <Delay = 0.88> <Storage> <Opcode : 'load' 'store'> <Ports = 2> <Width = 16> <Depth = 100> <RAM>
+ST_11 : Operation 154 [1/1] (0.00ns)   --->   "%counts_addr_17 = getelementptr i16 %counts, i64 0, i64 17" [src/processing.cpp:60]   --->   Operation 154 'getelementptr' 'counts_addr_17' <Predicate = true> <Delay = 0.00>
+ST_11 : Operation 155 [1/1] (1.09ns) (share mux size 52)   --->   "%muxLogicRAMData_to_store_ln60 = muxlogic i16 0"   --->   Operation 155 'muxlogic' 'muxLogicRAMData_to_store_ln60' <Predicate = true> <Delay = 1.09>
+ST_11 : Operation 156 [1/1] (1.09ns) (share mux size 52)   --->   "%muxLogicRAMAddr_to_store_ln60 = muxlogic i7 %counts_addr_17"   --->   Operation 156 'muxlogic' 'muxLogicRAMAddr_to_store_ln60' <Predicate = true> <Delay = 1.09>
+ST_11 : Operation 157 [1/1] ( I:0.62ns O:0.62ns )   --->   "%store_ln60 = store i16 0, i7 %counts_addr_17" [src/processing.cpp:60]   --->   Operation 157 'store' 'store_ln60' <Predicate = true> <Delay = 0.62> <CoreInst = "RAM">   --->   Core 86 'RAM' <Latency = 1> <II = 1> <Delay = 0.88> <Storage> <Opcode : 'load' 'store'> <Ports = 2> <Width = 16> <Depth = 100> <RAM>
+
+State 12 <SV = 11> <Delay = 2.40>
+ST_12 : Operation 158 [1/1] (0.00ns)   --->   "%counts_addr_18 = getelementptr i16 %counts, i64 0, i64 18" [src/processing.cpp:60]   --->   Operation 158 'getelementptr' 'counts_addr_18' <Predicate = true> <Delay = 0.00>
+ST_12 : Operation 159 [1/1] (1.09ns) (share mux size 52)   --->   "%muxLogicRAMData_to_store_ln60 = muxlogic i16 0"   --->   Operation 159 'muxlogic' 'muxLogicRAMData_to_store_ln60' <Predicate = true> <Delay = 1.09>
+ST_12 : Operation 160 [1/1] (1.09ns) (share mux size 52)   --->   "%muxLogicRAMAddr_to_store_ln60 = muxlogic i7 %counts_addr_18"   --->   Operation 160 'muxlogic' 'muxLogicRAMAddr_to_store_ln60' <Predicate = true> <Delay = 1.09>
+ST_12 : Operation 161 [1/1] ( I:0.62ns O:0.62ns )   --->   "%store_ln60 = store i16 0, i7 %counts_addr_18" [src/processing.cpp:60]   --->   Operation 161 'store' 'store_ln60' <Predicate = true> <Delay = 0.62> <CoreInst = "RAM">   --->   Core 86 'RAM' <Latency = 1> <II = 1> <Delay = 0.88> <Storage> <Opcode : 'load' 'store'> <Ports = 2> <Width = 16> <Depth = 100> <RAM>
+ST_12 : Operation 162 [1/1] (0.00ns)   --->   "%counts_addr_19 = getelementptr i16 %counts, i64 0, i64 19" [src/processing.cpp:60]   --->   Operation 162 'getelementptr' 'counts_addr_19' <Predicate = true> <Delay = 0.00>
+ST_12 : Operation 163 [1/1] (1.09ns) (share mux size 52)   --->   "%muxLogicRAMData_to_store_ln60 = muxlogic i16 0"   --->   Operation 163 'muxlogic' 'muxLogicRAMData_to_store_ln60' <Predicate = true> <Delay = 1.09>
+ST_12 : Operation 164 [1/1] (1.09ns) (share mux size 52)   --->   "%muxLogicRAMAddr_to_store_ln60 = muxlogic i7 %counts_addr_19"   --->   Operation 164 'muxlogic' 'muxLogicRAMAddr_to_store_ln60' <Predicate = true> <Delay = 1.09>
+ST_12 : Operation 165 [1/1] ( I:0.62ns O:0.62ns )   --->   "%store_ln60 = store i16 0, i7 %counts_addr_19" [src/processing.cpp:60]   --->   Operation 165 'store' 'store_ln60' <Predicate = true> <Delay = 0.62> <CoreInst = "RAM">   --->   Core 86 'RAM' <Latency = 1> <II = 1> <Delay = 0.88> <Storage> <Opcode : 'load' 'store'> <Ports = 2> <Width = 16> <Depth = 100> <RAM>
+
+State 13 <SV = 12> <Delay = 2.40>
+ST_13 : Operation 166 [1/1] (0.00ns)   --->   "%counts_addr_20 = getelementptr i16 %counts, i64 0, i64 20" [src/processing.cpp:60]   --->   Operation 166 'getelementptr' 'counts_addr_20' <Predicate = true> <Delay = 0.00>
+ST_13 : Operation 167 [1/1] (1.09ns) (share mux size 52)   --->   "%muxLogicRAMData_to_store_ln60 = muxlogic i16 0"   --->   Operation 167 'muxlogic' 'muxLogicRAMData_to_store_ln60' <Predicate = true> <Delay = 1.09>
+ST_13 : Operation 168 [1/1] (1.09ns) (share mux size 52)   --->   "%muxLogicRAMAddr_to_store_ln60 = muxlogic i7 %counts_addr_20"   --->   Operation 168 'muxlogic' 'muxLogicRAMAddr_to_store_ln60' <Predicate = true> <Delay = 1.09>
+ST_13 : Operation 169 [1/1] ( I:0.62ns O:0.62ns )   --->   "%store_ln60 = store i16 0, i7 %counts_addr_20" [src/processing.cpp:60]   --->   Operation 169 'store' 'store_ln60' <Predicate = true> <Delay = 0.62> <CoreInst = "RAM">   --->   Core 86 'RAM' <Latency = 1> <II = 1> <Delay = 0.88> <Storage> <Opcode : 'load' 'store'> <Ports = 2> <Width = 16> <Depth = 100> <RAM>
+ST_13 : Operation 170 [1/1] (0.00ns)   --->   "%counts_addr_21 = getelementptr i16 %counts, i64 0, i64 21" [src/processing.cpp:60]   --->   Operation 170 'getelementptr' 'counts_addr_21' <Predicate = true> <Delay = 0.00>
+ST_13 : Operation 171 [1/1] (1.09ns) (share mux size 52)   --->   "%muxLogicRAMData_to_store_ln60 = muxlogic i16 0"   --->   Operation 171 'muxlogic' 'muxLogicRAMData_to_store_ln60' <Predicate = true> <Delay = 1.09>
+ST_13 : Operation 172 [1/1] (1.09ns) (share mux size 52)   --->   "%muxLogicRAMAddr_to_store_ln60 = muxlogic i7 %counts_addr_21"   --->   Operation 172 'muxlogic' 'muxLogicRAMAddr_to_store_ln60' <Predicate = true> <Delay = 1.09>
+ST_13 : Operation 173 [1/1] ( I:0.62ns O:0.62ns )   --->   "%store_ln60 = store i16 0, i7 %counts_addr_21" [src/processing.cpp:60]   --->   Operation 173 'store' 'store_ln60' <Predicate = true> <Delay = 0.62> <CoreInst = "RAM">   --->   Core 86 'RAM' <Latency = 1> <II = 1> <Delay = 0.88> <Storage> <Opcode : 'load' 'store'> <Ports = 2> <Width = 16> <Depth = 100> <RAM>
+
+State 14 <SV = 13> <Delay = 2.40>
+ST_14 : Operation 174 [1/1] (0.00ns)   --->   "%counts_addr_22 = getelementptr i16 %counts, i64 0, i64 22" [src/processing.cpp:60]   --->   Operation 174 'getelementptr' 'counts_addr_22' <Predicate = true> <Delay = 0.00>
+ST_14 : Operation 175 [1/1] (1.09ns) (share mux size 52)   --->   "%muxLogicRAMData_to_store_ln60 = muxlogic i16 0"   --->   Operation 175 'muxlogic' 'muxLogicRAMData_to_store_ln60' <Predicate = true> <Delay = 1.09>
+ST_14 : Operation 176 [1/1] (1.09ns) (share mux size 52)   --->   "%muxLogicRAMAddr_to_store_ln60 = muxlogic i7 %counts_addr_22"   --->   Operation 176 'muxlogic' 'muxLogicRAMAddr_to_store_ln60' <Predicate = true> <Delay = 1.09>
+ST_14 : Operation 177 [1/1] ( I:0.62ns O:0.62ns )   --->   "%store_ln60 = store i16 0, i7 %counts_addr_22" [src/processing.cpp:60]   --->   Operation 177 'store' 'store_ln60' <Predicate = true> <Delay = 0.62> <CoreInst = "RAM">   --->   Core 86 'RAM' <Latency = 1> <II = 1> <Delay = 0.88> <Storage> <Opcode : 'load' 'store'> <Ports = 2> <Width = 16> <Depth = 100> <RAM>
+ST_14 : Operation 178 [1/1] (0.00ns)   --->   "%counts_addr_23 = getelementptr i16 %counts, i64 0, i64 23" [src/processing.cpp:60]   --->   Operation 178 'getelementptr' 'counts_addr_23' <Predicate = true> <Delay = 0.00>
+ST_14 : Operation 179 [1/1] (1.09ns) (share mux size 52)   --->   "%muxLogicRAMData_to_store_ln60 = muxlogic i16 0"   --->   Operation 179 'muxlogic' 'muxLogicRAMData_to_store_ln60' <Predicate = true> <Delay = 1.09>
+ST_14 : Operation 180 [1/1] (1.09ns) (share mux size 52)   --->   "%muxLogicRAMAddr_to_store_ln60 = muxlogic i7 %counts_addr_23"   --->   Operation 180 'muxlogic' 'muxLogicRAMAddr_to_store_ln60' <Predicate = true> <Delay = 1.09>
+ST_14 : Operation 181 [1/1] ( I:0.62ns O:0.62ns )   --->   "%store_ln60 = store i16 0, i7 %counts_addr_23" [src/processing.cpp:60]   --->   Operation 181 'store' 'store_ln60' <Predicate = true> <Delay = 0.62> <CoreInst = "RAM">   --->   Core 86 'RAM' <Latency = 1> <II = 1> <Delay = 0.88> <Storage> <Opcode : 'load' 'store'> <Ports = 2> <Width = 16> <Depth = 100> <RAM>
+
+State 15 <SV = 14> <Delay = 2.40>
+ST_15 : Operation 182 [1/1] (0.00ns)   --->   "%counts_addr_24 = getelementptr i16 %counts, i64 0, i64 24" [src/processing.cpp:60]   --->   Operation 182 'getelementptr' 'counts_addr_24' <Predicate = true> <Delay = 0.00>
+ST_15 : Operation 183 [1/1] (1.09ns) (share mux size 52)   --->   "%muxLogicRAMData_to_store_ln60 = muxlogic i16 0"   --->   Operation 183 'muxlogic' 'muxLogicRAMData_to_store_ln60' <Predicate = true> <Delay = 1.09>
+ST_15 : Operation 184 [1/1] (1.09ns) (share mux size 52)   --->   "%muxLogicRAMAddr_to_store_ln60 = muxlogic i7 %counts_addr_24"   --->   Operation 184 'muxlogic' 'muxLogicRAMAddr_to_store_ln60' <Predicate = true> <Delay = 1.09>
+ST_15 : Operation 185 [1/1] ( I:0.62ns O:0.62ns )   --->   "%store_ln60 = store i16 0, i7 %counts_addr_24" [src/processing.cpp:60]   --->   Operation 185 'store' 'store_ln60' <Predicate = true> <Delay = 0.62> <CoreInst = "RAM">   --->   Core 86 'RAM' <Latency = 1> <II = 1> <Delay = 0.88> <Storage> <Opcode : 'load' 'store'> <Ports = 2> <Width = 16> <Depth = 100> <RAM>
+ST_15 : Operation 186 [1/1] (0.00ns)   --->   "%counts_addr_25 = getelementptr i16 %counts, i64 0, i64 25" [src/processing.cpp:60]   --->   Operation 186 'getelementptr' 'counts_addr_25' <Predicate = true> <Delay = 0.00>
+ST_15 : Operation 187 [1/1] (1.09ns) (share mux size 52)   --->   "%muxLogicRAMData_to_store_ln60 = muxlogic i16 0"   --->   Operation 187 'muxlogic' 'muxLogicRAMData_to_store_ln60' <Predicate = true> <Delay = 1.09>
+ST_15 : Operation 188 [1/1] (1.09ns) (share mux size 52)   --->   "%muxLogicRAMAddr_to_store_ln60 = muxlogic i7 %counts_addr_25"   --->   Operation 188 'muxlogic' 'muxLogicRAMAddr_to_store_ln60' <Predicate = true> <Delay = 1.09>
+ST_15 : Operation 189 [1/1] ( I:0.62ns O:0.62ns )   --->   "%store_ln60 = store i16 0, i7 %counts_addr_25" [src/processing.cpp:60]   --->   Operation 189 'store' 'store_ln60' <Predicate = true> <Delay = 0.62> <CoreInst = "RAM">   --->   Core 86 'RAM' <Latency = 1> <II = 1> <Delay = 0.88> <Storage> <Opcode : 'load' 'store'> <Ports = 2> <Width = 16> <Depth = 100> <RAM>
+
+State 16 <SV = 15> <Delay = 2.40>
+ST_16 : Operation 190 [1/1] (0.00ns)   --->   "%counts_addr_26 = getelementptr i16 %counts, i64 0, i64 26" [src/processing.cpp:60]   --->   Operation 190 'getelementptr' 'counts_addr_26' <Predicate = true> <Delay = 0.00>
+ST_16 : Operation 191 [1/1] (1.09ns) (share mux size 52)   --->   "%muxLogicRAMData_to_store_ln60 = muxlogic i16 0"   --->   Operation 191 'muxlogic' 'muxLogicRAMData_to_store_ln60' <Predicate = true> <Delay = 1.09>
+ST_16 : Operation 192 [1/1] (1.09ns) (share mux size 52)   --->   "%muxLogicRAMAddr_to_store_ln60 = muxlogic i7 %counts_addr_26"   --->   Operation 192 'muxlogic' 'muxLogicRAMAddr_to_store_ln60' <Predicate = true> <Delay = 1.09>
+ST_16 : Operation 193 [1/1] ( I:0.62ns O:0.62ns )   --->   "%store_ln60 = store i16 0, i7 %counts_addr_26" [src/processing.cpp:60]   --->   Operation 193 'store' 'store_ln60' <Predicate = true> <Delay = 0.62> <CoreInst = "RAM">   --->   Core 86 'RAM' <Latency = 1> <II = 1> <Delay = 0.88> <Storage> <Opcode : 'load' 'store'> <Ports = 2> <Width = 16> <Depth = 100> <RAM>
+ST_16 : Operation 194 [1/1] (0.00ns)   --->   "%counts_addr_27 = getelementptr i16 %counts, i64 0, i64 27" [src/processing.cpp:60]   --->   Operation 194 'getelementptr' 'counts_addr_27' <Predicate = true> <Delay = 0.00>
+ST_16 : Operation 195 [1/1] (1.09ns) (share mux size 52)   --->   "%muxLogicRAMData_to_store_ln60 = muxlogic i16 0"   --->   Operation 195 'muxlogic' 'muxLogicRAMData_to_store_ln60' <Predicate = true> <Delay = 1.09>
+ST_16 : Operation 196 [1/1] (1.09ns) (share mux size 52)   --->   "%muxLogicRAMAddr_to_store_ln60 = muxlogic i7 %counts_addr_27"   --->   Operation 196 'muxlogic' 'muxLogicRAMAddr_to_store_ln60' <Predicate = true> <Delay = 1.09>
+ST_16 : Operation 197 [1/1] ( I:0.62ns O:0.62ns )   --->   "%store_ln60 = store i16 0, i7 %counts_addr_27" [src/processing.cpp:60]   --->   Operation 197 'store' 'store_ln60' <Predicate = true> <Delay = 0.62> <CoreInst = "RAM">   --->   Core 86 'RAM' <Latency = 1> <II = 1> <Delay = 0.88> <Storage> <Opcode : 'load' 'store'> <Ports = 2> <Width = 16> <Depth = 100> <RAM>
+
+State 17 <SV = 16> <Delay = 2.40>
+ST_17 : Operation 198 [1/1] (0.00ns)   --->   "%counts_addr_28 = getelementptr i16 %counts, i64 0, i64 28" [src/processing.cpp:60]   --->   Operation 198 'getelementptr' 'counts_addr_28' <Predicate = true> <Delay = 0.00>
+ST_17 : Operation 199 [1/1] (1.09ns) (share mux size 52)   --->   "%muxLogicRAMData_to_store_ln60 = muxlogic i16 0"   --->   Operation 199 'muxlogic' 'muxLogicRAMData_to_store_ln60' <Predicate = true> <Delay = 1.09>
+ST_17 : Operation 200 [1/1] (1.09ns) (share mux size 52)   --->   "%muxLogicRAMAddr_to_store_ln60 = muxlogic i7 %counts_addr_28"   --->   Operation 200 'muxlogic' 'muxLogicRAMAddr_to_store_ln60' <Predicate = true> <Delay = 1.09>
+ST_17 : Operation 201 [1/1] ( I:0.62ns O:0.62ns )   --->   "%store_ln60 = store i16 0, i7 %counts_addr_28" [src/processing.cpp:60]   --->   Operation 201 'store' 'store_ln60' <Predicate = true> <Delay = 0.62> <CoreInst = "RAM">   --->   Core 86 'RAM' <Latency = 1> <II = 1> <Delay = 0.88> <Storage> <Opcode : 'load' 'store'> <Ports = 2> <Width = 16> <Depth = 100> <RAM>
+ST_17 : Operation 202 [1/1] (0.00ns)   --->   "%counts_addr_29 = getelementptr i16 %counts, i64 0, i64 29" [src/processing.cpp:60]   --->   Operation 202 'getelementptr' 'counts_addr_29' <Predicate = true> <Delay = 0.00>
+ST_17 : Operation 203 [1/1] (1.09ns) (share mux size 52)   --->   "%muxLogicRAMData_to_store_ln60 = muxlogic i16 0"   --->   Operation 203 'muxlogic' 'muxLogicRAMData_to_store_ln60' <Predicate = true> <Delay = 1.09>
+ST_17 : Operation 204 [1/1] (1.09ns) (share mux size 52)   --->   "%muxLogicRAMAddr_to_store_ln60 = muxlogic i7 %counts_addr_29"   --->   Operation 204 'muxlogic' 'muxLogicRAMAddr_to_store_ln60' <Predicate = true> <Delay = 1.09>
+ST_17 : Operation 205 [1/1] ( I:0.62ns O:0.62ns )   --->   "%store_ln60 = store i16 0, i7 %counts_addr_29" [src/processing.cpp:60]   --->   Operation 205 'store' 'store_ln60' <Predicate = true> <Delay = 0.62> <CoreInst = "RAM">   --->   Core 86 'RAM' <Latency = 1> <II = 1> <Delay = 0.88> <Storage> <Opcode : 'load' 'store'> <Ports = 2> <Width = 16> <Depth = 100> <RAM>
+
+State 18 <SV = 17> <Delay = 2.40>
+ST_18 : Operation 206 [1/1] (0.00ns)   --->   "%counts_addr_30 = getelementptr i16 %counts, i64 0, i64 30" [src/processing.cpp:60]   --->   Operation 206 'getelementptr' 'counts_addr_30' <Predicate = true> <Delay = 0.00>
+ST_18 : Operation 207 [1/1] (1.09ns) (share mux size 52)   --->   "%muxLogicRAMData_to_store_ln60 = muxlogic i16 0"   --->   Operation 207 'muxlogic' 'muxLogicRAMData_to_store_ln60' <Predicate = true> <Delay = 1.09>
+ST_18 : Operation 208 [1/1] (1.09ns) (share mux size 52)   --->   "%muxLogicRAMAddr_to_store_ln60 = muxlogic i7 %counts_addr_30"   --->   Operation 208 'muxlogic' 'muxLogicRAMAddr_to_store_ln60' <Predicate = true> <Delay = 1.09>
+ST_18 : Operation 209 [1/1] ( I:0.62ns O:0.62ns )   --->   "%store_ln60 = store i16 0, i7 %counts_addr_30" [src/processing.cpp:60]   --->   Operation 209 'store' 'store_ln60' <Predicate = true> <Delay = 0.62> <CoreInst = "RAM">   --->   Core 86 'RAM' <Latency = 1> <II = 1> <Delay = 0.88> <Storage> <Opcode : 'load' 'store'> <Ports = 2> <Width = 16> <Depth = 100> <RAM>
+ST_18 : Operation 210 [1/1] (0.00ns)   --->   "%counts_addr_31 = getelementptr i16 %counts, i64 0, i64 31" [src/processing.cpp:60]   --->   Operation 210 'getelementptr' 'counts_addr_31' <Predicate = true> <Delay = 0.00>
+ST_18 : Operation 211 [1/1] (1.09ns) (share mux size 52)   --->   "%muxLogicRAMData_to_store_ln60 = muxlogic i16 0"   --->   Operation 211 'muxlogic' 'muxLogicRAMData_to_store_ln60' <Predicate = true> <Delay = 1.09>
+ST_18 : Operation 212 [1/1] (1.09ns) (share mux size 52)   --->   "%muxLogicRAMAddr_to_store_ln60 = muxlogic i7 %counts_addr_31"   --->   Operation 212 'muxlogic' 'muxLogicRAMAddr_to_store_ln60' <Predicate = true> <Delay = 1.09>
+ST_18 : Operation 213 [1/1] ( I:0.62ns O:0.62ns )   --->   "%store_ln60 = store i16 0, i7 %counts_addr_31" [src/processing.cpp:60]   --->   Operation 213 'store' 'store_ln60' <Predicate = true> <Delay = 0.62> <CoreInst = "RAM">   --->   Core 86 'RAM' <Latency = 1> <II = 1> <Delay = 0.88> <Storage> <Opcode : 'load' 'store'> <Ports = 2> <Width = 16> <Depth = 100> <RAM>
+
+State 19 <SV = 18> <Delay = 2.40>
+ST_19 : Operation 214 [1/1] (0.00ns)   --->   "%counts_addr_32 = getelementptr i16 %counts, i64 0, i64 32" [src/processing.cpp:60]   --->   Operation 214 'getelementptr' 'counts_addr_32' <Predicate = true> <Delay = 0.00>
+ST_19 : Operation 215 [1/1] (1.09ns) (share mux size 52)   --->   "%muxLogicRAMData_to_store_ln60 = muxlogic i16 0"   --->   Operation 215 'muxlogic' 'muxLogicRAMData_to_store_ln60' <Predicate = true> <Delay = 1.09>
+ST_19 : Operation 216 [1/1] (1.09ns) (share mux size 52)   --->   "%muxLogicRAMAddr_to_store_ln60 = muxlogic i7 %counts_addr_32"   --->   Operation 216 'muxlogic' 'muxLogicRAMAddr_to_store_ln60' <Predicate = true> <Delay = 1.09>
+ST_19 : Operation 217 [1/1] ( I:0.62ns O:0.62ns )   --->   "%store_ln60 = store i16 0, i7 %counts_addr_32" [src/processing.cpp:60]   --->   Operation 217 'store' 'store_ln60' <Predicate = true> <Delay = 0.62> <CoreInst = "RAM">   --->   Core 86 'RAM' <Latency = 1> <II = 1> <Delay = 0.88> <Storage> <Opcode : 'load' 'store'> <Ports = 2> <Width = 16> <Depth = 100> <RAM>
+ST_19 : Operation 218 [1/1] (0.00ns)   --->   "%counts_addr_33 = getelementptr i16 %counts, i64 0, i64 33" [src/processing.cpp:60]   --->   Operation 218 'getelementptr' 'counts_addr_33' <Predicate = true> <Delay = 0.00>
+ST_19 : Operation 219 [1/1] (1.09ns) (share mux size 52)   --->   "%muxLogicRAMData_to_store_ln60 = muxlogic i16 0"   --->   Operation 219 'muxlogic' 'muxLogicRAMData_to_store_ln60' <Predicate = true> <Delay = 1.09>
+ST_19 : Operation 220 [1/1] (1.09ns) (share mux size 52)   --->   "%muxLogicRAMAddr_to_store_ln60 = muxlogic i7 %counts_addr_33"   --->   Operation 220 'muxlogic' 'muxLogicRAMAddr_to_store_ln60' <Predicate = true> <Delay = 1.09>
+ST_19 : Operation 221 [1/1] ( I:0.62ns O:0.62ns )   --->   "%store_ln60 = store i16 0, i7 %counts_addr_33" [src/processing.cpp:60]   --->   Operation 221 'store' 'store_ln60' <Predicate = true> <Delay = 0.62> <CoreInst = "RAM">   --->   Core 86 'RAM' <Latency = 1> <II = 1> <Delay = 0.88> <Storage> <Opcode : 'load' 'store'> <Ports = 2> <Width = 16> <Depth = 100> <RAM>
+
+State 20 <SV = 19> <Delay = 2.40>
+ST_20 : Operation 222 [1/1] (0.00ns)   --->   "%counts_addr_34 = getelementptr i16 %counts, i64 0, i64 34" [src/processing.cpp:60]   --->   Operation 222 'getelementptr' 'counts_addr_34' <Predicate = true> <Delay = 0.00>
+ST_20 : Operation 223 [1/1] (1.09ns) (share mux size 52)   --->   "%muxLogicRAMData_to_store_ln60 = muxlogic i16 0"   --->   Operation 223 'muxlogic' 'muxLogicRAMData_to_store_ln60' <Predicate = true> <Delay = 1.09>
+ST_20 : Operation 224 [1/1] (1.09ns) (share mux size 52)   --->   "%muxLogicRAMAddr_to_store_ln60 = muxlogic i7 %counts_addr_34"   --->   Operation 224 'muxlogic' 'muxLogicRAMAddr_to_store_ln60' <Predicate = true> <Delay = 1.09>
+ST_20 : Operation 225 [1/1] ( I:0.62ns O:0.62ns )   --->   "%store_ln60 = store i16 0, i7 %counts_addr_34" [src/processing.cpp:60]   --->   Operation 225 'store' 'store_ln60' <Predicate = true> <Delay = 0.62> <CoreInst = "RAM">   --->   Core 86 'RAM' <Latency = 1> <II = 1> <Delay = 0.88> <Storage> <Opcode : 'load' 'store'> <Ports = 2> <Width = 16> <Depth = 100> <RAM>
+ST_20 : Operation 226 [1/1] (0.00ns)   --->   "%counts_addr_35 = getelementptr i16 %counts, i64 0, i64 35" [src/processing.cpp:60]   --->   Operation 226 'getelementptr' 'counts_addr_35' <Predicate = true> <Delay = 0.00>
+ST_20 : Operation 227 [1/1] (1.09ns) (share mux size 52)   --->   "%muxLogicRAMData_to_store_ln60 = muxlogic i16 0"   --->   Operation 227 'muxlogic' 'muxLogicRAMData_to_store_ln60' <Predicate = true> <Delay = 1.09>
+ST_20 : Operation 228 [1/1] (1.09ns) (share mux size 52)   --->   "%muxLogicRAMAddr_to_store_ln60 = muxlogic i7 %counts_addr_35"   --->   Operation 228 'muxlogic' 'muxLogicRAMAddr_to_store_ln60' <Predicate = true> <Delay = 1.09>
+ST_20 : Operation 229 [1/1] ( I:0.62ns O:0.62ns )   --->   "%store_ln60 = store i16 0, i7 %counts_addr_35" [src/processing.cpp:60]   --->   Operation 229 'store' 'store_ln60' <Predicate = true> <Delay = 0.62> <CoreInst = "RAM">   --->   Core 86 'RAM' <Latency = 1> <II = 1> <Delay = 0.88> <Storage> <Opcode : 'load' 'store'> <Ports = 2> <Width = 16> <Depth = 100> <RAM>
+
+State 21 <SV = 20> <Delay = 2.40>
+ST_21 : Operation 230 [1/1] (0.00ns)   --->   "%counts_addr_36 = getelementptr i16 %counts, i64 0, i64 36" [src/processing.cpp:60]   --->   Operation 230 'getelementptr' 'counts_addr_36' <Predicate = true> <Delay = 0.00>
+ST_21 : Operation 231 [1/1] (1.09ns) (share mux size 52)   --->   "%muxLogicRAMData_to_store_ln60 = muxlogic i16 0"   --->   Operation 231 'muxlogic' 'muxLogicRAMData_to_store_ln60' <Predicate = true> <Delay = 1.09>
+ST_21 : Operation 232 [1/1] (1.09ns) (share mux size 52)   --->   "%muxLogicRAMAddr_to_store_ln60 = muxlogic i7 %counts_addr_36"   --->   Operation 232 'muxlogic' 'muxLogicRAMAddr_to_store_ln60' <Predicate = true> <Delay = 1.09>
+ST_21 : Operation 233 [1/1] ( I:0.62ns O:0.62ns )   --->   "%store_ln60 = store i16 0, i7 %counts_addr_36" [src/processing.cpp:60]   --->   Operation 233 'store' 'store_ln60' <Predicate = true> <Delay = 0.62> <CoreInst = "RAM">   --->   Core 86 'RAM' <Latency = 1> <II = 1> <Delay = 0.88> <Storage> <Opcode : 'load' 'store'> <Ports = 2> <Width = 16> <Depth = 100> <RAM>
+ST_21 : Operation 234 [1/1] (0.00ns)   --->   "%counts_addr_37 = getelementptr i16 %counts, i64 0, i64 37" [src/processing.cpp:60]   --->   Operation 234 'getelementptr' 'counts_addr_37' <Predicate = true> <Delay = 0.00>
+ST_21 : Operation 235 [1/1] (1.09ns) (share mux size 52)   --->   "%muxLogicRAMData_to_store_ln60 = muxlogic i16 0"   --->   Operation 235 'muxlogic' 'muxLogicRAMData_to_store_ln60' <Predicate = true> <Delay = 1.09>
+ST_21 : Operation 236 [1/1] (1.09ns) (share mux size 52)   --->   "%muxLogicRAMAddr_to_store_ln60 = muxlogic i7 %counts_addr_37"   --->   Operation 236 'muxlogic' 'muxLogicRAMAddr_to_store_ln60' <Predicate = true> <Delay = 1.09>
+ST_21 : Operation 237 [1/1] ( I:0.62ns O:0.62ns )   --->   "%store_ln60 = store i16 0, i7 %counts_addr_37" [src/processing.cpp:60]   --->   Operation 237 'store' 'store_ln60' <Predicate = true> <Delay = 0.62> <CoreInst = "RAM">   --->   Core 86 'RAM' <Latency = 1> <II = 1> <Delay = 0.88> <Storage> <Opcode : 'load' 'store'> <Ports = 2> <Width = 16> <Depth = 100> <RAM>
+
+State 22 <SV = 21> <Delay = 2.40>
+ST_22 : Operation 238 [1/1] (0.00ns)   --->   "%counts_addr_38 = getelementptr i16 %counts, i64 0, i64 38" [src/processing.cpp:60]   --->   Operation 238 'getelementptr' 'counts_addr_38' <Predicate = true> <Delay = 0.00>
+ST_22 : Operation 239 [1/1] (1.09ns) (share mux size 52)   --->   "%muxLogicRAMData_to_store_ln60 = muxlogic i16 0"   --->   Operation 239 'muxlogic' 'muxLogicRAMData_to_store_ln60' <Predicate = true> <Delay = 1.09>
+ST_22 : Operation 240 [1/1] (1.09ns) (share mux size 52)   --->   "%muxLogicRAMAddr_to_store_ln60 = muxlogic i7 %counts_addr_38"   --->   Operation 240 'muxlogic' 'muxLogicRAMAddr_to_store_ln60' <Predicate = true> <Delay = 1.09>
+ST_22 : Operation 241 [1/1] ( I:0.62ns O:0.62ns )   --->   "%store_ln60 = store i16 0, i7 %counts_addr_38" [src/processing.cpp:60]   --->   Operation 241 'store' 'store_ln60' <Predicate = true> <Delay = 0.62> <CoreInst = "RAM">   --->   Core 86 'RAM' <Latency = 1> <II = 1> <Delay = 0.88> <Storage> <Opcode : 'load' 'store'> <Ports = 2> <Width = 16> <Depth = 100> <RAM>
+ST_22 : Operation 242 [1/1] (0.00ns)   --->   "%counts_addr_39 = getelementptr i16 %counts, i64 0, i64 39" [src/processing.cpp:60]   --->   Operation 242 'getelementptr' 'counts_addr_39' <Predicate = true> <Delay = 0.00>
+ST_22 : Operation 243 [1/1] (1.09ns) (share mux size 52)   --->   "%muxLogicRAMData_to_store_ln60 = muxlogic i16 0"   --->   Operation 243 'muxlogic' 'muxLogicRAMData_to_store_ln60' <Predicate = true> <Delay = 1.09>
+ST_22 : Operation 244 [1/1] (1.09ns) (share mux size 52)   --->   "%muxLogicRAMAddr_to_store_ln60 = muxlogic i7 %counts_addr_39"   --->   Operation 244 'muxlogic' 'muxLogicRAMAddr_to_store_ln60' <Predicate = true> <Delay = 1.09>
+ST_22 : Operation 245 [1/1] ( I:0.62ns O:0.62ns )   --->   "%store_ln60 = store i16 0, i7 %counts_addr_39" [src/processing.cpp:60]   --->   Operation 245 'store' 'store_ln60' <Predicate = true> <Delay = 0.62> <CoreInst = "RAM">   --->   Core 86 'RAM' <Latency = 1> <II = 1> <Delay = 0.88> <Storage> <Opcode : 'load' 'store'> <Ports = 2> <Width = 16> <Depth = 100> <RAM>
+
+State 23 <SV = 22> <Delay = 2.40>
+ST_23 : Operation 246 [1/1] (0.00ns)   --->   "%counts_addr_40 = getelementptr i16 %counts, i64 0, i64 40" [src/processing.cpp:60]   --->   Operation 246 'getelementptr' 'counts_addr_40' <Predicate = true> <Delay = 0.00>
+ST_23 : Operation 247 [1/1] (1.09ns) (share mux size 52)   --->   "%muxLogicRAMData_to_store_ln60 = muxlogic i16 0"   --->   Operation 247 'muxlogic' 'muxLogicRAMData_to_store_ln60' <Predicate = true> <Delay = 1.09>
+ST_23 : Operation 248 [1/1] (1.09ns) (share mux size 52)   --->   "%muxLogicRAMAddr_to_store_ln60 = muxlogic i7 %counts_addr_40"   --->   Operation 248 'muxlogic' 'muxLogicRAMAddr_to_store_ln60' <Predicate = true> <Delay = 1.09>
+ST_23 : Operation 249 [1/1] ( I:0.62ns O:0.62ns )   --->   "%store_ln60 = store i16 0, i7 %counts_addr_40" [src/processing.cpp:60]   --->   Operation 249 'store' 'store_ln60' <Predicate = true> <Delay = 0.62> <CoreInst = "RAM">   --->   Core 86 'RAM' <Latency = 1> <II = 1> <Delay = 0.88> <Storage> <Opcode : 'load' 'store'> <Ports = 2> <Width = 16> <Depth = 100> <RAM>
+ST_23 : Operation 250 [1/1] (0.00ns)   --->   "%counts_addr_41 = getelementptr i16 %counts, i64 0, i64 41" [src/processing.cpp:60]   --->   Operation 250 'getelementptr' 'counts_addr_41' <Predicate = true> <Delay = 0.00>
+ST_23 : Operation 251 [1/1] (1.09ns) (share mux size 52)   --->   "%muxLogicRAMData_to_store_ln60 = muxlogic i16 0"   --->   Operation 251 'muxlogic' 'muxLogicRAMData_to_store_ln60' <Predicate = true> <Delay = 1.09>
+ST_23 : Operation 252 [1/1] (1.09ns) (share mux size 52)   --->   "%muxLogicRAMAddr_to_store_ln60 = muxlogic i7 %counts_addr_41"   --->   Operation 252 'muxlogic' 'muxLogicRAMAddr_to_store_ln60' <Predicate = true> <Delay = 1.09>
+ST_23 : Operation 253 [1/1] ( I:0.62ns O:0.62ns )   --->   "%store_ln60 = store i16 0, i7 %counts_addr_41" [src/processing.cpp:60]   --->   Operation 253 'store' 'store_ln60' <Predicate = true> <Delay = 0.62> <CoreInst = "RAM">   --->   Core 86 'RAM' <Latency = 1> <II = 1> <Delay = 0.88> <Storage> <Opcode : 'load' 'store'> <Ports = 2> <Width = 16> <Depth = 100> <RAM>
+
+State 24 <SV = 23> <Delay = 2.40>
+ST_24 : Operation 254 [1/1] (0.00ns)   --->   "%counts_addr_42 = getelementptr i16 %counts, i64 0, i64 42" [src/processing.cpp:60]   --->   Operation 254 'getelementptr' 'counts_addr_42' <Predicate = true> <Delay = 0.00>
+ST_24 : Operation 255 [1/1] (1.09ns) (share mux size 52)   --->   "%muxLogicRAMData_to_store_ln60 = muxlogic i16 0"   --->   Operation 255 'muxlogic' 'muxLogicRAMData_to_store_ln60' <Predicate = true> <Delay = 1.09>
+ST_24 : Operation 256 [1/1] (1.09ns) (share mux size 52)   --->   "%muxLogicRAMAddr_to_store_ln60 = muxlogic i7 %counts_addr_42"   --->   Operation 256 'muxlogic' 'muxLogicRAMAddr_to_store_ln60' <Predicate = true> <Delay = 1.09>
+ST_24 : Operation 257 [1/1] ( I:0.62ns O:0.62ns )   --->   "%store_ln60 = store i16 0, i7 %counts_addr_42" [src/processing.cpp:60]   --->   Operation 257 'store' 'store_ln60' <Predicate = true> <Delay = 0.62> <CoreInst = "RAM">   --->   Core 86 'RAM' <Latency = 1> <II = 1> <Delay = 0.88> <Storage> <Opcode : 'load' 'store'> <Ports = 2> <Width = 16> <Depth = 100> <RAM>
+ST_24 : Operation 258 [1/1] (0.00ns)   --->   "%counts_addr_43 = getelementptr i16 %counts, i64 0, i64 43" [src/processing.cpp:60]   --->   Operation 258 'getelementptr' 'counts_addr_43' <Predicate = true> <Delay = 0.00>
+ST_24 : Operation 259 [1/1] (1.09ns) (share mux size 52)   --->   "%muxLogicRAMData_to_store_ln60 = muxlogic i16 0"   --->   Operation 259 'muxlogic' 'muxLogicRAMData_to_store_ln60' <Predicate = true> <Delay = 1.09>
+ST_24 : Operation 260 [1/1] (1.09ns) (share mux size 52)   --->   "%muxLogicRAMAddr_to_store_ln60 = muxlogic i7 %counts_addr_43"   --->   Operation 260 'muxlogic' 'muxLogicRAMAddr_to_store_ln60' <Predicate = true> <Delay = 1.09>
+ST_24 : Operation 261 [1/1] ( I:0.62ns O:0.62ns )   --->   "%store_ln60 = store i16 0, i7 %counts_addr_43" [src/processing.cpp:60]   --->   Operation 261 'store' 'store_ln60' <Predicate = true> <Delay = 0.62> <CoreInst = "RAM">   --->   Core 86 'RAM' <Latency = 1> <II = 1> <Delay = 0.88> <Storage> <Opcode : 'load' 'store'> <Ports = 2> <Width = 16> <Depth = 100> <RAM>
+
+State 25 <SV = 24> <Delay = 2.40>
+ST_25 : Operation 262 [1/1] (0.00ns)   --->   "%counts_addr_44 = getelementptr i16 %counts, i64 0, i64 44" [src/processing.cpp:60]   --->   Operation 262 'getelementptr' 'counts_addr_44' <Predicate = true> <Delay = 0.00>
+ST_25 : Operation 263 [1/1] (1.09ns) (share mux size 52)   --->   "%muxLogicRAMData_to_store_ln60 = muxlogic i16 0"   --->   Operation 263 'muxlogic' 'muxLogicRAMData_to_store_ln60' <Predicate = true> <Delay = 1.09>
+ST_25 : Operation 264 [1/1] (1.09ns) (share mux size 52)   --->   "%muxLogicRAMAddr_to_store_ln60 = muxlogic i7 %counts_addr_44"   --->   Operation 264 'muxlogic' 'muxLogicRAMAddr_to_store_ln60' <Predicate = true> <Delay = 1.09>
+ST_25 : Operation 265 [1/1] ( I:0.62ns O:0.62ns )   --->   "%store_ln60 = store i16 0, i7 %counts_addr_44" [src/processing.cpp:60]   --->   Operation 265 'store' 'store_ln60' <Predicate = true> <Delay = 0.62> <CoreInst = "RAM">   --->   Core 86 'RAM' <Latency = 1> <II = 1> <Delay = 0.88> <Storage> <Opcode : 'load' 'store'> <Ports = 2> <Width = 16> <Depth = 100> <RAM>
+ST_25 : Operation 266 [1/1] (0.00ns)   --->   "%counts_addr_45 = getelementptr i16 %counts, i64 0, i64 45" [src/processing.cpp:60]   --->   Operation 266 'getelementptr' 'counts_addr_45' <Predicate = true> <Delay = 0.00>
+ST_25 : Operation 267 [1/1] (1.09ns) (share mux size 52)   --->   "%muxLogicRAMData_to_store_ln60 = muxlogic i16 0"   --->   Operation 267 'muxlogic' 'muxLogicRAMData_to_store_ln60' <Predicate = true> <Delay = 1.09>
+ST_25 : Operation 268 [1/1] (1.09ns) (share mux size 52)   --->   "%muxLogicRAMAddr_to_store_ln60 = muxlogic i7 %counts_addr_45"   --->   Operation 268 'muxlogic' 'muxLogicRAMAddr_to_store_ln60' <Predicate = true> <Delay = 1.09>
+ST_25 : Operation 269 [1/1] ( I:0.62ns O:0.62ns )   --->   "%store_ln60 = store i16 0, i7 %counts_addr_45" [src/processing.cpp:60]   --->   Operation 269 'store' 'store_ln60' <Predicate = true> <Delay = 0.62> <CoreInst = "RAM">   --->   Core 86 'RAM' <Latency = 1> <II = 1> <Delay = 0.88> <Storage> <Opcode : 'load' 'store'> <Ports = 2> <Width = 16> <Depth = 100> <RAM>
+
+State 26 <SV = 25> <Delay = 2.40>
+ST_26 : Operation 270 [1/1] (0.00ns)   --->   "%counts_addr_46 = getelementptr i16 %counts, i64 0, i64 46" [src/processing.cpp:60]   --->   Operation 270 'getelementptr' 'counts_addr_46' <Predicate = true> <Delay = 0.00>
+ST_26 : Operation 271 [1/1] (1.09ns) (share mux size 52)   --->   "%muxLogicRAMData_to_store_ln60 = muxlogic i16 0"   --->   Operation 271 'muxlogic' 'muxLogicRAMData_to_store_ln60' <Predicate = true> <Delay = 1.09>
+ST_26 : Operation 272 [1/1] (1.09ns) (share mux size 52)   --->   "%muxLogicRAMAddr_to_store_ln60 = muxlogic i7 %counts_addr_46"   --->   Operation 272 'muxlogic' 'muxLogicRAMAddr_to_store_ln60' <Predicate = true> <Delay = 1.09>
+ST_26 : Operation 273 [1/1] ( I:0.62ns O:0.62ns )   --->   "%store_ln60 = store i16 0, i7 %counts_addr_46" [src/processing.cpp:60]   --->   Operation 273 'store' 'store_ln60' <Predicate = true> <Delay = 0.62> <CoreInst = "RAM">   --->   Core 86 'RAM' <Latency = 1> <II = 1> <Delay = 0.88> <Storage> <Opcode : 'load' 'store'> <Ports = 2> <Width = 16> <Depth = 100> <RAM>
+ST_26 : Operation 274 [1/1] (0.00ns)   --->   "%counts_addr_47 = getelementptr i16 %counts, i64 0, i64 47" [src/processing.cpp:60]   --->   Operation 274 'getelementptr' 'counts_addr_47' <Predicate = true> <Delay = 0.00>
+ST_26 : Operation 275 [1/1] (1.09ns) (share mux size 52)   --->   "%muxLogicRAMData_to_store_ln60 = muxlogic i16 0"   --->   Operation 275 'muxlogic' 'muxLogicRAMData_to_store_ln60' <Predicate = true> <Delay = 1.09>
+ST_26 : Operation 276 [1/1] (1.09ns) (share mux size 52)   --->   "%muxLogicRAMAddr_to_store_ln60 = muxlogic i7 %counts_addr_47"   --->   Operation 276 'muxlogic' 'muxLogicRAMAddr_to_store_ln60' <Predicate = true> <Delay = 1.09>
+ST_26 : Operation 277 [1/1] ( I:0.62ns O:0.62ns )   --->   "%store_ln60 = store i16 0, i7 %counts_addr_47" [src/processing.cpp:60]   --->   Operation 277 'store' 'store_ln60' <Predicate = true> <Delay = 0.62> <CoreInst = "RAM">   --->   Core 86 'RAM' <Latency = 1> <II = 1> <Delay = 0.88> <Storage> <Opcode : 'load' 'store'> <Ports = 2> <Width = 16> <Depth = 100> <RAM>
+
+State 27 <SV = 26> <Delay = 2.40>
+ST_27 : Operation 278 [1/1] (0.00ns)   --->   "%counts_addr_48 = getelementptr i16 %counts, i64 0, i64 48" [src/processing.cpp:60]   --->   Operation 278 'getelementptr' 'counts_addr_48' <Predicate = true> <Delay = 0.00>
+ST_27 : Operation 279 [1/1] (1.09ns) (share mux size 52)   --->   "%muxLogicRAMData_to_store_ln60 = muxlogic i16 0"   --->   Operation 279 'muxlogic' 'muxLogicRAMData_to_store_ln60' <Predicate = true> <Delay = 1.09>
+ST_27 : Operation 280 [1/1] (1.09ns) (share mux size 52)   --->   "%muxLogicRAMAddr_to_store_ln60 = muxlogic i7 %counts_addr_48"   --->   Operation 280 'muxlogic' 'muxLogicRAMAddr_to_store_ln60' <Predicate = true> <Delay = 1.09>
+ST_27 : Operation 281 [1/1] ( I:0.62ns O:0.62ns )   --->   "%store_ln60 = store i16 0, i7 %counts_addr_48" [src/processing.cpp:60]   --->   Operation 281 'store' 'store_ln60' <Predicate = true> <Delay = 0.62> <CoreInst = "RAM">   --->   Core 86 'RAM' <Latency = 1> <II = 1> <Delay = 0.88> <Storage> <Opcode : 'load' 'store'> <Ports = 2> <Width = 16> <Depth = 100> <RAM>
+ST_27 : Operation 282 [1/1] (0.00ns)   --->   "%counts_addr_49 = getelementptr i16 %counts, i64 0, i64 49" [src/processing.cpp:60]   --->   Operation 282 'getelementptr' 'counts_addr_49' <Predicate = true> <Delay = 0.00>
+ST_27 : Operation 283 [1/1] (1.09ns) (share mux size 52)   --->   "%muxLogicRAMData_to_store_ln60 = muxlogic i16 0"   --->   Operation 283 'muxlogic' 'muxLogicRAMData_to_store_ln60' <Predicate = true> <Delay = 1.09>
+ST_27 : Operation 284 [1/1] (1.09ns) (share mux size 52)   --->   "%muxLogicRAMAddr_to_store_ln60 = muxlogic i7 %counts_addr_49"   --->   Operation 284 'muxlogic' 'muxLogicRAMAddr_to_store_ln60' <Predicate = true> <Delay = 1.09>
+ST_27 : Operation 285 [1/1] ( I:0.62ns O:0.62ns )   --->   "%store_ln60 = store i16 0, i7 %counts_addr_49" [src/processing.cpp:60]   --->   Operation 285 'store' 'store_ln60' <Predicate = true> <Delay = 0.62> <CoreInst = "RAM">   --->   Core 86 'RAM' <Latency = 1> <II = 1> <Delay = 0.88> <Storage> <Opcode : 'load' 'store'> <Ports = 2> <Width = 16> <Depth = 100> <RAM>
+
+State 28 <SV = 27> <Delay = 2.40>
+ST_28 : Operation 286 [1/1] (0.00ns)   --->   "%counts_addr_50 = getelementptr i16 %counts, i64 0, i64 50" [src/processing.cpp:60]   --->   Operation 286 'getelementptr' 'counts_addr_50' <Predicate = true> <Delay = 0.00>
+ST_28 : Operation 287 [1/1] (1.09ns) (share mux size 52)   --->   "%muxLogicRAMData_to_store_ln60 = muxlogic i16 0"   --->   Operation 287 'muxlogic' 'muxLogicRAMData_to_store_ln60' <Predicate = true> <Delay = 1.09>
+ST_28 : Operation 288 [1/1] (1.09ns) (share mux size 52)   --->   "%muxLogicRAMAddr_to_store_ln60 = muxlogic i7 %counts_addr_50"   --->   Operation 288 'muxlogic' 'muxLogicRAMAddr_to_store_ln60' <Predicate = true> <Delay = 1.09>
+ST_28 : Operation 289 [1/1] ( I:0.62ns O:0.62ns )   --->   "%store_ln60 = store i16 0, i7 %counts_addr_50" [src/processing.cpp:60]   --->   Operation 289 'store' 'store_ln60' <Predicate = true> <Delay = 0.62> <CoreInst = "RAM">   --->   Core 86 'RAM' <Latency = 1> <II = 1> <Delay = 0.88> <Storage> <Opcode : 'load' 'store'> <Ports = 2> <Width = 16> <Depth = 100> <RAM>
+ST_28 : Operation 290 [1/1] (0.00ns)   --->   "%counts_addr_51 = getelementptr i16 %counts, i64 0, i64 51" [src/processing.cpp:60]   --->   Operation 290 'getelementptr' 'counts_addr_51' <Predicate = true> <Delay = 0.00>
+ST_28 : Operation 291 [1/1] (1.09ns) (share mux size 52)   --->   "%muxLogicRAMData_to_store_ln60 = muxlogic i16 0"   --->   Operation 291 'muxlogic' 'muxLogicRAMData_to_store_ln60' <Predicate = true> <Delay = 1.09>
+ST_28 : Operation 292 [1/1] (1.09ns) (share mux size 52)   --->   "%muxLogicRAMAddr_to_store_ln60 = muxlogic i7 %counts_addr_51"   --->   Operation 292 'muxlogic' 'muxLogicRAMAddr_to_store_ln60' <Predicate = true> <Delay = 1.09>
+ST_28 : Operation 293 [1/1] ( I:0.62ns O:0.62ns )   --->   "%store_ln60 = store i16 0, i7 %counts_addr_51" [src/processing.cpp:60]   --->   Operation 293 'store' 'store_ln60' <Predicate = true> <Delay = 0.62> <CoreInst = "RAM">   --->   Core 86 'RAM' <Latency = 1> <II = 1> <Delay = 0.88> <Storage> <Opcode : 'load' 'store'> <Ports = 2> <Width = 16> <Depth = 100> <RAM>
+
+State 29 <SV = 28> <Delay = 2.40>
+ST_29 : Operation 294 [1/1] (0.00ns)   --->   "%counts_addr_52 = getelementptr i16 %counts, i64 0, i64 52" [src/processing.cpp:60]   --->   Operation 294 'getelementptr' 'counts_addr_52' <Predicate = true> <Delay = 0.00>
+ST_29 : Operation 295 [1/1] (1.09ns) (share mux size 52)   --->   "%muxLogicRAMData_to_store_ln60 = muxlogic i16 0"   --->   Operation 295 'muxlogic' 'muxLogicRAMData_to_store_ln60' <Predicate = true> <Delay = 1.09>
+ST_29 : Operation 296 [1/1] (1.09ns) (share mux size 52)   --->   "%muxLogicRAMAddr_to_store_ln60 = muxlogic i7 %counts_addr_52"   --->   Operation 296 'muxlogic' 'muxLogicRAMAddr_to_store_ln60' <Predicate = true> <Delay = 1.09>
+ST_29 : Operation 297 [1/1] ( I:0.62ns O:0.62ns )   --->   "%store_ln60 = store i16 0, i7 %counts_addr_52" [src/processing.cpp:60]   --->   Operation 297 'store' 'store_ln60' <Predicate = true> <Delay = 0.62> <CoreInst = "RAM">   --->   Core 86 'RAM' <Latency = 1> <II = 1> <Delay = 0.88> <Storage> <Opcode : 'load' 'store'> <Ports = 2> <Width = 16> <Depth = 100> <RAM>
+ST_29 : Operation 298 [1/1] (0.00ns)   --->   "%counts_addr_53 = getelementptr i16 %counts, i64 0, i64 53" [src/processing.cpp:60]   --->   Operation 298 'getelementptr' 'counts_addr_53' <Predicate = true> <Delay = 0.00>
+ST_29 : Operation 299 [1/1] (1.09ns) (share mux size 52)   --->   "%muxLogicRAMData_to_store_ln60 = muxlogic i16 0"   --->   Operation 299 'muxlogic' 'muxLogicRAMData_to_store_ln60' <Predicate = true> <Delay = 1.09>
+ST_29 : Operation 300 [1/1] (1.09ns) (share mux size 52)   --->   "%muxLogicRAMAddr_to_store_ln60 = muxlogic i7 %counts_addr_53"   --->   Operation 300 'muxlogic' 'muxLogicRAMAddr_to_store_ln60' <Predicate = true> <Delay = 1.09>
+ST_29 : Operation 301 [1/1] ( I:0.62ns O:0.62ns )   --->   "%store_ln60 = store i16 0, i7 %counts_addr_53" [src/processing.cpp:60]   --->   Operation 301 'store' 'store_ln60' <Predicate = true> <Delay = 0.62> <CoreInst = "RAM">   --->   Core 86 'RAM' <Latency = 1> <II = 1> <Delay = 0.88> <Storage> <Opcode : 'load' 'store'> <Ports = 2> <Width = 16> <Depth = 100> <RAM>
+
+State 30 <SV = 29> <Delay = 2.40>
+ST_30 : Operation 302 [1/1] (0.00ns)   --->   "%counts_addr_54 = getelementptr i16 %counts, i64 0, i64 54" [src/processing.cpp:60]   --->   Operation 302 'getelementptr' 'counts_addr_54' <Predicate = true> <Delay = 0.00>
+ST_30 : Operation 303 [1/1] (1.09ns) (share mux size 52)   --->   "%muxLogicRAMData_to_store_ln60 = muxlogic i16 0"   --->   Operation 303 'muxlogic' 'muxLogicRAMData_to_store_ln60' <Predicate = true> <Delay = 1.09>
+ST_30 : Operation 304 [1/1] (1.09ns) (share mux size 52)   --->   "%muxLogicRAMAddr_to_store_ln60 = muxlogic i7 %counts_addr_54"   --->   Operation 304 'muxlogic' 'muxLogicRAMAddr_to_store_ln60' <Predicate = true> <Delay = 1.09>
+ST_30 : Operation 305 [1/1] ( I:0.62ns O:0.62ns )   --->   "%store_ln60 = store i16 0, i7 %counts_addr_54" [src/processing.cpp:60]   --->   Operation 305 'store' 'store_ln60' <Predicate = true> <Delay = 0.62> <CoreInst = "RAM">   --->   Core 86 'RAM' <Latency = 1> <II = 1> <Delay = 0.88> <Storage> <Opcode : 'load' 'store'> <Ports = 2> <Width = 16> <Depth = 100> <RAM>
+ST_30 : Operation 306 [1/1] (0.00ns)   --->   "%counts_addr_55 = getelementptr i16 %counts, i64 0, i64 55" [src/processing.cpp:60]   --->   Operation 306 'getelementptr' 'counts_addr_55' <Predicate = true> <Delay = 0.00>
+ST_30 : Operation 307 [1/1] (1.09ns) (share mux size 52)   --->   "%muxLogicRAMData_to_store_ln60 = muxlogic i16 0"   --->   Operation 307 'muxlogic' 'muxLogicRAMData_to_store_ln60' <Predicate = true> <Delay = 1.09>
+ST_30 : Operation 308 [1/1] (1.09ns) (share mux size 52)   --->   "%muxLogicRAMAddr_to_store_ln60 = muxlogic i7 %counts_addr_55"   --->   Operation 308 'muxlogic' 'muxLogicRAMAddr_to_store_ln60' <Predicate = true> <Delay = 1.09>
+ST_30 : Operation 309 [1/1] ( I:0.62ns O:0.62ns )   --->   "%store_ln60 = store i16 0, i7 %counts_addr_55" [src/processing.cpp:60]   --->   Operation 309 'store' 'store_ln60' <Predicate = true> <Delay = 0.62> <CoreInst = "RAM">   --->   Core 86 'RAM' <Latency = 1> <II = 1> <Delay = 0.88> <Storage> <Opcode : 'load' 'store'> <Ports = 2> <Width = 16> <Depth = 100> <RAM>
+
+State 31 <SV = 30> <Delay = 2.40>
+ST_31 : Operation 310 [1/1] (0.00ns)   --->   "%counts_addr_56 = getelementptr i16 %counts, i64 0, i64 56" [src/processing.cpp:60]   --->   Operation 310 'getelementptr' 'counts_addr_56' <Predicate = true> <Delay = 0.00>
+ST_31 : Operation 311 [1/1] (1.09ns) (share mux size 52)   --->   "%muxLogicRAMData_to_store_ln60 = muxlogic i16 0"   --->   Operation 311 'muxlogic' 'muxLogicRAMData_to_store_ln60' <Predicate = true> <Delay = 1.09>
+ST_31 : Operation 312 [1/1] (1.09ns) (share mux size 52)   --->   "%muxLogicRAMAddr_to_store_ln60 = muxlogic i7 %counts_addr_56"   --->   Operation 312 'muxlogic' 'muxLogicRAMAddr_to_store_ln60' <Predicate = true> <Delay = 1.09>
+ST_31 : Operation 313 [1/1] ( I:0.62ns O:0.62ns )   --->   "%store_ln60 = store i16 0, i7 %counts_addr_56" [src/processing.cpp:60]   --->   Operation 313 'store' 'store_ln60' <Predicate = true> <Delay = 0.62> <CoreInst = "RAM">   --->   Core 86 'RAM' <Latency = 1> <II = 1> <Delay = 0.88> <Storage> <Opcode : 'load' 'store'> <Ports = 2> <Width = 16> <Depth = 100> <RAM>
+ST_31 : Operation 314 [1/1] (0.00ns)   --->   "%counts_addr_57 = getelementptr i16 %counts, i64 0, i64 57" [src/processing.cpp:60]   --->   Operation 314 'getelementptr' 'counts_addr_57' <Predicate = true> <Delay = 0.00>
+ST_31 : Operation 315 [1/1] (1.09ns) (share mux size 52)   --->   "%muxLogicRAMData_to_store_ln60 = muxlogic i16 0"   --->   Operation 315 'muxlogic' 'muxLogicRAMData_to_store_ln60' <Predicate = true> <Delay = 1.09>
+ST_31 : Operation 316 [1/1] (1.09ns) (share mux size 52)   --->   "%muxLogicRAMAddr_to_store_ln60 = muxlogic i7 %counts_addr_57"   --->   Operation 316 'muxlogic' 'muxLogicRAMAddr_to_store_ln60' <Predicate = true> <Delay = 1.09>
+ST_31 : Operation 317 [1/1] ( I:0.62ns O:0.62ns )   --->   "%store_ln60 = store i16 0, i7 %counts_addr_57" [src/processing.cpp:60]   --->   Operation 317 'store' 'store_ln60' <Predicate = true> <Delay = 0.62> <CoreInst = "RAM">   --->   Core 86 'RAM' <Latency = 1> <II = 1> <Delay = 0.88> <Storage> <Opcode : 'load' 'store'> <Ports = 2> <Width = 16> <Depth = 100> <RAM>
+
+State 32 <SV = 31> <Delay = 2.40>
+ST_32 : Operation 318 [1/1] (0.00ns)   --->   "%counts_addr_58 = getelementptr i16 %counts, i64 0, i64 58" [src/processing.cpp:60]   --->   Operation 318 'getelementptr' 'counts_addr_58' <Predicate = true> <Delay = 0.00>
+ST_32 : Operation 319 [1/1] (1.09ns) (share mux size 52)   --->   "%muxLogicRAMData_to_store_ln60 = muxlogic i16 0"   --->   Operation 319 'muxlogic' 'muxLogicRAMData_to_store_ln60' <Predicate = true> <Delay = 1.09>
+ST_32 : Operation 320 [1/1] (1.09ns) (share mux size 52)   --->   "%muxLogicRAMAddr_to_store_ln60 = muxlogic i7 %counts_addr_58"   --->   Operation 320 'muxlogic' 'muxLogicRAMAddr_to_store_ln60' <Predicate = true> <Delay = 1.09>
+ST_32 : Operation 321 [1/1] ( I:0.62ns O:0.62ns )   --->   "%store_ln60 = store i16 0, i7 %counts_addr_58" [src/processing.cpp:60]   --->   Operation 321 'store' 'store_ln60' <Predicate = true> <Delay = 0.62> <CoreInst = "RAM">   --->   Core 86 'RAM' <Latency = 1> <II = 1> <Delay = 0.88> <Storage> <Opcode : 'load' 'store'> <Ports = 2> <Width = 16> <Depth = 100> <RAM>
+ST_32 : Operation 322 [1/1] (0.00ns)   --->   "%counts_addr_59 = getelementptr i16 %counts, i64 0, i64 59" [src/processing.cpp:60]   --->   Operation 322 'getelementptr' 'counts_addr_59' <Predicate = true> <Delay = 0.00>
+ST_32 : Operation 323 [1/1] (1.09ns) (share mux size 52)   --->   "%muxLogicRAMData_to_store_ln60 = muxlogic i16 0"   --->   Operation 323 'muxlogic' 'muxLogicRAMData_to_store_ln60' <Predicate = true> <Delay = 1.09>
+ST_32 : Operation 324 [1/1] (1.09ns) (share mux size 52)   --->   "%muxLogicRAMAddr_to_store_ln60 = muxlogic i7 %counts_addr_59"   --->   Operation 324 'muxlogic' 'muxLogicRAMAddr_to_store_ln60' <Predicate = true> <Delay = 1.09>
+ST_32 : Operation 325 [1/1] ( I:0.62ns O:0.62ns )   --->   "%store_ln60 = store i16 0, i7 %counts_addr_59" [src/processing.cpp:60]   --->   Operation 325 'store' 'store_ln60' <Predicate = true> <Delay = 0.62> <CoreInst = "RAM">   --->   Core 86 'RAM' <Latency = 1> <II = 1> <Delay = 0.88> <Storage> <Opcode : 'load' 'store'> <Ports = 2> <Width = 16> <Depth = 100> <RAM>
+
+State 33 <SV = 32> <Delay = 2.40>
+ST_33 : Operation 326 [1/1] (0.00ns)   --->   "%counts_addr_60 = getelementptr i16 %counts, i64 0, i64 60" [src/processing.cpp:60]   --->   Operation 326 'getelementptr' 'counts_addr_60' <Predicate = true> <Delay = 0.00>
+ST_33 : Operation 327 [1/1] (1.09ns) (share mux size 52)   --->   "%muxLogicRAMData_to_store_ln60 = muxlogic i16 0"   --->   Operation 327 'muxlogic' 'muxLogicRAMData_to_store_ln60' <Predicate = true> <Delay = 1.09>
+ST_33 : Operation 328 [1/1] (1.09ns) (share mux size 52)   --->   "%muxLogicRAMAddr_to_store_ln60 = muxlogic i7 %counts_addr_60"   --->   Operation 328 'muxlogic' 'muxLogicRAMAddr_to_store_ln60' <Predicate = true> <Delay = 1.09>
+ST_33 : Operation 329 [1/1] ( I:0.62ns O:0.62ns )   --->   "%store_ln60 = store i16 0, i7 %counts_addr_60" [src/processing.cpp:60]   --->   Operation 329 'store' 'store_ln60' <Predicate = true> <Delay = 0.62> <CoreInst = "RAM">   --->   Core 86 'RAM' <Latency = 1> <II = 1> <Delay = 0.88> <Storage> <Opcode : 'load' 'store'> <Ports = 2> <Width = 16> <Depth = 100> <RAM>
+ST_33 : Operation 330 [1/1] (0.00ns)   --->   "%counts_addr_61 = getelementptr i16 %counts, i64 0, i64 61" [src/processing.cpp:60]   --->   Operation 330 'getelementptr' 'counts_addr_61' <Predicate = true> <Delay = 0.00>
+ST_33 : Operation 331 [1/1] (1.09ns) (share mux size 52)   --->   "%muxLogicRAMData_to_store_ln60 = muxlogic i16 0"   --->   Operation 331 'muxlogic' 'muxLogicRAMData_to_store_ln60' <Predicate = true> <Delay = 1.09>
+ST_33 : Operation 332 [1/1] (1.09ns) (share mux size 52)   --->   "%muxLogicRAMAddr_to_store_ln60 = muxlogic i7 %counts_addr_61"   --->   Operation 332 'muxlogic' 'muxLogicRAMAddr_to_store_ln60' <Predicate = true> <Delay = 1.09>
+ST_33 : Operation 333 [1/1] ( I:0.62ns O:0.62ns )   --->   "%store_ln60 = store i16 0, i7 %counts_addr_61" [src/processing.cpp:60]   --->   Operation 333 'store' 'store_ln60' <Predicate = true> <Delay = 0.62> <CoreInst = "RAM">   --->   Core 86 'RAM' <Latency = 1> <II = 1> <Delay = 0.88> <Storage> <Opcode : 'load' 'store'> <Ports = 2> <Width = 16> <Depth = 100> <RAM>
+
+State 34 <SV = 33> <Delay = 2.40>
+ST_34 : Operation 334 [1/1] (0.00ns)   --->   "%counts_addr_62 = getelementptr i16 %counts, i64 0, i64 62" [src/processing.cpp:60]   --->   Operation 334 'getelementptr' 'counts_addr_62' <Predicate = true> <Delay = 0.00>
+ST_34 : Operation 335 [1/1] (1.09ns) (share mux size 52)   --->   "%muxLogicRAMData_to_store_ln60 = muxlogic i16 0"   --->   Operation 335 'muxlogic' 'muxLogicRAMData_to_store_ln60' <Predicate = true> <Delay = 1.09>
+ST_34 : Operation 336 [1/1] (1.09ns) (share mux size 52)   --->   "%muxLogicRAMAddr_to_store_ln60 = muxlogic i7 %counts_addr_62"   --->   Operation 336 'muxlogic' 'muxLogicRAMAddr_to_store_ln60' <Predicate = true> <Delay = 1.09>
+ST_34 : Operation 337 [1/1] ( I:0.62ns O:0.62ns )   --->   "%store_ln60 = store i16 0, i7 %counts_addr_62" [src/processing.cpp:60]   --->   Operation 337 'store' 'store_ln60' <Predicate = true> <Delay = 0.62> <CoreInst = "RAM">   --->   Core 86 'RAM' <Latency = 1> <II = 1> <Delay = 0.88> <Storage> <Opcode : 'load' 'store'> <Ports = 2> <Width = 16> <Depth = 100> <RAM>
+ST_34 : Operation 338 [1/1] (0.00ns)   --->   "%counts_addr_63 = getelementptr i16 %counts, i64 0, i64 63" [src/processing.cpp:60]   --->   Operation 338 'getelementptr' 'counts_addr_63' <Predicate = true> <Delay = 0.00>
+ST_34 : Operation 339 [1/1] (1.09ns) (share mux size 52)   --->   "%muxLogicRAMData_to_store_ln60 = muxlogic i16 0"   --->   Operation 339 'muxlogic' 'muxLogicRAMData_to_store_ln60' <Predicate = true> <Delay = 1.09>
+ST_34 : Operation 340 [1/1] (1.09ns) (share mux size 52)   --->   "%muxLogicRAMAddr_to_store_ln60 = muxlogic i7 %counts_addr_63"   --->   Operation 340 'muxlogic' 'muxLogicRAMAddr_to_store_ln60' <Predicate = true> <Delay = 1.09>
+ST_34 : Operation 341 [1/1] ( I:0.62ns O:0.62ns )   --->   "%store_ln60 = store i16 0, i7 %counts_addr_63" [src/processing.cpp:60]   --->   Operation 341 'store' 'store_ln60' <Predicate = true> <Delay = 0.62> <CoreInst = "RAM">   --->   Core 86 'RAM' <Latency = 1> <II = 1> <Delay = 0.88> <Storage> <Opcode : 'load' 'store'> <Ports = 2> <Width = 16> <Depth = 100> <RAM>
+
+State 35 <SV = 34> <Delay = 2.40>
+ST_35 : Operation 342 [1/1] (0.00ns)   --->   "%counts_addr_64 = getelementptr i16 %counts, i64 0, i64 64" [src/processing.cpp:60]   --->   Operation 342 'getelementptr' 'counts_addr_64' <Predicate = true> <Delay = 0.00>
+ST_35 : Operation 343 [1/1] (1.09ns) (share mux size 52)   --->   "%muxLogicRAMData_to_store_ln60 = muxlogic i16 0"   --->   Operation 343 'muxlogic' 'muxLogicRAMData_to_store_ln60' <Predicate = true> <Delay = 1.09>
+ST_35 : Operation 344 [1/1] (1.09ns) (share mux size 52)   --->   "%muxLogicRAMAddr_to_store_ln60 = muxlogic i7 %counts_addr_64"   --->   Operation 344 'muxlogic' 'muxLogicRAMAddr_to_store_ln60' <Predicate = true> <Delay = 1.09>
+ST_35 : Operation 345 [1/1] ( I:0.62ns O:0.62ns )   --->   "%store_ln60 = store i16 0, i7 %counts_addr_64" [src/processing.cpp:60]   --->   Operation 345 'store' 'store_ln60' <Predicate = true> <Delay = 0.62> <CoreInst = "RAM">   --->   Core 86 'RAM' <Latency = 1> <II = 1> <Delay = 0.88> <Storage> <Opcode : 'load' 'store'> <Ports = 2> <Width = 16> <Depth = 100> <RAM>
+ST_35 : Operation 346 [1/1] (0.00ns)   --->   "%counts_addr_65 = getelementptr i16 %counts, i64 0, i64 65" [src/processing.cpp:60]   --->   Operation 346 'getelementptr' 'counts_addr_65' <Predicate = true> <Delay = 0.00>
+ST_35 : Operation 347 [1/1] (1.09ns) (share mux size 52)   --->   "%muxLogicRAMData_to_store_ln60 = muxlogic i16 0"   --->   Operation 347 'muxlogic' 'muxLogicRAMData_to_store_ln60' <Predicate = true> <Delay = 1.09>
+ST_35 : Operation 348 [1/1] (1.09ns) (share mux size 52)   --->   "%muxLogicRAMAddr_to_store_ln60 = muxlogic i7 %counts_addr_65"   --->   Operation 348 'muxlogic' 'muxLogicRAMAddr_to_store_ln60' <Predicate = true> <Delay = 1.09>
+ST_35 : Operation 349 [1/1] ( I:0.62ns O:0.62ns )   --->   "%store_ln60 = store i16 0, i7 %counts_addr_65" [src/processing.cpp:60]   --->   Operation 349 'store' 'store_ln60' <Predicate = true> <Delay = 0.62> <CoreInst = "RAM">   --->   Core 86 'RAM' <Latency = 1> <II = 1> <Delay = 0.88> <Storage> <Opcode : 'load' 'store'> <Ports = 2> <Width = 16> <Depth = 100> <RAM>
+
+State 36 <SV = 35> <Delay = 2.40>
+ST_36 : Operation 350 [1/1] (0.00ns)   --->   "%counts_addr_66 = getelementptr i16 %counts, i64 0, i64 66" [src/processing.cpp:60]   --->   Operation 350 'getelementptr' 'counts_addr_66' <Predicate = true> <Delay = 0.00>
+ST_36 : Operation 351 [1/1] (1.09ns) (share mux size 52)   --->   "%muxLogicRAMData_to_store_ln60 = muxlogic i16 0"   --->   Operation 351 'muxlogic' 'muxLogicRAMData_to_store_ln60' <Predicate = true> <Delay = 1.09>
+ST_36 : Operation 352 [1/1] (1.09ns) (share mux size 52)   --->   "%muxLogicRAMAddr_to_store_ln60 = muxlogic i7 %counts_addr_66"   --->   Operation 352 'muxlogic' 'muxLogicRAMAddr_to_store_ln60' <Predicate = true> <Delay = 1.09>
+ST_36 : Operation 353 [1/1] ( I:0.62ns O:0.62ns )   --->   "%store_ln60 = store i16 0, i7 %counts_addr_66" [src/processing.cpp:60]   --->   Operation 353 'store' 'store_ln60' <Predicate = true> <Delay = 0.62> <CoreInst = "RAM">   --->   Core 86 'RAM' <Latency = 1> <II = 1> <Delay = 0.88> <Storage> <Opcode : 'load' 'store'> <Ports = 2> <Width = 16> <Depth = 100> <RAM>
+ST_36 : Operation 354 [1/1] (0.00ns)   --->   "%counts_addr_67 = getelementptr i16 %counts, i64 0, i64 67" [src/processing.cpp:60]   --->   Operation 354 'getelementptr' 'counts_addr_67' <Predicate = true> <Delay = 0.00>
+ST_36 : Operation 355 [1/1] (1.09ns) (share mux size 52)   --->   "%muxLogicRAMData_to_store_ln60 = muxlogic i16 0"   --->   Operation 355 'muxlogic' 'muxLogicRAMData_to_store_ln60' <Predicate = true> <Delay = 1.09>
+ST_36 : Operation 356 [1/1] (1.09ns) (share mux size 52)   --->   "%muxLogicRAMAddr_to_store_ln60 = muxlogic i7 %counts_addr_67"   --->   Operation 356 'muxlogic' 'muxLogicRAMAddr_to_store_ln60' <Predicate = true> <Delay = 1.09>
+ST_36 : Operation 357 [1/1] ( I:0.62ns O:0.62ns )   --->   "%store_ln60 = store i16 0, i7 %counts_addr_67" [src/processing.cpp:60]   --->   Operation 357 'store' 'store_ln60' <Predicate = true> <Delay = 0.62> <CoreInst = "RAM">   --->   Core 86 'RAM' <Latency = 1> <II = 1> <Delay = 0.88> <Storage> <Opcode : 'load' 'store'> <Ports = 2> <Width = 16> <Depth = 100> <RAM>
+
+State 37 <SV = 36> <Delay = 2.40>
+ST_37 : Operation 358 [1/1] (0.00ns)   --->   "%counts_addr_68 = getelementptr i16 %counts, i64 0, i64 68" [src/processing.cpp:60]   --->   Operation 358 'getelementptr' 'counts_addr_68' <Predicate = true> <Delay = 0.00>
+ST_37 : Operation 359 [1/1] (1.09ns) (share mux size 52)   --->   "%muxLogicRAMData_to_store_ln60 = muxlogic i16 0"   --->   Operation 359 'muxlogic' 'muxLogicRAMData_to_store_ln60' <Predicate = true> <Delay = 1.09>
+ST_37 : Operation 360 [1/1] (1.09ns) (share mux size 52)   --->   "%muxLogicRAMAddr_to_store_ln60 = muxlogic i7 %counts_addr_68"   --->   Operation 360 'muxlogic' 'muxLogicRAMAddr_to_store_ln60' <Predicate = true> <Delay = 1.09>
+ST_37 : Operation 361 [1/1] ( I:0.62ns O:0.62ns )   --->   "%store_ln60 = store i16 0, i7 %counts_addr_68" [src/processing.cpp:60]   --->   Operation 361 'store' 'store_ln60' <Predicate = true> <Delay = 0.62> <CoreInst = "RAM">   --->   Core 86 'RAM' <Latency = 1> <II = 1> <Delay = 0.88> <Storage> <Opcode : 'load' 'store'> <Ports = 2> <Width = 16> <Depth = 100> <RAM>
+ST_37 : Operation 362 [1/1] (0.00ns)   --->   "%counts_addr_69 = getelementptr i16 %counts, i64 0, i64 69" [src/processing.cpp:60]   --->   Operation 362 'getelementptr' 'counts_addr_69' <Predicate = true> <Delay = 0.00>
+ST_37 : Operation 363 [1/1] (1.09ns) (share mux size 52)   --->   "%muxLogicRAMData_to_store_ln60 = muxlogic i16 0"   --->   Operation 363 'muxlogic' 'muxLogicRAMData_to_store_ln60' <Predicate = true> <Delay = 1.09>
+ST_37 : Operation 364 [1/1] (1.09ns) (share mux size 52)   --->   "%muxLogicRAMAddr_to_store_ln60 = muxlogic i7 %counts_addr_69"   --->   Operation 364 'muxlogic' 'muxLogicRAMAddr_to_store_ln60' <Predicate = true> <Delay = 1.09>
+ST_37 : Operation 365 [1/1] ( I:0.62ns O:0.62ns )   --->   "%store_ln60 = store i16 0, i7 %counts_addr_69" [src/processing.cpp:60]   --->   Operation 365 'store' 'store_ln60' <Predicate = true> <Delay = 0.62> <CoreInst = "RAM">   --->   Core 86 'RAM' <Latency = 1> <II = 1> <Delay = 0.88> <Storage> <Opcode : 'load' 'store'> <Ports = 2> <Width = 16> <Depth = 100> <RAM>
+
+State 38 <SV = 37> <Delay = 2.40>
+ST_38 : Operation 366 [1/1] (0.00ns)   --->   "%counts_addr_70 = getelementptr i16 %counts, i64 0, i64 70" [src/processing.cpp:60]   --->   Operation 366 'getelementptr' 'counts_addr_70' <Predicate = true> <Delay = 0.00>
+ST_38 : Operation 367 [1/1] (1.09ns) (share mux size 52)   --->   "%muxLogicRAMData_to_store_ln60 = muxlogic i16 0"   --->   Operation 367 'muxlogic' 'muxLogicRAMData_to_store_ln60' <Predicate = true> <Delay = 1.09>
+ST_38 : Operation 368 [1/1] (1.09ns) (share mux size 52)   --->   "%muxLogicRAMAddr_to_store_ln60 = muxlogic i7 %counts_addr_70"   --->   Operation 368 'muxlogic' 'muxLogicRAMAddr_to_store_ln60' <Predicate = true> <Delay = 1.09>
+ST_38 : Operation 369 [1/1] ( I:0.62ns O:0.62ns )   --->   "%store_ln60 = store i16 0, i7 %counts_addr_70" [src/processing.cpp:60]   --->   Operation 369 'store' 'store_ln60' <Predicate = true> <Delay = 0.62> <CoreInst = "RAM">   --->   Core 86 'RAM' <Latency = 1> <II = 1> <Delay = 0.88> <Storage> <Opcode : 'load' 'store'> <Ports = 2> <Width = 16> <Depth = 100> <RAM>
+ST_38 : Operation 370 [1/1] (0.00ns)   --->   "%counts_addr_71 = getelementptr i16 %counts, i64 0, i64 71" [src/processing.cpp:60]   --->   Operation 370 'getelementptr' 'counts_addr_71' <Predicate = true> <Delay = 0.00>
+ST_38 : Operation 371 [1/1] (1.09ns) (share mux size 52)   --->   "%muxLogicRAMData_to_store_ln60 = muxlogic i16 0"   --->   Operation 371 'muxlogic' 'muxLogicRAMData_to_store_ln60' <Predicate = true> <Delay = 1.09>
+ST_38 : Operation 372 [1/1] (1.09ns) (share mux size 52)   --->   "%muxLogicRAMAddr_to_store_ln60 = muxlogic i7 %counts_addr_71"   --->   Operation 372 'muxlogic' 'muxLogicRAMAddr_to_store_ln60' <Predicate = true> <Delay = 1.09>
+ST_38 : Operation 373 [1/1] ( I:0.62ns O:0.62ns )   --->   "%store_ln60 = store i16 0, i7 %counts_addr_71" [src/processing.cpp:60]   --->   Operation 373 'store' 'store_ln60' <Predicate = true> <Delay = 0.62> <CoreInst = "RAM">   --->   Core 86 'RAM' <Latency = 1> <II = 1> <Delay = 0.88> <Storage> <Opcode : 'load' 'store'> <Ports = 2> <Width = 16> <Depth = 100> <RAM>
+
+State 39 <SV = 38> <Delay = 2.40>
+ST_39 : Operation 374 [1/1] (0.00ns)   --->   "%counts_addr_72 = getelementptr i16 %counts, i64 0, i64 72" [src/processing.cpp:60]   --->   Operation 374 'getelementptr' 'counts_addr_72' <Predicate = true> <Delay = 0.00>
+ST_39 : Operation 375 [1/1] (1.09ns) (share mux size 52)   --->   "%muxLogicRAMData_to_store_ln60 = muxlogic i16 0"   --->   Operation 375 'muxlogic' 'muxLogicRAMData_to_store_ln60' <Predicate = true> <Delay = 1.09>
+ST_39 : Operation 376 [1/1] (1.09ns) (share mux size 52)   --->   "%muxLogicRAMAddr_to_store_ln60 = muxlogic i7 %counts_addr_72"   --->   Operation 376 'muxlogic' 'muxLogicRAMAddr_to_store_ln60' <Predicate = true> <Delay = 1.09>
+ST_39 : Operation 377 [1/1] ( I:0.62ns O:0.62ns )   --->   "%store_ln60 = store i16 0, i7 %counts_addr_72" [src/processing.cpp:60]   --->   Operation 377 'store' 'store_ln60' <Predicate = true> <Delay = 0.62> <CoreInst = "RAM">   --->   Core 86 'RAM' <Latency = 1> <II = 1> <Delay = 0.88> <Storage> <Opcode : 'load' 'store'> <Ports = 2> <Width = 16> <Depth = 100> <RAM>
+ST_39 : Operation 378 [1/1] (0.00ns)   --->   "%counts_addr_73 = getelementptr i16 %counts, i64 0, i64 73" [src/processing.cpp:60]   --->   Operation 378 'getelementptr' 'counts_addr_73' <Predicate = true> <Delay = 0.00>
+ST_39 : Operation 379 [1/1] (1.09ns) (share mux size 52)   --->   "%muxLogicRAMData_to_store_ln60 = muxlogic i16 0"   --->   Operation 379 'muxlogic' 'muxLogicRAMData_to_store_ln60' <Predicate = true> <Delay = 1.09>
+ST_39 : Operation 380 [1/1] (1.09ns) (share mux size 52)   --->   "%muxLogicRAMAddr_to_store_ln60 = muxlogic i7 %counts_addr_73"   --->   Operation 380 'muxlogic' 'muxLogicRAMAddr_to_store_ln60' <Predicate = true> <Delay = 1.09>
+ST_39 : Operation 381 [1/1] ( I:0.62ns O:0.62ns )   --->   "%store_ln60 = store i16 0, i7 %counts_addr_73" [src/processing.cpp:60]   --->   Operation 381 'store' 'store_ln60' <Predicate = true> <Delay = 0.62> <CoreInst = "RAM">   --->   Core 86 'RAM' <Latency = 1> <II = 1> <Delay = 0.88> <Storage> <Opcode : 'load' 'store'> <Ports = 2> <Width = 16> <Depth = 100> <RAM>
+
+State 40 <SV = 39> <Delay = 2.40>
+ST_40 : Operation 382 [1/1] (0.00ns)   --->   "%counts_addr_74 = getelementptr i16 %counts, i64 0, i64 74" [src/processing.cpp:60]   --->   Operation 382 'getelementptr' 'counts_addr_74' <Predicate = true> <Delay = 0.00>
+ST_40 : Operation 383 [1/1] (1.09ns) (share mux size 52)   --->   "%muxLogicRAMData_to_store_ln60 = muxlogic i16 0"   --->   Operation 383 'muxlogic' 'muxLogicRAMData_to_store_ln60' <Predicate = true> <Delay = 1.09>
+ST_40 : Operation 384 [1/1] (1.09ns) (share mux size 52)   --->   "%muxLogicRAMAddr_to_store_ln60 = muxlogic i7 %counts_addr_74"   --->   Operation 384 'muxlogic' 'muxLogicRAMAddr_to_store_ln60' <Predicate = true> <Delay = 1.09>
+ST_40 : Operation 385 [1/1] ( I:0.62ns O:0.62ns )   --->   "%store_ln60 = store i16 0, i7 %counts_addr_74" [src/processing.cpp:60]   --->   Operation 385 'store' 'store_ln60' <Predicate = true> <Delay = 0.62> <CoreInst = "RAM">   --->   Core 86 'RAM' <Latency = 1> <II = 1> <Delay = 0.88> <Storage> <Opcode : 'load' 'store'> <Ports = 2> <Width = 16> <Depth = 100> <RAM>
+ST_40 : Operation 386 [1/1] (0.00ns)   --->   "%counts_addr_75 = getelementptr i16 %counts, i64 0, i64 75" [src/processing.cpp:60]   --->   Operation 386 'getelementptr' 'counts_addr_75' <Predicate = true> <Delay = 0.00>
+ST_40 : Operation 387 [1/1] (1.09ns) (share mux size 52)   --->   "%muxLogicRAMData_to_store_ln60 = muxlogic i16 0"   --->   Operation 387 'muxlogic' 'muxLogicRAMData_to_store_ln60' <Predicate = true> <Delay = 1.09>
+ST_40 : Operation 388 [1/1] (1.09ns) (share mux size 52)   --->   "%muxLogicRAMAddr_to_store_ln60 = muxlogic i7 %counts_addr_75"   --->   Operation 388 'muxlogic' 'muxLogicRAMAddr_to_store_ln60' <Predicate = true> <Delay = 1.09>
+ST_40 : Operation 389 [1/1] ( I:0.62ns O:0.62ns )   --->   "%store_ln60 = store i16 0, i7 %counts_addr_75" [src/processing.cpp:60]   --->   Operation 389 'store' 'store_ln60' <Predicate = true> <Delay = 0.62> <CoreInst = "RAM">   --->   Core 86 'RAM' <Latency = 1> <II = 1> <Delay = 0.88> <Storage> <Opcode : 'load' 'store'> <Ports = 2> <Width = 16> <Depth = 100> <RAM>
+
+State 41 <SV = 40> <Delay = 2.40>
+ST_41 : Operation 390 [1/1] (0.00ns)   --->   "%counts_addr_76 = getelementptr i16 %counts, i64 0, i64 76" [src/processing.cpp:60]   --->   Operation 390 'getelementptr' 'counts_addr_76' <Predicate = true> <Delay = 0.00>
+ST_41 : Operation 391 [1/1] (1.09ns) (share mux size 52)   --->   "%muxLogicRAMData_to_store_ln60 = muxlogic i16 0"   --->   Operation 391 'muxlogic' 'muxLogicRAMData_to_store_ln60' <Predicate = true> <Delay = 1.09>
+ST_41 : Operation 392 [1/1] (1.09ns) (share mux size 52)   --->   "%muxLogicRAMAddr_to_store_ln60 = muxlogic i7 %counts_addr_76"   --->   Operation 392 'muxlogic' 'muxLogicRAMAddr_to_store_ln60' <Predicate = true> <Delay = 1.09>
+ST_41 : Operation 393 [1/1] ( I:0.62ns O:0.62ns )   --->   "%store_ln60 = store i16 0, i7 %counts_addr_76" [src/processing.cpp:60]   --->   Operation 393 'store' 'store_ln60' <Predicate = true> <Delay = 0.62> <CoreInst = "RAM">   --->   Core 86 'RAM' <Latency = 1> <II = 1> <Delay = 0.88> <Storage> <Opcode : 'load' 'store'> <Ports = 2> <Width = 16> <Depth = 100> <RAM>
+ST_41 : Operation 394 [1/1] (0.00ns)   --->   "%counts_addr_77 = getelementptr i16 %counts, i64 0, i64 77" [src/processing.cpp:60]   --->   Operation 394 'getelementptr' 'counts_addr_77' <Predicate = true> <Delay = 0.00>
+ST_41 : Operation 395 [1/1] (1.09ns) (share mux size 52)   --->   "%muxLogicRAMData_to_store_ln60 = muxlogic i16 0"   --->   Operation 395 'muxlogic' 'muxLogicRAMData_to_store_ln60' <Predicate = true> <Delay = 1.09>
+ST_41 : Operation 396 [1/1] (1.09ns) (share mux size 52)   --->   "%muxLogicRAMAddr_to_store_ln60 = muxlogic i7 %counts_addr_77"   --->   Operation 396 'muxlogic' 'muxLogicRAMAddr_to_store_ln60' <Predicate = true> <Delay = 1.09>
+ST_41 : Operation 397 [1/1] ( I:0.62ns O:0.62ns )   --->   "%store_ln60 = store i16 0, i7 %counts_addr_77" [src/processing.cpp:60]   --->   Operation 397 'store' 'store_ln60' <Predicate = true> <Delay = 0.62> <CoreInst = "RAM">   --->   Core 86 'RAM' <Latency = 1> <II = 1> <Delay = 0.88> <Storage> <Opcode : 'load' 'store'> <Ports = 2> <Width = 16> <Depth = 100> <RAM>
+
+State 42 <SV = 41> <Delay = 2.40>
+ST_42 : Operation 398 [1/1] (0.00ns)   --->   "%counts_addr_78 = getelementptr i16 %counts, i64 0, i64 78" [src/processing.cpp:60]   --->   Operation 398 'getelementptr' 'counts_addr_78' <Predicate = true> <Delay = 0.00>
+ST_42 : Operation 399 [1/1] (1.09ns) (share mux size 52)   --->   "%muxLogicRAMData_to_store_ln60 = muxlogic i16 0"   --->   Operation 399 'muxlogic' 'muxLogicRAMData_to_store_ln60' <Predicate = true> <Delay = 1.09>
+ST_42 : Operation 400 [1/1] (1.09ns) (share mux size 52)   --->   "%muxLogicRAMAddr_to_store_ln60 = muxlogic i7 %counts_addr_78"   --->   Operation 400 'muxlogic' 'muxLogicRAMAddr_to_store_ln60' <Predicate = true> <Delay = 1.09>
+ST_42 : Operation 401 [1/1] ( I:0.62ns O:0.62ns )   --->   "%store_ln60 = store i16 0, i7 %counts_addr_78" [src/processing.cpp:60]   --->   Operation 401 'store' 'store_ln60' <Predicate = true> <Delay = 0.62> <CoreInst = "RAM">   --->   Core 86 'RAM' <Latency = 1> <II = 1> <Delay = 0.88> <Storage> <Opcode : 'load' 'store'> <Ports = 2> <Width = 16> <Depth = 100> <RAM>
+ST_42 : Operation 402 [1/1] (0.00ns)   --->   "%counts_addr_79 = getelementptr i16 %counts, i64 0, i64 79" [src/processing.cpp:60]   --->   Operation 402 'getelementptr' 'counts_addr_79' <Predicate = true> <Delay = 0.00>
+ST_42 : Operation 403 [1/1] (1.09ns) (share mux size 52)   --->   "%muxLogicRAMData_to_store_ln60 = muxlogic i16 0"   --->   Operation 403 'muxlogic' 'muxLogicRAMData_to_store_ln60' <Predicate = true> <Delay = 1.09>
+ST_42 : Operation 404 [1/1] (1.09ns) (share mux size 52)   --->   "%muxLogicRAMAddr_to_store_ln60 = muxlogic i7 %counts_addr_79"   --->   Operation 404 'muxlogic' 'muxLogicRAMAddr_to_store_ln60' <Predicate = true> <Delay = 1.09>
+ST_42 : Operation 405 [1/1] ( I:0.62ns O:0.62ns )   --->   "%store_ln60 = store i16 0, i7 %counts_addr_79" [src/processing.cpp:60]   --->   Operation 405 'store' 'store_ln60' <Predicate = true> <Delay = 0.62> <CoreInst = "RAM">   --->   Core 86 'RAM' <Latency = 1> <II = 1> <Delay = 0.88> <Storage> <Opcode : 'load' 'store'> <Ports = 2> <Width = 16> <Depth = 100> <RAM>
+
+State 43 <SV = 42> <Delay = 2.40>
+ST_43 : Operation 406 [1/1] (0.00ns)   --->   "%counts_addr_80 = getelementptr i16 %counts, i64 0, i64 80" [src/processing.cpp:60]   --->   Operation 406 'getelementptr' 'counts_addr_80' <Predicate = true> <Delay = 0.00>
+ST_43 : Operation 407 [1/1] (1.09ns) (share mux size 52)   --->   "%muxLogicRAMData_to_store_ln60 = muxlogic i16 0"   --->   Operation 407 'muxlogic' 'muxLogicRAMData_to_store_ln60' <Predicate = true> <Delay = 1.09>
+ST_43 : Operation 408 [1/1] (1.09ns) (share mux size 52)   --->   "%muxLogicRAMAddr_to_store_ln60 = muxlogic i7 %counts_addr_80"   --->   Operation 408 'muxlogic' 'muxLogicRAMAddr_to_store_ln60' <Predicate = true> <Delay = 1.09>
+ST_43 : Operation 409 [1/1] ( I:0.62ns O:0.62ns )   --->   "%store_ln60 = store i16 0, i7 %counts_addr_80" [src/processing.cpp:60]   --->   Operation 409 'store' 'store_ln60' <Predicate = true> <Delay = 0.62> <CoreInst = "RAM">   --->   Core 86 'RAM' <Latency = 1> <II = 1> <Delay = 0.88> <Storage> <Opcode : 'load' 'store'> <Ports = 2> <Width = 16> <Depth = 100> <RAM>
+ST_43 : Operation 410 [1/1] (0.00ns)   --->   "%counts_addr_81 = getelementptr i16 %counts, i64 0, i64 81" [src/processing.cpp:60]   --->   Operation 410 'getelementptr' 'counts_addr_81' <Predicate = true> <Delay = 0.00>
+ST_43 : Operation 411 [1/1] (1.09ns) (share mux size 52)   --->   "%muxLogicRAMData_to_store_ln60 = muxlogic i16 0"   --->   Operation 411 'muxlogic' 'muxLogicRAMData_to_store_ln60' <Predicate = true> <Delay = 1.09>
+ST_43 : Operation 412 [1/1] (1.09ns) (share mux size 52)   --->   "%muxLogicRAMAddr_to_store_ln60 = muxlogic i7 %counts_addr_81"   --->   Operation 412 'muxlogic' 'muxLogicRAMAddr_to_store_ln60' <Predicate = true> <Delay = 1.09>
+ST_43 : Operation 413 [1/1] ( I:0.62ns O:0.62ns )   --->   "%store_ln60 = store i16 0, i7 %counts_addr_81" [src/processing.cpp:60]   --->   Operation 413 'store' 'store_ln60' <Predicate = true> <Delay = 0.62> <CoreInst = "RAM">   --->   Core 86 'RAM' <Latency = 1> <II = 1> <Delay = 0.88> <Storage> <Opcode : 'load' 'store'> <Ports = 2> <Width = 16> <Depth = 100> <RAM>
+
+State 44 <SV = 43> <Delay = 2.40>
+ST_44 : Operation 414 [1/1] (0.00ns)   --->   "%counts_addr_82 = getelementptr i16 %counts, i64 0, i64 82" [src/processing.cpp:60]   --->   Operation 414 'getelementptr' 'counts_addr_82' <Predicate = true> <Delay = 0.00>
+ST_44 : Operation 415 [1/1] (1.09ns) (share mux size 52)   --->   "%muxLogicRAMData_to_store_ln60 = muxlogic i16 0"   --->   Operation 415 'muxlogic' 'muxLogicRAMData_to_store_ln60' <Predicate = true> <Delay = 1.09>
+ST_44 : Operation 416 [1/1] (1.09ns) (share mux size 52)   --->   "%muxLogicRAMAddr_to_store_ln60 = muxlogic i7 %counts_addr_82"   --->   Operation 416 'muxlogic' 'muxLogicRAMAddr_to_store_ln60' <Predicate = true> <Delay = 1.09>
+ST_44 : Operation 417 [1/1] ( I:0.62ns O:0.62ns )   --->   "%store_ln60 = store i16 0, i7 %counts_addr_82" [src/processing.cpp:60]   --->   Operation 417 'store' 'store_ln60' <Predicate = true> <Delay = 0.62> <CoreInst = "RAM">   --->   Core 86 'RAM' <Latency = 1> <II = 1> <Delay = 0.88> <Storage> <Opcode : 'load' 'store'> <Ports = 2> <Width = 16> <Depth = 100> <RAM>
+ST_44 : Operation 418 [1/1] (0.00ns)   --->   "%counts_addr_83 = getelementptr i16 %counts, i64 0, i64 83" [src/processing.cpp:60]   --->   Operation 418 'getelementptr' 'counts_addr_83' <Predicate = true> <Delay = 0.00>
+ST_44 : Operation 419 [1/1] (1.09ns) (share mux size 52)   --->   "%muxLogicRAMData_to_store_ln60 = muxlogic i16 0"   --->   Operation 419 'muxlogic' 'muxLogicRAMData_to_store_ln60' <Predicate = true> <Delay = 1.09>
+ST_44 : Operation 420 [1/1] (1.09ns) (share mux size 52)   --->   "%muxLogicRAMAddr_to_store_ln60 = muxlogic i7 %counts_addr_83"   --->   Operation 420 'muxlogic' 'muxLogicRAMAddr_to_store_ln60' <Predicate = true> <Delay = 1.09>
+ST_44 : Operation 421 [1/1] ( I:0.62ns O:0.62ns )   --->   "%store_ln60 = store i16 0, i7 %counts_addr_83" [src/processing.cpp:60]   --->   Operation 421 'store' 'store_ln60' <Predicate = true> <Delay = 0.62> <CoreInst = "RAM">   --->   Core 86 'RAM' <Latency = 1> <II = 1> <Delay = 0.88> <Storage> <Opcode : 'load' 'store'> <Ports = 2> <Width = 16> <Depth = 100> <RAM>
+
+State 45 <SV = 44> <Delay = 2.40>
+ST_45 : Operation 422 [1/1] (0.00ns)   --->   "%counts_addr_84 = getelementptr i16 %counts, i64 0, i64 84" [src/processing.cpp:60]   --->   Operation 422 'getelementptr' 'counts_addr_84' <Predicate = true> <Delay = 0.00>
+ST_45 : Operation 423 [1/1] (1.09ns) (share mux size 52)   --->   "%muxLogicRAMData_to_store_ln60 = muxlogic i16 0"   --->   Operation 423 'muxlogic' 'muxLogicRAMData_to_store_ln60' <Predicate = true> <Delay = 1.09>
+ST_45 : Operation 424 [1/1] (1.09ns) (share mux size 52)   --->   "%muxLogicRAMAddr_to_store_ln60 = muxlogic i7 %counts_addr_84"   --->   Operation 424 'muxlogic' 'muxLogicRAMAddr_to_store_ln60' <Predicate = true> <Delay = 1.09>
+ST_45 : Operation 425 [1/1] ( I:0.62ns O:0.62ns )   --->   "%store_ln60 = store i16 0, i7 %counts_addr_84" [src/processing.cpp:60]   --->   Operation 425 'store' 'store_ln60' <Predicate = true> <Delay = 0.62> <CoreInst = "RAM">   --->   Core 86 'RAM' <Latency = 1> <II = 1> <Delay = 0.88> <Storage> <Opcode : 'load' 'store'> <Ports = 2> <Width = 16> <Depth = 100> <RAM>
+ST_45 : Operation 426 [1/1] (0.00ns)   --->   "%counts_addr_85 = getelementptr i16 %counts, i64 0, i64 85" [src/processing.cpp:60]   --->   Operation 426 'getelementptr' 'counts_addr_85' <Predicate = true> <Delay = 0.00>
+ST_45 : Operation 427 [1/1] (1.09ns) (share mux size 52)   --->   "%muxLogicRAMData_to_store_ln60 = muxlogic i16 0"   --->   Operation 427 'muxlogic' 'muxLogicRAMData_to_store_ln60' <Predicate = true> <Delay = 1.09>
+ST_45 : Operation 428 [1/1] (1.09ns) (share mux size 52)   --->   "%muxLogicRAMAddr_to_store_ln60 = muxlogic i7 %counts_addr_85"   --->   Operation 428 'muxlogic' 'muxLogicRAMAddr_to_store_ln60' <Predicate = true> <Delay = 1.09>
+ST_45 : Operation 429 [1/1] ( I:0.62ns O:0.62ns )   --->   "%store_ln60 = store i16 0, i7 %counts_addr_85" [src/processing.cpp:60]   --->   Operation 429 'store' 'store_ln60' <Predicate = true> <Delay = 0.62> <CoreInst = "RAM">   --->   Core 86 'RAM' <Latency = 1> <II = 1> <Delay = 0.88> <Storage> <Opcode : 'load' 'store'> <Ports = 2> <Width = 16> <Depth = 100> <RAM>
+
+State 46 <SV = 45> <Delay = 2.40>
+ST_46 : Operation 430 [1/1] (0.00ns)   --->   "%counts_addr_86 = getelementptr i16 %counts, i64 0, i64 86" [src/processing.cpp:60]   --->   Operation 430 'getelementptr' 'counts_addr_86' <Predicate = true> <Delay = 0.00>
+ST_46 : Operation 431 [1/1] (1.09ns) (share mux size 52)   --->   "%muxLogicRAMData_to_store_ln60 = muxlogic i16 0"   --->   Operation 431 'muxlogic' 'muxLogicRAMData_to_store_ln60' <Predicate = true> <Delay = 1.09>
+ST_46 : Operation 432 [1/1] (1.09ns) (share mux size 52)   --->   "%muxLogicRAMAddr_to_store_ln60 = muxlogic i7 %counts_addr_86"   --->   Operation 432 'muxlogic' 'muxLogicRAMAddr_to_store_ln60' <Predicate = true> <Delay = 1.09>
+ST_46 : Operation 433 [1/1] ( I:0.62ns O:0.62ns )   --->   "%store_ln60 = store i16 0, i7 %counts_addr_86" [src/processing.cpp:60]   --->   Operation 433 'store' 'store_ln60' <Predicate = true> <Delay = 0.62> <CoreInst = "RAM">   --->   Core 86 'RAM' <Latency = 1> <II = 1> <Delay = 0.88> <Storage> <Opcode : 'load' 'store'> <Ports = 2> <Width = 16> <Depth = 100> <RAM>
+ST_46 : Operation 434 [1/1] (0.00ns)   --->   "%counts_addr_87 = getelementptr i16 %counts, i64 0, i64 87" [src/processing.cpp:60]   --->   Operation 434 'getelementptr' 'counts_addr_87' <Predicate = true> <Delay = 0.00>
+ST_46 : Operation 435 [1/1] (1.09ns) (share mux size 52)   --->   "%muxLogicRAMData_to_store_ln60 = muxlogic i16 0"   --->   Operation 435 'muxlogic' 'muxLogicRAMData_to_store_ln60' <Predicate = true> <Delay = 1.09>
+ST_46 : Operation 436 [1/1] (1.09ns) (share mux size 52)   --->   "%muxLogicRAMAddr_to_store_ln60 = muxlogic i7 %counts_addr_87"   --->   Operation 436 'muxlogic' 'muxLogicRAMAddr_to_store_ln60' <Predicate = true> <Delay = 1.09>
+ST_46 : Operation 437 [1/1] ( I:0.62ns O:0.62ns )   --->   "%store_ln60 = store i16 0, i7 %counts_addr_87" [src/processing.cpp:60]   --->   Operation 437 'store' 'store_ln60' <Predicate = true> <Delay = 0.62> <CoreInst = "RAM">   --->   Core 86 'RAM' <Latency = 1> <II = 1> <Delay = 0.88> <Storage> <Opcode : 'load' 'store'> <Ports = 2> <Width = 16> <Depth = 100> <RAM>
+
+State 47 <SV = 46> <Delay = 2.40>
+ST_47 : Operation 438 [1/1] (0.00ns)   --->   "%counts_addr_88 = getelementptr i16 %counts, i64 0, i64 88" [src/processing.cpp:60]   --->   Operation 438 'getelementptr' 'counts_addr_88' <Predicate = true> <Delay = 0.00>
+ST_47 : Operation 439 [1/1] (1.09ns) (share mux size 52)   --->   "%muxLogicRAMData_to_store_ln60 = muxlogic i16 0"   --->   Operation 439 'muxlogic' 'muxLogicRAMData_to_store_ln60' <Predicate = true> <Delay = 1.09>
+ST_47 : Operation 440 [1/1] (1.09ns) (share mux size 52)   --->   "%muxLogicRAMAddr_to_store_ln60 = muxlogic i7 %counts_addr_88"   --->   Operation 440 'muxlogic' 'muxLogicRAMAddr_to_store_ln60' <Predicate = true> <Delay = 1.09>
+ST_47 : Operation 441 [1/1] ( I:0.62ns O:0.62ns )   --->   "%store_ln60 = store i16 0, i7 %counts_addr_88" [src/processing.cpp:60]   --->   Operation 441 'store' 'store_ln60' <Predicate = true> <Delay = 0.62> <CoreInst = "RAM">   --->   Core 86 'RAM' <Latency = 1> <II = 1> <Delay = 0.88> <Storage> <Opcode : 'load' 'store'> <Ports = 2> <Width = 16> <Depth = 100> <RAM>
+ST_47 : Operation 442 [1/1] (0.00ns)   --->   "%counts_addr_89 = getelementptr i16 %counts, i64 0, i64 89" [src/processing.cpp:60]   --->   Operation 442 'getelementptr' 'counts_addr_89' <Predicate = true> <Delay = 0.00>
+ST_47 : Operation 443 [1/1] (1.09ns) (share mux size 52)   --->   "%muxLogicRAMData_to_store_ln60 = muxlogic i16 0"   --->   Operation 443 'muxlogic' 'muxLogicRAMData_to_store_ln60' <Predicate = true> <Delay = 1.09>
+ST_47 : Operation 444 [1/1] (1.09ns) (share mux size 52)   --->   "%muxLogicRAMAddr_to_store_ln60 = muxlogic i7 %counts_addr_89"   --->   Operation 444 'muxlogic' 'muxLogicRAMAddr_to_store_ln60' <Predicate = true> <Delay = 1.09>
+ST_47 : Operation 445 [1/1] ( I:0.62ns O:0.62ns )   --->   "%store_ln60 = store i16 0, i7 %counts_addr_89" [src/processing.cpp:60]   --->   Operation 445 'store' 'store_ln60' <Predicate = true> <Delay = 0.62> <CoreInst = "RAM">   --->   Core 86 'RAM' <Latency = 1> <II = 1> <Delay = 0.88> <Storage> <Opcode : 'load' 'store'> <Ports = 2> <Width = 16> <Depth = 100> <RAM>
+
+State 48 <SV = 47> <Delay = 2.40>
+ST_48 : Operation 446 [1/1] (0.00ns)   --->   "%counts_addr_90 = getelementptr i16 %counts, i64 0, i64 90" [src/processing.cpp:60]   --->   Operation 446 'getelementptr' 'counts_addr_90' <Predicate = true> <Delay = 0.00>
+ST_48 : Operation 447 [1/1] (1.09ns) (share mux size 52)   --->   "%muxLogicRAMData_to_store_ln60 = muxlogic i16 0"   --->   Operation 447 'muxlogic' 'muxLogicRAMData_to_store_ln60' <Predicate = true> <Delay = 1.09>
+ST_48 : Operation 448 [1/1] (1.09ns) (share mux size 52)   --->   "%muxLogicRAMAddr_to_store_ln60 = muxlogic i7 %counts_addr_90"   --->   Operation 448 'muxlogic' 'muxLogicRAMAddr_to_store_ln60' <Predicate = true> <Delay = 1.09>
+ST_48 : Operation 449 [1/1] ( I:0.62ns O:0.62ns )   --->   "%store_ln60 = store i16 0, i7 %counts_addr_90" [src/processing.cpp:60]   --->   Operation 449 'store' 'store_ln60' <Predicate = true> <Delay = 0.62> <CoreInst = "RAM">   --->   Core 86 'RAM' <Latency = 1> <II = 1> <Delay = 0.88> <Storage> <Opcode : 'load' 'store'> <Ports = 2> <Width = 16> <Depth = 100> <RAM>
+ST_48 : Operation 450 [1/1] (0.00ns)   --->   "%counts_addr_91 = getelementptr i16 %counts, i64 0, i64 91" [src/processing.cpp:60]   --->   Operation 450 'getelementptr' 'counts_addr_91' <Predicate = true> <Delay = 0.00>
+ST_48 : Operation 451 [1/1] (1.09ns) (share mux size 52)   --->   "%muxLogicRAMData_to_store_ln60 = muxlogic i16 0"   --->   Operation 451 'muxlogic' 'muxLogicRAMData_to_store_ln60' <Predicate = true> <Delay = 1.09>
+ST_48 : Operation 452 [1/1] (1.09ns) (share mux size 52)   --->   "%muxLogicRAMAddr_to_store_ln60 = muxlogic i7 %counts_addr_91"   --->   Operation 452 'muxlogic' 'muxLogicRAMAddr_to_store_ln60' <Predicate = true> <Delay = 1.09>
+ST_48 : Operation 453 [1/1] ( I:0.62ns O:0.62ns )   --->   "%store_ln60 = store i16 0, i7 %counts_addr_91" [src/processing.cpp:60]   --->   Operation 453 'store' 'store_ln60' <Predicate = true> <Delay = 0.62> <CoreInst = "RAM">   --->   Core 86 'RAM' <Latency = 1> <II = 1> <Delay = 0.88> <Storage> <Opcode : 'load' 'store'> <Ports = 2> <Width = 16> <Depth = 100> <RAM>
+
+State 49 <SV = 48> <Delay = 2.40>
+ST_49 : Operation 454 [1/1] (0.00ns)   --->   "%counts_addr_92 = getelementptr i16 %counts, i64 0, i64 92" [src/processing.cpp:60]   --->   Operation 454 'getelementptr' 'counts_addr_92' <Predicate = true> <Delay = 0.00>
+ST_49 : Operation 455 [1/1] (1.09ns) (share mux size 52)   --->   "%muxLogicRAMData_to_store_ln60 = muxlogic i16 0"   --->   Operation 455 'muxlogic' 'muxLogicRAMData_to_store_ln60' <Predicate = true> <Delay = 1.09>
+ST_49 : Operation 456 [1/1] (1.09ns) (share mux size 52)   --->   "%muxLogicRAMAddr_to_store_ln60 = muxlogic i7 %counts_addr_92"   --->   Operation 456 'muxlogic' 'muxLogicRAMAddr_to_store_ln60' <Predicate = true> <Delay = 1.09>
+ST_49 : Operation 457 [1/1] ( I:0.62ns O:0.62ns )   --->   "%store_ln60 = store i16 0, i7 %counts_addr_92" [src/processing.cpp:60]   --->   Operation 457 'store' 'store_ln60' <Predicate = true> <Delay = 0.62> <CoreInst = "RAM">   --->   Core 86 'RAM' <Latency = 1> <II = 1> <Delay = 0.88> <Storage> <Opcode : 'load' 'store'> <Ports = 2> <Width = 16> <Depth = 100> <RAM>
+ST_49 : Operation 458 [1/1] (0.00ns)   --->   "%counts_addr_93 = getelementptr i16 %counts, i64 0, i64 93" [src/processing.cpp:60]   --->   Operation 458 'getelementptr' 'counts_addr_93' <Predicate = true> <Delay = 0.00>
+ST_49 : Operation 459 [1/1] (1.09ns) (share mux size 52)   --->   "%muxLogicRAMData_to_store_ln60 = muxlogic i16 0"   --->   Operation 459 'muxlogic' 'muxLogicRAMData_to_store_ln60' <Predicate = true> <Delay = 1.09>
+ST_49 : Operation 460 [1/1] (1.09ns) (share mux size 52)   --->   "%muxLogicRAMAddr_to_store_ln60 = muxlogic i7 %counts_addr_93"   --->   Operation 460 'muxlogic' 'muxLogicRAMAddr_to_store_ln60' <Predicate = true> <Delay = 1.09>
+ST_49 : Operation 461 [1/1] ( I:0.62ns O:0.62ns )   --->   "%store_ln60 = store i16 0, i7 %counts_addr_93" [src/processing.cpp:60]   --->   Operation 461 'store' 'store_ln60' <Predicate = true> <Delay = 0.62> <CoreInst = "RAM">   --->   Core 86 'RAM' <Latency = 1> <II = 1> <Delay = 0.88> <Storage> <Opcode : 'load' 'store'> <Ports = 2> <Width = 16> <Depth = 100> <RAM>
+
+State 50 <SV = 49> <Delay = 2.40>
+ST_50 : Operation 462 [1/1] (0.00ns)   --->   "%counts_addr_94 = getelementptr i16 %counts, i64 0, i64 94" [src/processing.cpp:60]   --->   Operation 462 'getelementptr' 'counts_addr_94' <Predicate = true> <Delay = 0.00>
+ST_50 : Operation 463 [1/1] (1.09ns) (share mux size 52)   --->   "%muxLogicRAMData_to_store_ln60 = muxlogic i16 0"   --->   Operation 463 'muxlogic' 'muxLogicRAMData_to_store_ln60' <Predicate = true> <Delay = 1.09>
+ST_50 : Operation 464 [1/1] (1.09ns) (share mux size 52)   --->   "%muxLogicRAMAddr_to_store_ln60 = muxlogic i7 %counts_addr_94"   --->   Operation 464 'muxlogic' 'muxLogicRAMAddr_to_store_ln60' <Predicate = true> <Delay = 1.09>
+ST_50 : Operation 465 [1/1] ( I:0.62ns O:0.62ns )   --->   "%store_ln60 = store i16 0, i7 %counts_addr_94" [src/processing.cpp:60]   --->   Operation 465 'store' 'store_ln60' <Predicate = true> <Delay = 0.62> <CoreInst = "RAM">   --->   Core 86 'RAM' <Latency = 1> <II = 1> <Delay = 0.88> <Storage> <Opcode : 'load' 'store'> <Ports = 2> <Width = 16> <Depth = 100> <RAM>
+ST_50 : Operation 466 [1/1] (0.00ns)   --->   "%counts_addr_95 = getelementptr i16 %counts, i64 0, i64 95" [src/processing.cpp:60]   --->   Operation 466 'getelementptr' 'counts_addr_95' <Predicate = true> <Delay = 0.00>
+ST_50 : Operation 467 [1/1] (1.09ns) (share mux size 52)   --->   "%muxLogicRAMData_to_store_ln60 = muxlogic i16 0"   --->   Operation 467 'muxlogic' 'muxLogicRAMData_to_store_ln60' <Predicate = true> <Delay = 1.09>
+ST_50 : Operation 468 [1/1] (1.09ns) (share mux size 52)   --->   "%muxLogicRAMAddr_to_store_ln60 = muxlogic i7 %counts_addr_95"   --->   Operation 468 'muxlogic' 'muxLogicRAMAddr_to_store_ln60' <Predicate = true> <Delay = 1.09>
+ST_50 : Operation 469 [1/1] ( I:0.62ns O:0.62ns )   --->   "%store_ln60 = store i16 0, i7 %counts_addr_95" [src/processing.cpp:60]   --->   Operation 469 'store' 'store_ln60' <Predicate = true> <Delay = 0.62> <CoreInst = "RAM">   --->   Core 86 'RAM' <Latency = 1> <II = 1> <Delay = 0.88> <Storage> <Opcode : 'load' 'store'> <Ports = 2> <Width = 16> <Depth = 100> <RAM>
+
+State 51 <SV = 50> <Delay = 2.40>
+ST_51 : Operation 470 [1/1] (0.00ns)   --->   "%counts_addr_96 = getelementptr i16 %counts, i64 0, i64 96" [src/processing.cpp:60]   --->   Operation 470 'getelementptr' 'counts_addr_96' <Predicate = true> <Delay = 0.00>
+ST_51 : Operation 471 [1/1] (1.09ns) (share mux size 52)   --->   "%muxLogicRAMData_to_store_ln60 = muxlogic i16 0"   --->   Operation 471 'muxlogic' 'muxLogicRAMData_to_store_ln60' <Predicate = true> <Delay = 1.09>
+ST_51 : Operation 472 [1/1] (1.09ns) (share mux size 52)   --->   "%muxLogicRAMAddr_to_store_ln60 = muxlogic i7 %counts_addr_96"   --->   Operation 472 'muxlogic' 'muxLogicRAMAddr_to_store_ln60' <Predicate = true> <Delay = 1.09>
+ST_51 : Operation 473 [1/1] ( I:0.62ns O:0.62ns )   --->   "%store_ln60 = store i16 0, i7 %counts_addr_96" [src/processing.cpp:60]   --->   Operation 473 'store' 'store_ln60' <Predicate = true> <Delay = 0.62> <CoreInst = "RAM">   --->   Core 86 'RAM' <Latency = 1> <II = 1> <Delay = 0.88> <Storage> <Opcode : 'load' 'store'> <Ports = 2> <Width = 16> <Depth = 100> <RAM>
+ST_51 : Operation 474 [1/1] (0.00ns)   --->   "%counts_addr_97 = getelementptr i16 %counts, i64 0, i64 97" [src/processing.cpp:60]   --->   Operation 474 'getelementptr' 'counts_addr_97' <Predicate = true> <Delay = 0.00>
+ST_51 : Operation 475 [1/1] (1.09ns) (share mux size 52)   --->   "%muxLogicRAMData_to_store_ln60 = muxlogic i16 0"   --->   Operation 475 'muxlogic' 'muxLogicRAMData_to_store_ln60' <Predicate = true> <Delay = 1.09>
+ST_51 : Operation 476 [1/1] (1.09ns) (share mux size 52)   --->   "%muxLogicRAMAddr_to_store_ln60 = muxlogic i7 %counts_addr_97"   --->   Operation 476 'muxlogic' 'muxLogicRAMAddr_to_store_ln60' <Predicate = true> <Delay = 1.09>
+ST_51 : Operation 477 [1/1] ( I:0.62ns O:0.62ns )   --->   "%store_ln60 = store i16 0, i7 %counts_addr_97" [src/processing.cpp:60]   --->   Operation 477 'store' 'store_ln60' <Predicate = true> <Delay = 0.62> <CoreInst = "RAM">   --->   Core 86 'RAM' <Latency = 1> <II = 1> <Delay = 0.88> <Storage> <Opcode : 'load' 'store'> <Ports = 2> <Width = 16> <Depth = 100> <RAM>
+
+State 52 <SV = 51> <Delay = 2.40>
+ST_52 : Operation 478 [1/1] (0.00ns)   --->   "%counts_addr_98 = getelementptr i16 %counts, i64 0, i64 98" [src/processing.cpp:60]   --->   Operation 478 'getelementptr' 'counts_addr_98' <Predicate = true> <Delay = 0.00>
+ST_52 : Operation 479 [1/1] (1.09ns) (share mux size 52)   --->   "%muxLogicRAMData_to_store_ln60 = muxlogic i16 0"   --->   Operation 479 'muxlogic' 'muxLogicRAMData_to_store_ln60' <Predicate = true> <Delay = 1.09>
+ST_52 : Operation 480 [1/1] (1.09ns) (share mux size 52)   --->   "%muxLogicRAMAddr_to_store_ln60 = muxlogic i7 %counts_addr_98"   --->   Operation 480 'muxlogic' 'muxLogicRAMAddr_to_store_ln60' <Predicate = true> <Delay = 1.09>
+ST_52 : Operation 481 [1/1] ( I:0.62ns O:0.62ns )   --->   "%store_ln60 = store i16 0, i7 %counts_addr_98" [src/processing.cpp:60]   --->   Operation 481 'store' 'store_ln60' <Predicate = true> <Delay = 0.62> <CoreInst = "RAM">   --->   Core 86 'RAM' <Latency = 1> <II = 1> <Delay = 0.88> <Storage> <Opcode : 'load' 'store'> <Ports = 2> <Width = 16> <Depth = 100> <RAM>
+ST_52 : Operation 482 [1/1] (0.00ns)   --->   "%counts_addr_99 = getelementptr i16 %counts, i64 0, i64 99" [src/processing.cpp:60]   --->   Operation 482 'getelementptr' 'counts_addr_99' <Predicate = true> <Delay = 0.00>
+ST_52 : Operation 483 [1/1] (1.09ns) (share mux size 52)   --->   "%muxLogicRAMData_to_store_ln60 = muxlogic i16 0"   --->   Operation 483 'muxlogic' 'muxLogicRAMData_to_store_ln60' <Predicate = true> <Delay = 1.09>
+ST_52 : Operation 484 [1/1] (1.09ns) (share mux size 52)   --->   "%muxLogicRAMAddr_to_store_ln60 = muxlogic i7 %counts_addr_99"   --->   Operation 484 'muxlogic' 'muxLogicRAMAddr_to_store_ln60' <Predicate = true> <Delay = 1.09>
+ST_52 : Operation 485 [1/1] ( I:0.62ns O:0.62ns )   --->   "%store_ln60 = store i16 0, i7 %counts_addr_99" [src/processing.cpp:60]   --->   Operation 485 'store' 'store_ln60' <Predicate = true> <Delay = 0.62> <CoreInst = "RAM">   --->   Core 86 'RAM' <Latency = 1> <II = 1> <Delay = 0.88> <Storage> <Opcode : 'load' 'store'> <Ports = 2> <Width = 16> <Depth = 100> <RAM>
+
+State 53 <SV = 52> <Delay = 0.00>
+ST_53 : Operation 486 [2/2] (0.00ns)   --->   "%call_ln50 = call void @mask_generator_Pipeline_VITIS_LOOP_63_3, i32 %powers, i34 %hi, i34 %hi, i16 %counts" [src/processing.cpp:50]   --->   Operation 486 'call' 'call_ln50' <Predicate = true> <Delay = 0.00> <CoreType = "Generic">   --->   Generic Core
+
+State 54 <SV = 53> <Delay = 0.00>
+ST_54 : Operation 487 [1/2] (0.00ns)   --->   "%call_ln50 = call void @mask_generator_Pipeline_VITIS_LOOP_63_3, i32 %powers, i34 %hi, i34 %hi, i16 %counts" [src/processing.cpp:50]   --->   Operation 487 'call' 'call_ln50' <Predicate = true> <Delay = 0.00> <CoreType = "Generic">   --->   Generic Core
+
+State 55 <SV = 54> <Delay = 0.00>
+ST_55 : Operation 488 [2/2] (0.00ns)   --->   "%call_ln0 = call void @mask_generator_Pipeline_VITIS_LOOP_77_4, i16 %counts, i31 %best_bin_loc, i16 %best_count_loc"   --->   Operation 488 'call' 'call_ln0' <Predicate = true> <Delay = 0.00> <CoreType = "Generic">   --->   Generic Core
+
+State 56 <SV = 55> <Delay = 0.00>
+ST_56 : Operation 489 [1/2] (0.00ns)   --->   "%call_ln0 = call void @mask_generator_Pipeline_VITIS_LOOP_77_4, i16 %counts, i31 %best_bin_loc, i16 %best_count_loc"   --->   Operation 489 'call' 'call_ln0' <Predicate = true> <Delay = 0.00> <CoreType = "Generic">   --->   Generic Core
+
+State 57 <SV = 56> <Delay = 0.64>
+ST_57 : Operation 490 [1/1] (0.00ns)   --->   "%best_count_loc_load = load i16 %best_count_loc"   --->   Operation 490 'load' 'best_count_loc_load' <Predicate = true> <Delay = 0.00>
+ST_57 : Operation 491 [1/1] (0.64ns)   --->   "%icmp_ln88 = icmp_eq  i16 %best_count_loc_load, i16 0" [src/processing.cpp:88]   --->   Operation 491 'icmp' 'icmp_ln88' <Predicate = true> <Delay = 0.64> <CoreInst = "ICmp_EQ">   --->   Core 156 'ICmp_EQ' <Latency = 0> <II = 1> <Delay = 0.64> <FuncUnit> <Opcode : 'seteq' 'setne'> <InPorts = 2> <OutPorts = 1>
+
+State 58 <SV = 57> <Delay = 2.58>
+ST_58 : Operation 492 [1/1] (0.00ns)   --->   "%best_bin_loc_load = load i31 %best_bin_loc" [src/processing.cpp:87]   --->   Operation 492 'load' 'best_bin_loc_load' <Predicate = (!icmp_ln88)> <Delay = 0.00>
+ST_58 : Operation 493 [1/1] (0.00ns)   --->   "%or_ln = bitconcatenate i32 @_ssdm_op_BitConcatenate.i32.i31.i1, i31 %best_bin_loc_load, i1 1" [src/processing.cpp:87]   --->   Operation 493 'bitconcatenate' 'or_ln' <Predicate = (!icmp_ln88)> <Delay = 0.00>
+ST_58 : Operation 494 [1/1] (0.00ns)   --->   "%sext_ln87 = sext i32 %or_ln" [src/processing.cpp:87]   --->   Operation 494 'sext' 'sext_ln87' <Predicate = (!icmp_ln88)> <Delay = 0.00>
+ST_58 : Operation 495 [1/1] (0.00ns)   --->   "%zext_ln87 = zext i64 %sext_ln87" [src/processing.cpp:87]   --->   Operation 495 'zext' 'zext_ln87' <Predicate = (!icmp_ln88)> <Delay = 0.00>
+ST_58 : Operation 496 [1/1] (0.00ns)   --->   "%zext_ln87_1 = zext i34 %hi" [src/processing.cpp:87]   --->   Operation 496 'zext' 'zext_ln87_1' <Predicate = (!icmp_ln88)> <Delay = 0.00>
+ST_58 : Operation 497 [1/1] (0.00ns)   --->   "%muxLogicI0_to_mul_ln87 = muxlogic i98 %zext_ln87"   --->   Operation 497 'muxlogic' 'muxLogicI0_to_mul_ln87' <Predicate = (!icmp_ln88)> <Delay = 0.00>
+ST_58 : Operation 498 [1/1] (0.00ns)   --->   "%muxLogicI1_to_mul_ln87 = muxlogic i98 %zext_ln87_1"   --->   Operation 498 'muxlogic' 'muxLogicI1_to_mul_ln87' <Predicate = (!icmp_ln88)> <Delay = 0.00>
+ST_58 : Operation 499 [2/2] (2.24ns)   --->   "%mul_ln87 = mul i98 %zext_ln87, i98 %zext_ln87_1" [src/processing.cpp:87]   --->   Operation 499 'mul' 'mul_ln87' <Predicate = (!icmp_ln88)> <Delay = 2.24> <CoreInst = "Multiplier">   --->   Core 3 'Multiplier' <Latency = 1> <II = 1> <Delay = 2.24> <FuncUnit> <Opcode : 'mul'> <InPorts = 2> <OutPorts = 1>
+
+State 59 <SV = 58> <Delay = 2.89>
+ST_59 : Operation 500 [1/2] (1.73ns)   --->   "%mul_ln87 = mul i98 %zext_ln87, i98 %zext_ln87_1" [src/processing.cpp:87]   --->   Operation 500 'mul' 'mul_ln87' <Predicate = (!icmp_ln88)> <Delay = 1.73> <CoreInst = "Multiplier">   --->   Core 3 'Multiplier' <Latency = 1> <II = 1> <Delay = 2.24> <FuncUnit> <Opcode : 'mul'> <InPorts = 2> <OutPorts = 1>
+ST_59 : Operation 501 [1/1] (0.00ns)   --->   "%zext_ln87_2 = zext i98 %mul_ln87" [src/processing.cpp:87]   --->   Operation 501 'zext' 'zext_ln87_2' <Predicate = (!icmp_ln88)> <Delay = 0.00>
+ST_59 : Operation 502 [1/1] (0.00ns)   --->   "%muxLogicI0_to_mul_ln87_1 = muxlogic i170 %zext_ln87_2"   --->   Operation 502 'muxlogic' 'muxLogicI0_to_mul_ln87_1' <Predicate = (!icmp_ln88)> <Delay = 0.00>
+ST_59 : Operation 503 [1/1] (0.00ns)   --->   "%muxLogicI1_to_mul_ln87_1 = muxlogic i170 405648192073033408478945025721"   --->   Operation 503 'muxlogic' 'muxLogicI1_to_mul_ln87_1' <Predicate = (!icmp_ln88)> <Delay = 0.00>
+ST_59 : Operation 504 [5/5] (0.83ns)   --->   "%mul_ln87_1 = mul i170 %zext_ln87_2, i170 405648192073033408478945025721" [src/processing.cpp:87]   --->   Operation 504 'mul' 'mul_ln87_1' <Predicate = (!icmp_ln88)> <Delay = 0.83> <CoreInst = "Multiplier">   --->   Core 3 'Multiplier' <Latency = 4> <II = 1> <Delay = 2.60> <FuncUnit> <Opcode : 'mul'> <InPorts = 2> <OutPorts = 1>
+
+State 60 <SV = 59> <Delay = 2.60>
+ST_60 : Operation 505 [4/5] (2.60ns)   --->   "%mul_ln87_1 = mul i170 %zext_ln87_2, i170 405648192073033408478945025721" [src/processing.cpp:87]   --->   Operation 505 'mul' 'mul_ln87_1' <Predicate = (!icmp_ln88)> <Delay = 2.60> <CoreInst = "Multiplier">   --->   Core 3 'Multiplier' <Latency = 4> <II = 1> <Delay = 2.60> <FuncUnit> <Opcode : 'mul'> <InPorts = 2> <OutPorts = 1>
+
+State 61 <SV = 60> <Delay = 2.60>
+ST_61 : Operation 506 [3/5] (2.60ns)   --->   "%mul_ln87_1 = mul i170 %zext_ln87_2, i170 405648192073033408478945025721" [src/processing.cpp:87]   --->   Operation 506 'mul' 'mul_ln87_1' <Predicate = (!icmp_ln88)> <Delay = 2.60> <CoreInst = "Multiplier">   --->   Core 3 'Multiplier' <Latency = 4> <II = 1> <Delay = 2.60> <FuncUnit> <Opcode : 'mul'> <InPorts = 2> <OutPorts = 1>
+
+State 62 <SV = 61> <Delay = 2.60>
+ST_62 : Operation 507 [2/5] (2.60ns)   --->   "%mul_ln87_1 = mul i170 %zext_ln87_2, i170 405648192073033408478945025721" [src/processing.cpp:87]   --->   Operation 507 'mul' 'mul_ln87_1' <Predicate = (!icmp_ln88)> <Delay = 2.60> <CoreInst = "Multiplier">   --->   Core 3 'Multiplier' <Latency = 4> <II = 1> <Delay = 2.60> <FuncUnit> <Opcode : 'mul'> <InPorts = 2> <OutPorts = 1>
+
+State 63 <SV = 62> <Delay = 2.12>
+ST_63 : Operation 508 [1/5] (0.66ns)   --->   "%mul_ln87_1 = mul i170 %zext_ln87_2, i170 405648192073033408478945025721" [src/processing.cpp:87]   --->   Operation 508 'mul' 'mul_ln87_1' <Predicate = (!icmp_ln88)> <Delay = 0.66> <CoreInst = "Multiplier">   --->   Core 3 'Multiplier' <Latency = 4> <II = 1> <Delay = 2.60> <FuncUnit> <Opcode : 'mul'> <InPorts = 2> <OutPorts = 1>
+ST_63 : Operation 509 [1/1] (0.00ns)   --->   "%floor_p = partselect i64 @_ssdm_op_PartSelect.i64.i170.i32.i32, i170 %mul_ln87_1, i32 106, i32 169" [src/processing.cpp:87]   --->   Operation 509 'partselect' 'floor_p' <Predicate = (!icmp_ln88)> <Delay = 0.00>
+ST_63 : Operation 510 [1/1] (0.42ns)   --->   "%floor_p_1 = select i1 %icmp_ln88, i64 %zext_ln50, i64 %floor_p" [src/processing.cpp:88]   --->   Operation 510 'select' 'floor_p_1' <Predicate = true> <Delay = 0.42> <CoreInst = "Sel">   --->   Core 77 'Sel' <Latency = 0> <II = 1> <Delay = 0.42> <FuncUnit> <Opcode : 'select'> <InPorts = 3> <OutPorts = 1>
+ST_63 : Operation 511 [1/1] (0.00ns)   --->   "%tmp_8 = bitconcatenate i67 @_ssdm_op_BitConcatenate.i67.i64.i3, i64 %floor_p_1, i3 0" [src/processing.cpp:92]   --->   Operation 511 'bitconcatenate' 'tmp_8' <Predicate = true> <Delay = 0.00>
+ST_63 : Operation 512 [1/1] (0.00ns)   --->   "%zext_ln92 = zext i67 %tmp_8" [src/processing.cpp:92]   --->   Operation 512 'zext' 'zext_ln92' <Predicate = true> <Delay = 0.00>
+ST_63 : Operation 513 [1/1] (0.00ns)   --->   "%tmp_9 = bitconcatenate i65 @_ssdm_op_BitConcatenate.i65.i64.i1, i64 %floor_p_1, i1 0" [src/processing.cpp:92]   --->   Operation 513 'bitconcatenate' 'tmp_9' <Predicate = true> <Delay = 0.00>
+ST_63 : Operation 514 [1/1] (0.00ns)   --->   "%zext_ln92_1 = zext i65 %tmp_9" [src/processing.cpp:92]   --->   Operation 514 'zext' 'zext_ln92_1' <Predicate = true> <Delay = 0.00>
+ST_63 : Operation 515 [1/1] (1.03ns)   --->   "%threshold = add i68 %zext_ln92, i68 %zext_ln92_1" [src/processing.cpp:92]   --->   Operation 515 'add' 'threshold' <Predicate = true> <Delay = 1.03> <CoreInst = "Adder">   --->   Core 1 'Adder' <Latency = 0> <II = 1> <Delay = 1.03> <FuncUnit> <Opcode : 'add' 'sub'> <InPorts = 2> <OutPorts = 1>
+ST_63 : Operation 516 [1/1] (0.00ns)   --->   "%br_ln95 = br void %for.body74" [src/processing.cpp:95]   --->   Operation 516 'br' 'br_ln95' <Predicate = true> <Delay = 0.00>
+
+State 64 <SV = 63> <Delay = 2.09>
+ST_64 : Operation 517 [1/1] (0.00ns)   --->   "%k = load i12 %k_1" [src/processing.cpp:95]   --->   Operation 517 'load' 'k' <Predicate = true> <Delay = 0.00>
+ST_64 : Operation 518 [1/1] (0.00ns)   --->   "%agg_result_0_load = load i2048 %agg_result_0"   --->   Operation 518 'load' 'agg_result_0_load' <Predicate = true> <Delay = 0.00>
+ST_64 : Operation 519 [1/1] (0.77ns)   --->   "%add_ln95 = add i12 %k, i12 1" [src/processing.cpp:95]   --->   Operation 519 'add' 'add_ln95' <Predicate = true> <Delay = 0.77> <CoreInst = "Adder">   --->   Core 1 'Adder' <Latency = 0> <II = 1> <Delay = 0.77> <FuncUnit> <Opcode : 'add' 'sub'> <InPorts = 2> <OutPorts = 1>
+ST_64 : Operation 520 [1/1] (0.62ns)   --->   "%icmp_ln95 = icmp_eq  i12 %k, i12 2048" [src/processing.cpp:95]   --->   Operation 520 'icmp' 'icmp_ln95' <Predicate = true> <Delay = 0.62> <CoreInst = "ICmp_EQ">   --->   Core 156 'ICmp_EQ' <Latency = 0> <II = 1> <Delay = 0.62> <FuncUnit> <Opcode : 'seteq' 'setne'> <InPorts = 2> <OutPorts = 1>
+ST_64 : Operation 521 [1/1] (0.00ns)   --->   "%speclooptripcount_ln0 = speclooptripcount void @_ssdm_op_SpecLoopTripCount, i64 2048, i64 2048, i64 2048"   --->   Operation 521 'speclooptripcount' 'speclooptripcount_ln0' <Predicate = true> <Delay = 0.00>
+ST_64 : Operation 522 [1/1] (0.00ns)   --->   "%br_ln95 = br i1 %icmp_ln95, void %for.body74.split_ifconv, void %cleanup118.loopexit" [src/processing.cpp:95]   --->   Operation 522 'br' 'br_ln95' <Predicate = true> <Delay = 0.00>
+ST_64 : Operation 523 [1/1] (0.00ns)   --->   "%zext_ln95 = zext i12 %k" [src/processing.cpp:95]   --->   Operation 523 'zext' 'zext_ln95' <Predicate = (!icmp_ln95)> <Delay = 0.00>
+ST_64 : Operation 524 [1/1] (0.00ns)   --->   "%powers_addr = getelementptr i32 %powers, i64 0, i64 %zext_ln95" [src/processing.cpp:96]   --->   Operation 524 'getelementptr' 'powers_addr' <Predicate = (!icmp_ln95)> <Delay = 0.00>
+ST_64 : Operation 525 [1/1] (0.42ns) (share mux size 2)   --->   "%muxLogicRAMAddr_to_powers_load = muxlogic i11 %powers_addr"   --->   Operation 525 'muxlogic' 'muxLogicRAMAddr_to_powers_load' <Predicate = (!icmp_ln95)> <Delay = 0.42>
+ST_64 : Operation 526 [2/2] (0.74ns)   --->   "%powers_load = load i11 %powers_addr" [src/processing.cpp:96]   --->   Operation 526 'load' 'powers_load' <Predicate = (!icmp_ln95)> <Delay = 0.74> <CoreInst = "RAM">   --->   Core 86 'RAM' <Latency = 1> <II = 1> <Delay = 0.87> <Storage> <Opcode : 'load' 'store'> <Ports = 2> <Width = 32> <Depth = 2048> <RAM>
+ST_64 : Operation 527 [1/1] (0.00ns)   --->   "%lo = trunc i12 %k" [src/processing.cpp:100]   --->   Operation 527 'trunc' 'lo' <Predicate = (!icmp_ln95)> <Delay = 0.00>
+ST_64 : Operation 528 [1/1] (0.39ns)   --->   "%store_ln95 = store i12 %add_ln95, i12 %k_1" [src/processing.cpp:95]   --->   Operation 528 'store' 'store_ln95' <Predicate = (!icmp_ln95)> <Delay = 0.39>
+ST_64 : Operation 529 [1/1] (0.62ns)   --->   "%br_ln0 = br void %cleanup118"   --->   Operation 529 'br' 'br_ln0' <Predicate = (icmp_ln95)> <Delay = 0.62>
+
+State 65 <SV = 64> <Delay = 1.92>
+ST_65 : Operation 530 [1/2] ( I:0.87ns O:0.87ns )   --->   "%powers_load = load i11 %powers_addr" [src/processing.cpp:96]   --->   Operation 530 'load' 'powers_load' <Predicate = true> <Delay = 0.87> <CoreInst = "RAM">   --->   Core 86 'RAM' <Latency = 1> <II = 1> <Delay = 0.87> <Storage> <Opcode : 'load' 'store'> <Ports = 2> <Width = 32> <Depth = 2048> <RAM>
+ST_65 : Operation 531 [1/1] (0.00ns)   --->   "%zext_ln97 = zext i32 %powers_load" [src/processing.cpp:97]   --->   Operation 531 'zext' 'zext_ln97' <Predicate = true> <Delay = 0.00>
+ST_65 : Operation 532 [1/1] (0.74ns)   --->   "%icmp_ln97 = icmp_ult  i68 %threshold, i68 %zext_ln97" [src/processing.cpp:97]   --->   Operation 532 'icmp' 'icmp_ln97' <Predicate = true> <Delay = 0.74> <CoreInst = "Cmp">   --->   Core 9 'Cmp' <Latency = 0> <II = 1> <Delay = 0.74> <FuncUnit> <Opcode : 'setle' 'setge' 'setlt' 'setgt'> <InPorts = 2> <OutPorts = 1>
+
+State 66 <SV = 65> <Delay = 2.38>
+ST_66 : Operation 533 [1/1] (0.00ns)   --->   "%p_load = load i2048 %empty" [src/processing.cpp:111]   --->   Operation 533 'load' 'p_load' <Predicate = true> <Delay = 0.00>
+ST_66 : Operation 534 [1/1] (0.00ns)   --->   "%specloopname_ln95 = specloopname void @_ssdm_op_SpecLoopName, void @empty_0" [src/processing.cpp:95]   --->   Operation 534 'specloopname' 'specloopname_ln95' <Predicate = true> <Delay = 0.00>
+ST_66 : Operation 535 [1/1] (1.04ns)   --->   "%mask = bitset i2048 @_ssdm_op_BitSet.i2048.i2048.i11.i1, i2048 %p_load, i11 %lo, i1 1" [src/processing.cpp:111]   --->   Operation 535 'bitset' 'mask' <Predicate = true> <Delay = 1.04> <CoreInst = "BitSet">   --->   Core 172 'BitSet' <Latency = 0> <II = 1> <Delay = 1.04> <FuncUnit> <Opcode : 'bitset'> <InPorts = 3> <OutPorts = 1>
+ST_66 : Operation 536 [1/1] (0.72ns)   --->   "%mask_1 = select i1 %icmp_ln97, i2048 %mask, i2048 %agg_result_0_load" [src/processing.cpp:97]   --->   Operation 536 'select' 'mask_1' <Predicate = true> <Delay = 0.72> <CoreInst = "Sel">   --->   Core 77 'Sel' <Latency = 0> <II = 1> <Delay = 0.72> <FuncUnit> <Opcode : 'select'> <InPorts = 3> <OutPorts = 1>
+ST_66 : Operation 537 [1/1] (0.72ns)   --->   "%mask_2 = select i1 %icmp_ln97, i2048 %mask, i2048 %p_load" [src/processing.cpp:97]   --->   Operation 537 'select' 'mask_2' <Predicate = true> <Delay = 0.72> <CoreInst = "Sel">   --->   Core 77 'Sel' <Latency = 0> <II = 1> <Delay = 0.72> <FuncUnit> <Opcode : 'select'> <InPorts = 3> <OutPorts = 1>
+ST_66 : Operation 538 [1/1] (0.62ns)   --->   "%store_ln97 = store i2048 %mask_1, i2048 %agg_result_0" [src/processing.cpp:97]   --->   Operation 538 'store' 'store_ln97' <Predicate = true> <Delay = 0.62>
+ST_66 : Operation 539 [1/1] (0.62ns)   --->   "%store_ln97 = store i2048 %mask_2, i2048 %empty" [src/processing.cpp:97]   --->   Operation 539 'store' 'store_ln97' <Predicate = true> <Delay = 0.62>
+ST_66 : Operation 540 [1/1] (0.00ns)   --->   "%br_ln95 = br void %for.body74" [src/processing.cpp:95]   --->   Operation 540 'br' 'br_ln95' <Predicate = true> <Delay = 0.00>
+
+State 67 <SV = 64> <Delay = 0.00>
+ST_67 : Operation 541 [1/1] (0.00ns)   --->   "%agg_result_2 = phi i2048 0, void %entry, i2048 %agg_result_0_load, void %cleanup118.loopexit"   --->   Operation 541 'phi' 'agg_result_2' <Predicate = true> <Delay = 0.00>
+ST_67 : Operation 542 [1/1] (0.00ns)   --->   "%ret_ln115 = ret i2048 %agg_result_2" [src/processing.cpp:115]   --->   Operation 542 'ret' 'ret_ln115' <Predicate = true> <Delay = 0.00>
+
+
+============================================================
++ Verbose Summary: Timing violations
+============================================================
+Target clock period: 4.000ns, clock uncertainty: 1.080ns.
+
+ <State 1>: 0.000ns
+The critical path consists of the following:
+
+ <State 2>: 1.300ns
+The critical path consists of the following:
+	'call' operation ('call_ln0') to 'mask_generator_Pipeline_VITIS_LOOP_45_1' [6]  (1.300 ns)
+
+ <State 3>: 2.726ns
+The critical path consists of the following:
+	'load' operation 43 bit ('sum_loc_load') on local variable 'sum_loc' [7]  (0.000 ns)
+	'icmp' operation 1 bit ('icmp_ln53', src/processing.cpp:53) [11]  (0.714 ns)
+	'muxlogic' operation ('muxLogicRAMAddr_to_store_ln60') [19]  (1.093 ns)
+	blocking operation 0.919 ns on control path)
+
+ <State 4>: 2.405ns
+The critical path consists of the following:
+	'getelementptr' operation 7 bit ('counts_addr_2', src/processing.cpp:60) [25]  (0.000 ns)
+		interconnect getelementptr --> muxlogic (0.393 ns)
+	'muxlogic' operation ('muxLogicRAMAddr_to_store_ln60') [27]  (1.093 ns)
+	blocking operation 0.919 ns on control path)
+
+ <State 5>: 2.405ns
+The critical path consists of the following:
+	'getelementptr' operation 7 bit ('counts_addr_4', src/processing.cpp:60) [33]  (0.000 ns)
+		interconnect getelementptr --> muxlogic (0.393 ns)
+	'muxlogic' operation ('muxLogicRAMAddr_to_store_ln60') [35]  (1.093 ns)
+	blocking operation 0.919 ns on control path)
+
+ <State 6>: 2.405ns
+The critical path consists of the following:
+	'getelementptr' operation 7 bit ('counts_addr_6', src/processing.cpp:60) [41]  (0.000 ns)
+		interconnect getelementptr --> muxlogic (0.393 ns)
+	'muxlogic' operation ('muxLogicRAMAddr_to_store_ln60') [43]  (1.093 ns)
+	blocking operation 0.919 ns on control path)
+
+ <State 7>: 2.405ns
+The critical path consists of the following:
+	'getelementptr' operation 7 bit ('counts_addr_8', src/processing.cpp:60) [49]  (0.000 ns)
+		interconnect getelementptr --> muxlogic (0.393 ns)
+	'muxlogic' operation ('muxLogicRAMAddr_to_store_ln60') [51]  (1.093 ns)
+	blocking operation 0.919 ns on control path)
+
+ <State 8>: 2.405ns
+The critical path consists of the following:
+	'getelementptr' operation 7 bit ('counts_addr_10', src/processing.cpp:60) [57]  (0.000 ns)
+		interconnect getelementptr --> muxlogic (0.393 ns)
+	'muxlogic' operation ('muxLogicRAMAddr_to_store_ln60') [59]  (1.093 ns)
+	blocking operation 0.919 ns on control path)
+
+ <State 9>: 2.405ns
+The critical path consists of the following:
+	'getelementptr' operation 7 bit ('counts_addr_12', src/processing.cpp:60) [65]  (0.000 ns)
+		interconnect getelementptr --> muxlogic (0.393 ns)
+	'muxlogic' operation ('muxLogicRAMAddr_to_store_ln60') [67]  (1.093 ns)
+	blocking operation 0.919 ns on control path)
+
+ <State 10>: 2.405ns
+The critical path consists of the following:
+	'getelementptr' operation 7 bit ('counts_addr_14', src/processing.cpp:60) [73]  (0.000 ns)
+		interconnect getelementptr --> muxlogic (0.393 ns)
+	'muxlogic' operation ('muxLogicRAMAddr_to_store_ln60') [75]  (1.093 ns)
+	blocking operation 0.919 ns on control path)
+
+ <State 11>: 2.405ns
+The critical path consists of the following:
+	'getelementptr' operation 7 bit ('counts_addr_16', src/processing.cpp:60) [81]  (0.000 ns)
+		interconnect getelementptr --> muxlogic (0.393 ns)
+	'muxlogic' operation ('muxLogicRAMAddr_to_store_ln60') [83]  (1.093 ns)
+	blocking operation 0.919 ns on control path)
+
+ <State 12>: 2.405ns
+The critical path consists of the following:
+	'getelementptr' operation 7 bit ('counts_addr_18', src/processing.cpp:60) [89]  (0.000 ns)
+		interconnect getelementptr --> muxlogic (0.393 ns)
+	'muxlogic' operation ('muxLogicRAMAddr_to_store_ln60') [91]  (1.093 ns)
+	blocking operation 0.919 ns on control path)
+
+ <State 13>: 2.405ns
+The critical path consists of the following:
+	'getelementptr' operation 7 bit ('counts_addr_20', src/processing.cpp:60) [97]  (0.000 ns)
+		interconnect getelementptr --> muxlogic (0.393 ns)
+	'muxlogic' operation ('muxLogicRAMAddr_to_store_ln60') [99]  (1.093 ns)
+	blocking operation 0.919 ns on control path)
+
+ <State 14>: 2.405ns
+The critical path consists of the following:
+	'getelementptr' operation 7 bit ('counts_addr_22', src/processing.cpp:60) [105]  (0.000 ns)
+		interconnect getelementptr --> muxlogic (0.393 ns)
+	'muxlogic' operation ('muxLogicRAMAddr_to_store_ln60') [107]  (1.093 ns)
+	blocking operation 0.919 ns on control path)
+
+ <State 15>: 2.405ns
+The critical path consists of the following:
+	'getelementptr' operation 7 bit ('counts_addr_24', src/processing.cpp:60) [113]  (0.000 ns)
+		interconnect getelementptr --> muxlogic (0.393 ns)
+	'muxlogic' operation ('muxLogicRAMAddr_to_store_ln60') [115]  (1.093 ns)
+	blocking operation 0.919 ns on control path)
+
+ <State 16>: 2.405ns
+The critical path consists of the following:
+	'getelementptr' operation 7 bit ('counts_addr_26', src/processing.cpp:60) [121]  (0.000 ns)
+		interconnect getelementptr --> muxlogic (0.393 ns)
+	'muxlogic' operation ('muxLogicRAMAddr_to_store_ln60') [123]  (1.093 ns)
+	blocking operation 0.919 ns on control path)
+
+ <State 17>: 2.405ns
+The critical path consists of the following:
+	'getelementptr' operation 7 bit ('counts_addr_28', src/processing.cpp:60) [129]  (0.000 ns)
+		interconnect getelementptr --> muxlogic (0.393 ns)
+	'muxlogic' operation ('muxLogicRAMAddr_to_store_ln60') [131]  (1.093 ns)
+	blocking operation 0.919 ns on control path)
+
+ <State 18>: 2.405ns
+The critical path consists of the following:
+	'getelementptr' operation 7 bit ('counts_addr_30', src/processing.cpp:60) [137]  (0.000 ns)
+		interconnect getelementptr --> muxlogic (0.393 ns)
+	'muxlogic' operation ('muxLogicRAMAddr_to_store_ln60') [139]  (1.093 ns)
+	blocking operation 0.919 ns on control path)
+
+ <State 19>: 2.405ns
+The critical path consists of the following:
+	'getelementptr' operation 7 bit ('counts_addr_32', src/processing.cpp:60) [145]  (0.000 ns)
+		interconnect getelementptr --> muxlogic (0.393 ns)
+	'muxlogic' operation ('muxLogicRAMAddr_to_store_ln60') [147]  (1.093 ns)
+	blocking operation 0.919 ns on control path)
+
+ <State 20>: 2.405ns
+The critical path consists of the following:
+	'getelementptr' operation 7 bit ('counts_addr_34', src/processing.cpp:60) [153]  (0.000 ns)
+		interconnect getelementptr --> muxlogic (0.393 ns)
+	'muxlogic' operation ('muxLogicRAMAddr_to_store_ln60') [155]  (1.093 ns)
+	blocking operation 0.919 ns on control path)
+
+ <State 21>: 2.405ns
+The critical path consists of the following:
+	'getelementptr' operation 7 bit ('counts_addr_36', src/processing.cpp:60) [161]  (0.000 ns)
+		interconnect getelementptr --> muxlogic (0.393 ns)
+	'muxlogic' operation ('muxLogicRAMAddr_to_store_ln60') [163]  (1.093 ns)
+	blocking operation 0.919 ns on control path)
+
+ <State 22>: 2.405ns
+The critical path consists of the following:
+	'getelementptr' operation 7 bit ('counts_addr_38', src/processing.cpp:60) [169]  (0.000 ns)
+		interconnect getelementptr --> muxlogic (0.393 ns)
+	'muxlogic' operation ('muxLogicRAMAddr_to_store_ln60') [171]  (1.093 ns)
+	blocking operation 0.919 ns on control path)
+
+ <State 23>: 2.405ns
+The critical path consists of the following:
+	'getelementptr' operation 7 bit ('counts_addr_40', src/processing.cpp:60) [177]  (0.000 ns)
+		interconnect getelementptr --> muxlogic (0.393 ns)
+	'muxlogic' operation ('muxLogicRAMAddr_to_store_ln60') [179]  (1.093 ns)
+	blocking operation 0.919 ns on control path)
+
+ <State 24>: 2.405ns
+The critical path consists of the following:
+	'getelementptr' operation 7 bit ('counts_addr_42', src/processing.cpp:60) [185]  (0.000 ns)
+		interconnect getelementptr --> muxlogic (0.393 ns)
+	'muxlogic' operation ('muxLogicRAMAddr_to_store_ln60') [187]  (1.093 ns)
+	blocking operation 0.919 ns on control path)
+
+ <State 25>: 2.405ns
+The critical path consists of the following:
+	'getelementptr' operation 7 bit ('counts_addr_44', src/processing.cpp:60) [193]  (0.000 ns)
+		interconnect getelementptr --> muxlogic (0.393 ns)
+	'muxlogic' operation ('muxLogicRAMAddr_to_store_ln60') [195]  (1.093 ns)
+	blocking operation 0.919 ns on control path)
+
+ <State 26>: 2.405ns
+The critical path consists of the following:
+	'getelementptr' operation 7 bit ('counts_addr_46', src/processing.cpp:60) [201]  (0.000 ns)
+		interconnect getelementptr --> muxlogic (0.393 ns)
+	'muxlogic' operation ('muxLogicRAMAddr_to_store_ln60') [203]  (1.093 ns)
+	blocking operation 0.919 ns on control path)
+
+ <State 27>: 2.405ns
+The critical path consists of the following:
+	'getelementptr' operation 7 bit ('counts_addr_48', src/processing.cpp:60) [209]  (0.000 ns)
+		interconnect getelementptr --> muxlogic (0.393 ns)
+	'muxlogic' operation ('muxLogicRAMAddr_to_store_ln60') [211]  (1.093 ns)
+	blocking operation 0.919 ns on control path)
+
+ <State 28>: 2.405ns
+The critical path consists of the following:
+	'getelementptr' operation 7 bit ('counts_addr_50', src/processing.cpp:60) [217]  (0.000 ns)
+		interconnect getelementptr --> muxlogic (0.393 ns)
+	'muxlogic' operation ('muxLogicRAMAddr_to_store_ln60') [219]  (1.093 ns)
+	blocking operation 0.919 ns on control path)
+
+ <State 29>: 2.405ns
+The critical path consists of the following:
+	'getelementptr' operation 7 bit ('counts_addr_52', src/processing.cpp:60) [225]  (0.000 ns)
+		interconnect getelementptr --> muxlogic (0.393 ns)
+	'muxlogic' operation ('muxLogicRAMAddr_to_store_ln60') [227]  (1.093 ns)
+	blocking operation 0.919 ns on control path)
+
+ <State 30>: 2.405ns
+The critical path consists of the following:
+	'getelementptr' operation 7 bit ('counts_addr_54', src/processing.cpp:60) [233]  (0.000 ns)
+		interconnect getelementptr --> muxlogic (0.393 ns)
+	'muxlogic' operation ('muxLogicRAMAddr_to_store_ln60') [235]  (1.093 ns)
+	blocking operation 0.919 ns on control path)
+
+ <State 31>: 2.405ns
+The critical path consists of the following:
+	'getelementptr' operation 7 bit ('counts_addr_56', src/processing.cpp:60) [241]  (0.000 ns)
+		interconnect getelementptr --> muxlogic (0.393 ns)
+	'muxlogic' operation ('muxLogicRAMAddr_to_store_ln60') [243]  (1.093 ns)
+	blocking operation 0.919 ns on control path)
+
+ <State 32>: 2.405ns
+The critical path consists of the following:
+	'getelementptr' operation 7 bit ('counts_addr_58', src/processing.cpp:60) [249]  (0.000 ns)
+		interconnect getelementptr --> muxlogic (0.393 ns)
+	'muxlogic' operation ('muxLogicRAMAddr_to_store_ln60') [251]  (1.093 ns)
+	blocking operation 0.919 ns on control path)
+
+ <State 33>: 2.405ns
+The critical path consists of the following:
+	'getelementptr' operation 7 bit ('counts_addr_60', src/processing.cpp:60) [257]  (0.000 ns)
+		interconnect getelementptr --> muxlogic (0.393 ns)
+	'muxlogic' operation ('muxLogicRAMAddr_to_store_ln60') [259]  (1.093 ns)
+	blocking operation 0.919 ns on control path)
+
+ <State 34>: 2.405ns
+The critical path consists of the following:
+	'getelementptr' operation 7 bit ('counts_addr_62', src/processing.cpp:60) [265]  (0.000 ns)
+		interconnect getelementptr --> muxlogic (0.393 ns)
+	'muxlogic' operation ('muxLogicRAMAddr_to_store_ln60') [267]  (1.093 ns)
+	blocking operation 0.919 ns on control path)
+
+ <State 35>: 2.405ns
+The critical path consists of the following:
+	'getelementptr' operation 7 bit ('counts_addr_64', src/processing.cpp:60) [273]  (0.000 ns)
+		interconnect getelementptr --> muxlogic (0.393 ns)
+	'muxlogic' operation ('muxLogicRAMAddr_to_store_ln60') [275]  (1.093 ns)
+	blocking operation 0.919 ns on control path)
+
+ <State 36>: 2.405ns
+The critical path consists of the following:
+	'getelementptr' operation 7 bit ('counts_addr_66', src/processing.cpp:60) [281]  (0.000 ns)
+		interconnect getelementptr --> muxlogic (0.393 ns)
+	'muxlogic' operation ('muxLogicRAMAddr_to_store_ln60') [283]  (1.093 ns)
+	blocking operation 0.919 ns on control path)
+
+ <State 37>: 2.405ns
+The critical path consists of the following:
+	'getelementptr' operation 7 bit ('counts_addr_68', src/processing.cpp:60) [289]  (0.000 ns)
+		interconnect getelementptr --> muxlogic (0.393 ns)
+	'muxlogic' operation ('muxLogicRAMAddr_to_store_ln60') [291]  (1.093 ns)
+	blocking operation 0.919 ns on control path)
+
+ <State 38>: 2.405ns
+The critical path consists of the following:
+	'getelementptr' operation 7 bit ('counts_addr_70', src/processing.cpp:60) [297]  (0.000 ns)
+		interconnect getelementptr --> muxlogic (0.393 ns)
+	'muxlogic' operation ('muxLogicRAMAddr_to_store_ln60') [299]  (1.093 ns)
+	blocking operation 0.919 ns on control path)
+
+ <State 39>: 2.405ns
+The critical path consists of the following:
+	'getelementptr' operation 7 bit ('counts_addr_72', src/processing.cpp:60) [305]  (0.000 ns)
+		interconnect getelementptr --> muxlogic (0.393 ns)
+	'muxlogic' operation ('muxLogicRAMAddr_to_store_ln60') [307]  (1.093 ns)
+	blocking operation 0.919 ns on control path)
+
+ <State 40>: 2.405ns
+The critical path consists of the following:
+	'getelementptr' operation 7 bit ('counts_addr_74', src/processing.cpp:60) [313]  (0.000 ns)
+		interconnect getelementptr --> muxlogic (0.393 ns)
+	'muxlogic' operation ('muxLogicRAMAddr_to_store_ln60') [315]  (1.093 ns)
+	blocking operation 0.919 ns on control path)
+
+ <State 41>: 2.405ns
+The critical path consists of the following:
+	'getelementptr' operation 7 bit ('counts_addr_76', src/processing.cpp:60) [321]  (0.000 ns)
+		interconnect getelementptr --> muxlogic (0.393 ns)
+	'muxlogic' operation ('muxLogicRAMAddr_to_store_ln60') [323]  (1.093 ns)
+	blocking operation 0.919 ns on control path)
+
+ <State 42>: 2.405ns
+The critical path consists of the following:
+	'getelementptr' operation 7 bit ('counts_addr_78', src/processing.cpp:60) [329]  (0.000 ns)
+		interconnect getelementptr --> muxlogic (0.393 ns)
+	'muxlogic' operation ('muxLogicRAMAddr_to_store_ln60') [331]  (1.093 ns)
+	blocking operation 0.919 ns on control path)
+
+ <State 43>: 2.405ns
+The critical path consists of the following:
+	'getelementptr' operation 7 bit ('counts_addr_80', src/processing.cpp:60) [337]  (0.000 ns)
+		interconnect getelementptr --> muxlogic (0.393 ns)
+	'muxlogic' operation ('muxLogicRAMAddr_to_store_ln60') [339]  (1.093 ns)
+	blocking operation 0.919 ns on control path)
+
+ <State 44>: 2.405ns
+The critical path consists of the following:
+	'getelementptr' operation 7 bit ('counts_addr_82', src/processing.cpp:60) [345]  (0.000 ns)
+		interconnect getelementptr --> muxlogic (0.393 ns)
+	'muxlogic' operation ('muxLogicRAMAddr_to_store_ln60') [347]  (1.093 ns)
+	blocking operation 0.919 ns on control path)
+
+ <State 45>: 2.405ns
+The critical path consists of the following:
+	'getelementptr' operation 7 bit ('counts_addr_84', src/processing.cpp:60) [353]  (0.000 ns)
+		interconnect getelementptr --> muxlogic (0.393 ns)
+	'muxlogic' operation ('muxLogicRAMAddr_to_store_ln60') [355]  (1.093 ns)
+	blocking operation 0.919 ns on control path)
+
+ <State 46>: 2.405ns
+The critical path consists of the following:
+	'getelementptr' operation 7 bit ('counts_addr_86', src/processing.cpp:60) [361]  (0.000 ns)
+		interconnect getelementptr --> muxlogic (0.393 ns)
+	'muxlogic' operation ('muxLogicRAMAddr_to_store_ln60') [363]  (1.093 ns)
+	blocking operation 0.919 ns on control path)
+
+ <State 47>: 2.405ns
+The critical path consists of the following:
+	'getelementptr' operation 7 bit ('counts_addr_88', src/processing.cpp:60) [369]  (0.000 ns)
+		interconnect getelementptr --> muxlogic (0.393 ns)
+	'muxlogic' operation ('muxLogicRAMAddr_to_store_ln60') [371]  (1.093 ns)
+	blocking operation 0.919 ns on control path)
+
+ <State 48>: 2.405ns
+The critical path consists of the following:
+	'getelementptr' operation 7 bit ('counts_addr_90', src/processing.cpp:60) [377]  (0.000 ns)
+		interconnect getelementptr --> muxlogic (0.393 ns)
+	'muxlogic' operation ('muxLogicRAMAddr_to_store_ln60') [379]  (1.093 ns)
+	blocking operation 0.919 ns on control path)
+
+ <State 49>: 2.405ns
+The critical path consists of the following:
+	'getelementptr' operation 7 bit ('counts_addr_92', src/processing.cpp:60) [385]  (0.000 ns)
+		interconnect getelementptr --> muxlogic (0.393 ns)
+	'muxlogic' operation ('muxLogicRAMAddr_to_store_ln60') [387]  (1.093 ns)
+	blocking operation 0.919 ns on control path)
+
+ <State 50>: 2.405ns
+The critical path consists of the following:
+	'getelementptr' operation 7 bit ('counts_addr_94', src/processing.cpp:60) [393]  (0.000 ns)
+		interconnect getelementptr --> muxlogic (0.393 ns)
+	'muxlogic' operation ('muxLogicRAMAddr_to_store_ln60') [395]  (1.093 ns)
+	blocking operation 0.919 ns on control path)
+
+ <State 51>: 2.405ns
+The critical path consists of the following:
+	'getelementptr' operation 7 bit ('counts_addr_96', src/processing.cpp:60) [401]  (0.000 ns)
+		interconnect getelementptr --> muxlogic (0.393 ns)
+	'muxlogic' operation ('muxLogicRAMAddr_to_store_ln60') [403]  (1.093 ns)
+	blocking operation 0.919 ns on control path)
+
+ <State 52>: 2.405ns
+The critical path consists of the following:
+	'getelementptr' operation 7 bit ('counts_addr_98', src/processing.cpp:60) [409]  (0.000 ns)
+		interconnect getelementptr --> muxlogic (0.393 ns)
+	'muxlogic' operation ('muxLogicRAMAddr_to_store_ln60') [411]  (1.093 ns)
+	blocking operation 0.919 ns on control path)
+
+ <State 53>: 0.000ns
+The critical path consists of the following:
+
+ <State 54>: 0.000ns
+The critical path consists of the following:
+
+ <State 55>: 0.000ns
+The critical path consists of the following:
+
+ <State 56>: 0.000ns
+The critical path consists of the following:
+
+ <State 57>: 0.640ns
+The critical path consists of the following:
+	'load' operation 16 bit ('best_count_loc_load') on local variable 'best_count_loc' [420]  (0.000 ns)
+	'icmp' operation 1 bit ('icmp_ln88', src/processing.cpp:88) [433]  (0.640 ns)
+
+ <State 58>: 2.584ns
+The critical path consists of the following:
+	'load' operation 31 bit ('best_bin_loc_load', src/processing.cpp:87) on local variable 'best_bin_loc' [419]  (0.000 ns)
+	'muxlogic' operation 98 bit ('muxLogicI0_to_mul_ln87') [425]  (0.000 ns)
+		interconnect muxlogic --> mul (0.336 ns)
+	'mul' operation 98 bit ('mul_ln87', src/processing.cpp:87) [427]  (2.248 ns)
+
+ <State 59>: 2.897ns
+The critical path consists of the following:
+	'mul' operation 98 bit ('mul_ln87', src/processing.cpp:87) [427]  (1.731 ns)
+	'muxlogic' operation 170 bit ('muxLogicI0_to_mul_ln87_1') [429]  (0.000 ns)
+		interconnect muxlogic --> mul (0.336 ns)
+	'mul' operation 170 bit ('mul_ln87_1', src/processing.cpp:87) [431]  (0.830 ns)
+
+ <State 60>: 2.604ns
+The critical path consists of the following:
+	'mul' operation 170 bit ('mul_ln87_1', src/processing.cpp:87) [431]  (2.604 ns)
+
+ <State 61>: 2.604ns
+The critical path consists of the following:
+	'mul' operation 170 bit ('mul_ln87_1', src/processing.cpp:87) [431]  (2.604 ns)
+
+ <State 62>: 2.604ns
+The critical path consists of the following:
+	'mul' operation 170 bit ('mul_ln87_1', src/processing.cpp:87) [431]  (2.604 ns)
+
+ <State 63>: 2.125ns
+The critical path consists of the following:
+	'mul' operation 170 bit ('mul_ln87_1', src/processing.cpp:87) [431]  (0.663 ns)
+	'select' operation 64 bit ('floor_p', src/processing.cpp:88) [434]  (0.429 ns)
+	'add' operation 68 bit ('threshold', src/processing.cpp:92) [439]  (1.033 ns)
+
+ <State 64>: 2.090ns
+The critical path consists of the following:
+	'load' operation 12 bit ('k', src/processing.cpp:95) on local variable 'k', src/processing.cpp:95 [445]  (0.000 ns)
+	'icmp' operation 1 bit ('icmp_ln95', src/processing.cpp:95) [448]  (0.623 ns)
+	'muxlogic' operation 32 bit ('muxLogicRAMAddr_to_powers_load') [456]  (0.421 ns)
+		interconnect muxlogic --> load (0.299 ns)
+	'load' operation 32 bit ('powers_load', src/processing.cpp:96) on array 'powers' [457]  (0.747 ns)
+
+ <State 65>: 1.927ns
+The critical path consists of the following:
+	'load' operation 32 bit ('powers_load', src/processing.cpp:96) on array 'powers' [457]  (0.873 ns)
+	'icmp' operation 1 bit ('icmp_ln97', src/processing.cpp:97) [459]  (0.744 ns)
+	blocking operation 0.31 ns on control path)
+
+ <State 66>: 2.388ns
+The critical path consists of the following:
+	'load' operation 2048 bit ('p_load', src/processing.cpp:111) on local variable 'empty' [452]  (0.000 ns)
+	'select' operation 2048 bit ('mask', src/processing.cpp:97) [462]  (0.720 ns)
+	'store' operation ('store_ln97', src/processing.cpp:97) of variable 'mask', src/processing.cpp:97 2048 bit on local variable 'agg_result_0' [464]  (0.621 ns)
+	blocking operation 1.047 ns on control path)
+
+ <State 67>: 0.000ns
+The critical path consists of the following:
+
+
+============================================================
++ Verbose Summary: Binding
+============================================================
+N/A
+* FSMD analyzer results:
+  - Output states:
+ - Input state : 
+  - Chain level:
+	State 1
+	State 2
+	State 3
+	State 4
+	State 5
+	State 6
+	State 7
+	State 8
+	State 9
+	State 10
+	State 11
+	State 12
+	State 13
+	State 14
+	State 15
+	State 16
+	State 17
+	State 18
+	State 19
+	State 20
+	State 21
+	State 22
+	State 23
+	State 24
+	State 25
+	State 26
+	State 27
+	State 28
+	State 29
+	State 30
+	State 31
+	State 32
+	State 33
+	State 34
+	State 35
+	State 36
+	State 37
+	State 38
+	State 39
+	State 40
+	State 41
+	State 42
+	State 43
+	State 44
+	State 45
+	State 46
+	State 47
+	State 48
+	State 49
+	State 50
+	State 51
+	State 52
+	State 53
+	State 54
+	State 55
+	State 56
+	State 57
+	State 58
+	State 59
+	State 60
+	State 61
+	State 62
+	State 63
+	State 64
+	State 65
+	State 66
+	State 67
+
+
+============================================================
++ Verbose Summary: Datapath Resource usage 
+============================================================
+N/A

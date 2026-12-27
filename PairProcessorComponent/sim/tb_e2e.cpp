@@ -7,7 +7,7 @@
 //      threshold/mask logic + writeback on the requested work rows, producing
 //      the real AngleFFTComponent writeback memory image (buffer_up,
 //      buffer_down, mask_up, mask_down).
-//   3. Run PairProcessorComponent::kernel end to end on the input streams.
+//   3. Run PairProcessorComponent::pair_processor_kernel end to end on the input streams.
 //      The AngleFFTComponent communicator is modeled synchronously by a
 //      stream delegate attached to request_out; it serves masks and 5-value
 //      windows directly from the AngleFFT writeback memory image.
@@ -37,7 +37,7 @@
 #include <vector>
 
 // Bring in the actual AngleFFTComponent functions under a private namespace
-// (both components define a top-level kernel()/RequestIn/kRangeBins).
+// (both components define a top-level kernel function/RequestIn/kRangeBins).
 namespace anglefft {
 #include "../../AngleFFTComponent/src/main.h"
 // collector.cpp and fft_controller.cpp both define a file-local
@@ -681,7 +681,7 @@ int main() {
               kAngleWbWords, (double)kAngleWbWords * 4.0 / 1e6);
 
   // ---------------------------------------------------------------------
-  // 4. Run PairProcessorComponent::kernel end to end with the synchronous
+  // 4. Run PairProcessorComponent::pair_processor_kernel end to end with the synchronous
   //    AngleFFT responder delegate serving the writeback image.
   // ---------------------------------------------------------------------
   const int kMmWords = 1 + 2 * kMaxStoredPairs + 4;
@@ -701,7 +701,7 @@ int main() {
   AngleResponder responder(response_in, mm_angle);
   request_out.set_delegate(&responder);
 
-  kernel(s_up, s_cw, s_down, out_u16, request_out, response_in, mm_pairs.data());
+  pair_processor_kernel(s_up, s_cw, s_down, out_u16, request_out, response_in, mm_pairs.data());
 
   if (!s_up.empty() || !s_cw.empty() || !s_down.empty()) {
     std::printf("ERROR: PairProcessor kernel left input stream words unread\n");

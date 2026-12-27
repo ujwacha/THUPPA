@@ -1,0 +1,2225 @@
+<stg><name>pair_processor_kernel_Pipeline_VITIS_LOOP_103_1</name>
+
+
+<trans_list>
+
+<trans id="127" from="1" to="2">
+<condition id="-1">
+<or_exp><and_exp></and_exp></or_exp>
+</condition>
+</trans>
+
+<trans id="124" from="2" to="3">
+<condition id="-1">
+<or_exp><and_exp></and_exp></or_exp>
+</condition>
+</trans>
+</trans_list>
+
+
+
+<state_list>
+
+<state id="1" st_id="2">
+
+<operation id="6" st_id="1" stage="1" lat="1">
+<core>NULL</core>
+<MemPortIdVec></MemPortIdVec>
+<condition id="-1">
+<or_exp><and_exp></and_exp></or_exp>
+</condition>
+
+<Node id="19" bw="12" op_0_bw="32">
+<![CDATA[
+newFuncRoot:0 %phi_urem = alloca i32 1
+
+]]></Node>
+<StgValue><ssdm name="phi_urem"/></StgValue>
+</operation>
+
+<operation id="7" st_id="1" stage="1" lat="1">
+<core>NULL</core>
+<MemPortIdVec></MemPortIdVec>
+<condition id="-1">
+<or_exp><and_exp></and_exp></or_exp>
+</condition>
+
+<Node id="20" bw="12" op_0_bw="32">
+<![CDATA[
+newFuncRoot:1 %b = alloca i32 1
+
+]]></Node>
+<StgValue><ssdm name="b"/></StgValue>
+</operation>
+
+<operation id="8" st_id="1" stage="1" lat="1">
+<core>NULL</core>
+<MemPortIdVec></MemPortIdVec>
+<condition id="-1">
+<or_exp><and_exp></and_exp></or_exp>
+</condition>
+
+<Node id="21" bw="0" op_0_bw="12" op_1_bw="12">
+<![CDATA[
+newFuncRoot:2 %store_ln103 = store i12 0, i12 %b
+
+]]></Node>
+<StgValue><ssdm name="store_ln103"/></StgValue>
+</operation>
+
+<operation id="9" st_id="1" stage="1" lat="1">
+<core>NULL</core>
+<MemPortIdVec></MemPortIdVec>
+<condition id="-1">
+<or_exp><and_exp></and_exp></or_exp>
+</condition>
+
+<Node id="22" bw="0" op_0_bw="12" op_1_bw="12">
+<![CDATA[
+newFuncRoot:3 %store_ln0 = store i12 0, i12 %phi_urem
+
+]]></Node>
+<StgValue><ssdm name="store_ln0"/></StgValue>
+</operation>
+
+<operation id="10" st_id="1" stage="1" lat="1">
+<core>NULL</core>
+<MemPortIdVec></MemPortIdVec>
+<condition id="-1">
+<or_exp><and_exp></and_exp></or_exp>
+</condition>
+
+<Node id="23" bw="0" op_0_bw="0">
+<![CDATA[
+newFuncRoot:4 %br_ln0 = br void %for.inc
+
+]]></Node>
+<StgValue><ssdm name="br_ln0"/></StgValue>
+</operation>
+
+<operation id="11" st_id="1" stage="1" lat="1">
+<core>NULL</core>
+<MemPortIdVec></MemPortIdVec>
+<condition id="-1">
+<or_exp><and_exp></and_exp></or_exp>
+</condition>
+
+<Node id="25" bw="12" op_0_bw="12" op_1_bw="0">
+<![CDATA[
+for.inc:0 %phi_urem_load = load i12 %phi_urem
+
+]]></Node>
+<StgValue><ssdm name="phi_urem_load"/></StgValue>
+</operation>
+
+<operation id="12" st_id="1" stage="1" lat="1">
+<core>NULL</core>
+<MemPortIdVec></MemPortIdVec>
+<condition id="-1">
+<or_exp><and_exp></and_exp></or_exp>
+</condition>
+
+<Node id="26" bw="12" op_0_bw="12" op_1_bw="0">
+<![CDATA[
+for.inc:1 %b_1 = load i12 %b
+
+]]></Node>
+<StgValue><ssdm name="b_1"/></StgValue>
+</operation>
+
+<operation id="13" st_id="1" stage="1" lat="1">
+<core>Adder</core>
+<MemPortIdVec></MemPortIdVec>
+<condition id="-1">
+<or_exp><and_exp></and_exp></or_exp>
+</condition>
+
+<Node id="27" bw="12" op_0_bw="12" op_1_bw="12">
+<![CDATA[
+for.inc:2 %add_ln103 = add i12 %b_1, i12 1
+
+]]></Node>
+<StgValue><ssdm name="add_ln103"/></StgValue>
+</operation>
+
+<operation id="14" st_id="1" stage="1" lat="1">
+<core>ICmp_EQ</core>
+<MemPortIdVec></MemPortIdVec>
+<condition id="-1">
+<or_exp><and_exp></and_exp></or_exp>
+</condition>
+
+<Node id="28" bw="1" op_0_bw="12" op_1_bw="12">
+<![CDATA[
+for.inc:3 %icmp_ln103 = icmp_eq  i12 %b_1, i12 2048
+
+]]></Node>
+<StgValue><ssdm name="icmp_ln103"/></StgValue>
+</operation>
+
+<operation id="15" st_id="1" stage="1" lat="1">
+<core>NULL</core>
+<MemPortIdVec></MemPortIdVec>
+<condition id="-1">
+<or_exp><and_exp></and_exp></or_exp>
+</condition>
+
+<Node id="29" bw="0" op_0_bw="1" op_1_bw="0" op_2_bw="0">
+<![CDATA[
+for.inc:4 %br_ln103 = br i1 %icmp_ln103, void %for.inc.split, void %for.end.exitStub
+
+]]></Node>
+<StgValue><ssdm name="br_ln103"/></StgValue>
+</operation>
+
+<operation id="16" st_id="1" stage="1" lat="1">
+<core>NULL</core>
+<MemPortIdVec></MemPortIdVec>
+<condition id="-1">
+<or_exp><and_exp><literal name="icmp_ln103" val="0"/>
+</and_exp></or_exp>
+</condition>
+
+<Node id="31" bw="64" op_0_bw="12">
+<![CDATA[
+for.inc.split:0 %zext_ln103 = zext i12 %b_1
+
+]]></Node>
+<StgValue><ssdm name="zext_ln103"/></StgValue>
+</operation>
+
+<operation id="17" st_id="1" stage="1" lat="1">
+<core>NULL</core>
+<MemPortIdVec></MemPortIdVec>
+<condition id="-1">
+<or_exp><and_exp><literal name="icmp_ln103" val="0"/>
+</and_exp></or_exp>
+</condition>
+
+<Node id="35" bw="11" op_0_bw="12">
+<![CDATA[
+for.inc.split:4 %trunc_ln103 = trunc i12 %b_1
+
+]]></Node>
+<StgValue><ssdm name="trunc_ln103"/></StgValue>
+</operation>
+
+<operation id="18" st_id="1" stage="1" lat="1">
+<core>NULL</core>
+<MemPortIdVec></MemPortIdVec>
+<condition id="-1">
+<or_exp><and_exp><literal name="icmp_ln103" val="0"/>
+</and_exp></or_exp>
+</condition>
+
+<Node id="42" bw="3" op_0_bw="12">
+<![CDATA[
+for.inc.split:11 %trunc_ln103_1 = trunc i12 %phi_urem_load
+
+]]></Node>
+<StgValue><ssdm name="trunc_ln103_1"/></StgValue>
+</operation>
+
+<operation id="19" st_id="1" stage="1" lat="1">
+<core>NULL</core>
+<MemPortIdVec></MemPortIdVec>
+<condition id="-1">
+<or_exp><and_exp><literal name="icmp_ln103" val="0"/>
+</and_exp></or_exp>
+</condition>
+
+<Node id="43" bw="11" op_0_bw="64" op_1_bw="64" op_2_bw="64">
+<![CDATA[
+for.inc.split:12 %up_acc_addr = getelementptr i64 %up_acc, i64 0, i64 %zext_ln103
+
+]]></Node>
+<StgValue><ssdm name="up_acc_addr"/></StgValue>
+</operation>
+
+<operation id="20" st_id="1" stage="1" lat="1">
+<core>NULL</core>
+<MemPortIdVec></MemPortIdVec>
+<condition id="-1">
+<or_exp><and_exp><literal name="icmp_ln103" val="0"/>
+</and_exp></or_exp>
+</condition>
+
+<Node id="44" bw="64" op_0_bw="11">
+<![CDATA[
+for.inc.split:13 %muxLogicRAMAddr_to_up_acc_load = muxlogic i11 %up_acc_addr
+
+]]></Node>
+<StgValue><ssdm name="muxLogicRAMAddr_to_up_acc_load"/></StgValue>
+</operation>
+
+<operation id="21" st_id="1" stage="2" lat="2">
+<core>RAM</core>
+<MemPortIdVec>0 </MemPortIdVec>
+<condition id="-1">
+<or_exp><and_exp><literal name="icmp_ln103" val="0"/>
+</and_exp></or_exp>
+</condition>
+
+<Node id="45" bw="64" op_0_bw="11">
+<![CDATA[
+for.inc.split:14 %up_acc_load = load i11 %up_acc_addr
+
+]]></Node>
+<StgValue><ssdm name="up_acc_load"/></StgValue>
+</operation>
+
+<operation id="22" st_id="1" stage="1" lat="1">
+<core>NULL</core>
+<MemPortIdVec></MemPortIdVec>
+<condition id="-1">
+<or_exp><and_exp><literal name="icmp_ln103" val="0"/>
+</and_exp></or_exp>
+</condition>
+
+<Node id="47" bw="11" op_0_bw="64" op_1_bw="64" op_2_bw="64">
+<![CDATA[
+for.inc.split:16 %down_acc_addr = getelementptr i64 %down_acc, i64 0, i64 %zext_ln103
+
+]]></Node>
+<StgValue><ssdm name="down_acc_addr"/></StgValue>
+</operation>
+
+<operation id="23" st_id="1" stage="1" lat="1">
+<core>NULL</core>
+<MemPortIdVec></MemPortIdVec>
+<condition id="-1">
+<or_exp><and_exp><literal name="icmp_ln103" val="0"/>
+</and_exp></or_exp>
+</condition>
+
+<Node id="48" bw="64" op_0_bw="11">
+<![CDATA[
+for.inc.split:17 %muxLogicRAMAddr_to_down_acc_load = muxlogic i11 %down_acc_addr
+
+]]></Node>
+<StgValue><ssdm name="muxLogicRAMAddr_to_down_acc_load"/></StgValue>
+</operation>
+
+<operation id="24" st_id="1" stage="2" lat="2">
+<core>RAM</core>
+<MemPortIdVec>0 </MemPortIdVec>
+<condition id="-1">
+<or_exp><and_exp><literal name="icmp_ln103" val="0"/>
+</and_exp></or_exp>
+</condition>
+
+<Node id="49" bw="64" op_0_bw="11">
+<![CDATA[
+for.inc.split:18 %down_acc_load = load i11 %down_acc_addr
+
+]]></Node>
+<StgValue><ssdm name="down_acc_load"/></StgValue>
+</operation>
+
+<operation id="25" st_id="1" stage="1" lat="1">
+<core>NULL</core>
+<MemPortIdVec></MemPortIdVec>
+<condition id="-1">
+<or_exp><and_exp><literal name="icmp_ln103" val="0"/>
+</and_exp></or_exp>
+</condition>
+
+<Node id="55" bw="11" op_0_bw="64" op_1_bw="64" op_2_bw="64">
+<![CDATA[
+for.inc.split:24 %cw_acc_addr = getelementptr i64 %cw_acc, i64 0, i64 %zext_ln103
+
+]]></Node>
+<StgValue><ssdm name="cw_acc_addr"/></StgValue>
+</operation>
+
+<operation id="26" st_id="1" stage="1" lat="1">
+<core>NULL</core>
+<MemPortIdVec></MemPortIdVec>
+<condition id="-1">
+<or_exp><and_exp><literal name="icmp_ln103" val="0"/>
+</and_exp></or_exp>
+</condition>
+
+<Node id="56" bw="64" op_0_bw="11">
+<![CDATA[
+for.inc.split:25 %muxLogicRAMAddr_to_cw_acc_load = muxlogic i11 %cw_acc_addr
+
+]]></Node>
+<StgValue><ssdm name="muxLogicRAMAddr_to_cw_acc_load"/></StgValue>
+</operation>
+
+<operation id="27" st_id="1" stage="2" lat="2">
+<core>RAM</core>
+<MemPortIdVec>0 </MemPortIdVec>
+<condition id="-1">
+<or_exp><and_exp><literal name="icmp_ln103" val="0"/>
+</and_exp></or_exp>
+</condition>
+
+<Node id="57" bw="64" op_0_bw="11">
+<![CDATA[
+for.inc.split:26 %cw_acc_load = load i11 %cw_acc_addr
+
+]]></Node>
+<StgValue><ssdm name="cw_acc_load"/></StgValue>
+</operation>
+
+<operation id="28" st_id="1" stage="1" lat="1">
+<core>NULL</core>
+<MemPortIdVec></MemPortIdVec>
+<condition id="-1">
+<or_exp><and_exp><literal name="icmp_ln103" val="0"/>
+</and_exp></or_exp>
+</condition>
+
+<Node id="77" bw="0" op_0_bw="3" op_1_bw="0" op_2_bw="3" op_3_bw="0" op_4_bw="3" op_5_bw="0" op_6_bw="3" op_7_bw="0" op_8_bw="3" op_9_bw="0">
+<![CDATA[
+for.inc.split:46 %switch_ln110 = switch i3 %trunc_ln103_1, void %arrayidx19.case.4, i3 0, void %arrayidx19.case.0, i3 1, void %arrayidx19.case.1, i3 2, void %arrayidx19.case.2, i3 3, void %arrayidx19.case.3
+
+]]></Node>
+<StgValue><ssdm name="switch_ln110"/></StgValue>
+</operation>
+
+<operation id="29" st_id="1" stage="1" lat="1">
+<core>Adder</core>
+<MemPortIdVec></MemPortIdVec>
+<condition id="-1">
+<or_exp><and_exp><literal name="icmp_ln103" val="0"/>
+</and_exp></or_exp>
+</condition>
+
+<Node id="119" bw="12" op_0_bw="12" op_1_bw="12">
+<![CDATA[
+arrayidx19.exit:0 %add_ln112 = add i12 %phi_urem_load, i12 1
+
+]]></Node>
+<StgValue><ssdm name="add_ln112"/></StgValue>
+</operation>
+
+<operation id="30" st_id="1" stage="1" lat="1">
+<core>ICmp_EQ</core>
+<MemPortIdVec></MemPortIdVec>
+<condition id="-1">
+<or_exp><and_exp><literal name="icmp_ln103" val="0"/>
+</and_exp></or_exp>
+</condition>
+
+<Node id="120" bw="1" op_0_bw="12" op_1_bw="12">
+<![CDATA[
+arrayidx19.exit:1 %icmp_ln112 = icmp_eq  i12 %phi_urem_load, i12 4
+
+]]></Node>
+<StgValue><ssdm name="icmp_ln112"/></StgValue>
+</operation>
+
+<operation id="31" st_id="1" stage="1" lat="1">
+<core>Sel</core>
+<MemPortIdVec></MemPortIdVec>
+<condition id="-1">
+<or_exp><and_exp><literal name="icmp_ln103" val="0"/>
+</and_exp></or_exp>
+</condition>
+
+<Node id="121" bw="12" op_0_bw="1" op_1_bw="12" op_2_bw="12">
+<![CDATA[
+arrayidx19.exit:2 %select_ln112 = select i1 %icmp_ln112, i12 0, i12 %add_ln112
+
+]]></Node>
+<StgValue><ssdm name="select_ln112"/></StgValue>
+</operation>
+
+<operation id="32" st_id="1" stage="1" lat="1">
+<core>NULL</core>
+<MemPortIdVec></MemPortIdVec>
+<condition id="-1">
+<or_exp><and_exp><literal name="icmp_ln103" val="0"/>
+</and_exp></or_exp>
+</condition>
+
+<Node id="130" bw="0" op_0_bw="12" op_1_bw="12" op_2_bw="0" op_3_bw="0">
+<![CDATA[
+arrayidx19.exit:11 %store_ln103 = store i12 %add_ln103, i12 %b
+
+]]></Node>
+<StgValue><ssdm name="store_ln103"/></StgValue>
+</operation>
+
+<operation id="33" st_id="1" stage="1" lat="1">
+<core>NULL</core>
+<MemPortIdVec></MemPortIdVec>
+<condition id="-1">
+<or_exp><and_exp><literal name="icmp_ln103" val="0"/>
+</and_exp></or_exp>
+</condition>
+
+<Node id="131" bw="0" op_0_bw="12" op_1_bw="12" op_2_bw="0" op_3_bw="0">
+<![CDATA[
+arrayidx19.exit:12 %store_ln112 = store i12 %select_ln112, i12 %phi_urem
+
+]]></Node>
+<StgValue><ssdm name="store_ln112"/></StgValue>
+</operation>
+</state>
+
+<state id="2" st_id="3">
+
+<operation id="34" st_id="2" stage="1" lat="1">
+<core>NULL</core>
+<MemPortIdVec></MemPortIdVec>
+<condition id="-1">
+<or_exp><and_exp></and_exp></or_exp>
+</condition>
+
+<Node id="36" bw="23" op_0_bw="11">
+<![CDATA[
+for.inc.split:5 %zext_ln103_2 = zext i11 %trunc_ln103
+
+]]></Node>
+<StgValue><ssdm name="zext_ln103_2"/></StgValue>
+</operation>
+
+<operation id="35" st_id="2" stage="1" lat="1">
+<core>NULL</core>
+<MemPortIdVec></MemPortIdVec>
+<condition id="-1">
+<or_exp><and_exp></and_exp></or_exp>
+</condition>
+
+<Node id="37" bw="23" op_0_bw="23">
+<![CDATA[
+for.inc.split:6 %muxLogicI0_to_mul_ln103 = muxlogic i23 %zext_ln103_2
+
+]]></Node>
+<StgValue><ssdm name="muxLogicI0_to_mul_ln103"/></StgValue>
+</operation>
+
+<operation id="36" st_id="2" stage="1" lat="1">
+<core>NULL</core>
+<MemPortIdVec></MemPortIdVec>
+<condition id="-1">
+<or_exp><and_exp></and_exp></or_exp>
+</condition>
+
+<Node id="38" bw="23" op_0_bw="23">
+<![CDATA[
+for.inc.split:7 %muxLogicI1_to_mul_ln103 = muxlogic i23 3277
+
+]]></Node>
+<StgValue><ssdm name="muxLogicI1_to_mul_ln103"/></StgValue>
+</operation>
+
+<operation id="37" st_id="2" stage="1" lat="1">
+<core>Multiplier</core>
+<MemPortIdVec></MemPortIdVec>
+<condition id="-1">
+<or_exp><and_exp></and_exp></or_exp>
+</condition>
+
+<Node id="39" bw="23" op_0_bw="23" op_1_bw="23">
+<![CDATA[
+for.inc.split:8 %mul_ln103 = mul i23 %zext_ln103_2, i23 3277
+
+]]></Node>
+<StgValue><ssdm name="mul_ln103"/></StgValue>
+</operation>
+
+<operation id="38" st_id="2" stage="1" lat="1">
+<core>NULL</core>
+<MemPortIdVec></MemPortIdVec>
+<condition id="-1">
+<or_exp><and_exp></and_exp></or_exp>
+</condition>
+
+<Node id="40" bw="9" op_0_bw="9" op_1_bw="23" op_2_bw="32" op_3_bw="32">
+<![CDATA[
+for.inc.split:9 %tmp = partselect i9 @_ssdm_op_PartSelect.i9.i23.i32.i32, i23 %mul_ln103, i32 14, i32 22
+
+]]></Node>
+<StgValue><ssdm name="tmp"/></StgValue>
+</operation>
+
+<operation id="39" st_id="2" stage="1" lat="2">
+<core>RAM</core>
+<MemPortIdVec>0 </MemPortIdVec>
+<condition id="-1">
+<or_exp><and_exp></and_exp></or_exp>
+</condition>
+
+<Node id="45" bw="64" op_0_bw="11">
+<![CDATA[
+for.inc.split:14 %up_acc_load = load i11 %up_acc_addr
+
+]]></Node>
+<StgValue><ssdm name="up_acc_load"/></StgValue>
+</operation>
+
+<operation id="40" st_id="2" stage="1" lat="1">
+<core>NULL</core>
+<MemPortIdVec></MemPortIdVec>
+<condition id="-1">
+<or_exp><and_exp></and_exp></or_exp>
+</condition>
+
+<Node id="46" bw="32" op_0_bw="32" op_1_bw="64" op_2_bw="32" op_3_bw="32">
+<![CDATA[
+for.inc.split:15 %up = partselect i32 @_ssdm_op_PartSelect.i32.i64.i32.i32, i64 %up_acc_load, i32 8, i32 39
+
+]]></Node>
+<StgValue><ssdm name="up"/></StgValue>
+</operation>
+
+<operation id="41" st_id="2" stage="1" lat="2">
+<core>RAM</core>
+<MemPortIdVec>0 </MemPortIdVec>
+<condition id="-1">
+<or_exp><and_exp></and_exp></or_exp>
+</condition>
+
+<Node id="49" bw="64" op_0_bw="11">
+<![CDATA[
+for.inc.split:18 %down_acc_load = load i11 %down_acc_addr
+
+]]></Node>
+<StgValue><ssdm name="down_acc_load"/></StgValue>
+</operation>
+
+<operation id="42" st_id="2" stage="1" lat="1">
+<core>NULL</core>
+<MemPortIdVec></MemPortIdVec>
+<condition id="-1">
+<or_exp><and_exp></and_exp></or_exp>
+</condition>
+
+<Node id="50" bw="32" op_0_bw="32" op_1_bw="64" op_2_bw="32" op_3_bw="32">
+<![CDATA[
+for.inc.split:19 %down = partselect i32 @_ssdm_op_PartSelect.i32.i64.i32.i32, i64 %down_acc_load, i32 8, i32 39
+
+]]></Node>
+<StgValue><ssdm name="down"/></StgValue>
+</operation>
+
+<operation id="43" st_id="2" stage="1" lat="1">
+<core>NULL</core>
+<MemPortIdVec></MemPortIdVec>
+<condition id="-1">
+<or_exp><and_exp></and_exp></or_exp>
+</condition>
+
+<Node id="51" bw="11" op_0_bw="32" op_1_bw="64" op_2_bw="64">
+<![CDATA[
+for.inc.split:20 %up_powers_addr = getelementptr i32 %up_powers, i64 0, i64 %zext_ln103
+
+]]></Node>
+<StgValue><ssdm name="up_powers_addr"/></StgValue>
+</operation>
+
+<operation id="44" st_id="2" stage="1" lat="1">
+<core>NULL</core>
+<MemPortIdVec></MemPortIdVec>
+<condition id="-1">
+<or_exp><and_exp></and_exp></or_exp>
+</condition>
+
+<Node id="52" bw="0" op_0_bw="32">
+<![CDATA[
+for.inc.split:21 %muxLogicRAMData_to_store_ln107 = muxlogic i32 %up
+
+]]></Node>
+<StgValue><ssdm name="muxLogicRAMData_to_store_ln107"/></StgValue>
+</operation>
+
+<operation id="45" st_id="2" stage="1" lat="1">
+<core>NULL</core>
+<MemPortIdVec></MemPortIdVec>
+<condition id="-1">
+<or_exp><and_exp></and_exp></or_exp>
+</condition>
+
+<Node id="53" bw="0" op_0_bw="11">
+<![CDATA[
+for.inc.split:22 %muxLogicRAMAddr_to_store_ln107 = muxlogic i11 %up_powers_addr
+
+]]></Node>
+<StgValue><ssdm name="muxLogicRAMAddr_to_store_ln107"/></StgValue>
+</operation>
+
+<operation id="46" st_id="2" stage="1" lat="1">
+<core>RAM</core>
+<MemPortIdVec>0 </MemPortIdVec>
+<condition id="-1">
+<or_exp><and_exp></and_exp></or_exp>
+</condition>
+
+<Node id="54" bw="0" op_0_bw="32" op_1_bw="11">
+<![CDATA[
+for.inc.split:23 %store_ln107 = store i32 %up, i11 %up_powers_addr
+
+]]></Node>
+<StgValue><ssdm name="store_ln107"/></StgValue>
+</operation>
+
+<operation id="47" st_id="2" stage="1" lat="2">
+<core>RAM</core>
+<MemPortIdVec>0 </MemPortIdVec>
+<condition id="-1">
+<or_exp><and_exp></and_exp></or_exp>
+</condition>
+
+<Node id="57" bw="64" op_0_bw="11">
+<![CDATA[
+for.inc.split:26 %cw_acc_load = load i11 %cw_acc_addr
+
+]]></Node>
+<StgValue><ssdm name="cw_acc_load"/></StgValue>
+</operation>
+
+<operation id="48" st_id="2" stage="1" lat="1">
+<core>NULL</core>
+<MemPortIdVec></MemPortIdVec>
+<condition id="-1">
+<or_exp><and_exp></and_exp></or_exp>
+</condition>
+
+<Node id="58" bw="32" op_0_bw="32" op_1_bw="64" op_2_bw="32" op_3_bw="32">
+<![CDATA[
+for.inc.split:27 %trunc_ln5 = partselect i32 @_ssdm_op_PartSelect.i32.i64.i32.i32, i64 %cw_acc_load, i32 8, i32 39
+
+]]></Node>
+<StgValue><ssdm name="trunc_ln5"/></StgValue>
+</operation>
+
+<operation id="49" st_id="2" stage="1" lat="1">
+<core>NULL</core>
+<MemPortIdVec></MemPortIdVec>
+<condition id="-1">
+<or_exp><and_exp></and_exp></or_exp>
+</condition>
+
+<Node id="59" bw="11" op_0_bw="32" op_1_bw="64" op_2_bw="64">
+<![CDATA[
+for.inc.split:28 %cw_powers_addr = getelementptr i32 %cw_powers, i64 0, i64 %zext_ln103
+
+]]></Node>
+<StgValue><ssdm name="cw_powers_addr"/></StgValue>
+</operation>
+
+<operation id="50" st_id="2" stage="1" lat="1">
+<core>NULL</core>
+<MemPortIdVec></MemPortIdVec>
+<condition id="-1">
+<or_exp><and_exp></and_exp></or_exp>
+</condition>
+
+<Node id="60" bw="0" op_0_bw="32">
+<![CDATA[
+for.inc.split:29 %muxLogicRAMData_to_store_ln108 = muxlogic i32 %trunc_ln5
+
+]]></Node>
+<StgValue><ssdm name="muxLogicRAMData_to_store_ln108"/></StgValue>
+</operation>
+
+<operation id="51" st_id="2" stage="1" lat="1">
+<core>NULL</core>
+<MemPortIdVec></MemPortIdVec>
+<condition id="-1">
+<or_exp><and_exp></and_exp></or_exp>
+</condition>
+
+<Node id="61" bw="0" op_0_bw="11">
+<![CDATA[
+for.inc.split:30 %muxLogicRAMAddr_to_store_ln108 = muxlogic i11 %cw_powers_addr
+
+]]></Node>
+<StgValue><ssdm name="muxLogicRAMAddr_to_store_ln108"/></StgValue>
+</operation>
+
+<operation id="52" st_id="2" stage="1" lat="1">
+<core>RAM</core>
+<MemPortIdVec>0 </MemPortIdVec>
+<condition id="-1">
+<or_exp><and_exp></and_exp></or_exp>
+</condition>
+
+<Node id="62" bw="0" op_0_bw="32" op_1_bw="11">
+<![CDATA[
+for.inc.split:31 %store_ln108 = store i32 %trunc_ln5, i11 %cw_powers_addr
+
+]]></Node>
+<StgValue><ssdm name="store_ln108"/></StgValue>
+</operation>
+
+<operation id="53" st_id="2" stage="1" lat="1">
+<core>NULL</core>
+<MemPortIdVec></MemPortIdVec>
+<condition id="-1">
+<or_exp><and_exp></and_exp></or_exp>
+</condition>
+
+<Node id="63" bw="11" op_0_bw="32" op_1_bw="64" op_2_bw="64">
+<![CDATA[
+for.inc.split:32 %down_powers_addr = getelementptr i32 %down_powers, i64 0, i64 %zext_ln103
+
+]]></Node>
+<StgValue><ssdm name="down_powers_addr"/></StgValue>
+</operation>
+
+<operation id="54" st_id="2" stage="1" lat="1">
+<core>NULL</core>
+<MemPortIdVec></MemPortIdVec>
+<condition id="-1">
+<or_exp><and_exp></and_exp></or_exp>
+</condition>
+
+<Node id="64" bw="0" op_0_bw="32">
+<![CDATA[
+for.inc.split:33 %muxLogicRAMData_to_store_ln109 = muxlogic i32 %down
+
+]]></Node>
+<StgValue><ssdm name="muxLogicRAMData_to_store_ln109"/></StgValue>
+</operation>
+
+<operation id="55" st_id="2" stage="1" lat="1">
+<core>NULL</core>
+<MemPortIdVec></MemPortIdVec>
+<condition id="-1">
+<or_exp><and_exp></and_exp></or_exp>
+</condition>
+
+<Node id="65" bw="0" op_0_bw="11">
+<![CDATA[
+for.inc.split:34 %muxLogicRAMAddr_to_store_ln109 = muxlogic i11 %down_powers_addr
+
+]]></Node>
+<StgValue><ssdm name="muxLogicRAMAddr_to_store_ln109"/></StgValue>
+</operation>
+
+<operation id="56" st_id="2" stage="1" lat="1">
+<core>RAM</core>
+<MemPortIdVec>0 </MemPortIdVec>
+<condition id="-1">
+<or_exp><and_exp></and_exp></or_exp>
+</condition>
+
+<Node id="66" bw="0" op_0_bw="32" op_1_bw="11">
+<![CDATA[
+for.inc.split:35 %store_ln109 = store i32 %down, i11 %down_powers_addr
+
+]]></Node>
+<StgValue><ssdm name="store_ln109"/></StgValue>
+</operation>
+
+<operation id="57" st_id="2" stage="1" lat="1">
+<core>NULL</core>
+<MemPortIdVec></MemPortIdVec>
+<condition id="-1">
+<or_exp><and_exp></and_exp></or_exp>
+</condition>
+
+<Node id="122" bw="11" op_0_bw="32" op_1_bw="64" op_2_bw="64">
+<![CDATA[
+arrayidx19.exit:3 %up_powers_amp_addr = getelementptr i32 %up_powers_amp, i64 0, i64 %zext_ln103
+
+]]></Node>
+<StgValue><ssdm name="up_powers_amp_addr"/></StgValue>
+</operation>
+
+<operation id="58" st_id="2" stage="1" lat="1">
+<core>NULL</core>
+<MemPortIdVec></MemPortIdVec>
+<condition id="-1">
+<or_exp><and_exp></and_exp></or_exp>
+</condition>
+
+<Node id="123" bw="0" op_0_bw="32">
+<![CDATA[
+arrayidx19.exit:4 %muxLogicRAMData_to_store_ln112 = muxlogic i32 %up
+
+]]></Node>
+<StgValue><ssdm name="muxLogicRAMData_to_store_ln112"/></StgValue>
+</operation>
+
+<operation id="59" st_id="2" stage="1" lat="1">
+<core>NULL</core>
+<MemPortIdVec></MemPortIdVec>
+<condition id="-1">
+<or_exp><and_exp></and_exp></or_exp>
+</condition>
+
+<Node id="124" bw="0" op_0_bw="11">
+<![CDATA[
+arrayidx19.exit:5 %muxLogicRAMAddr_to_store_ln112 = muxlogic i11 %up_powers_amp_addr
+
+]]></Node>
+<StgValue><ssdm name="muxLogicRAMAddr_to_store_ln112"/></StgValue>
+</operation>
+
+<operation id="60" st_id="2" stage="1" lat="1">
+<core>RAM</core>
+<MemPortIdVec>0 </MemPortIdVec>
+<condition id="-1">
+<or_exp><and_exp></and_exp></or_exp>
+</condition>
+
+<Node id="125" bw="0" op_0_bw="32" op_1_bw="11">
+<![CDATA[
+arrayidx19.exit:6 %store_ln112 = store i32 %up, i11 %up_powers_amp_addr
+
+]]></Node>
+<StgValue><ssdm name="store_ln112"/></StgValue>
+</operation>
+
+<operation id="61" st_id="2" stage="1" lat="1">
+<core>NULL</core>
+<MemPortIdVec></MemPortIdVec>
+<condition id="-1">
+<or_exp><and_exp></and_exp></or_exp>
+</condition>
+
+<Node id="126" bw="11" op_0_bw="32" op_1_bw="64" op_2_bw="64">
+<![CDATA[
+arrayidx19.exit:7 %down_powers_amp_addr = getelementptr i32 %down_powers_amp, i64 0, i64 %zext_ln103
+
+]]></Node>
+<StgValue><ssdm name="down_powers_amp_addr"/></StgValue>
+</operation>
+
+<operation id="62" st_id="2" stage="1" lat="1">
+<core>NULL</core>
+<MemPortIdVec></MemPortIdVec>
+<condition id="-1">
+<or_exp><and_exp></and_exp></or_exp>
+</condition>
+
+<Node id="127" bw="0" op_0_bw="32">
+<![CDATA[
+arrayidx19.exit:8 %muxLogicRAMData_to_store_ln113 = muxlogic i32 %down
+
+]]></Node>
+<StgValue><ssdm name="muxLogicRAMData_to_store_ln113"/></StgValue>
+</operation>
+
+<operation id="63" st_id="2" stage="1" lat="1">
+<core>NULL</core>
+<MemPortIdVec></MemPortIdVec>
+<condition id="-1">
+<or_exp><and_exp></and_exp></or_exp>
+</condition>
+
+<Node id="128" bw="0" op_0_bw="11">
+<![CDATA[
+arrayidx19.exit:9 %muxLogicRAMAddr_to_store_ln113 = muxlogic i11 %down_powers_amp_addr
+
+]]></Node>
+<StgValue><ssdm name="muxLogicRAMAddr_to_store_ln113"/></StgValue>
+</operation>
+
+<operation id="64" st_id="2" stage="1" lat="1">
+<core>RAM</core>
+<MemPortIdVec>0 </MemPortIdVec>
+<condition id="-1">
+<or_exp><and_exp></and_exp></or_exp>
+</condition>
+
+<Node id="129" bw="0" op_0_bw="32" op_1_bw="11">
+<![CDATA[
+arrayidx19.exit:10 %store_ln113 = store i32 %down, i11 %down_powers_amp_addr
+
+]]></Node>
+<StgValue><ssdm name="store_ln113"/></StgValue>
+</operation>
+
+<operation id="65" st_id="2" stage="1" lat="1">
+<core>NULL</core>
+<MemPortIdVec></MemPortIdVec>
+<condition id="-1">
+<or_exp><and_exp></and_exp></or_exp>
+</condition>
+
+<Node id="132" bw="0" op_0_bw="0">
+<![CDATA[
+arrayidx19.exit:13 %br_ln103 = br void %for.inc
+
+]]></Node>
+<StgValue><ssdm name="br_ln103"/></StgValue>
+</operation>
+
+<operation id="115" st_id="2" stage="1" lat="1">
+<core>NULL</core>
+<MemPortIdVec></MemPortIdVec>
+<condition id="-1">
+<or_exp><and_exp><literal name="icmp_ln103" val="1"/>
+</and_exp></or_exp>
+</condition>
+
+<Node id="134" bw="0">
+<![CDATA[
+for.end.exitStub:0 %ret_ln0 = ret
+
+]]></Node>
+<StgValue><ssdm name="ret_ln0"/></StgValue>
+</operation>
+</state>
+
+<state id="3" st_id="4">
+
+<operation id="66" st_id="3" stage="1" lat="1">
+<core>NULL</core>
+<MemPortIdVec></MemPortIdVec>
+<condition id="-1">
+<or_exp><and_exp></and_exp></or_exp>
+</condition>
+
+<Node id="32" bw="0" op_0_bw="0" op_1_bw="32" op_2_bw="32" op_3_bw="32" op_4_bw="32" op_5_bw="32" op_6_bw="0">
+<![CDATA[
+for.inc.split:1 %specpipeline_ln104 = specpipeline void @_ssdm_op_SpecPipeline, i32 1, i32 0, i32 0, i32 0, i32 4294967295, void @empty_26
+
+]]></Node>
+<StgValue><ssdm name="specpipeline_ln104"/></StgValue>
+</operation>
+
+<operation id="67" st_id="3" stage="1" lat="1">
+<core>NULL</core>
+<MemPortIdVec></MemPortIdVec>
+<condition id="-1">
+<or_exp><and_exp></and_exp></or_exp>
+</condition>
+
+<Node id="33" bw="0" op_0_bw="0" op_1_bw="64" op_2_bw="64" op_3_bw="64">
+<![CDATA[
+for.inc.split:2 %speclooptripcount_ln103 = speclooptripcount void @_ssdm_op_SpecLoopTripCount, i64 2048, i64 2048, i64 2048
+
+]]></Node>
+<StgValue><ssdm name="speclooptripcount_ln103"/></StgValue>
+</operation>
+
+<operation id="68" st_id="3" stage="1" lat="1">
+<core>NULL</core>
+<MemPortIdVec></MemPortIdVec>
+<condition id="-1">
+<or_exp><and_exp></and_exp></or_exp>
+</condition>
+
+<Node id="34" bw="0" op_0_bw="0" op_1_bw="0">
+<![CDATA[
+for.inc.split:3 %specloopname_ln103 = specloopname void @_ssdm_op_SpecLoopName, void @empty_1
+
+]]></Node>
+<StgValue><ssdm name="specloopname_ln103"/></StgValue>
+</operation>
+
+<operation id="69" st_id="3" stage="1" lat="1">
+<core>NULL</core>
+<MemPortIdVec></MemPortIdVec>
+<condition id="-1">
+<or_exp><and_exp></and_exp></or_exp>
+</condition>
+
+<Node id="41" bw="64" op_0_bw="9">
+<![CDATA[
+for.inc.split:10 %zext_ln103_1 = zext i9 %tmp
+
+]]></Node>
+<StgValue><ssdm name="zext_ln103_1"/></StgValue>
+</operation>
+
+<operation id="70" st_id="3" stage="1" lat="1">
+<core>NULL</core>
+<MemPortIdVec></MemPortIdVec>
+<condition id="-1">
+<or_exp><and_exp></and_exp></or_exp>
+</condition>
+
+<Node id="67" bw="9" op_0_bw="32" op_1_bw="64" op_2_bw="64">
+<![CDATA[
+for.inc.split:36 %up_powers_corr_addr = getelementptr i32 %up_powers_corr, i64 0, i64 %zext_ln103_1
+
+]]></Node>
+<StgValue><ssdm name="up_powers_corr_addr"/></StgValue>
+</operation>
+
+<operation id="71" st_id="3" stage="1" lat="1">
+<core>NULL</core>
+<MemPortIdVec></MemPortIdVec>
+<condition id="-1">
+<or_exp><and_exp></and_exp></or_exp>
+</condition>
+
+<Node id="68" bw="9" op_0_bw="32" op_1_bw="64" op_2_bw="64">
+<![CDATA[
+for.inc.split:37 %up_powers_corr_1_addr = getelementptr i32 %up_powers_corr_1, i64 0, i64 %zext_ln103_1
+
+]]></Node>
+<StgValue><ssdm name="up_powers_corr_1_addr"/></StgValue>
+</operation>
+
+<operation id="72" st_id="3" stage="1" lat="1">
+<core>NULL</core>
+<MemPortIdVec></MemPortIdVec>
+<condition id="-1">
+<or_exp><and_exp></and_exp></or_exp>
+</condition>
+
+<Node id="69" bw="9" op_0_bw="32" op_1_bw="64" op_2_bw="64">
+<![CDATA[
+for.inc.split:38 %up_powers_corr_2_addr = getelementptr i32 %up_powers_corr_2, i64 0, i64 %zext_ln103_1
+
+]]></Node>
+<StgValue><ssdm name="up_powers_corr_2_addr"/></StgValue>
+</operation>
+
+<operation id="73" st_id="3" stage="1" lat="1">
+<core>NULL</core>
+<MemPortIdVec></MemPortIdVec>
+<condition id="-1">
+<or_exp><and_exp></and_exp></or_exp>
+</condition>
+
+<Node id="70" bw="9" op_0_bw="32" op_1_bw="64" op_2_bw="64">
+<![CDATA[
+for.inc.split:39 %up_powers_corr_3_addr = getelementptr i32 %up_powers_corr_3, i64 0, i64 %zext_ln103_1
+
+]]></Node>
+<StgValue><ssdm name="up_powers_corr_3_addr"/></StgValue>
+</operation>
+
+<operation id="74" st_id="3" stage="1" lat="1">
+<core>NULL</core>
+<MemPortIdVec></MemPortIdVec>
+<condition id="-1">
+<or_exp><and_exp></and_exp></or_exp>
+</condition>
+
+<Node id="71" bw="9" op_0_bw="32" op_1_bw="64" op_2_bw="64">
+<![CDATA[
+for.inc.split:40 %up_powers_corr_4_addr = getelementptr i32 %up_powers_corr_4, i64 0, i64 %zext_ln103_1
+
+]]></Node>
+<StgValue><ssdm name="up_powers_corr_4_addr"/></StgValue>
+</operation>
+
+<operation id="75" st_id="3" stage="1" lat="1">
+<core>NULL</core>
+<MemPortIdVec></MemPortIdVec>
+<condition id="-1">
+<or_exp><and_exp></and_exp></or_exp>
+</condition>
+
+<Node id="72" bw="9" op_0_bw="32" op_1_bw="64" op_2_bw="64">
+<![CDATA[
+for.inc.split:41 %down_powers_corr_addr = getelementptr i32 %down_powers_corr, i64 0, i64 %zext_ln103_1
+
+]]></Node>
+<StgValue><ssdm name="down_powers_corr_addr"/></StgValue>
+</operation>
+
+<operation id="76" st_id="3" stage="1" lat="1">
+<core>NULL</core>
+<MemPortIdVec></MemPortIdVec>
+<condition id="-1">
+<or_exp><and_exp></and_exp></or_exp>
+</condition>
+
+<Node id="73" bw="9" op_0_bw="32" op_1_bw="64" op_2_bw="64">
+<![CDATA[
+for.inc.split:42 %down_powers_corr_1_addr = getelementptr i32 %down_powers_corr_1, i64 0, i64 %zext_ln103_1
+
+]]></Node>
+<StgValue><ssdm name="down_powers_corr_1_addr"/></StgValue>
+</operation>
+
+<operation id="77" st_id="3" stage="1" lat="1">
+<core>NULL</core>
+<MemPortIdVec></MemPortIdVec>
+<condition id="-1">
+<or_exp><and_exp></and_exp></or_exp>
+</condition>
+
+<Node id="74" bw="9" op_0_bw="32" op_1_bw="64" op_2_bw="64">
+<![CDATA[
+for.inc.split:43 %down_powers_corr_2_addr = getelementptr i32 %down_powers_corr_2, i64 0, i64 %zext_ln103_1
+
+]]></Node>
+<StgValue><ssdm name="down_powers_corr_2_addr"/></StgValue>
+</operation>
+
+<operation id="78" st_id="3" stage="1" lat="1">
+<core>NULL</core>
+<MemPortIdVec></MemPortIdVec>
+<condition id="-1">
+<or_exp><and_exp></and_exp></or_exp>
+</condition>
+
+<Node id="75" bw="9" op_0_bw="32" op_1_bw="64" op_2_bw="64">
+<![CDATA[
+for.inc.split:44 %down_powers_corr_3_addr = getelementptr i32 %down_powers_corr_3, i64 0, i64 %zext_ln103_1
+
+]]></Node>
+<StgValue><ssdm name="down_powers_corr_3_addr"/></StgValue>
+</operation>
+
+<operation id="79" st_id="3" stage="1" lat="1">
+<core>NULL</core>
+<MemPortIdVec></MemPortIdVec>
+<condition id="-1">
+<or_exp><and_exp></and_exp></or_exp>
+</condition>
+
+<Node id="76" bw="9" op_0_bw="32" op_1_bw="64" op_2_bw="64">
+<![CDATA[
+for.inc.split:45 %down_powers_corr_4_addr = getelementptr i32 %down_powers_corr_4, i64 0, i64 %zext_ln103_1
+
+]]></Node>
+<StgValue><ssdm name="down_powers_corr_4_addr"/></StgValue>
+</operation>
+
+<operation id="80" st_id="3" stage="1" lat="1">
+<core>NULL</core>
+<MemPortIdVec></MemPortIdVec>
+<condition id="-1">
+<or_exp><and_exp><literal name="trunc_ln103_1" val="3"/>
+</and_exp></or_exp>
+</condition>
+
+<Node id="79" bw="0" op_0_bw="32">
+<![CDATA[
+arrayidx19.case.3:0 %muxLogicRAMData_to_store_ln110 = muxlogic i32 %up
+
+]]></Node>
+<StgValue><ssdm name="muxLogicRAMData_to_store_ln110"/></StgValue>
+</operation>
+
+<operation id="81" st_id="3" stage="1" lat="1">
+<core>NULL</core>
+<MemPortIdVec></MemPortIdVec>
+<condition id="-1">
+<or_exp><and_exp><literal name="trunc_ln103_1" val="3"/>
+</and_exp></or_exp>
+</condition>
+
+<Node id="80" bw="0" op_0_bw="9">
+<![CDATA[
+arrayidx19.case.3:1 %muxLogicRAMAddr_to_store_ln110 = muxlogic i9 %up_powers_corr_3_addr
+
+]]></Node>
+<StgValue><ssdm name="muxLogicRAMAddr_to_store_ln110"/></StgValue>
+</operation>
+
+<operation id="82" st_id="3" stage="1" lat="1">
+<core>RAM</core>
+<MemPortIdVec>0 </MemPortIdVec>
+<condition id="-1">
+<or_exp><and_exp><literal name="trunc_ln103_1" val="3"/>
+</and_exp></or_exp>
+</condition>
+
+<Node id="81" bw="0" op_0_bw="32" op_1_bw="9">
+<![CDATA[
+arrayidx19.case.3:2 %store_ln110 = store i32 %up, i9 %up_powers_corr_3_addr
+
+]]></Node>
+<StgValue><ssdm name="store_ln110"/></StgValue>
+</operation>
+
+<operation id="83" st_id="3" stage="1" lat="1">
+<core>NULL</core>
+<MemPortIdVec></MemPortIdVec>
+<condition id="-1">
+<or_exp><and_exp><literal name="trunc_ln103_1" val="3"/>
+</and_exp></or_exp>
+</condition>
+
+<Node id="82" bw="0" op_0_bw="32">
+<![CDATA[
+arrayidx19.case.3:3 %muxLogicRAMData_to_store_ln111 = muxlogic i32 %down
+
+]]></Node>
+<StgValue><ssdm name="muxLogicRAMData_to_store_ln111"/></StgValue>
+</operation>
+
+<operation id="84" st_id="3" stage="1" lat="1">
+<core>NULL</core>
+<MemPortIdVec></MemPortIdVec>
+<condition id="-1">
+<or_exp><and_exp><literal name="trunc_ln103_1" val="3"/>
+</and_exp></or_exp>
+</condition>
+
+<Node id="83" bw="0" op_0_bw="9">
+<![CDATA[
+arrayidx19.case.3:4 %muxLogicRAMAddr_to_store_ln111 = muxlogic i9 %down_powers_corr_3_addr
+
+]]></Node>
+<StgValue><ssdm name="muxLogicRAMAddr_to_store_ln111"/></StgValue>
+</operation>
+
+<operation id="85" st_id="3" stage="1" lat="1">
+<core>RAM</core>
+<MemPortIdVec>0 </MemPortIdVec>
+<condition id="-1">
+<or_exp><and_exp><literal name="trunc_ln103_1" val="3"/>
+</and_exp></or_exp>
+</condition>
+
+<Node id="84" bw="0" op_0_bw="32" op_1_bw="9">
+<![CDATA[
+arrayidx19.case.3:5 %store_ln111 = store i32 %down, i9 %down_powers_corr_3_addr
+
+]]></Node>
+<StgValue><ssdm name="store_ln111"/></StgValue>
+</operation>
+
+<operation id="86" st_id="3" stage="1" lat="1">
+<core>NULL</core>
+<MemPortIdVec></MemPortIdVec>
+<condition id="-1">
+<or_exp><and_exp><literal name="trunc_ln103_1" val="3"/>
+</and_exp></or_exp>
+</condition>
+
+<Node id="85" bw="0" op_0_bw="0">
+<![CDATA[
+arrayidx19.case.3:6 %br_ln111 = br void %arrayidx19.exit
+
+]]></Node>
+<StgValue><ssdm name="br_ln111"/></StgValue>
+</operation>
+
+<operation id="87" st_id="3" stage="1" lat="1">
+<core>NULL</core>
+<MemPortIdVec></MemPortIdVec>
+<condition id="-1">
+<or_exp><and_exp><literal name="trunc_ln103_1" val="2"/>
+</and_exp></or_exp>
+</condition>
+
+<Node id="87" bw="0" op_0_bw="32">
+<![CDATA[
+arrayidx19.case.2:0 %muxLogicRAMData_to_store_ln110 = muxlogic i32 %up
+
+]]></Node>
+<StgValue><ssdm name="muxLogicRAMData_to_store_ln110"/></StgValue>
+</operation>
+
+<operation id="88" st_id="3" stage="1" lat="1">
+<core>NULL</core>
+<MemPortIdVec></MemPortIdVec>
+<condition id="-1">
+<or_exp><and_exp><literal name="trunc_ln103_1" val="2"/>
+</and_exp></or_exp>
+</condition>
+
+<Node id="88" bw="0" op_0_bw="9">
+<![CDATA[
+arrayidx19.case.2:1 %muxLogicRAMAddr_to_store_ln110 = muxlogic i9 %up_powers_corr_2_addr
+
+]]></Node>
+<StgValue><ssdm name="muxLogicRAMAddr_to_store_ln110"/></StgValue>
+</operation>
+
+<operation id="89" st_id="3" stage="1" lat="1">
+<core>RAM</core>
+<MemPortIdVec>0 </MemPortIdVec>
+<condition id="-1">
+<or_exp><and_exp><literal name="trunc_ln103_1" val="2"/>
+</and_exp></or_exp>
+</condition>
+
+<Node id="89" bw="0" op_0_bw="32" op_1_bw="9">
+<![CDATA[
+arrayidx19.case.2:2 %store_ln110 = store i32 %up, i9 %up_powers_corr_2_addr
+
+]]></Node>
+<StgValue><ssdm name="store_ln110"/></StgValue>
+</operation>
+
+<operation id="90" st_id="3" stage="1" lat="1">
+<core>NULL</core>
+<MemPortIdVec></MemPortIdVec>
+<condition id="-1">
+<or_exp><and_exp><literal name="trunc_ln103_1" val="2"/>
+</and_exp></or_exp>
+</condition>
+
+<Node id="90" bw="0" op_0_bw="32">
+<![CDATA[
+arrayidx19.case.2:3 %muxLogicRAMData_to_store_ln111 = muxlogic i32 %down
+
+]]></Node>
+<StgValue><ssdm name="muxLogicRAMData_to_store_ln111"/></StgValue>
+</operation>
+
+<operation id="91" st_id="3" stage="1" lat="1">
+<core>NULL</core>
+<MemPortIdVec></MemPortIdVec>
+<condition id="-1">
+<or_exp><and_exp><literal name="trunc_ln103_1" val="2"/>
+</and_exp></or_exp>
+</condition>
+
+<Node id="91" bw="0" op_0_bw="9">
+<![CDATA[
+arrayidx19.case.2:4 %muxLogicRAMAddr_to_store_ln111 = muxlogic i9 %down_powers_corr_2_addr
+
+]]></Node>
+<StgValue><ssdm name="muxLogicRAMAddr_to_store_ln111"/></StgValue>
+</operation>
+
+<operation id="92" st_id="3" stage="1" lat="1">
+<core>RAM</core>
+<MemPortIdVec>0 </MemPortIdVec>
+<condition id="-1">
+<or_exp><and_exp><literal name="trunc_ln103_1" val="2"/>
+</and_exp></or_exp>
+</condition>
+
+<Node id="92" bw="0" op_0_bw="32" op_1_bw="9">
+<![CDATA[
+arrayidx19.case.2:5 %store_ln111 = store i32 %down, i9 %down_powers_corr_2_addr
+
+]]></Node>
+<StgValue><ssdm name="store_ln111"/></StgValue>
+</operation>
+
+<operation id="93" st_id="3" stage="1" lat="1">
+<core>NULL</core>
+<MemPortIdVec></MemPortIdVec>
+<condition id="-1">
+<or_exp><and_exp><literal name="trunc_ln103_1" val="2"/>
+</and_exp></or_exp>
+</condition>
+
+<Node id="93" bw="0" op_0_bw="0">
+<![CDATA[
+arrayidx19.case.2:6 %br_ln111 = br void %arrayidx19.exit
+
+]]></Node>
+<StgValue><ssdm name="br_ln111"/></StgValue>
+</operation>
+
+<operation id="94" st_id="3" stage="1" lat="1">
+<core>NULL</core>
+<MemPortIdVec></MemPortIdVec>
+<condition id="-1">
+<or_exp><and_exp><literal name="trunc_ln103_1" val="1"/>
+</and_exp></or_exp>
+</condition>
+
+<Node id="95" bw="0" op_0_bw="32">
+<![CDATA[
+arrayidx19.case.1:0 %muxLogicRAMData_to_store_ln110 = muxlogic i32 %up
+
+]]></Node>
+<StgValue><ssdm name="muxLogicRAMData_to_store_ln110"/></StgValue>
+</operation>
+
+<operation id="95" st_id="3" stage="1" lat="1">
+<core>NULL</core>
+<MemPortIdVec></MemPortIdVec>
+<condition id="-1">
+<or_exp><and_exp><literal name="trunc_ln103_1" val="1"/>
+</and_exp></or_exp>
+</condition>
+
+<Node id="96" bw="0" op_0_bw="9">
+<![CDATA[
+arrayidx19.case.1:1 %muxLogicRAMAddr_to_store_ln110 = muxlogic i9 %up_powers_corr_1_addr
+
+]]></Node>
+<StgValue><ssdm name="muxLogicRAMAddr_to_store_ln110"/></StgValue>
+</operation>
+
+<operation id="96" st_id="3" stage="1" lat="1">
+<core>RAM</core>
+<MemPortIdVec>0 </MemPortIdVec>
+<condition id="-1">
+<or_exp><and_exp><literal name="trunc_ln103_1" val="1"/>
+</and_exp></or_exp>
+</condition>
+
+<Node id="97" bw="0" op_0_bw="32" op_1_bw="9">
+<![CDATA[
+arrayidx19.case.1:2 %store_ln110 = store i32 %up, i9 %up_powers_corr_1_addr
+
+]]></Node>
+<StgValue><ssdm name="store_ln110"/></StgValue>
+</operation>
+
+<operation id="97" st_id="3" stage="1" lat="1">
+<core>NULL</core>
+<MemPortIdVec></MemPortIdVec>
+<condition id="-1">
+<or_exp><and_exp><literal name="trunc_ln103_1" val="1"/>
+</and_exp></or_exp>
+</condition>
+
+<Node id="98" bw="0" op_0_bw="32">
+<![CDATA[
+arrayidx19.case.1:3 %muxLogicRAMData_to_store_ln111 = muxlogic i32 %down
+
+]]></Node>
+<StgValue><ssdm name="muxLogicRAMData_to_store_ln111"/></StgValue>
+</operation>
+
+<operation id="98" st_id="3" stage="1" lat="1">
+<core>NULL</core>
+<MemPortIdVec></MemPortIdVec>
+<condition id="-1">
+<or_exp><and_exp><literal name="trunc_ln103_1" val="1"/>
+</and_exp></or_exp>
+</condition>
+
+<Node id="99" bw="0" op_0_bw="9">
+<![CDATA[
+arrayidx19.case.1:4 %muxLogicRAMAddr_to_store_ln111 = muxlogic i9 %down_powers_corr_1_addr
+
+]]></Node>
+<StgValue><ssdm name="muxLogicRAMAddr_to_store_ln111"/></StgValue>
+</operation>
+
+<operation id="99" st_id="3" stage="1" lat="1">
+<core>RAM</core>
+<MemPortIdVec>0 </MemPortIdVec>
+<condition id="-1">
+<or_exp><and_exp><literal name="trunc_ln103_1" val="1"/>
+</and_exp></or_exp>
+</condition>
+
+<Node id="100" bw="0" op_0_bw="32" op_1_bw="9">
+<![CDATA[
+arrayidx19.case.1:5 %store_ln111 = store i32 %down, i9 %down_powers_corr_1_addr
+
+]]></Node>
+<StgValue><ssdm name="store_ln111"/></StgValue>
+</operation>
+
+<operation id="100" st_id="3" stage="1" lat="1">
+<core>NULL</core>
+<MemPortIdVec></MemPortIdVec>
+<condition id="-1">
+<or_exp><and_exp><literal name="trunc_ln103_1" val="1"/>
+</and_exp></or_exp>
+</condition>
+
+<Node id="101" bw="0" op_0_bw="0">
+<![CDATA[
+arrayidx19.case.1:6 %br_ln111 = br void %arrayidx19.exit
+
+]]></Node>
+<StgValue><ssdm name="br_ln111"/></StgValue>
+</operation>
+
+<operation id="101" st_id="3" stage="1" lat="1">
+<core>NULL</core>
+<MemPortIdVec></MemPortIdVec>
+<condition id="-1">
+<or_exp><and_exp><literal name="trunc_ln103_1" val="0"/>
+</and_exp></or_exp>
+</condition>
+
+<Node id="103" bw="0" op_0_bw="32">
+<![CDATA[
+arrayidx19.case.0:0 %muxLogicRAMData_to_store_ln110 = muxlogic i32 %up
+
+]]></Node>
+<StgValue><ssdm name="muxLogicRAMData_to_store_ln110"/></StgValue>
+</operation>
+
+<operation id="102" st_id="3" stage="1" lat="1">
+<core>NULL</core>
+<MemPortIdVec></MemPortIdVec>
+<condition id="-1">
+<or_exp><and_exp><literal name="trunc_ln103_1" val="0"/>
+</and_exp></or_exp>
+</condition>
+
+<Node id="104" bw="0" op_0_bw="9">
+<![CDATA[
+arrayidx19.case.0:1 %muxLogicRAMAddr_to_store_ln110 = muxlogic i9 %up_powers_corr_addr
+
+]]></Node>
+<StgValue><ssdm name="muxLogicRAMAddr_to_store_ln110"/></StgValue>
+</operation>
+
+<operation id="103" st_id="3" stage="1" lat="1">
+<core>RAM</core>
+<MemPortIdVec>0 </MemPortIdVec>
+<condition id="-1">
+<or_exp><and_exp><literal name="trunc_ln103_1" val="0"/>
+</and_exp></or_exp>
+</condition>
+
+<Node id="105" bw="0" op_0_bw="32" op_1_bw="9">
+<![CDATA[
+arrayidx19.case.0:2 %store_ln110 = store i32 %up, i9 %up_powers_corr_addr
+
+]]></Node>
+<StgValue><ssdm name="store_ln110"/></StgValue>
+</operation>
+
+<operation id="104" st_id="3" stage="1" lat="1">
+<core>NULL</core>
+<MemPortIdVec></MemPortIdVec>
+<condition id="-1">
+<or_exp><and_exp><literal name="trunc_ln103_1" val="0"/>
+</and_exp></or_exp>
+</condition>
+
+<Node id="106" bw="0" op_0_bw="32">
+<![CDATA[
+arrayidx19.case.0:3 %muxLogicRAMData_to_store_ln111 = muxlogic i32 %down
+
+]]></Node>
+<StgValue><ssdm name="muxLogicRAMData_to_store_ln111"/></StgValue>
+</operation>
+
+<operation id="105" st_id="3" stage="1" lat="1">
+<core>NULL</core>
+<MemPortIdVec></MemPortIdVec>
+<condition id="-1">
+<or_exp><and_exp><literal name="trunc_ln103_1" val="0"/>
+</and_exp></or_exp>
+</condition>
+
+<Node id="107" bw="0" op_0_bw="9">
+<![CDATA[
+arrayidx19.case.0:4 %muxLogicRAMAddr_to_store_ln111 = muxlogic i9 %down_powers_corr_addr
+
+]]></Node>
+<StgValue><ssdm name="muxLogicRAMAddr_to_store_ln111"/></StgValue>
+</operation>
+
+<operation id="106" st_id="3" stage="1" lat="1">
+<core>RAM</core>
+<MemPortIdVec>0 </MemPortIdVec>
+<condition id="-1">
+<or_exp><and_exp><literal name="trunc_ln103_1" val="0"/>
+</and_exp></or_exp>
+</condition>
+
+<Node id="108" bw="0" op_0_bw="32" op_1_bw="9">
+<![CDATA[
+arrayidx19.case.0:5 %store_ln111 = store i32 %down, i9 %down_powers_corr_addr
+
+]]></Node>
+<StgValue><ssdm name="store_ln111"/></StgValue>
+</operation>
+
+<operation id="107" st_id="3" stage="1" lat="1">
+<core>NULL</core>
+<MemPortIdVec></MemPortIdVec>
+<condition id="-1">
+<or_exp><and_exp><literal name="trunc_ln103_1" val="0"/>
+</and_exp></or_exp>
+</condition>
+
+<Node id="109" bw="0" op_0_bw="0">
+<![CDATA[
+arrayidx19.case.0:6 %br_ln111 = br void %arrayidx19.exit
+
+]]></Node>
+<StgValue><ssdm name="br_ln111"/></StgValue>
+</operation>
+
+<operation id="108" st_id="3" stage="1" lat="1">
+<core>NULL</core>
+<MemPortIdVec></MemPortIdVec>
+<condition id="-1">
+<or_exp><and_exp><literal name="trunc_ln103_1" val="!0"/>
+<literal name="trunc_ln103_1" val="!1"/>
+<literal name="trunc_ln103_1" val="!2"/>
+<literal name="trunc_ln103_1" val="!3"/>
+</and_exp></or_exp>
+</condition>
+
+<Node id="111" bw="0" op_0_bw="32">
+<![CDATA[
+arrayidx19.case.4:0 %muxLogicRAMData_to_store_ln110 = muxlogic i32 %up
+
+]]></Node>
+<StgValue><ssdm name="muxLogicRAMData_to_store_ln110"/></StgValue>
+</operation>
+
+<operation id="109" st_id="3" stage="1" lat="1">
+<core>NULL</core>
+<MemPortIdVec></MemPortIdVec>
+<condition id="-1">
+<or_exp><and_exp><literal name="trunc_ln103_1" val="!0"/>
+<literal name="trunc_ln103_1" val="!1"/>
+<literal name="trunc_ln103_1" val="!2"/>
+<literal name="trunc_ln103_1" val="!3"/>
+</and_exp></or_exp>
+</condition>
+
+<Node id="112" bw="0" op_0_bw="9">
+<![CDATA[
+arrayidx19.case.4:1 %muxLogicRAMAddr_to_store_ln110 = muxlogic i9 %up_powers_corr_4_addr
+
+]]></Node>
+<StgValue><ssdm name="muxLogicRAMAddr_to_store_ln110"/></StgValue>
+</operation>
+
+<operation id="110" st_id="3" stage="1" lat="1">
+<core>RAM</core>
+<MemPortIdVec>0 </MemPortIdVec>
+<condition id="-1">
+<or_exp><and_exp><literal name="trunc_ln103_1" val="!0"/>
+<literal name="trunc_ln103_1" val="!1"/>
+<literal name="trunc_ln103_1" val="!2"/>
+<literal name="trunc_ln103_1" val="!3"/>
+</and_exp></or_exp>
+</condition>
+
+<Node id="113" bw="0" op_0_bw="32" op_1_bw="9">
+<![CDATA[
+arrayidx19.case.4:2 %store_ln110 = store i32 %up, i9 %up_powers_corr_4_addr
+
+]]></Node>
+<StgValue><ssdm name="store_ln110"/></StgValue>
+</operation>
+
+<operation id="111" st_id="3" stage="1" lat="1">
+<core>NULL</core>
+<MemPortIdVec></MemPortIdVec>
+<condition id="-1">
+<or_exp><and_exp><literal name="trunc_ln103_1" val="!0"/>
+<literal name="trunc_ln103_1" val="!1"/>
+<literal name="trunc_ln103_1" val="!2"/>
+<literal name="trunc_ln103_1" val="!3"/>
+</and_exp></or_exp>
+</condition>
+
+<Node id="114" bw="0" op_0_bw="32">
+<![CDATA[
+arrayidx19.case.4:3 %muxLogicRAMData_to_store_ln111 = muxlogic i32 %down
+
+]]></Node>
+<StgValue><ssdm name="muxLogicRAMData_to_store_ln111"/></StgValue>
+</operation>
+
+<operation id="112" st_id="3" stage="1" lat="1">
+<core>NULL</core>
+<MemPortIdVec></MemPortIdVec>
+<condition id="-1">
+<or_exp><and_exp><literal name="trunc_ln103_1" val="!0"/>
+<literal name="trunc_ln103_1" val="!1"/>
+<literal name="trunc_ln103_1" val="!2"/>
+<literal name="trunc_ln103_1" val="!3"/>
+</and_exp></or_exp>
+</condition>
+
+<Node id="115" bw="0" op_0_bw="9">
+<![CDATA[
+arrayidx19.case.4:4 %muxLogicRAMAddr_to_store_ln111 = muxlogic i9 %down_powers_corr_4_addr
+
+]]></Node>
+<StgValue><ssdm name="muxLogicRAMAddr_to_store_ln111"/></StgValue>
+</operation>
+
+<operation id="113" st_id="3" stage="1" lat="1">
+<core>RAM</core>
+<MemPortIdVec>0 </MemPortIdVec>
+<condition id="-1">
+<or_exp><and_exp><literal name="trunc_ln103_1" val="!0"/>
+<literal name="trunc_ln103_1" val="!1"/>
+<literal name="trunc_ln103_1" val="!2"/>
+<literal name="trunc_ln103_1" val="!3"/>
+</and_exp></or_exp>
+</condition>
+
+<Node id="116" bw="0" op_0_bw="32" op_1_bw="9">
+<![CDATA[
+arrayidx19.case.4:5 %store_ln111 = store i32 %down, i9 %down_powers_corr_4_addr
+
+]]></Node>
+<StgValue><ssdm name="store_ln111"/></StgValue>
+</operation>
+
+<operation id="114" st_id="3" stage="1" lat="1">
+<core>NULL</core>
+<MemPortIdVec></MemPortIdVec>
+<condition id="-1">
+<or_exp><and_exp><literal name="trunc_ln103_1" val="!0"/>
+<literal name="trunc_ln103_1" val="!1"/>
+<literal name="trunc_ln103_1" val="!2"/>
+<literal name="trunc_ln103_1" val="!3"/>
+</and_exp></or_exp>
+</condition>
+
+<Node id="117" bw="0" op_0_bw="0">
+<![CDATA[
+arrayidx19.case.4:6 %br_ln111 = br void %arrayidx19.exit
+
+]]></Node>
+<StgValue><ssdm name="br_ln111"/></StgValue>
+</operation>
+</state>
+</state_list>
+
+
+<ports>
+<port id="128" name="up_powers_amp" dir="1" iftype="1">
+<core>RAM</core><StgValue><ssdm name="up_powers_amp"/><MemPortTyVec>0 3 </MemPortTyVec>
+</StgValue>
+</port>
+<port id="129" name="down_powers_amp" dir="1" iftype="1">
+<core>RAM</core><StgValue><ssdm name="down_powers_amp"/><MemPortTyVec>0 3 </MemPortTyVec>
+</StgValue>
+</port>
+<port id="130" name="down_powers_corr_4" dir="1" iftype="1">
+<core>RAM</core><StgValue><ssdm name="down_powers_corr_4"/><MemPortTyVec>0 3 </MemPortTyVec>
+</StgValue>
+</port>
+<port id="131" name="down_powers_corr_3" dir="1" iftype="1">
+<core>RAM</core><StgValue><ssdm name="down_powers_corr_3"/><MemPortTyVec>0 3 </MemPortTyVec>
+</StgValue>
+</port>
+<port id="132" name="down_powers_corr_2" dir="1" iftype="1">
+<core>RAM</core><StgValue><ssdm name="down_powers_corr_2"/><MemPortTyVec>0 3 </MemPortTyVec>
+</StgValue>
+</port>
+<port id="133" name="down_powers_corr_1" dir="1" iftype="1">
+<core>RAM</core><StgValue><ssdm name="down_powers_corr_1"/><MemPortTyVec>0 3 </MemPortTyVec>
+</StgValue>
+</port>
+<port id="134" name="down_powers_corr" dir="1" iftype="1">
+<core>RAM</core><StgValue><ssdm name="down_powers_corr"/><MemPortTyVec>0 3 </MemPortTyVec>
+</StgValue>
+</port>
+<port id="135" name="up_powers_corr_4" dir="1" iftype="1">
+<core>RAM</core><StgValue><ssdm name="up_powers_corr_4"/><MemPortTyVec>0 3 </MemPortTyVec>
+</StgValue>
+</port>
+<port id="136" name="up_powers_corr_3" dir="1" iftype="1">
+<core>RAM</core><StgValue><ssdm name="up_powers_corr_3"/><MemPortTyVec>0 3 </MemPortTyVec>
+</StgValue>
+</port>
+<port id="137" name="up_powers_corr_2" dir="1" iftype="1">
+<core>RAM</core><StgValue><ssdm name="up_powers_corr_2"/><MemPortTyVec>0 3 </MemPortTyVec>
+</StgValue>
+</port>
+<port id="138" name="up_powers_corr_1" dir="1" iftype="1">
+<core>RAM</core><StgValue><ssdm name="up_powers_corr_1"/><MemPortTyVec>0 3 </MemPortTyVec>
+</StgValue>
+</port>
+<port id="139" name="up_powers_corr" dir="1" iftype="1">
+<core>RAM</core><StgValue><ssdm name="up_powers_corr"/><MemPortTyVec>0 3 </MemPortTyVec>
+</StgValue>
+</port>
+<port id="140" name="up_acc" dir="0" iftype="1">
+<core>RAM</core><StgValue><ssdm name="up_acc"/><MemPortTyVec>1 3 </MemPortTyVec>
+</StgValue>
+</port>
+<port id="141" name="down_acc" dir="0" iftype="1">
+<core>RAM</core><StgValue><ssdm name="down_acc"/><MemPortTyVec>1 3 </MemPortTyVec>
+</StgValue>
+</port>
+<port id="142" name="up_powers" dir="1" iftype="1">
+<core>RAM</core><StgValue><ssdm name="up_powers"/><MemPortTyVec>0 3 </MemPortTyVec>
+</StgValue>
+</port>
+<port id="143" name="cw_acc" dir="0" iftype="1">
+<core>RAM</core><StgValue><ssdm name="cw_acc"/><MemPortTyVec>1 3 </MemPortTyVec>
+</StgValue>
+</port>
+<port id="144" name="cw_powers" dir="1" iftype="1">
+<core>RAM</core><StgValue><ssdm name="cw_powers"/><MemPortTyVec>0 3 </MemPortTyVec>
+</StgValue>
+</port>
+<port id="145" name="down_powers" dir="1" iftype="1">
+<core>RAM</core><StgValue><ssdm name="down_powers"/><MemPortTyVec>0 3 </MemPortTyVec>
+</StgValue>
+</port>
+</ports>
+
+
+<dataflows>
+<dataflow id="147" from="StgValue_146" to="phi_urem" fromId="146" toId="6">
+</dataflow>
+<dataflow id="148" from="StgValue_146" to="b" fromId="146" toId="7">
+</dataflow>
+<dataflow id="150" from="StgValue_149" to="store_ln103" fromId="149" toId="8">
+</dataflow>
+<dataflow id="151" from="b" to="store_ln103" fromId="7" toId="8">
+</dataflow>
+<dataflow id="152" from="StgValue_149" to="store_ln0" fromId="149" toId="9">
+</dataflow>
+<dataflow id="153" from="phi_urem" to="store_ln0" fromId="6" toId="9">
+</dataflow>
+<dataflow id="154" from="phi_urem" to="phi_urem_load" fromId="6" toId="11">
+</dataflow>
+<dataflow id="155" from="b" to="b_1" fromId="7" toId="12">
+</dataflow>
+<dataflow id="156" from="b_1" to="add_ln103" fromId="12" toId="13">
+</dataflow>
+<dataflow id="158" from="StgValue_157" to="add_ln103" fromId="157" toId="13">
+</dataflow>
+<dataflow id="159" from="b_1" to="icmp_ln103" fromId="12" toId="14">
+</dataflow>
+<dataflow id="161" from="StgValue_160" to="icmp_ln103" fromId="160" toId="14">
+</dataflow>
+<dataflow id="162" from="icmp_ln103" to="br_ln103" fromId="14" toId="15">
+</dataflow>
+<dataflow id="163" from="b_1" to="zext_ln103" fromId="12" toId="16">
+</dataflow>
+<dataflow id="164" from="b_1" to="trunc_ln103" fromId="12" toId="17">
+</dataflow>
+<dataflow id="165" from="phi_urem_load" to="trunc_ln103_1" fromId="11" toId="18">
+</dataflow>
+<dataflow id="166" from="up_acc" to="up_acc_addr" fromId="140" toId="19">
+</dataflow>
+<dataflow id="168" from="StgValue_167" to="up_acc_addr" fromId="167" toId="19">
+</dataflow>
+<dataflow id="169" from="zext_ln103" to="up_acc_addr" fromId="16" toId="19">
+</dataflow>
+<dataflow id="170" from="up_acc_addr" to="muxLogicRAMAddr_to_up_acc_load" fromId="19" toId="20">
+</dataflow>
+<dataflow id="171" from="up_acc_addr" to="up_acc_load" fromId="19" toId="21">
+</dataflow>
+<dataflow id="172" from="down_acc" to="down_acc_addr" fromId="141" toId="22">
+</dataflow>
+<dataflow id="173" from="StgValue_167" to="down_acc_addr" fromId="167" toId="22">
+</dataflow>
+<dataflow id="174" from="zext_ln103" to="down_acc_addr" fromId="16" toId="22">
+</dataflow>
+<dataflow id="175" from="down_acc_addr" to="muxLogicRAMAddr_to_down_acc_load" fromId="22" toId="23">
+</dataflow>
+<dataflow id="176" from="down_acc_addr" to="down_acc_load" fromId="22" toId="24">
+</dataflow>
+<dataflow id="177" from="cw_acc" to="cw_acc_addr" fromId="143" toId="25">
+</dataflow>
+<dataflow id="178" from="StgValue_167" to="cw_acc_addr" fromId="167" toId="25">
+</dataflow>
+<dataflow id="179" from="zext_ln103" to="cw_acc_addr" fromId="16" toId="25">
+</dataflow>
+<dataflow id="180" from="cw_acc_addr" to="muxLogicRAMAddr_to_cw_acc_load" fromId="25" toId="26">
+</dataflow>
+<dataflow id="181" from="cw_acc_addr" to="cw_acc_load" fromId="25" toId="27">
+</dataflow>
+<dataflow id="182" from="trunc_ln103_1" to="switch_ln110" fromId="18" toId="28">
+</dataflow>
+<dataflow id="184" from="StgValue_183" to="switch_ln110" fromId="183" toId="28">
+</dataflow>
+<dataflow id="186" from="StgValue_185" to="switch_ln110" fromId="185" toId="28">
+</dataflow>
+<dataflow id="188" from="StgValue_187" to="switch_ln110" fromId="187" toId="28">
+</dataflow>
+<dataflow id="190" from="StgValue_189" to="switch_ln110" fromId="189" toId="28">
+</dataflow>
+<dataflow id="191" from="phi_urem_load" to="add_ln112" fromId="11" toId="29">
+</dataflow>
+<dataflow id="192" from="StgValue_157" to="add_ln112" fromId="157" toId="29">
+</dataflow>
+<dataflow id="193" from="phi_urem_load" to="icmp_ln112" fromId="11" toId="30">
+</dataflow>
+<dataflow id="195" from="StgValue_194" to="icmp_ln112" fromId="194" toId="30">
+</dataflow>
+<dataflow id="196" from="icmp_ln112" to="select_ln112" fromId="30" toId="31">
+</dataflow>
+<dataflow id="197" from="StgValue_149" to="select_ln112" fromId="149" toId="31">
+</dataflow>
+<dataflow id="198" from="add_ln112" to="select_ln112" fromId="29" toId="31">
+</dataflow>
+<dataflow id="199" from="add_ln103" to="store_ln103" fromId="13" toId="32">
+</dataflow>
+<dataflow id="200" from="b" to="store_ln103" fromId="7" toId="32">
+</dataflow>
+<dataflow id="201" from="select_ln112" to="store_ln112" fromId="31" toId="33">
+</dataflow>
+<dataflow id="202" from="phi_urem" to="store_ln112" fromId="6" toId="33">
+</dataflow>
+<dataflow id="203" from="trunc_ln103" to="zext_ln103_2" fromId="17" toId="34">
+</dataflow>
+<dataflow id="204" from="zext_ln103_2" to="muxLogicI0_to_mul_ln103" fromId="34" toId="35">
+</dataflow>
+<dataflow id="206" from="StgValue_205" to="muxLogicI1_to_mul_ln103" fromId="205" toId="36">
+</dataflow>
+<dataflow id="207" from="zext_ln103_2" to="mul_ln103" fromId="34" toId="37">
+</dataflow>
+<dataflow id="208" from="StgValue_205" to="mul_ln103" fromId="205" toId="37">
+</dataflow>
+<dataflow id="210" from="_ssdm_op_PartSelect.i9.i23.i32.i32" to="tmp" fromId="209" toId="38">
+</dataflow>
+<dataflow id="211" from="mul_ln103" to="tmp" fromId="37" toId="38">
+</dataflow>
+<dataflow id="213" from="StgValue_212" to="tmp" fromId="212" toId="38">
+</dataflow>
+<dataflow id="215" from="StgValue_214" to="tmp" fromId="214" toId="38">
+</dataflow>
+<dataflow id="216" from="up_acc_addr" to="up_acc_load" fromId="19" toId="39">
+</dataflow>
+<dataflow id="218" from="_ssdm_op_PartSelect.i32.i64.i32.i32" to="up" fromId="217" toId="40">
+</dataflow>
+<dataflow id="219" from="up_acc_load" to="up" fromId="39" toId="40">
+</dataflow>
+<dataflow id="221" from="StgValue_220" to="up" fromId="220" toId="40">
+</dataflow>
+<dataflow id="223" from="StgValue_222" to="up" fromId="222" toId="40">
+</dataflow>
+<dataflow id="224" from="down_acc_addr" to="down_acc_load" fromId="22" toId="41">
+</dataflow>
+<dataflow id="225" from="_ssdm_op_PartSelect.i32.i64.i32.i32" to="down" fromId="217" toId="42">
+</dataflow>
+<dataflow id="226" from="down_acc_load" to="down" fromId="41" toId="42">
+</dataflow>
+<dataflow id="227" from="StgValue_220" to="down" fromId="220" toId="42">
+</dataflow>
+<dataflow id="228" from="StgValue_222" to="down" fromId="222" toId="42">
+</dataflow>
+<dataflow id="229" from="up_powers" to="up_powers_addr" fromId="142" toId="43">
+</dataflow>
+<dataflow id="230" from="StgValue_167" to="up_powers_addr" fromId="167" toId="43">
+</dataflow>
+<dataflow id="231" from="zext_ln103" to="up_powers_addr" fromId="16" toId="43">
+</dataflow>
+<dataflow id="232" from="up" to="muxLogicRAMData_to_store_ln107" fromId="40" toId="44">
+</dataflow>
+<dataflow id="233" from="up_powers_addr" to="muxLogicRAMAddr_to_store_ln107" fromId="43" toId="45">
+</dataflow>
+<dataflow id="234" from="up" to="store_ln107" fromId="40" toId="46">
+</dataflow>
+<dataflow id="235" from="up_powers_addr" to="store_ln107" fromId="43" toId="46">
+</dataflow>
+<dataflow id="236" from="cw_acc_addr" to="cw_acc_load" fromId="25" toId="47">
+</dataflow>
+<dataflow id="237" from="_ssdm_op_PartSelect.i32.i64.i32.i32" to="trunc_ln5" fromId="217" toId="48">
+</dataflow>
+<dataflow id="238" from="cw_acc_load" to="trunc_ln5" fromId="47" toId="48">
+</dataflow>
+<dataflow id="239" from="StgValue_220" to="trunc_ln5" fromId="220" toId="48">
+</dataflow>
+<dataflow id="240" from="StgValue_222" to="trunc_ln5" fromId="222" toId="48">
+</dataflow>
+<dataflow id="241" from="cw_powers" to="cw_powers_addr" fromId="144" toId="49">
+</dataflow>
+<dataflow id="242" from="StgValue_167" to="cw_powers_addr" fromId="167" toId="49">
+</dataflow>
+<dataflow id="243" from="zext_ln103" to="cw_powers_addr" fromId="16" toId="49">
+</dataflow>
+<dataflow id="244" from="trunc_ln5" to="muxLogicRAMData_to_store_ln108" fromId="48" toId="50">
+</dataflow>
+<dataflow id="245" from="cw_powers_addr" to="muxLogicRAMAddr_to_store_ln108" fromId="49" toId="51">
+</dataflow>
+<dataflow id="246" from="trunc_ln5" to="store_ln108" fromId="48" toId="52">
+</dataflow>
+<dataflow id="247" from="cw_powers_addr" to="store_ln108" fromId="49" toId="52">
+</dataflow>
+<dataflow id="248" from="down_powers" to="down_powers_addr" fromId="145" toId="53">
+</dataflow>
+<dataflow id="249" from="StgValue_167" to="down_powers_addr" fromId="167" toId="53">
+</dataflow>
+<dataflow id="250" from="zext_ln103" to="down_powers_addr" fromId="16" toId="53">
+</dataflow>
+<dataflow id="251" from="down" to="muxLogicRAMData_to_store_ln109" fromId="42" toId="54">
+</dataflow>
+<dataflow id="252" from="down_powers_addr" to="muxLogicRAMAddr_to_store_ln109" fromId="53" toId="55">
+</dataflow>
+<dataflow id="253" from="down" to="store_ln109" fromId="42" toId="56">
+</dataflow>
+<dataflow id="254" from="down_powers_addr" to="store_ln109" fromId="53" toId="56">
+</dataflow>
+<dataflow id="255" from="up_powers_amp" to="up_powers_amp_addr" fromId="128" toId="57">
+</dataflow>
+<dataflow id="256" from="StgValue_167" to="up_powers_amp_addr" fromId="167" toId="57">
+</dataflow>
+<dataflow id="257" from="zext_ln103" to="up_powers_amp_addr" fromId="16" toId="57">
+</dataflow>
+<dataflow id="258" from="up" to="muxLogicRAMData_to_store_ln112" fromId="40" toId="58">
+</dataflow>
+<dataflow id="259" from="up_powers_amp_addr" to="muxLogicRAMAddr_to_store_ln112" fromId="57" toId="59">
+</dataflow>
+<dataflow id="260" from="up" to="store_ln112" fromId="40" toId="60">
+</dataflow>
+<dataflow id="261" from="up_powers_amp_addr" to="store_ln112" fromId="57" toId="60">
+</dataflow>
+<dataflow id="262" from="down_powers_amp" to="down_powers_amp_addr" fromId="129" toId="61">
+</dataflow>
+<dataflow id="263" from="StgValue_167" to="down_powers_amp_addr" fromId="167" toId="61">
+</dataflow>
+<dataflow id="264" from="zext_ln103" to="down_powers_amp_addr" fromId="16" toId="61">
+</dataflow>
+<dataflow id="265" from="down" to="muxLogicRAMData_to_store_ln113" fromId="42" toId="62">
+</dataflow>
+<dataflow id="266" from="down_powers_amp_addr" to="muxLogicRAMAddr_to_store_ln113" fromId="61" toId="63">
+</dataflow>
+<dataflow id="267" from="down" to="store_ln113" fromId="42" toId="64">
+</dataflow>
+<dataflow id="268" from="down_powers_amp_addr" to="store_ln113" fromId="61" toId="64">
+</dataflow>
+<dataflow id="270" from="_ssdm_op_SpecPipeline" to="specpipeline_ln104" fromId="269" toId="66">
+</dataflow>
+<dataflow id="271" from="StgValue_146" to="specpipeline_ln104" fromId="146" toId="66">
+</dataflow>
+<dataflow id="273" from="StgValue_272" to="specpipeline_ln104" fromId="272" toId="66">
+</dataflow>
+<dataflow id="274" from="StgValue_272" to="specpipeline_ln104" fromId="272" toId="66">
+</dataflow>
+<dataflow id="275" from="StgValue_272" to="specpipeline_ln104" fromId="272" toId="66">
+</dataflow>
+<dataflow id="277" from="StgValue_276" to="specpipeline_ln104" fromId="276" toId="66">
+</dataflow>
+<dataflow id="279" from="empty_26" to="specpipeline_ln104" fromId="278" toId="66">
+</dataflow>
+<dataflow id="281" from="_ssdm_op_SpecLoopTripCount" to="speclooptripcount_ln103" fromId="280" toId="67">
+</dataflow>
+<dataflow id="283" from="StgValue_282" to="speclooptripcount_ln103" fromId="282" toId="67">
+</dataflow>
+<dataflow id="284" from="StgValue_282" to="speclooptripcount_ln103" fromId="282" toId="67">
+</dataflow>
+<dataflow id="285" from="StgValue_282" to="speclooptripcount_ln103" fromId="282" toId="67">
+</dataflow>
+<dataflow id="287" from="_ssdm_op_SpecLoopName" to="specloopname_ln103" fromId="286" toId="68">
+</dataflow>
+<dataflow id="289" from="empty_1" to="specloopname_ln103" fromId="288" toId="68">
+</dataflow>
+<dataflow id="290" from="tmp" to="zext_ln103_1" fromId="38" toId="69">
+</dataflow>
+<dataflow id="291" from="up_powers_corr" to="up_powers_corr_addr" fromId="139" toId="70">
+</dataflow>
+<dataflow id="292" from="StgValue_167" to="up_powers_corr_addr" fromId="167" toId="70">
+</dataflow>
+<dataflow id="293" from="zext_ln103_1" to="up_powers_corr_addr" fromId="69" toId="70">
+</dataflow>
+<dataflow id="294" from="up_powers_corr_1" to="up_powers_corr_1_addr" fromId="138" toId="71">
+</dataflow>
+<dataflow id="295" from="StgValue_167" to="up_powers_corr_1_addr" fromId="167" toId="71">
+</dataflow>
+<dataflow id="296" from="zext_ln103_1" to="up_powers_corr_1_addr" fromId="69" toId="71">
+</dataflow>
+<dataflow id="297" from="up_powers_corr_2" to="up_powers_corr_2_addr" fromId="137" toId="72">
+</dataflow>
+<dataflow id="298" from="StgValue_167" to="up_powers_corr_2_addr" fromId="167" toId="72">
+</dataflow>
+<dataflow id="299" from="zext_ln103_1" to="up_powers_corr_2_addr" fromId="69" toId="72">
+</dataflow>
+<dataflow id="300" from="up_powers_corr_3" to="up_powers_corr_3_addr" fromId="136" toId="73">
+</dataflow>
+<dataflow id="301" from="StgValue_167" to="up_powers_corr_3_addr" fromId="167" toId="73">
+</dataflow>
+<dataflow id="302" from="zext_ln103_1" to="up_powers_corr_3_addr" fromId="69" toId="73">
+</dataflow>
+<dataflow id="303" from="up_powers_corr_4" to="up_powers_corr_4_addr" fromId="135" toId="74">
+</dataflow>
+<dataflow id="304" from="StgValue_167" to="up_powers_corr_4_addr" fromId="167" toId="74">
+</dataflow>
+<dataflow id="305" from="zext_ln103_1" to="up_powers_corr_4_addr" fromId="69" toId="74">
+</dataflow>
+<dataflow id="306" from="down_powers_corr" to="down_powers_corr_addr" fromId="134" toId="75">
+</dataflow>
+<dataflow id="307" from="StgValue_167" to="down_powers_corr_addr" fromId="167" toId="75">
+</dataflow>
+<dataflow id="308" from="zext_ln103_1" to="down_powers_corr_addr" fromId="69" toId="75">
+</dataflow>
+<dataflow id="309" from="down_powers_corr_1" to="down_powers_corr_1_addr" fromId="133" toId="76">
+</dataflow>
+<dataflow id="310" from="StgValue_167" to="down_powers_corr_1_addr" fromId="167" toId="76">
+</dataflow>
+<dataflow id="311" from="zext_ln103_1" to="down_powers_corr_1_addr" fromId="69" toId="76">
+</dataflow>
+<dataflow id="312" from="down_powers_corr_2" to="down_powers_corr_2_addr" fromId="132" toId="77">
+</dataflow>
+<dataflow id="313" from="StgValue_167" to="down_powers_corr_2_addr" fromId="167" toId="77">
+</dataflow>
+<dataflow id="314" from="zext_ln103_1" to="down_powers_corr_2_addr" fromId="69" toId="77">
+</dataflow>
+<dataflow id="315" from="down_powers_corr_3" to="down_powers_corr_3_addr" fromId="131" toId="78">
+</dataflow>
+<dataflow id="316" from="StgValue_167" to="down_powers_corr_3_addr" fromId="167" toId="78">
+</dataflow>
+<dataflow id="317" from="zext_ln103_1" to="down_powers_corr_3_addr" fromId="69" toId="78">
+</dataflow>
+<dataflow id="318" from="down_powers_corr_4" to="down_powers_corr_4_addr" fromId="130" toId="79">
+</dataflow>
+<dataflow id="319" from="StgValue_167" to="down_powers_corr_4_addr" fromId="167" toId="79">
+</dataflow>
+<dataflow id="320" from="zext_ln103_1" to="down_powers_corr_4_addr" fromId="69" toId="79">
+</dataflow>
+<dataflow id="321" from="up" to="muxLogicRAMData_to_store_ln110" fromId="40" toId="80">
+</dataflow>
+<dataflow id="322" from="up_powers_corr_3_addr" to="muxLogicRAMAddr_to_store_ln110" fromId="73" toId="81">
+</dataflow>
+<dataflow id="323" from="up" to="store_ln110" fromId="40" toId="82">
+</dataflow>
+<dataflow id="324" from="up_powers_corr_3_addr" to="store_ln110" fromId="73" toId="82">
+</dataflow>
+<dataflow id="325" from="down" to="muxLogicRAMData_to_store_ln111" fromId="42" toId="83">
+</dataflow>
+<dataflow id="326" from="down_powers_corr_3_addr" to="muxLogicRAMAddr_to_store_ln111" fromId="78" toId="84">
+</dataflow>
+<dataflow id="327" from="down" to="store_ln111" fromId="42" toId="85">
+</dataflow>
+<dataflow id="328" from="down_powers_corr_3_addr" to="store_ln111" fromId="78" toId="85">
+</dataflow>
+<dataflow id="329" from="up" to="muxLogicRAMData_to_store_ln110" fromId="40" toId="87">
+</dataflow>
+<dataflow id="330" from="up_powers_corr_2_addr" to="muxLogicRAMAddr_to_store_ln110" fromId="72" toId="88">
+</dataflow>
+<dataflow id="331" from="up" to="store_ln110" fromId="40" toId="89">
+</dataflow>
+<dataflow id="332" from="up_powers_corr_2_addr" to="store_ln110" fromId="72" toId="89">
+</dataflow>
+<dataflow id="333" from="down" to="muxLogicRAMData_to_store_ln111" fromId="42" toId="90">
+</dataflow>
+<dataflow id="334" from="down_powers_corr_2_addr" to="muxLogicRAMAddr_to_store_ln111" fromId="77" toId="91">
+</dataflow>
+<dataflow id="335" from="down" to="store_ln111" fromId="42" toId="92">
+</dataflow>
+<dataflow id="336" from="down_powers_corr_2_addr" to="store_ln111" fromId="77" toId="92">
+</dataflow>
+<dataflow id="337" from="up" to="muxLogicRAMData_to_store_ln110" fromId="40" toId="94">
+</dataflow>
+<dataflow id="338" from="up_powers_corr_1_addr" to="muxLogicRAMAddr_to_store_ln110" fromId="71" toId="95">
+</dataflow>
+<dataflow id="339" from="up" to="store_ln110" fromId="40" toId="96">
+</dataflow>
+<dataflow id="340" from="up_powers_corr_1_addr" to="store_ln110" fromId="71" toId="96">
+</dataflow>
+<dataflow id="341" from="down" to="muxLogicRAMData_to_store_ln111" fromId="42" toId="97">
+</dataflow>
+<dataflow id="342" from="down_powers_corr_1_addr" to="muxLogicRAMAddr_to_store_ln111" fromId="76" toId="98">
+</dataflow>
+<dataflow id="343" from="down" to="store_ln111" fromId="42" toId="99">
+</dataflow>
+<dataflow id="344" from="down_powers_corr_1_addr" to="store_ln111" fromId="76" toId="99">
+</dataflow>
+<dataflow id="345" from="up" to="muxLogicRAMData_to_store_ln110" fromId="40" toId="101">
+</dataflow>
+<dataflow id="346" from="up_powers_corr_addr" to="muxLogicRAMAddr_to_store_ln110" fromId="70" toId="102">
+</dataflow>
+<dataflow id="347" from="up" to="store_ln110" fromId="40" toId="103">
+</dataflow>
+<dataflow id="348" from="up_powers_corr_addr" to="store_ln110" fromId="70" toId="103">
+</dataflow>
+<dataflow id="349" from="down" to="muxLogicRAMData_to_store_ln111" fromId="42" toId="104">
+</dataflow>
+<dataflow id="350" from="down_powers_corr_addr" to="muxLogicRAMAddr_to_store_ln111" fromId="75" toId="105">
+</dataflow>
+<dataflow id="351" from="down" to="store_ln111" fromId="42" toId="106">
+</dataflow>
+<dataflow id="352" from="down_powers_corr_addr" to="store_ln111" fromId="75" toId="106">
+</dataflow>
+<dataflow id="353" from="up" to="muxLogicRAMData_to_store_ln110" fromId="40" toId="108">
+</dataflow>
+<dataflow id="354" from="up_powers_corr_4_addr" to="muxLogicRAMAddr_to_store_ln110" fromId="74" toId="109">
+</dataflow>
+<dataflow id="355" from="up" to="store_ln110" fromId="40" toId="110">
+</dataflow>
+<dataflow id="356" from="up_powers_corr_4_addr" to="store_ln110" fromId="74" toId="110">
+</dataflow>
+<dataflow id="357" from="down" to="muxLogicRAMData_to_store_ln111" fromId="42" toId="111">
+</dataflow>
+<dataflow id="358" from="down_powers_corr_4_addr" to="muxLogicRAMAddr_to_store_ln111" fromId="79" toId="112">
+</dataflow>
+<dataflow id="359" from="down" to="store_ln111" fromId="42" toId="113">
+</dataflow>
+<dataflow id="360" from="down_powers_corr_4_addr" to="store_ln111" fromId="79" toId="113">
+</dataflow>
+<dataflow id="361" from="icmp_ln103" to="StgValue_2" fromId="14" toId="2">
+</dataflow>
+<dataflow id="362" from="trunc_ln103_1" to="StgValue_4" fromId="18" toId="4">
+</dataflow>
+<dataflow id="363" from="icmp_ln103" to="StgValue_3" fromId="14" toId="3">
+</dataflow>
+</dataflows>
+
+
+</stg>

@@ -1,0 +1,159 @@
+<ENTRY>
+{
+ "thisFile": "/home/light/MajorProject/TrapezoidAlgorithm/PairProcessorComponent/PairProcessorComponent/PairProcessorComponent.hlsrun_package_summary",
+ "connectId": "",
+ "serverToken": "",
+ "timestamp": "0"
+}
+</ENTRY>
+<ENTRY>
+{
+ "type": "ET_CmdStep",
+ "dateTimestamp": "Sun Dec 27 16:30:46 2026",
+ "timestampMillis": "1798368346791",
+ "buildStep": {
+  "cmdId": "744e8e3d-bb12-4c52-bb44-950a33c9650c",
+  "name": "vitis-run",
+  "logFile": "/home/light/MajorProject/TrapezoidAlgorithm/PairProcessorComponent/PairProcessorComponent/logs/PairProcessorComponent.steps.log",
+  "commandLine": "/home/light/FPGA/2026.1/Vitis/bin/unwrapped/lnx64.o/vitis-run  --mode hls --package --config /home/light/MajorProject/TrapezoidAlgorithm/PairProcessorComponent/hls_config.cfg --work_dir PairProcessorComponent ",
+  "args": [
+   "--mode",
+   "hls",
+   "--package",
+   "--config",
+   "/home/light/MajorProject/TrapezoidAlgorithm/PairProcessorComponent/hls_config.cfg",
+   "--work_dir",
+   "PairProcessorComponent"
+  ],
+  "iniFiles": [],
+  "cwd": "/home/light/MajorProject/TrapezoidAlgorithm/PairProcessorComponent"
+ }
+}
+</ENTRY>
+<ENTRY>
+{
+ "type": "ET_Status",
+ "dateTimestamp": "Sun Dec 27 16:30:46 2026",
+ "timestampMillis": "1798368346792",
+ "status": {
+  "cmdId": "744e8e3d-bb12-4c52-bb44-950a33c9650c",
+  "state": "CS_RUNNING"
+ }
+}
+</ENTRY>
+<ENTRY>
+{
+ "type": "ET_FlowMetaData",
+ "dateTimestamp": "Sun Dec 27 16:30:52 2026",
+ "timestampMillis": "1798368352811",
+ "buildSummary": {
+  "hardwarePlatform": "",
+  "hardwareDsa": "",
+  "platformDirectory": "",
+  "runtime": "",
+  "systemConfig": "",
+  "flow": "BF_RUN",
+  "target": "TT_HLS_XO",
+  "kernels": [
+   {
+    "base": {
+     "type": "KERNEL",
+     "name": "pair_processor_kernel",
+     "file": "/home/light/MajorProject/TrapezoidAlgorithm/PairProcessorComponent/PairProcessorComponent/pair_processor_kernel.xo",
+     "reports": [],
+     "uuid": ""
+    },
+    "sources": [
+     "/home/light/MajorProject/TrapezoidAlgorithm/PairProcessorComponent/src/main.h",
+     "/home/light/MajorProject/TrapezoidAlgorithm/PairProcessorComponent/src/main.cpp",
+     "/home/light/MajorProject/TrapezoidAlgorithm/PairProcessorComponent/src/processing.cpp",
+     "/home/light/MajorProject/TrapezoidAlgorithm/PairProcessorComponent/src/cost_processors.cpp"
+    ],
+    "psSources": [],
+    "cuNames": [],
+    "type": "HLS",
+    "frequency": 0,
+    "freqUnits": ""
+   }
+  ],
+  "toolVersion": "2026.1"
+ }
+}
+</ENTRY>
+<ENTRY>
+{
+ "type": "ET_SubCmdStep",
+ "dateTimestamp": "Sun Dec 27 16:30:52 2026",
+ "timestampMillis": "1798368352812",
+ "buildStep": {
+  "cmdId": "1db9ea9f-df13-41f0-ab8a-d5da61981e35",
+  "name": "",
+  "logFile": "/home/light/MajorProject/TrapezoidAlgorithm/PairProcessorComponent/PairProcessorComponent/hls/hls.log",
+  "commandLine": "",
+  "args": [],
+  "iniFiles": [],
+  "cwd": "/home/light/MajorProject/TrapezoidAlgorithm/PairProcessorComponent"
+ }
+}
+</ENTRY>
+<ENTRY>
+{
+ "type": "ET_Status",
+ "dateTimestamp": "Sun Dec 27 16:30:52 2026",
+ "timestampMillis": "1798368352812",
+ "status": {
+  "cmdId": "1db9ea9f-df13-41f0-ab8a-d5da61981e35",
+  "state": "CS_RUNNING"
+ }
+}
+</ENTRY>
+<ENTRY>
+{
+ "type": "ET_Status",
+ "dateTimestamp": "Sun Dec 27 16:31:16 2026",
+ "timestampMillis": "1798368376122",
+ "status": {
+  "cmdId": "1db9ea9f-df13-41f0-ab8a-d5da61981e35",
+  "state": "CS_PASSED"
+ }
+}
+</ENTRY>
+<ENTRY>
+{
+ "type": "ET_Status",
+ "dateTimestamp": "Sun Dec 27 16:31:16 2026",
+ "timestampMillis": "1798368376295",
+ "status": {
+  "cmdId": "744e8e3d-bb12-4c52-bb44-950a33c9650c",
+  "state": "CS_PASSED"
+ }
+}
+</ENTRY>
+<ENTRY>
+{
+ "type": "ET_Report",
+ "dateTimestamp": "Sun Dec 27 16:31:16 2026",
+ "timestampMillis": "1798368376295",
+ "report": {
+  "path": "",
+  "name": "",
+  "fileType": "HTML",
+  "reportType": "GLOBAL_RULECHECK_GUIDANCE",
+  "cmdId": ""
+ }
+}
+</ENTRY>
+<ENTRY>
+{
+ "type": "ET_Report",
+ "dateTimestamp": "Sun Dec 27 16:31:16 2026",
+ "timestampMillis": "1798368376295",
+ "report": {
+  "path": "",
+  "name": "",
+  "fileType": "BINARY_PROTOBUF",
+  "reportType": "GLOBAL_RULECHECK_GUIDANCE",
+  "cmdId": ""
+ }
+}
+</ENTRY>

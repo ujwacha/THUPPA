@@ -1,0 +1,720 @@
+
+
+================================================================
+== Vitis HLS Report for 'mask_generator_Pipeline_VITIS_LOOP_45_1'
+================================================================
+* Date:           Sun Dec 27 16:30:06 2026
+
+* Version:        2026.1 (Build 6493734 on Jun 16 2026)
+* Project:        PairProcessorComponent
+* Solution:       hls (Vitis Kernel Flow Target)
+* Product family: versalaiedge
+* Target device:  xcve2802-vsvh1760-2MP-e-S
+
+
+================================================================
+== Performance Estimates
+================================================================
++ Timing: 
+    * Summary: 
+    +--------+---------+----------+------------+
+    |  Clock |  Target | Estimated| Uncertainty|
+    +--------+---------+----------+------------+
+    |ap_clk  |  4.00 ns|  2.566 ns|     1.08 ns|
+    +--------+---------+----------+------------+
+
++ Latency: 
+    * Summary: 
+    +---------+---------+----------+----------+-----+-----+-------------------+
+    |  Latency (cycles) |  Latency (absolute) |  Interval |      Pipeline     |
+    |   min   |   max   |    min   |    max   | min | max |        Type       |
+    +---------+---------+----------+----------+-----+-----+-------------------+
+    |     2050|     2050|  8.200 us|  8.200 us|    0|    0|  loop pipeline stp|
+    +---------+---------+----------+----------+-----+-----+-------------------+
+
+    + Detail: 
+        * Instance: 
+        N/A
+
+        * Loop: 
+        +-------------------+---------+---------+----------+-----------+-----------+------+----------+
+        |                   |  Latency (cycles) | Iteration|  Initiation Interval  | Trip |          |
+        |     Loop Name     |   min   |   max   |  Latency |  achieved |   target  | Count| Pipelined|
+        +-------------------+---------+---------+----------+-----------+-----------+------+----------+
+        |- VITIS_LOOP_45_1  |     2048|     2048|         2|          1|          1|  2048|       yes|
+        +-------------------+---------+---------+----------+-----------+-----------+------+----------+
+
+============================================================
++ Verbose Summary: Synthesis Manager
+============================================================
+InlineROM: 1
+ExposeGlobal: 0
+============================================================
++ Verbose Summary: CDFG Model
+============================================================
+IsTopModel: 0
+ResetActiveHigh: 1
+IsCombinational: 0
+IsDatapathOnly: 0
+HasWiredReturn: 1
+HasMFsm: 2
+HasVarLatency: 1
+IsPipeline: 0
+IsRtlPipelined: 0
+IsInstanceOverlapped: 0
+IsDontTouch: 0
+HasImplIP: 0
+IsGatedGlobalClock: 0
+
++ Individual pipeline summary: 
+  * Pipeline-0: initiation interval (II) = 1, depth = 2
+
+
+============================================================
++ Verbose Summary: Schedule
+============================================================
+* Number of FSM states : 2
+* Pipeline : 1
+  Pipeline-0 : II = 1, D = 2, States = { 1 2 }
+* Dataflow Pipeline: 0
+
+* FSM state transitions: 
+1 --> 2 
+2 --> 
+
+* FSM state operations: 
+
+State 1 <SV = 0> <Delay = 2.48>
+ST_1 : Operation 5 [1/1] (0.00ns)   --->   "%sum = alloca i32 1" [src/processing.cpp:44]   --->   Operation 5 'alloca' 'sum' <Predicate = true> <Delay = 0.00>
+ST_1 : Operation 6 [1/1] (0.00ns)   --->   "%i = alloca i32 1" [src/processing.cpp:45]   --->   Operation 6 'alloca' 'i' <Predicate = true> <Delay = 0.00>
+ST_1 : Operation 7 [1/1] (0.39ns)   --->   "%store_ln45 = store i12 0, i12 %i" [src/processing.cpp:45]   --->   Operation 7 'store' 'store_ln45' <Predicate = true> <Delay = 0.39>
+ST_1 : Operation 8 [1/1] (0.46ns)   --->   "%store_ln44 = store i43 0, i43 %sum" [src/processing.cpp:44]   --->   Operation 8 'store' 'store_ln44' <Predicate = true> <Delay = 0.46>
+ST_1 : Operation 9 [1/1] (0.00ns)   --->   "%br_ln0 = br void %for.inc"   --->   Operation 9 'br' 'br_ln0' <Predicate = true> <Delay = 0.00>
+ST_1 : Operation 10 [1/1] (0.00ns)   --->   "%i_3 = load i12 %i" [src/processing.cpp:45]   --->   Operation 10 'load' 'i_3' <Predicate = true> <Delay = 0.00>
+ST_1 : Operation 11 [1/1] (0.77ns)   --->   "%add_ln45 = add i12 %i_3, i12 1" [src/processing.cpp:45]   --->   Operation 11 'add' 'add_ln45' <Predicate = true> <Delay = 0.77> <CoreInst = "Adder">   --->   Core 1 'Adder' <Latency = 0> <II = 1> <Delay = 0.77> <FuncUnit> <Opcode : 'add' 'sub'> <InPorts = 2> <OutPorts = 1>
+ST_1 : Operation 12 [1/1] (0.62ns)   --->   "%icmp_ln45 = icmp_eq  i12 %i_3, i12 2048" [src/processing.cpp:45]   --->   Operation 12 'icmp' 'icmp_ln45' <Predicate = true> <Delay = 0.62> <CoreInst = "ICmp_EQ">   --->   Core 156 'ICmp_EQ' <Latency = 0> <II = 1> <Delay = 0.62> <FuncUnit> <Opcode : 'seteq' 'setne'> <InPorts = 2> <OutPorts = 1>
+ST_1 : Operation 13 [1/1] (0.00ns)   --->   "%br_ln45 = br i1 %icmp_ln45, void %for.inc.split, void %for.end.exitStub" [src/processing.cpp:45]   --->   Operation 13 'br' 'br_ln45' <Predicate = true> <Delay = 0.00>
+ST_1 : Operation 14 [1/1] (0.00ns)   --->   "%zext_ln45 = zext i12 %i_3" [src/processing.cpp:45]   --->   Operation 14 'zext' 'zext_ln45' <Predicate = (!icmp_ln45)> <Delay = 0.00>
+ST_1 : Operation 15 [1/1] (0.00ns)   --->   "%powers_addr = getelementptr i32 %powers, i64 0, i64 %zext_ln45" [src/processing.cpp:47]   --->   Operation 15 'getelementptr' 'powers_addr' <Predicate = (!icmp_ln45)> <Delay = 0.00>
+ST_1 : Operation 16 [1/1] (0.42ns) (share mux size 2)   --->   "%muxLogicRAMAddr_to_powers_load = muxlogic i11 %powers_addr"   --->   Operation 16 'muxlogic' 'muxLogicRAMAddr_to_powers_load' <Predicate = (!icmp_ln45)> <Delay = 0.42>
+ST_1 : Operation 17 [2/2] (0.74ns)   --->   "%powers_load = load i11 %powers_addr" [src/processing.cpp:47]   --->   Operation 17 'load' 'powers_load' <Predicate = (!icmp_ln45)> <Delay = 0.74> <CoreInst = "RAM">   --->   Core 86 'RAM' <Latency = 1> <II = 1> <Delay = 0.87> <Storage> <Opcode : 'load' 'store'> <Ports = 2> <Width = 32> <Depth = 2048> <RAM>
+ST_1 : Operation 18 [1/1] (0.39ns)   --->   "%store_ln45 = store i12 %add_ln45, i12 %i" [src/processing.cpp:45]   --->   Operation 18 'store' 'store_ln45' <Predicate = (!icmp_ln45)> <Delay = 0.39>
+ST_1 : Operation 28 [1/1] (0.00ns)   --->   "%sum_load_1 = load i43 %sum"   --->   Operation 28 'load' 'sum_load_1' <Predicate = (icmp_ln45)> <Delay = 0.00>
+ST_1 : Operation 29 [1/1] (0.00ns)   --->   "%write_ln0 = write void @_ssdm_op_Write.ap_auto.i43P0A, i43 %sum_out, i43 %sum_load_1"   --->   Operation 29 'write' 'write_ln0' <Predicate = (icmp_ln45)> <Delay = 0.00>
+ST_1 : Operation 30 [1/1] (0.28ns)   --->   "%ret_ln0 = ret"   --->   Operation 30 'ret' 'ret_ln0' <Predicate = (icmp_ln45)> <Delay = 0.28>
+
+State 2 <SV = 1> <Delay = 2.56>
+ST_2 : Operation 19 [1/1] (0.00ns)   --->   "%sum_load = load i43 %sum" [src/processing.cpp:47]   --->   Operation 19 'load' 'sum_load' <Predicate = true> <Delay = 0.00>
+ST_2 : Operation 20 [1/1] (0.00ns)   --->   "%specpipeline_ln46 = specpipeline void @_ssdm_op_SpecPipeline, i32 1, i32 0, i32 0, i32 0, i32 4294967295, void @empty_26" [src/processing.cpp:46]   --->   Operation 20 'specpipeline' 'specpipeline_ln46' <Predicate = true> <Delay = 0.00>
+ST_2 : Operation 21 [1/1] (0.00ns)   --->   "%speclooptripcount_ln44 = speclooptripcount void @_ssdm_op_SpecLoopTripCount, i64 2048, i64 2048, i64 2048" [src/processing.cpp:44]   --->   Operation 21 'speclooptripcount' 'speclooptripcount_ln44' <Predicate = true> <Delay = 0.00>
+ST_2 : Operation 22 [1/1] (0.00ns)   --->   "%specloopname_ln45 = specloopname void @_ssdm_op_SpecLoopName, void @empty_10" [src/processing.cpp:45]   --->   Operation 22 'specloopname' 'specloopname_ln45' <Predicate = true> <Delay = 0.00>
+ST_2 : Operation 23 [1/2] ( I:0.87ns O:0.87ns )   --->   "%powers_load = load i11 %powers_addr" [src/processing.cpp:47]   --->   Operation 23 'load' 'powers_load' <Predicate = true> <Delay = 0.87> <CoreInst = "RAM">   --->   Core 86 'RAM' <Latency = 1> <II = 1> <Delay = 0.87> <Storage> <Opcode : 'load' 'store'> <Ports = 2> <Width = 32> <Depth = 2048> <RAM>
+ST_2 : Operation 24 [1/1] (0.00ns)   --->   "%zext_ln47 = zext i32 %powers_load" [src/processing.cpp:47]   --->   Operation 24 'zext' 'zext_ln47' <Predicate = true> <Delay = 0.00>
+ST_2 : Operation 25 [1/1] (0.92ns)   --->   "%sum_1 = add i43 %zext_ln47, i43 %sum_load" [src/processing.cpp:47]   --->   Operation 25 'add' 'sum_1' <Predicate = true> <Delay = 0.92> <CoreInst = "Adder">   --->   Core 1 'Adder' <Latency = 0> <II = 1> <Delay = 0.92> <FuncUnit> <Opcode : 'add' 'sub'> <InPorts = 2> <OutPorts = 1>
+ST_2 : Operation 26 [1/1] (0.46ns)   --->   "%store_ln44 = store i43 %sum_1, i43 %sum" [src/processing.cpp:44]   --->   Operation 26 'store' 'store_ln44' <Predicate = true> <Delay = 0.46>
+ST_2 : Operation 27 [1/1] (0.00ns)   --->   "%br_ln45 = br void %for.inc" [src/processing.cpp:45]   --->   Operation 27 'br' 'br_ln45' <Predicate = true> <Delay = 0.00>
+
+
+============================================================
++ Verbose Summary: Binding
+============================================================
+STG Binding: 
+---------------- STG Properties BEGIN ----------------
+- Is combinational: 0
+- Is one-state seq: 0
+- Is datapath-only: 0
+- Is pipelined: 0
+- Is top level: 0
+Port [ Return ] is wired: 1; IO mode=ap_ctrl_hs:ce=0
+Port [ powers]:  wired=1; compound=1; hidden=0; nouse=0; global=0; static=0; extern=0; dir=0; type=1; pingpong=0; private_global=0; MemPort=[13]; IO mode=ap_memory:ce=0
+Port [ sum_out]:  wired=1; compound=0; hidden=0; nouse=0; global=0; static=0; extern=0; dir=1; type=0; pingpong=0; private_global=0; IO mode=ap_vld:ce=0
+---------------- STG Properties END ------------------
+
+---------------- Datapath Model BEGIN ----------------
+
+<LifeTime>
+<method=bitvector/>
+sum                            (alloca           ) [ 011]
+i                              (alloca           ) [ 010]
+store_ln45                     (store            ) [ 000]
+store_ln44                     (store            ) [ 000]
+br_ln0                         (br               ) [ 000]
+i_3                            (load             ) [ 000]
+add_ln45                       (add              ) [ 000]
+icmp_ln45                      (icmp             ) [ 010]
+br_ln45                        (br               ) [ 000]
+zext_ln45                      (zext             ) [ 000]
+powers_addr                    (getelementptr    ) [ 011]
+muxLogicRAMAddr_to_powers_load (muxlogic         ) [ 000]
+store_ln45                     (store            ) [ 000]
+sum_load                       (load             ) [ 000]
+specpipeline_ln46              (specpipeline     ) [ 000]
+speclooptripcount_ln44         (speclooptripcount) [ 000]
+specloopname_ln45              (specloopname     ) [ 000]
+powers_load                    (load             ) [ 000]
+zext_ln47                      (zext             ) [ 000]
+sum_1                          (add              ) [ 000]
+store_ln44                     (store            ) [ 000]
+br_ln45                        (br               ) [ 000]
+sum_load_1                     (load             ) [ 000]
+write_ln0                      (write            ) [ 000]
+ret_ln0                        (ret              ) [ 000]
+</LifeTime>
+
+<model>
+
+<comp_list>
+<comp id="0" class="1000" name="powers">
+<pin_list>
+<pin id="1" dir="1" index="0" bw="1" slack="0"/>
+</pin_list>
+<bind>
+<StgValue><ssdm name="powers"/><MemPortTyVec>1 3 </MemPortTyVec>
+</StgValue>
+</bind>
+</comp>
+
+<comp id="2" class="1000" name="sum_out">
+<pin_list>
+<pin id="3" dir="1" index="0" bw="1" slack="0"/>
+</pin_list>
+<bind>
+<StgValue><ssdm name="sum_out"/></StgValue>
+</bind>
+</comp>
+
+<comp id="4" class="1001" name="const_4">
+<pin_list>
+<pin id="5" dir="1" index="0" bw="1" slack="0"/>
+</pin_list>
+<bind>
+<StgValue><ssdm name=""/></StgValue>
+</bind>
+</comp>
+
+<comp id="6" class="1001" name="const_6">
+<pin_list>
+<pin id="7" dir="1" index="0" bw="1" slack="0"/>
+</pin_list>
+<bind>
+<StgValue><ssdm name=""/></StgValue>
+</bind>
+</comp>
+
+<comp id="8" class="1001" name="const_8">
+<pin_list>
+<pin id="9" dir="1" index="0" bw="1" slack="0"/>
+</pin_list>
+<bind>
+<StgValue><ssdm name=""/></StgValue>
+</bind>
+</comp>
+
+<comp id="10" class="1001" name="const_10">
+<pin_list>
+<pin id="11" dir="1" index="0" bw="1" slack="0"/>
+</pin_list>
+<bind>
+<StgValue><ssdm name=""/></StgValue>
+</bind>
+</comp>
+
+<comp id="12" class="1001" name="const_12">
+<pin_list>
+<pin id="13" dir="1" index="0" bw="1" slack="0"/>
+</pin_list>
+<bind>
+<StgValue><ssdm name=""/></StgValue>
+</bind>
+</comp>
+
+<comp id="14" class="1001" name="const_14">
+<pin_list>
+<pin id="15" dir="1" index="0" bw="1" slack="0"/>
+</pin_list>
+<bind>
+<StgValue><ssdm name=""/></StgValue>
+</bind>
+</comp>
+
+<comp id="16" class="1001" name="const_16">
+<pin_list>
+<pin id="17" dir="1" index="0" bw="1" slack="2147483647"/>
+</pin_list>
+<bind>
+<StgValue><ssdm name="_ssdm_op_SpecPipeline"/></StgValue>
+</bind>
+</comp>
+
+<comp id="18" class="1001" name="const_18">
+<pin_list>
+<pin id="19" dir="1" index="0" bw="1" slack="2147483647"/>
+</pin_list>
+<bind>
+<StgValue><ssdm name=""/></StgValue>
+</bind>
+</comp>
+
+<comp id="20" class="1001" name="const_20">
+<pin_list>
+<pin id="21" dir="1" index="0" bw="1" slack="2147483647"/>
+</pin_list>
+<bind>
+<StgValue><ssdm name=""/></StgValue>
+</bind>
+</comp>
+
+<comp id="22" class="1001" name="const_22">
+<pin_list>
+<pin id="23" dir="1" index="0" bw="1" slack="2147483647"/>
+</pin_list>
+<bind>
+<StgValue><ssdm name="empty_26"/></StgValue>
+</bind>
+</comp>
+
+<comp id="24" class="1001" name="const_24">
+<pin_list>
+<pin id="25" dir="1" index="0" bw="1" slack="2147483647"/>
+</pin_list>
+<bind>
+<StgValue><ssdm name="_ssdm_op_SpecLoopTripCount"/></StgValue>
+</bind>
+</comp>
+
+<comp id="26" class="1001" name="const_26">
+<pin_list>
+<pin id="27" dir="1" index="0" bw="1" slack="2147483647"/>
+</pin_list>
+<bind>
+<StgValue><ssdm name=""/></StgValue>
+</bind>
+</comp>
+
+<comp id="28" class="1001" name="const_28">
+<pin_list>
+<pin id="29" dir="1" index="0" bw="1" slack="2147483647"/>
+</pin_list>
+<bind>
+<StgValue><ssdm name="_ssdm_op_SpecLoopName"/></StgValue>
+</bind>
+</comp>
+
+<comp id="30" class="1001" name="const_30">
+<pin_list>
+<pin id="31" dir="1" index="0" bw="1" slack="2147483647"/>
+</pin_list>
+<bind>
+<StgValue><ssdm name="empty_10"/></StgValue>
+</bind>
+</comp>
+
+<comp id="32" class="1001" name="const_32">
+<pin_list>
+<pin id="33" dir="1" index="0" bw="1" slack="0"/>
+</pin_list>
+<bind>
+<StgValue><ssdm name="_ssdm_op_Write.ap_auto.i43P0A"/></StgValue>
+</bind>
+</comp>
+
+<comp id="34" class="1004" name="sum_fu_34">
+<pin_list>
+<pin id="35" dir="0" index="0" bw="1" slack="0"/>
+<pin id="36" dir="1" index="1" bw="43" slack="0"/>
+</pin_list>
+<bind>
+<opcode="alloca(26) " fcode="alloca"/>
+<opset="sum/1 "/>
+</bind>
+</comp>
+
+<comp id="38" class="1004" name="i_fu_38">
+<pin_list>
+<pin id="39" dir="0" index="0" bw="1" slack="0"/>
+<pin id="40" dir="1" index="1" bw="12" slack="0"/>
+</pin_list>
+<bind>
+<opcode="alloca(26) " fcode="alloca"/>
+<opset="i/1 "/>
+</bind>
+</comp>
+
+<comp id="42" class="1004" name="write_ln0_write_fu_42">
+<pin_list>
+<pin id="43" dir="0" index="0" bw="0" slack="0"/>
+<pin id="44" dir="0" index="1" bw="43" slack="0"/>
+<pin id="45" dir="0" index="2" bw="43" slack="0"/>
+<pin id="46" dir="1" index="3" bw="0" slack="2147483647"/>
+</pin_list>
+<bind>
+<opcode="write(1151) " fcode="write"/>
+<opset="write_ln0/1 "/>
+</bind>
+</comp>
+
+<comp id="49" class="1004" name="powers_addr_gep_fu_49">
+<pin_list>
+<pin id="50" dir="0" index="0" bw="32" slack="0"/>
+<pin id="51" dir="0" index="1" bw="1" slack="0"/>
+<pin id="52" dir="0" index="2" bw="12" slack="0"/>
+<pin id="53" dir="1" index="3" bw="11" slack="0"/>
+</pin_list>
+<bind>
+<opcode="getelementptr(29) " fcode="getelementptr"/>
+<opset="powers_addr/1 "/>
+</bind>
+</comp>
+
+<comp id="56" class="1004" name="grp_access_fu_56">
+<pin_list>
+<pin id="57" dir="0" index="0" bw="11" slack="0"/>
+<pin id="58" dir="0" index="1" bw="32" slack="2147483647"/>
+<pin id="59" dir="0" index="2" bw="0" slack="2147483647"/>
+<pin id="60" dir="1" index="3" bw="32" slack="0"/>
+</pin_list>
+<bind>
+<opcode="load(27) " fcode="load"/>
+<opset="powers_load/1 "/>
+</bind>
+</comp>
+
+<comp id="62" class="1004" name="store_ln45_store_fu_62">
+<pin_list>
+<pin id="63" dir="0" index="0" bw="1" slack="0"/>
+<pin id="64" dir="0" index="1" bw="12" slack="0"/>
+<pin id="65" dir="1" index="2" bw="0" slack="2147483647"/>
+</pin_list>
+<bind>
+<opcode="store(28) " fcode="store"/>
+<opset="store_ln45/1 "/>
+</bind>
+</comp>
+
+<comp id="67" class="1004" name="store_ln44_store_fu_67">
+<pin_list>
+<pin id="68" dir="0" index="0" bw="1" slack="0"/>
+<pin id="69" dir="0" index="1" bw="43" slack="0"/>
+<pin id="70" dir="1" index="2" bw="0" slack="2147483647"/>
+</pin_list>
+<bind>
+<opcode="store(28) " fcode="store"/>
+<opset="store_ln44/1 "/>
+</bind>
+</comp>
+
+<comp id="72" class="1004" name="i_3_load_fu_72">
+<pin_list>
+<pin id="73" dir="0" index="0" bw="12" slack="0"/>
+<pin id="74" dir="1" index="1" bw="12" slack="0"/>
+</pin_list>
+<bind>
+<opcode="load(27) " fcode="load"/>
+<opset="i_3/1 "/>
+</bind>
+</comp>
+
+<comp id="75" class="1004" name="add_ln45_fu_75">
+<pin_list>
+<pin id="76" dir="0" index="0" bw="12" slack="0"/>
+<pin id="77" dir="0" index="1" bw="1" slack="0"/>
+<pin id="78" dir="1" index="2" bw="12" slack="0"/>
+</pin_list>
+<bind>
+<opcode="add(8) " fcode="add"/>
+<opset="add_ln45/1 "/>
+</bind>
+</comp>
+
+<comp id="81" class="1004" name="icmp_ln45_fu_81">
+<pin_list>
+<pin id="82" dir="0" index="0" bw="12" slack="0"/>
+<pin id="83" dir="0" index="1" bw="12" slack="0"/>
+<pin id="84" dir="1" index="2" bw="1" slack="2147483647"/>
+</pin_list>
+<bind>
+<opcode="icmp(45) " fcode="icmp"/>
+<opset="icmp_ln45/1 "/>
+</bind>
+</comp>
+
+<comp id="87" class="1004" name="zext_ln45_fu_87">
+<pin_list>
+<pin id="88" dir="0" index="0" bw="12" slack="0"/>
+<pin id="89" dir="1" index="1" bw="64" slack="0"/>
+</pin_list>
+<bind>
+<opcode="zext(34) " fcode="zext"/>
+<opset="zext_ln45/1 "/>
+</bind>
+</comp>
+
+<comp id="92" class="1004" name="muxLogicRAMAddr_to_powers_load_fu_92">
+<pin_list>
+<pin id="93" dir="0" index="0" bw="11" slack="0"/>
+<pin id="94" dir="1" index="1" bw="32" slack="2147483647"/>
+</pin_list>
+<bind>
+<opcode="muxlogic(592) " fcode="muxlogic"/>
+<opset="muxLogicRAMAddr_to_powers_load/1 "/>
+</bind>
+</comp>
+
+<comp id="96" class="1004" name="store_ln45_store_fu_96">
+<pin_list>
+<pin id="97" dir="0" index="0" bw="12" slack="0"/>
+<pin id="98" dir="0" index="1" bw="12" slack="0"/>
+<pin id="99" dir="1" index="2" bw="0" slack="2147483647"/>
+</pin_list>
+<bind>
+<opcode="store(28) " fcode="store"/>
+<opset="store_ln45/1 "/>
+</bind>
+</comp>
+
+<comp id="101" class="1004" name="sum_load_load_fu_101">
+<pin_list>
+<pin id="102" dir="0" index="0" bw="43" slack="1"/>
+<pin id="103" dir="1" index="1" bw="43" slack="0"/>
+</pin_list>
+<bind>
+<opcode="load(27) " fcode="load"/>
+<opset="sum_load/2 "/>
+</bind>
+</comp>
+
+<comp id="104" class="1004" name="zext_ln47_fu_104">
+<pin_list>
+<pin id="105" dir="0" index="0" bw="32" slack="0"/>
+<pin id="106" dir="1" index="1" bw="43" slack="0"/>
+</pin_list>
+<bind>
+<opcode="zext(34) " fcode="zext"/>
+<opset="zext_ln47/2 "/>
+</bind>
+</comp>
+
+<comp id="108" class="1004" name="sum_1_fu_108">
+<pin_list>
+<pin id="109" dir="0" index="0" bw="32" slack="0"/>
+<pin id="110" dir="0" index="1" bw="43" slack="0"/>
+<pin id="111" dir="1" index="2" bw="43" slack="0"/>
+</pin_list>
+<bind>
+<opcode="add(8) " fcode="add"/>
+<opset="sum_1/2 "/>
+</bind>
+</comp>
+
+<comp id="114" class="1004" name="store_ln44_store_fu_114">
+<pin_list>
+<pin id="115" dir="0" index="0" bw="43" slack="0"/>
+<pin id="116" dir="0" index="1" bw="43" slack="1"/>
+<pin id="117" dir="1" index="2" bw="0" slack="2147483647"/>
+</pin_list>
+<bind>
+<opcode="store(28) " fcode="store"/>
+<opset="store_ln44/2 "/>
+</bind>
+</comp>
+
+<comp id="119" class="1004" name="sum_load_1_load_fu_119">
+<pin_list>
+<pin id="120" dir="0" index="0" bw="43" slack="0"/>
+<pin id="121" dir="1" index="1" bw="43" slack="0"/>
+</pin_list>
+<bind>
+<opcode="load(27) " fcode="load"/>
+<opset="sum_load_1/1 "/>
+</bind>
+</comp>
+
+<comp id="123" class="1005" name="sum_reg_123">
+<pin_list>
+<pin id="124" dir="0" index="0" bw="43" slack="0"/>
+<pin id="125" dir="1" index="1" bw="43" slack="0"/>
+</pin_list>
+<bind>
+<opset="sum "/>
+</bind>
+</comp>
+
+<comp id="131" class="1005" name="i_reg_131">
+<pin_list>
+<pin id="132" dir="0" index="0" bw="12" slack="0"/>
+<pin id="133" dir="1" index="1" bw="12" slack="0"/>
+</pin_list>
+<bind>
+<opset="i "/>
+</bind>
+</comp>
+
+<comp id="141" class="1005" name="powers_addr_reg_141">
+<pin_list>
+<pin id="142" dir="0" index="0" bw="11" slack="1"/>
+<pin id="143" dir="1" index="1" bw="11" slack="1"/>
+</pin_list>
+<bind>
+<opset="powers_addr "/>
+</bind>
+</comp>
+
+</comp_list>
+
+<net_list>
+<net id="37"><net_src comp="4" pin="0"/><net_sink comp="34" pin=0"/></net>
+
+<net id="41"><net_src comp="4" pin="0"/><net_sink comp="38" pin=0"/></net>
+
+<net id="47"><net_src comp="32" pin="0"/><net_sink comp="42" pin=0"/></net>
+
+<net id="48"><net_src comp="2" pin="0"/><net_sink comp="42" pin=1"/></net>
+
+<net id="54"><net_src comp="0" pin="0"/><net_sink comp="49" pin=0"/></net>
+
+<net id="55"><net_src comp="14" pin="0"/><net_sink comp="49" pin=1"/></net>
+
+<net id="61"><net_src comp="49" pin="3"/><net_sink comp="56" pin=0"/></net>
+
+<net id="66"><net_src comp="6" pin="0"/><net_sink comp="62" pin=0"/></net>
+
+<net id="71"><net_src comp="8" pin="0"/><net_sink comp="67" pin=0"/></net>
+
+<net id="79"><net_src comp="72" pin="1"/><net_sink comp="75" pin=0"/></net>
+
+<net id="80"><net_src comp="10" pin="0"/><net_sink comp="75" pin=1"/></net>
+
+<net id="85"><net_src comp="72" pin="1"/><net_sink comp="81" pin=0"/></net>
+
+<net id="86"><net_src comp="12" pin="0"/><net_sink comp="81" pin=1"/></net>
+
+<net id="90"><net_src comp="72" pin="1"/><net_sink comp="87" pin=0"/></net>
+
+<net id="91"><net_src comp="87" pin="1"/><net_sink comp="49" pin=2"/></net>
+
+<net id="95"><net_src comp="49" pin="3"/><net_sink comp="92" pin=0"/></net>
+
+<net id="100"><net_src comp="75" pin="2"/><net_sink comp="96" pin=0"/></net>
+
+<net id="107"><net_src comp="56" pin="3"/><net_sink comp="104" pin=0"/></net>
+
+<net id="112"><net_src comp="104" pin="1"/><net_sink comp="108" pin=0"/></net>
+
+<net id="113"><net_src comp="101" pin="1"/><net_sink comp="108" pin=1"/></net>
+
+<net id="118"><net_src comp="108" pin="2"/><net_sink comp="114" pin=0"/></net>
+
+<net id="122"><net_src comp="119" pin="1"/><net_sink comp="42" pin=2"/></net>
+
+<net id="126"><net_src comp="34" pin="1"/><net_sink comp="123" pin=0"/></net>
+
+<net id="127"><net_src comp="123" pin="1"/><net_sink comp="67" pin=1"/></net>
+
+<net id="128"><net_src comp="123" pin="1"/><net_sink comp="101" pin=0"/></net>
+
+<net id="129"><net_src comp="123" pin="1"/><net_sink comp="114" pin=1"/></net>
+
+<net id="130"><net_src comp="123" pin="1"/><net_sink comp="119" pin=0"/></net>
+
+<net id="134"><net_src comp="38" pin="1"/><net_sink comp="131" pin=0"/></net>
+
+<net id="135"><net_src comp="131" pin="1"/><net_sink comp="62" pin=1"/></net>
+
+<net id="136"><net_src comp="131" pin="1"/><net_sink comp="72" pin=0"/></net>
+
+<net id="137"><net_src comp="131" pin="1"/><net_sink comp="96" pin=1"/></net>
+
+<net id="144"><net_src comp="49" pin="3"/><net_sink comp="141" pin=0"/></net>
+
+<net id="145"><net_src comp="141" pin="1"/><net_sink comp="56" pin=0"/></net>
+
+</net_list>
+
+</model> 
+---------------- Datapath Model END ------------------
+
+* FSMD analyzer results:
+  - Output states:
+	Port: sum_out | {1 }
+ - Input state : 
+	Port: mask_generator_Pipeline_VITIS_LOOP_45_1 : powers | {1 2 }
+  - Chain level:
+	State 1
+		store_ln45 : 1
+		store_ln44 : 1
+		i_3 : 1
+		add_ln45 : 2
+		icmp_ln45 : 2
+		br_ln45 : 3
+		zext_ln45 : 2
+		powers_addr : 3
+		muxLogicRAMAddr_to_powers_load : 4
+		powers_load : 4
+		store_ln45 : 3
+		sum_load_1 : 1
+		write_ln0 : 2
+	State 2
+		zext_ln47 : 1
+		sum_1 : 2
+		store_ln44 : 3
+
+
+============================================================
++ Verbose Summary: Datapath Resource usage 
+============================================================
+
+* Functional unit list:
+|----------|--------------------------------------|---------|---------|
+| Operation|            Functional Unit           |    FF   |   LUT   |
+|----------|--------------------------------------|---------|---------|
+|    add   |            add_ln45_fu_75            |    0    |    12   |
+|          |             sum_1_fu_108             |    0    |    43   |
+|----------|--------------------------------------|---------|---------|
+|   icmp   |            icmp_ln45_fu_81           |    0    |    5    |
+|----------|--------------------------------------|---------|---------|
+|   write  |         write_ln0_write_fu_42        |    0    |    0    |
+|----------|--------------------------------------|---------|---------|
+|   zext   |            zext_ln45_fu_87           |    0    |    0    |
+|          |           zext_ln47_fu_104           |    0    |    0    |
+|----------|--------------------------------------|---------|---------|
+| muxlogic | muxLogicRAMAddr_to_powers_load_fu_92 |    0    |    0    |
+|----------|--------------------------------------|---------|---------|
+|   Total  |                                      |    0    |    60   |
+|----------|--------------------------------------|---------|---------|
+
+Memories:
+N/A
+
+* Register list:
++-------------------+--------+
+|                   |   FF   |
++-------------------+--------+
+|     i_reg_131     |   12   |
+|powers_addr_reg_141|   11   |
+|    sum_reg_123    |   43   |
++-------------------+--------+
+|       Total       |   66   |
++-------------------+--------+
+
+* Multiplexer (MUX) list: 
+|------------------|------|------|------|--------||---------||---------||---------|
+|       Comp       |  Pin | Size |  BW  | S x BW ||  Delay  ||    FF   ||   LUT   |
+|------------------|------|------|------|--------||---------||---------||---------|
+| grp_access_fu_56 |  p0  |   2  |  11  |   22   ||    0    ||    16   |
+|------------------|------|------|------|--------||---------||---------||---------|
+|       Total      |      |      |      |   22   ||  0.393  ||    0    ||    16   |
+|------------------|------|------|------|--------||---------||---------||---------|
+
+
+
+* Summary:
++-----------+--------+--------+--------+
+|           |  Delay |   FF   |   LUT  |
++-----------+--------+--------+--------+
+|  Function |    -   |    0   |   60   |
+|   Memory  |    -   |    -   |    -   |
+|Multiplexer|    0   |    0   |   16   |
+|  Register |    -   |   66   |    -   |
++-----------+--------+--------+--------+
+|   Total   |    0   |   66   |   76   |
++-----------+--------+--------+--------+

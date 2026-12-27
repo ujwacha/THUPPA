@@ -1,0 +1,323 @@
+<profile>
+
+<section name = "Vitis HLS Report for 'pair_pipeline'" level="0">
+<item name = "Date">Sun Dec 27 16:30:36 2026
+</item>
+<item name = "Version">2026.1 (Build 6493734 on Jun 16 2026)</item>
+<item name = "Project">PairProcessorComponent</item>
+<item name = "Solution">hls (Vitis Kernel Flow Target)</item>
+<item name = "Product family">versalaiedge</item>
+<item name = "Target device">xcve2802-vsvh1760-2MP-e-S</item>
+</section>
+
+<section name = "Performance Estimates" level="0">
+<item name = "Timing">
+<section name = "" level="1">
+<item name = "Summary"><table name="" hasTotal="0">
+<keys size="4">Clock, Target, Estimated, Uncertainty</keys>
+<column name="ap_clk">4.00 ns, 3.006 ns, 1.08 ns</column>
+</table>
+</item>
+</section>
+</item>
+<item name = "Latency">
+<section name = "" level="1">
+<item name = "Summary"><table name="" hasTotal="0">
+<keys size="8">, min, max, min, max, min, max, Type</keys>
+<column name="">?, ?, ?, ?, ?, ?, dataflow</column>
+</table>
+</item>
+<item name = "Detail">
+<section name = "" level="1">
+<item name = "Instance"><table name="" hasTotal="0">
+<keys size="9">Instance, Module, min, max, min, max, min, max, Type</keys>
+<column name="pair_picker_U0">pair_picker, ?, ?, ?, ?, ?, ?, no</column>
+<column name="anglefft_chooser_U0">anglefft_chooser, 4101, 4101, 16.404 us, 16.404 us, 4101, 4101, no</column>
+<column name="angle_cost_processor_U0">angle_cost_processor, ?, ?, ?, ?, ?, ?, no</column>
+<column name="correlation_cost_processor_U0">correlation_cost_processor, ?, ?, ?, ?, ?, ?, no</column>
+<column name="amplitude_cost_processor_U0">amplitude_cost_processor, ?, ?, ?, ?, ?, ?, no</column>
+<column name="storeback_U0">storeback, ?, ?, ?, ?, ?, ?, no</column>
+</table>
+</item>
+<item name = "Loop"><table name="" hasTotal="0">
+<keys size="8">Loop Name, min, max, Latency, achieved, target, Count, Pipelined</keys>
+</table>
+</item>
+</section>
+</item>
+</section>
+</item>
+</section>
+
+<section name = "Utilization Estimates" level="0">
+<item name = "Summary"><table name="" hasTotal="1">
+<keys size="6">Name, BRAM_18K, DSP, FF, LUT, URAM</keys>
+<column name="DSP">-, -, -, -, -</column>
+<column name="Expression">-, -, 0, 18, -</column>
+<column name="FIFO">-, -, 66, 273, -</column>
+<column name="Instance">4, 71, 23017, 12313, -</column>
+<column name="Memory">-, -, -, -, -</column>
+<column name="Multiplexer">-, -, 0, 2, -</column>
+<column name="Register">-, -, 4, -, -</column>
+<specialColumn name="Available">1200, 1312, 1041408, 520704, 264</specialColumn>
+<specialColumn name="Utilization (%)">~0, 5, 2, 2, 0</specialColumn>
+</table>
+</item>
+<item name = "Detail">
+<section name = "" level="1">
+<item name = "Instance"><table name="" hasTotal="1">
+<keys size="7">Instance, Module, BRAM_18K, DSP, FF, LUT, URAM</keys>
+<column name="amplitude_cost_processor_U0">amplitude_cost_processor, 0, 2, 331, 399, 0</column>
+<column name="angle_cost_processor_U0">angle_cost_processor, 0, 24, 2171, 1696, 0</column>
+<column name="anglefft_chooser_U0">anglefft_chooser, 0, 0, 4149, 1475, 0</column>
+<column name="correlation_cost_processor_U0">correlation_cost_processor, 0, 39, 6443, 4546, 0</column>
+<column name="pair_picker_U0">pair_picker, 4, 0, 8346, 2411, 0</column>
+<column name="storeback_U0">storeback, 0, 6, 1577, 1786, 0</column>
+</table>
+</item>
+<item name = "DSP"><table name="" hasTotal="0">
+<keys size="3">Instance, Module, Expression</keys>
+</table>
+</item>
+<item name = "Memory"><table name="" hasTotal="1">
+<keys size="10">Memory, Module, BRAM_18K, FF, LUT, URAM, Words, Bits, Banks, W*Bits*Banks</keys>
+</table>
+</item>
+<item name = "FIFO"><table name="" hasTotal="1">
+<keys size="8">Name, BRAM_18K, FF, LUT, URAM, Depth, Bits, Size:D*B</keys>
+<column name="cost_amp_U">0, 11, 54, 0, 16, 64, 1024</column>
+<column name="cost_angle_U">0, 11, 54, 0, 16, 64, 1024</column>
+<column name="cost_corr_U">0, 11, 54, 0, 16, 64, 1024</column>
+<column name="pair_amp_U">0, 11, 37, 0, 16, 32, 512</column>
+<column name="pair_angle_U">0, 11, 37, 0, 16, 32, 512</column>
+<column name="pair_corr_U">0, 11, 37, 0, 16, 32, 512</column>
+</table>
+</item>
+<item name = "Expression"><table name="" hasTotal="1">
+<keys size="7">Variable Name, Operation, DSP, FF, LUT, Bitwidth P0, Bitwidth P1</keys>
+<column name="anglefft_chooser_U0_ap_start">and, 0, 0, 2, 1, 1</column>
+<column name="ap_idle">and, 0, 0, 2, 1, 1</column>
+<column name="ap_sync_continue">and, 0, 0, 2, 1, 1</column>
+<column name="ap_sync_done">and, 0, 0, 2, 1, 1</column>
+<column name="ap_sync_ready">and, 0, 0, 2, 1, 1</column>
+<column name="pair_picker_U0_ap_start">and, 0, 0, 2, 1, 1</column>
+<column name="pair_picker_U0_start_full_n">and, 0, 0, 2, 1, 1</column>
+<column name="ap_sync_anglefft_chooser_U0_ap_ready">or, 0, 0, 2, 1, 1</column>
+<column name="ap_sync_pair_picker_U0_ap_ready">or, 0, 0, 2, 1, 1</column>
+</table>
+</item>
+<item name = "Multiplexer"><table name="" hasTotal="1">
+<keys size="5">Name, LUT, Input Size, Bits, Total Bits</keys>
+<column name="ap_sync_reg_anglefft_chooser_U0_ap_ready">1, 2, 1, 2</column>
+<column name="ap_sync_reg_pair_picker_U0_ap_ready">1, 2, 1, 2</column>
+</table>
+</item>
+<item name = "Register"><table name="" hasTotal="1">
+<keys size="5">Name, FF, LUT, Bits, Const Bits</keys>
+<column name="ap_sync_done">1, 0, 1, 0</column>
+<column name="ap_sync_ready">1, 0, 1, 0</column>
+<column name="ap_sync_reg_anglefft_chooser_U0_ap_ready">1, 0, 1, 0</column>
+<column name="ap_sync_reg_pair_picker_U0_ap_ready">1, 0, 1, 0</column>
+</table>
+</item>
+</section>
+</item>
+</section>
+
+<section name = "Interface" level="0">
+<item name = "Summary"><table name="" hasTotal="0">
+<keys size="6">RTL Ports, Dir, Bits, Protocol, Source Object, C Type</keys>
+<column name="up_mask_pair">in, 2048, ap_none, up_mask_pair, scalar</column>
+<column name="up_mask_pair_ap_vld">in, 1, ap_none, up_mask_pair, scalar</column>
+<column name="down_mask_pair">in, 2048, ap_none, down_mask_pair, scalar</column>
+<column name="down_mask_pair_ap_vld">in, 1, ap_none, down_mask_pair, scalar</column>
+<column name="cw_mask_pair">in, 2048, ap_none, cw_mask_pair, scalar</column>
+<column name="cw_mask_pair_ap_vld">in, 1, ap_none, cw_mask_pair, scalar</column>
+<column name="up_powers_corr_0_address0">out, 9, ap_memory, up_powers_corr_0, array</column>
+<column name="up_powers_corr_0_ce0">out, 1, ap_memory, up_powers_corr_0, array</column>
+<column name="up_powers_corr_0_d0">out, 32, ap_memory, up_powers_corr_0, array</column>
+<column name="up_powers_corr_0_q0">in, 32, ap_memory, up_powers_corr_0, array</column>
+<column name="up_powers_corr_0_we0">out, 1, ap_memory, up_powers_corr_0, array</column>
+<column name="up_powers_corr_0_address1">out, 9, ap_memory, up_powers_corr_0, array</column>
+<column name="up_powers_corr_0_ce1">out, 1, ap_memory, up_powers_corr_0, array</column>
+<column name="up_powers_corr_0_d1">out, 32, ap_memory, up_powers_corr_0, array</column>
+<column name="up_powers_corr_0_q1">in, 32, ap_memory, up_powers_corr_0, array</column>
+<column name="up_powers_corr_0_we1">out, 1, ap_memory, up_powers_corr_0, array</column>
+<column name="up_powers_corr_1_address0">out, 9, ap_memory, up_powers_corr_1, array</column>
+<column name="up_powers_corr_1_ce0">out, 1, ap_memory, up_powers_corr_1, array</column>
+<column name="up_powers_corr_1_d0">out, 32, ap_memory, up_powers_corr_1, array</column>
+<column name="up_powers_corr_1_q0">in, 32, ap_memory, up_powers_corr_1, array</column>
+<column name="up_powers_corr_1_we0">out, 1, ap_memory, up_powers_corr_1, array</column>
+<column name="up_powers_corr_1_address1">out, 9, ap_memory, up_powers_corr_1, array</column>
+<column name="up_powers_corr_1_ce1">out, 1, ap_memory, up_powers_corr_1, array</column>
+<column name="up_powers_corr_1_d1">out, 32, ap_memory, up_powers_corr_1, array</column>
+<column name="up_powers_corr_1_q1">in, 32, ap_memory, up_powers_corr_1, array</column>
+<column name="up_powers_corr_1_we1">out, 1, ap_memory, up_powers_corr_1, array</column>
+<column name="up_powers_corr_2_address0">out, 9, ap_memory, up_powers_corr_2, array</column>
+<column name="up_powers_corr_2_ce0">out, 1, ap_memory, up_powers_corr_2, array</column>
+<column name="up_powers_corr_2_d0">out, 32, ap_memory, up_powers_corr_2, array</column>
+<column name="up_powers_corr_2_q0">in, 32, ap_memory, up_powers_corr_2, array</column>
+<column name="up_powers_corr_2_we0">out, 1, ap_memory, up_powers_corr_2, array</column>
+<column name="up_powers_corr_2_address1">out, 9, ap_memory, up_powers_corr_2, array</column>
+<column name="up_powers_corr_2_ce1">out, 1, ap_memory, up_powers_corr_2, array</column>
+<column name="up_powers_corr_2_d1">out, 32, ap_memory, up_powers_corr_2, array</column>
+<column name="up_powers_corr_2_q1">in, 32, ap_memory, up_powers_corr_2, array</column>
+<column name="up_powers_corr_2_we1">out, 1, ap_memory, up_powers_corr_2, array</column>
+<column name="up_powers_corr_3_address0">out, 9, ap_memory, up_powers_corr_3, array</column>
+<column name="up_powers_corr_3_ce0">out, 1, ap_memory, up_powers_corr_3, array</column>
+<column name="up_powers_corr_3_d0">out, 32, ap_memory, up_powers_corr_3, array</column>
+<column name="up_powers_corr_3_q0">in, 32, ap_memory, up_powers_corr_3, array</column>
+<column name="up_powers_corr_3_we0">out, 1, ap_memory, up_powers_corr_3, array</column>
+<column name="up_powers_corr_3_address1">out, 9, ap_memory, up_powers_corr_3, array</column>
+<column name="up_powers_corr_3_ce1">out, 1, ap_memory, up_powers_corr_3, array</column>
+<column name="up_powers_corr_3_d1">out, 32, ap_memory, up_powers_corr_3, array</column>
+<column name="up_powers_corr_3_q1">in, 32, ap_memory, up_powers_corr_3, array</column>
+<column name="up_powers_corr_3_we1">out, 1, ap_memory, up_powers_corr_3, array</column>
+<column name="up_powers_corr_4_address0">out, 9, ap_memory, up_powers_corr_4, array</column>
+<column name="up_powers_corr_4_ce0">out, 1, ap_memory, up_powers_corr_4, array</column>
+<column name="up_powers_corr_4_d0">out, 32, ap_memory, up_powers_corr_4, array</column>
+<column name="up_powers_corr_4_q0">in, 32, ap_memory, up_powers_corr_4, array</column>
+<column name="up_powers_corr_4_we0">out, 1, ap_memory, up_powers_corr_4, array</column>
+<column name="up_powers_corr_4_address1">out, 9, ap_memory, up_powers_corr_4, array</column>
+<column name="up_powers_corr_4_ce1">out, 1, ap_memory, up_powers_corr_4, array</column>
+<column name="up_powers_corr_4_d1">out, 32, ap_memory, up_powers_corr_4, array</column>
+<column name="up_powers_corr_4_q1">in, 32, ap_memory, up_powers_corr_4, array</column>
+<column name="up_powers_corr_4_we1">out, 1, ap_memory, up_powers_corr_4, array</column>
+<column name="down_powers_corr_0_address0">out, 9, ap_memory, down_powers_corr_0, array</column>
+<column name="down_powers_corr_0_ce0">out, 1, ap_memory, down_powers_corr_0, array</column>
+<column name="down_powers_corr_0_d0">out, 32, ap_memory, down_powers_corr_0, array</column>
+<column name="down_powers_corr_0_q0">in, 32, ap_memory, down_powers_corr_0, array</column>
+<column name="down_powers_corr_0_we0">out, 1, ap_memory, down_powers_corr_0, array</column>
+<column name="down_powers_corr_0_address1">out, 9, ap_memory, down_powers_corr_0, array</column>
+<column name="down_powers_corr_0_ce1">out, 1, ap_memory, down_powers_corr_0, array</column>
+<column name="down_powers_corr_0_d1">out, 32, ap_memory, down_powers_corr_0, array</column>
+<column name="down_powers_corr_0_q1">in, 32, ap_memory, down_powers_corr_0, array</column>
+<column name="down_powers_corr_0_we1">out, 1, ap_memory, down_powers_corr_0, array</column>
+<column name="down_powers_corr_1_address0">out, 9, ap_memory, down_powers_corr_1, array</column>
+<column name="down_powers_corr_1_ce0">out, 1, ap_memory, down_powers_corr_1, array</column>
+<column name="down_powers_corr_1_d0">out, 32, ap_memory, down_powers_corr_1, array</column>
+<column name="down_powers_corr_1_q0">in, 32, ap_memory, down_powers_corr_1, array</column>
+<column name="down_powers_corr_1_we0">out, 1, ap_memory, down_powers_corr_1, array</column>
+<column name="down_powers_corr_1_address1">out, 9, ap_memory, down_powers_corr_1, array</column>
+<column name="down_powers_corr_1_ce1">out, 1, ap_memory, down_powers_corr_1, array</column>
+<column name="down_powers_corr_1_d1">out, 32, ap_memory, down_powers_corr_1, array</column>
+<column name="down_powers_corr_1_q1">in, 32, ap_memory, down_powers_corr_1, array</column>
+<column name="down_powers_corr_1_we1">out, 1, ap_memory, down_powers_corr_1, array</column>
+<column name="down_powers_corr_2_address0">out, 9, ap_memory, down_powers_corr_2, array</column>
+<column name="down_powers_corr_2_ce0">out, 1, ap_memory, down_powers_corr_2, array</column>
+<column name="down_powers_corr_2_d0">out, 32, ap_memory, down_powers_corr_2, array</column>
+<column name="down_powers_corr_2_q0">in, 32, ap_memory, down_powers_corr_2, array</column>
+<column name="down_powers_corr_2_we0">out, 1, ap_memory, down_powers_corr_2, array</column>
+<column name="down_powers_corr_2_address1">out, 9, ap_memory, down_powers_corr_2, array</column>
+<column name="down_powers_corr_2_ce1">out, 1, ap_memory, down_powers_corr_2, array</column>
+<column name="down_powers_corr_2_d1">out, 32, ap_memory, down_powers_corr_2, array</column>
+<column name="down_powers_corr_2_q1">in, 32, ap_memory, down_powers_corr_2, array</column>
+<column name="down_powers_corr_2_we1">out, 1, ap_memory, down_powers_corr_2, array</column>
+<column name="down_powers_corr_3_address0">out, 9, ap_memory, down_powers_corr_3, array</column>
+<column name="down_powers_corr_3_ce0">out, 1, ap_memory, down_powers_corr_3, array</column>
+<column name="down_powers_corr_3_d0">out, 32, ap_memory, down_powers_corr_3, array</column>
+<column name="down_powers_corr_3_q0">in, 32, ap_memory, down_powers_corr_3, array</column>
+<column name="down_powers_corr_3_we0">out, 1, ap_memory, down_powers_corr_3, array</column>
+<column name="down_powers_corr_3_address1">out, 9, ap_memory, down_powers_corr_3, array</column>
+<column name="down_powers_corr_3_ce1">out, 1, ap_memory, down_powers_corr_3, array</column>
+<column name="down_powers_corr_3_d1">out, 32, ap_memory, down_powers_corr_3, array</column>
+<column name="down_powers_corr_3_q1">in, 32, ap_memory, down_powers_corr_3, array</column>
+<column name="down_powers_corr_3_we1">out, 1, ap_memory, down_powers_corr_3, array</column>
+<column name="down_powers_corr_4_address0">out, 9, ap_memory, down_powers_corr_4, array</column>
+<column name="down_powers_corr_4_ce0">out, 1, ap_memory, down_powers_corr_4, array</column>
+<column name="down_powers_corr_4_d0">out, 32, ap_memory, down_powers_corr_4, array</column>
+<column name="down_powers_corr_4_q0">in, 32, ap_memory, down_powers_corr_4, array</column>
+<column name="down_powers_corr_4_we0">out, 1, ap_memory, down_powers_corr_4, array</column>
+<column name="down_powers_corr_4_address1">out, 9, ap_memory, down_powers_corr_4, array</column>
+<column name="down_powers_corr_4_ce1">out, 1, ap_memory, down_powers_corr_4, array</column>
+<column name="down_powers_corr_4_d1">out, 32, ap_memory, down_powers_corr_4, array</column>
+<column name="down_powers_corr_4_q1">in, 32, ap_memory, down_powers_corr_4, array</column>
+<column name="down_powers_corr_4_we1">out, 1, ap_memory, down_powers_corr_4, array</column>
+<column name="up_powers_amp_address0">out, 11, ap_memory, up_powers_amp, array</column>
+<column name="up_powers_amp_ce0">out, 1, ap_memory, up_powers_amp, array</column>
+<column name="up_powers_amp_d0">out, 32, ap_memory, up_powers_amp, array</column>
+<column name="up_powers_amp_q0">in, 32, ap_memory, up_powers_amp, array</column>
+<column name="up_powers_amp_we0">out, 1, ap_memory, up_powers_amp, array</column>
+<column name="up_powers_amp_address1">out, 11, ap_memory, up_powers_amp, array</column>
+<column name="up_powers_amp_ce1">out, 1, ap_memory, up_powers_amp, array</column>
+<column name="up_powers_amp_d1">out, 32, ap_memory, up_powers_amp, array</column>
+<column name="up_powers_amp_q1">in, 32, ap_memory, up_powers_amp, array</column>
+<column name="up_powers_amp_we1">out, 1, ap_memory, up_powers_amp, array</column>
+<column name="down_powers_amp_address0">out, 11, ap_memory, down_powers_amp, array</column>
+<column name="down_powers_amp_ce0">out, 1, ap_memory, down_powers_amp, array</column>
+<column name="down_powers_amp_d0">out, 32, ap_memory, down_powers_amp, array</column>
+<column name="down_powers_amp_q0">in, 32, ap_memory, down_powers_amp, array</column>
+<column name="down_powers_amp_we0">out, 1, ap_memory, down_powers_amp, array</column>
+<column name="down_powers_amp_address1">out, 11, ap_memory, down_powers_amp, array</column>
+<column name="down_powers_amp_ce1">out, 1, ap_memory, down_powers_amp, array</column>
+<column name="down_powers_amp_d1">out, 32, ap_memory, down_powers_amp, array</column>
+<column name="down_powers_amp_q1">in, 32, ap_memory, down_powers_amp, array</column>
+<column name="down_powers_amp_we1">out, 1, ap_memory, down_powers_amp, array</column>
+<column name="out_u16_TDATA">out, 16, axis, out_u16, pointer</column>
+<column name="out_u16_TVALID">out, 1, axis, out_u16, pointer</column>
+<column name="out_u16_TREADY">in, 1, axis, out_u16, pointer</column>
+<column name="request_out_TDATA">out, 64, axis, request_out, pointer</column>
+<column name="request_out_TVALID">out, 1, axis, request_out, pointer</column>
+<column name="request_out_TREADY">in, 1, axis, request_out, pointer</column>
+<column name="response_in_TDATA">in, 32, axis, response_in, pointer</column>
+<column name="response_in_TVALID">in, 1, axis, response_in, pointer</column>
+<column name="response_in_TREADY">out, 1, axis, response_in, pointer</column>
+<column name="m_axi_gmem_0_AWVALID">out, 1, m_axi, gmem, pointer</column>
+<column name="m_axi_gmem_0_AWREADY">in, 1, m_axi, gmem, pointer</column>
+<column name="m_axi_gmem_0_AWADDR">out, 64, m_axi, gmem, pointer</column>
+<column name="m_axi_gmem_0_AWID">out, 1, m_axi, gmem, pointer</column>
+<column name="m_axi_gmem_0_AWLEN">out, 32, m_axi, gmem, pointer</column>
+<column name="m_axi_gmem_0_AWSIZE">out, 3, m_axi, gmem, pointer</column>
+<column name="m_axi_gmem_0_AWBURST">out, 2, m_axi, gmem, pointer</column>
+<column name="m_axi_gmem_0_AWLOCK">out, 2, m_axi, gmem, pointer</column>
+<column name="m_axi_gmem_0_AWCACHE">out, 4, m_axi, gmem, pointer</column>
+<column name="m_axi_gmem_0_AWPROT">out, 3, m_axi, gmem, pointer</column>
+<column name="m_axi_gmem_0_AWQOS">out, 4, m_axi, gmem, pointer</column>
+<column name="m_axi_gmem_0_AWREGION">out, 4, m_axi, gmem, pointer</column>
+<column name="m_axi_gmem_0_AWUSER">out, 1, m_axi, gmem, pointer</column>
+<column name="m_axi_gmem_0_WVALID">out, 1, m_axi, gmem, pointer</column>
+<column name="m_axi_gmem_0_WREADY">in, 1, m_axi, gmem, pointer</column>
+<column name="m_axi_gmem_0_WDATA">out, 32, m_axi, gmem, pointer</column>
+<column name="m_axi_gmem_0_WSTRB">out, 4, m_axi, gmem, pointer</column>
+<column name="m_axi_gmem_0_WLAST">out, 1, m_axi, gmem, pointer</column>
+<column name="m_axi_gmem_0_WID">out, 1, m_axi, gmem, pointer</column>
+<column name="m_axi_gmem_0_WUSER">out, 1, m_axi, gmem, pointer</column>
+<column name="m_axi_gmem_0_ARVALID">out, 1, m_axi, gmem, pointer</column>
+<column name="m_axi_gmem_0_ARREADY">in, 1, m_axi, gmem, pointer</column>
+<column name="m_axi_gmem_0_ARADDR">out, 64, m_axi, gmem, pointer</column>
+<column name="m_axi_gmem_0_ARID">out, 1, m_axi, gmem, pointer</column>
+<column name="m_axi_gmem_0_ARLEN">out, 32, m_axi, gmem, pointer</column>
+<column name="m_axi_gmem_0_ARSIZE">out, 3, m_axi, gmem, pointer</column>
+<column name="m_axi_gmem_0_ARBURST">out, 2, m_axi, gmem, pointer</column>
+<column name="m_axi_gmem_0_ARLOCK">out, 2, m_axi, gmem, pointer</column>
+<column name="m_axi_gmem_0_ARCACHE">out, 4, m_axi, gmem, pointer</column>
+<column name="m_axi_gmem_0_ARPROT">out, 3, m_axi, gmem, pointer</column>
+<column name="m_axi_gmem_0_ARQOS">out, 4, m_axi, gmem, pointer</column>
+<column name="m_axi_gmem_0_ARREGION">out, 4, m_axi, gmem, pointer</column>
+<column name="m_axi_gmem_0_ARUSER">out, 1, m_axi, gmem, pointer</column>
+<column name="m_axi_gmem_0_RVALID">in, 1, m_axi, gmem, pointer</column>
+<column name="m_axi_gmem_0_RREADY">out, 1, m_axi, gmem, pointer</column>
+<column name="m_axi_gmem_0_RDATA">in, 32, m_axi, gmem, pointer</column>
+<column name="m_axi_gmem_0_RLAST">in, 1, m_axi, gmem, pointer</column>
+<column name="m_axi_gmem_0_RID">in, 1, m_axi, gmem, pointer</column>
+<column name="m_axi_gmem_0_RFIFONUM">in, 9, m_axi, gmem, pointer</column>
+<column name="m_axi_gmem_0_RUSER">in, 1, m_axi, gmem, pointer</column>
+<column name="m_axi_gmem_0_RRESP">in, 2, m_axi, gmem, pointer</column>
+<column name="m_axi_gmem_0_BVALID">in, 1, m_axi, gmem, pointer</column>
+<column name="m_axi_gmem_0_BREADY">out, 1, m_axi, gmem, pointer</column>
+<column name="m_axi_gmem_0_BRESP">in, 2, m_axi, gmem, pointer</column>
+<column name="m_axi_gmem_0_BID">in, 1, m_axi, gmem, pointer</column>
+<column name="m_axi_gmem_0_BUSER">in, 1, m_axi, gmem, pointer</column>
+<column name="mm">in, 64, ap_none, mm, scalar</column>
+<column name="mm_ap_vld">in, 1, ap_none, mm, scalar</column>
+<column name="ap_clk">in, 1, ap_ctrl_hs, pair_pipeline, return value</column>
+<column name="ap_rst">in, 1, ap_ctrl_hs, pair_pipeline, return value</column>
+<column name="ap_start">in, 1, ap_ctrl_hs, pair_pipeline, return value</column>
+<column name="ap_done">out, 1, ap_ctrl_hs, pair_pipeline, return value</column>
+<column name="ap_ready">out, 1, ap_ctrl_hs, pair_pipeline, return value</column>
+<column name="ap_idle">out, 1, ap_ctrl_hs, pair_pipeline, return value</column>
+<column name="ap_continue">in, 1, ap_ctrl_hs, pair_pipeline, return value</column>
+</table>
+</item>
+</section>
+</profile>

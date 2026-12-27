@@ -1,0 +1,157 @@
+<ENTRY>
+{
+ "thisFile": "/home/light/MajorProject/TrapezoidAlgorithm/SinkComponent/SinkComponent/SinkComponent.hlsrun_package_summary",
+ "connectId": "",
+ "serverToken": "",
+ "timestamp": "0"
+}
+</ENTRY>
+<ENTRY>
+{
+ "type": "ET_CmdStep",
+ "dateTimestamp": "Sun Dec 27 16:32:42 2026",
+ "timestampMillis": "1798368462676",
+ "buildStep": {
+  "cmdId": "9cda65be-6d13-4891-ad23-4c99eff19a4b",
+  "name": "vitis-run",
+  "logFile": "/home/light/MajorProject/TrapezoidAlgorithm/SinkComponent/SinkComponent/logs/SinkComponent.steps.log",
+  "commandLine": "/home/light/FPGA/2026.1/Vitis/bin/unwrapped/lnx64.o/vitis-run  --mode hls --package --config /home/light/MajorProject/TrapezoidAlgorithm/SinkComponent/hls_config.cfg --work_dir SinkComponent ",
+  "args": [
+   "--mode",
+   "hls",
+   "--package",
+   "--config",
+   "/home/light/MajorProject/TrapezoidAlgorithm/SinkComponent/hls_config.cfg",
+   "--work_dir",
+   "SinkComponent"
+  ],
+  "iniFiles": [],
+  "cwd": "/home/light/MajorProject/TrapezoidAlgorithm/SinkComponent"
+ }
+}
+</ENTRY>
+<ENTRY>
+{
+ "type": "ET_Status",
+ "dateTimestamp": "Sun Dec 27 16:32:42 2026",
+ "timestampMillis": "1798368462676",
+ "status": {
+  "cmdId": "9cda65be-6d13-4891-ad23-4c99eff19a4b",
+  "state": "CS_RUNNING"
+ }
+}
+</ENTRY>
+<ENTRY>
+{
+ "type": "ET_FlowMetaData",
+ "dateTimestamp": "Sun Dec 27 16:32:48 2026",
+ "timestampMillis": "1798368468299",
+ "buildSummary": {
+  "hardwarePlatform": "",
+  "hardwareDsa": "",
+  "platformDirectory": "",
+  "runtime": "",
+  "systemConfig": "",
+  "flow": "BF_RUN",
+  "target": "TT_HLS_XO",
+  "kernels": [
+   {
+    "base": {
+     "type": "KERNEL",
+     "name": "sink_kernel",
+     "file": "/home/light/MajorProject/TrapezoidAlgorithm/SinkComponent/SinkComponent/sink_kernel.xo",
+     "reports": [],
+     "uuid": ""
+    },
+    "sources": [
+     "/home/light/MajorProject/TrapezoidAlgorithm/SinkComponent/src/main.h",
+     "/home/light/MajorProject/TrapezoidAlgorithm/SinkComponent/src/main.cpp"
+    ],
+    "psSources": [],
+    "cuNames": [],
+    "type": "HLS",
+    "frequency": 0,
+    "freqUnits": ""
+   }
+  ],
+  "toolVersion": "2026.1"
+ }
+}
+</ENTRY>
+<ENTRY>
+{
+ "type": "ET_SubCmdStep",
+ "dateTimestamp": "Sun Dec 27 16:32:48 2026",
+ "timestampMillis": "1798368468300",
+ "buildStep": {
+  "cmdId": "0ff88317-8be5-44f6-aabe-718e1191227f",
+  "name": "",
+  "logFile": "/home/light/MajorProject/TrapezoidAlgorithm/SinkComponent/SinkComponent/hls/hls.log",
+  "commandLine": "",
+  "args": [],
+  "iniFiles": [],
+  "cwd": "/home/light/MajorProject/TrapezoidAlgorithm/SinkComponent"
+ }
+}
+</ENTRY>
+<ENTRY>
+{
+ "type": "ET_Status",
+ "dateTimestamp": "Sun Dec 27 16:32:48 2026",
+ "timestampMillis": "1798368468300",
+ "status": {
+  "cmdId": "0ff88317-8be5-44f6-aabe-718e1191227f",
+  "state": "CS_RUNNING"
+ }
+}
+</ENTRY>
+<ENTRY>
+{
+ "type": "ET_Status",
+ "dateTimestamp": "Sun Dec 27 16:32:58 2026",
+ "timestampMillis": "1798368478730",
+ "status": {
+  "cmdId": "0ff88317-8be5-44f6-aabe-718e1191227f",
+  "state": "CS_PASSED"
+ }
+}
+</ENTRY>
+<ENTRY>
+{
+ "type": "ET_Status",
+ "dateTimestamp": "Sun Dec 27 16:32:58 2026",
+ "timestampMillis": "1798368478899",
+ "status": {
+  "cmdId": "9cda65be-6d13-4891-ad23-4c99eff19a4b",
+  "state": "CS_PASSED"
+ }
+}
+</ENTRY>
+<ENTRY>
+{
+ "type": "ET_Report",
+ "dateTimestamp": "Sun Dec 27 16:32:58 2026",
+ "timestampMillis": "1798368478900",
+ "report": {
+  "path": "",
+  "name": "",
+  "fileType": "HTML",
+  "reportType": "GLOBAL_RULECHECK_GUIDANCE",
+  "cmdId": ""
+ }
+}
+</ENTRY>
+<ENTRY>
+{
+ "type": "ET_Report",
+ "dateTimestamp": "Sun Dec 27 16:32:58 2026",
+ "timestampMillis": "1798368478900",
+ "report": {
+  "path": "",
+  "name": "",
+  "fileType": "BINARY_PROTOBUF",
+  "reportType": "GLOBAL_RULECHECK_GUIDANCE",
+  "cmdId": ""
+ }
+}
+</ENTRY>

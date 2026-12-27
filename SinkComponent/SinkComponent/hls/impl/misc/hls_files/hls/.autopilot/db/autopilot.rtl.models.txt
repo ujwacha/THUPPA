@@ -1,0 +1,4 @@
+sink_kernel_control_s_axi
+sink_kernel_regslice_both
+sink_kernel_flow_control_loop_pipe
+sink_kernel

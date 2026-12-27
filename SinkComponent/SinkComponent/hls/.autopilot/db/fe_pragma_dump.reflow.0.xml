@@ -1,0 +1,9 @@
+<pragmas>
+<pragma file="src/main.cpp" line="17" pragmaType="loop_tripcount" parentfunction="sink_kernel" min="128" max="128" avg="128"/>
+<pragma file="src/main.cpp" line="20" pragmaType="pipeline" parentfunction="sink_kernel" off="0" ii="1" rewind="0" style=""/>
+<pragma file="src/main.cpp" line="19" pragmaType="loop_tripcount" parentfunction="sink_kernel" min="2048" max="2048" avg="2048"/>
+<pragma file="src/main.cpp" line="13" pragmaType="interface" parentfunction="sink_kernel" mode="axis" port="in_stream" register="1" register_mode="both" name="" depth="-1"/>
+<pragma file="src/main.cpp" line="14" pragmaType="interface" parentfunction="sink_kernel" mode="s_axilite" port="" bundle="control" offset="-1" name="" clock="" impl="" register="0"/>
+<pragma file="" line="0" pragmaType="inline" parentfunction="hls::stream<ap_uint<32>>::read" off="0" region="0" recursive="0"/>
+<pragma file="" line="0" pragmaType="inline" parentfunction="hls::stream<ap_uint<32>>::read" off="0" region="0" recursive="0"/>
+</pragmas>

@@ -1,0 +1,4 @@
+# Optional AIE simulator options. Add a line such as
+# AIE_DUMP_VCD=foo
+# to dump AIE VCD from the connected AIE simulator. Left empty by default
+# because full-frame co-simulation VCDs can become very large.

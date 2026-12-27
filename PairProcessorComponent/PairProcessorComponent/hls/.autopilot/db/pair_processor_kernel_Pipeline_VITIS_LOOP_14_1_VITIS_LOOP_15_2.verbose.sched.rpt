@@ -1,0 +1,216 @@
+
+
+================================================================
+== Vitis HLS Report for 'pair_processor_kernel_Pipeline_VITIS_LOOP_14_1_VITIS_LOOP_15_2'
+================================================================
+* Date:           Sun Dec 27 16:30:04 2026
+
+* Version:        2026.1 (Build 6493734 on Jun 16 2026)
+* Project:        PairProcessorComponent
+* Solution:       hls (Vitis Kernel Flow Target)
+* Product family: versalaiedge
+* Target device:  xcve2802-vsvh1760-2MP-e-S
+
+
+================================================================
+== Performance Estimates
+================================================================
++ Timing: 
+    * Summary: 
+    +--------+---------+----------+------------+
+    |  Clock |  Target | Estimated| Uncertainty|
+    +--------+---------+----------+------------+
+    |ap_clk  |  4.00 ns|  2.955 ns|     1.08 ns|
+    +--------+---------+----------+------------+
+
++ Latency: 
+    * Summary: 
+    +---------+---------+----------+----------+-----+-----+-------------------+
+    |  Latency (cycles) |  Latency (absolute) |  Interval |      Pipeline     |
+    |   min   |   max   |    min   |    max   | min | max |        Type       |
+    +---------+---------+----------+----------+-----+-----+-------------------+
+    |   262150|   262150|  1.049 ms|  1.049 ms|    0|    0|  loop pipeline stp|
+    +---------+---------+----------+----------+-----+-----+-------------------+
+
+    + Detail: 
+        * Instance: 
+        N/A
+
+        * Loop: 
+        +-----------------------------------+---------+---------+----------+-----------+-----------+--------+----------+
+        |                                   |  Latency (cycles) | Iteration|  Initiation Interval  |  Trip  |          |
+        |             Loop Name             |   min   |   max   |  Latency |  achieved |   target  |  Count | Pipelined|
+        +-----------------------------------+---------+---------+----------+-----------+-----------+--------+----------+
+        |- VITIS_LOOP_14_1_VITIS_LOOP_15_2  |   262148|   262148|         6|          1|          1|  262144|       yes|
+        +-----------------------------------+---------+---------+----------+-----------+-----------+--------+----------+
+
+============================================================
++ Verbose Summary: Synthesis Manager
+============================================================
+InlineROM: 1
+ExposeGlobal: 0
+============================================================
++ Verbose Summary: CDFG Model
+============================================================
+IsTopModel: 0
+ResetActiveHigh: 1
+IsCombinational: 0
+IsDatapathOnly: 0
+HasWiredReturn: 1
+HasMFsm: 2
+HasVarLatency: 1
+IsPipeline: 0
+IsRtlPipelined: 0
+IsInstanceOverlapped: 0
+IsDontTouch: 0
+HasImplIP: 0
+IsGatedGlobalClock: 0
+
++ Individual pipeline summary: 
+  * Pipeline-0: initiation interval (II) = 1, depth = 6
+
+
+============================================================
++ Verbose Summary: Schedule
+============================================================
+* Number of FSM states : 6
+* Pipeline : 1
+  Pipeline-0 : II = 1, D = 6, States = { 1 2 3 4 5 6 }
+* Dataflow Pipeline: 0
+
+* FSM state transitions: 
+1 --> 2 
+2 --> 3 
+3 --> 4 
+4 --> 5 
+5 --> 6 
+6 --> 
+
+* FSM state operations: 
+
+State 1 <SV = 0> <Delay = 1.64>
+ST_1 : Operation 9 [1/1] (0.00ns)   --->   "%bin = alloca i32 1" [src/processing.cpp:15->src/main.cpp:99]   --->   Operation 9 'alloca' 'bin' <Predicate = true> <Delay = 0.00>
+ST_1 : Operation 10 [1/1] (0.00ns)   --->   "%indvar_flatten = alloca i32 1"   --->   Operation 10 'alloca' 'indvar_flatten' <Predicate = true> <Delay = 0.00>
+ST_1 : Operation 11 [1/1] (0.00ns)   --->   "%specinterface_ln0 = specinterface void @_ssdm_op_SpecInterface, i32 %in_u32_00, void @empty_23, i32 0, i32 0, void @empty_18, i32 0, i32 0, void @empty_26, void @empty_26, void @empty_26, i32 0, i32 0, i32 0, i32 0, void @empty_26, void @empty_26, i32 4294967295, i32 0, i32 0, i32 0"   --->   Operation 11 'specinterface' 'specinterface_ln0' <Predicate = true> <Delay = 0.00>
+ST_1 : Operation 12 [1/1] (0.42ns)   --->   "%store_ln0 = store i19 0, i19 %indvar_flatten"   --->   Operation 12 'store' 'store_ln0' <Predicate = true> <Delay = 0.42>
+ST_1 : Operation 13 [1/1] (0.39ns)   --->   "%store_ln15 = store i12 0, i12 %bin" [src/processing.cpp:15->src/main.cpp:99]   --->   Operation 13 'store' 'store_ln15' <Predicate = true> <Delay = 0.39>
+ST_1 : Operation 14 [1/1] (0.00ns)   --->   "%br_ln14 = br void %for.inc.i" [src/processing.cpp:14->src/main.cpp:99]   --->   Operation 14 'br' 'br_ln14' <Predicate = true> <Delay = 0.00>
+ST_1 : Operation 15 [1/1] (0.00ns)   --->   "%indvar_flatten_load = load i19 %indvar_flatten" [src/processing.cpp:14->src/main.cpp:99]   --->   Operation 15 'load' 'indvar_flatten_load' <Predicate = true> <Delay = 0.00>
+ST_1 : Operation 16 [1/1] (0.80ns)   --->   "%add_ln14 = add i19 %indvar_flatten_load, i19 1" [src/processing.cpp:14->src/main.cpp:99]   --->   Operation 16 'add' 'add_ln14' <Predicate = true> <Delay = 0.80> <CoreInst = "Adder">   --->   Core 1 'Adder' <Latency = 0> <II = 1> <Delay = 0.80> <FuncUnit> <Opcode : 'add' 'sub'> <InPorts = 2> <OutPorts = 1>
+ST_1 : Operation 17 [1/1] (0.63ns)   --->   "%icmp_ln14 = icmp_eq  i19 %indvar_flatten_load, i19 262144" [src/processing.cpp:14->src/main.cpp:99]   --->   Operation 17 'icmp' 'icmp_ln14' <Predicate = true> <Delay = 0.63> <CoreInst = "ICmp_EQ">   --->   Core 156 'ICmp_EQ' <Latency = 0> <II = 1> <Delay = 0.63> <FuncUnit> <Opcode : 'seteq' 'setne'> <InPorts = 2> <OutPorts = 1>
+ST_1 : Operation 18 [1/1] (0.00ns)   --->   "%br_ln14 = br i1 %icmp_ln14, void %for.inc12.i, void %for.inc.i15.preheader.exitStub" [src/processing.cpp:14->src/main.cpp:99]   --->   Operation 18 'br' 'br_ln14' <Predicate = true> <Delay = 0.00>
+ST_1 : Operation 19 [1/1] (0.42ns)   --->   "%store_ln14 = store i19 %add_ln14, i19 %indvar_flatten" [src/processing.cpp:14->src/main.cpp:99]   --->   Operation 19 'store' 'store_ln14' <Predicate = (!icmp_ln14)> <Delay = 0.42>
+
+State 2 <SV = 1> <Delay = 0.77>
+ST_2 : Operation 20 [1/1] ( I:0.66ns O:0.09ns )   --->   "%word = read i32 @_ssdm_op_Read.axis.volatile.i32P128A, i32 %in_u32_00" [src/processing.cpp:17->src/main.cpp:99]   --->   Operation 20 'read' 'word' <Predicate = true> <Delay = 0.66> <CoreInst = "regslice">   --->   Core 159 'regslice' <Latency = 0> <II = 1> <Delay = 0.76> <Adapter> <Opcode : 'read' 'write'>
+ST_2 : Operation 21 [1/1] (0.00ns)   --->   "%re = trunc i32 %word" [src/processing.cpp:18->src/main.cpp:99]   --->   Operation 21 'trunc' 're' <Predicate = true> <Delay = 0.00>
+ST_2 : Operation 22 [1/1] (0.00ns)   --->   "%im = partselect i16 @_ssdm_op_PartSelect.i16.i32.i32, i32 %word, i32 16" [src/processing.cpp:19->src/main.cpp:99]   --->   Operation 22 'partselect' 'im' <Predicate = true> <Delay = 0.00>
+ST_2 : Operation 23 [1/1] (0.00ns)   --->   "%sext_ln22 = sext i16 %re" [src/processing.cpp:22->src/main.cpp:99]   --->   Operation 23 'sext' 'sext_ln22' <Predicate = true> <Delay = 0.00>
+ST_2 : Operation 24 [1/1] (0.00ns)   --->   "%muxLogicI0_to_mul_ln22 = muxlogic i32 %sext_ln22"   --->   Operation 24 'muxlogic' 'muxLogicI0_to_mul_ln22' <Predicate = true> <Delay = 0.00>
+ST_2 : Operation 25 [1/1] (0.00ns)   --->   "%muxLogicI1_to_mul_ln22 = muxlogic i32 %sext_ln22"   --->   Operation 25 'muxlogic' 'muxLogicI1_to_mul_ln22' <Predicate = true> <Delay = 0.00>
+ST_2 : Operation 26 [3/3] (0.39ns) (grouped into DSP with root node power)   --->   "%mul_ln22 = mul i32 %sext_ln22, i32 %sext_ln22" [src/processing.cpp:22->src/main.cpp:99]   --->   Operation 26 'mul' 'mul_ln22' <Predicate = true> <Delay = 0.39> <CoreInst = "DSP48">   --->   Core 129 'DSP48' <Latency = 3> <II = 1> <Delay = 0.79> <IPBlock> <Opcode : 'add' 'sub' 'mul' 'select'> <InPorts = 0> <OutPorts = 1> <Sync> <CReg>
+
+State 3 <SV = 2> <Delay = 2.36>
+ST_3 : Operation 27 [1/1] (0.00ns)   --->   "%sext_ln22_1 = sext i16 %im" [src/processing.cpp:22->src/main.cpp:99]   --->   Operation 27 'sext' 'sext_ln22_1' <Predicate = true> <Delay = 0.00>
+ST_3 : Operation 28 [2/3] (0.79ns) (grouped into DSP with root node power)   --->   "%mul_ln22 = mul i32 %sext_ln22, i32 %sext_ln22" [src/processing.cpp:22->src/main.cpp:99]   --->   Operation 28 'mul' 'mul_ln22' <Predicate = true> <Delay = 0.79> <CoreInst = "DSP48">   --->   Core 129 'DSP48' <Latency = 3> <II = 1> <Delay = 0.79> <IPBlock> <Opcode : 'add' 'sub' 'mul' 'select'> <InPorts = 0> <OutPorts = 1> <Sync> <CReg>
+ST_3 : Operation 29 [1/1] (0.00ns)   --->   "%muxLogicI0_to_mul_ln22_1 = muxlogic i32 %sext_ln22_1"   --->   Operation 29 'muxlogic' 'muxLogicI0_to_mul_ln22_1' <Predicate = true> <Delay = 0.00>
+ST_3 : Operation 30 [1/1] (0.00ns)   --->   "%muxLogicI1_to_mul_ln22_1 = muxlogic i32 %sext_ln22_1"   --->   Operation 30 'muxlogic' 'muxLogicI1_to_mul_ln22_1' <Predicate = true> <Delay = 0.00>
+ST_3 : Operation 31 [1/1] (2.07ns)   --->   "%mul_ln22_1 = mul i32 %sext_ln22_1, i32 %sext_ln22_1" [src/processing.cpp:22->src/main.cpp:99]   --->   Operation 31 'mul' 'mul_ln22_1' <Predicate = true> <Delay = 2.07> <CoreInst = "Multiplier">   --->   Core 3 'Multiplier' <Latency = 0> <II = 1> <Delay = 2.07> <FuncUnit> <Opcode : 'mul'> <InPorts = 2> <OutPorts = 1>
+
+State 4 <SV = 3> <Delay = 2.74>
+ST_4 : Operation 32 [1/1] (0.00ns)   --->   "%bin_load = load i12 %bin" [src/processing.cpp:15->src/main.cpp:99]   --->   Operation 32 'load' 'bin_load' <Predicate = true> <Delay = 0.00>
+ST_4 : Operation 33 [1/1] (0.62ns)   --->   "%icmp_ln15 = icmp_eq  i12 %bin_load, i12 2048" [src/processing.cpp:15->src/main.cpp:99]   --->   Operation 33 'icmp' 'icmp_ln15' <Predicate = true> <Delay = 0.62> <CoreInst = "ICmp_EQ">   --->   Core 156 'ICmp_EQ' <Latency = 0> <II = 1> <Delay = 0.62> <FuncUnit> <Opcode : 'seteq' 'setne'> <InPorts = 2> <OutPorts = 1>
+ST_4 : Operation 34 [1/1] (0.38ns)   --->   "%select_ln14 = select i1 %icmp_ln15, i12 0, i12 %bin_load" [src/processing.cpp:14->src/main.cpp:99]   --->   Operation 34 'select' 'select_ln14' <Predicate = true> <Delay = 0.38> <CoreInst = "Sel">   --->   Core 77 'Sel' <Latency = 0> <II = 1> <Delay = 0.38> <FuncUnit> <Opcode : 'select'> <InPorts = 3> <OutPorts = 1>
+ST_4 : Operation 35 [1/1] (0.00ns)   --->   "%zext_ln15 = zext i12 %select_ln14" [src/processing.cpp:15->src/main.cpp:99]   --->   Operation 35 'zext' 'zext_ln15' <Predicate = true> <Delay = 0.00>
+ST_4 : Operation 36 [1/3] (0.00ns) (grouped into DSP with root node power)   --->   "%mul_ln22 = mul i32 %sext_ln22, i32 %sext_ln22" [src/processing.cpp:22->src/main.cpp:99]   --->   Operation 36 'mul' 'mul_ln22' <Predicate = true> <Delay = 0.00> <CoreInst = "DSP48">   --->   Core 129 'DSP48' <Latency = 3> <II = 1> <Delay = 0.79> <IPBlock> <Opcode : 'add' 'sub' 'mul' 'select'> <InPorts = 0> <OutPorts = 1> <Sync> <CReg>
+ST_4 : Operation 37 [2/2] (0.79ns) (root node of the DSP)   --->   "%power = add i32 %mul_ln22_1, i32 %mul_ln22" [src/processing.cpp:22->src/main.cpp:99]   --->   Operation 37 'add' 'power' <Predicate = true> <Delay = 0.79> <CoreInst = "DSP48">   --->   Core 129 'DSP48' <Latency = 3> <II = 1> <Delay = 0.79> <IPBlock> <Opcode : 'add' 'sub' 'mul' 'select'> <InPorts = 0> <OutPorts = 1> <Sync> <CReg>
+ST_4 : Operation 38 [1/1] (0.00ns)   --->   "%up_acc_addr = getelementptr i64 %up_acc, i64 0, i64 %zext_ln15" [src/processing.cpp:23->src/main.cpp:99]   --->   Operation 38 'getelementptr' 'up_acc_addr' <Predicate = true> <Delay = 0.00>
+ST_4 : Operation 39 [1/1] (0.46ns) (share mux size 2)   --->   "%muxLogicRAMAddr_to_up_acc_load = muxlogic i11 %up_acc_addr"   --->   Operation 39 'muxlogic' 'muxLogicRAMAddr_to_up_acc_load' <Predicate = true> <Delay = 0.46>
+ST_4 : Operation 40 [2/2] (0.98ns)   --->   "%up_acc_load = load i11 %up_acc_addr" [src/processing.cpp:23->src/main.cpp:99]   --->   Operation 40 'load' 'up_acc_load' <Predicate = true> <Delay = 0.98> <CoreInst = "RAM">   --->   Core 86 'RAM' <Latency = 1> <II = 1> <Delay = 0.98> <Storage> <Opcode : 'load' 'store'> <Ports = 2> <Width = 64> <Depth = 2048> <RAM>
+ST_4 : Operation 41 [1/1] (0.77ns)   --->   "%add_ln15 = add i12 %select_ln14, i12 1" [src/processing.cpp:15->src/main.cpp:99]   --->   Operation 41 'add' 'add_ln15' <Predicate = true> <Delay = 0.77> <CoreInst = "Adder">   --->   Core 1 'Adder' <Latency = 0> <II = 1> <Delay = 0.77> <FuncUnit> <Opcode : 'add' 'sub'> <InPorts = 2> <OutPorts = 1>
+ST_4 : Operation 42 [1/1] (0.39ns)   --->   "%store_ln15 = store i12 %add_ln15, i12 %bin" [src/processing.cpp:15->src/main.cpp:99]   --->   Operation 42 'store' 'store_ln15' <Predicate = true> <Delay = 0.39>
+
+State 5 <SV = 4> <Delay = 0.89>
+ST_5 : Operation 43 [1/2] (0.31ns) (root node of the DSP)   --->   "%power = add i32 %mul_ln22_1, i32 %mul_ln22" [src/processing.cpp:22->src/main.cpp:99]   --->   Operation 43 'add' 'power' <Predicate = true> <Delay = 0.31> <CoreInst = "DSP48">   --->   Core 129 'DSP48' <Latency = 3> <II = 1> <Delay = 0.79> <IPBlock> <Opcode : 'add' 'sub' 'mul' 'select'> <InPorts = 0> <OutPorts = 1> <Sync> <CReg>
+ST_5 : Operation 44 [1/2] ( I:0.89ns O:0.89ns )   --->   "%up_acc_load = load i11 %up_acc_addr" [src/processing.cpp:23->src/main.cpp:99]   --->   Operation 44 'load' 'up_acc_load' <Predicate = true> <Delay = 0.89> <CoreInst = "RAM">   --->   Core 86 'RAM' <Latency = 1> <II = 1> <Delay = 0.98> <Storage> <Opcode : 'load' 'store'> <Ports = 2> <Width = 64> <Depth = 2048> <RAM>
+ST_5 : Operation 54 [1/1] (0.28ns)   --->   "%ret_ln0 = ret"   --->   Operation 54 'ret' 'ret_ln0' <Predicate = (icmp_ln14)> <Delay = 0.28>
+
+State 6 <SV = 5> <Delay = 2.95>
+ST_6 : Operation 45 [1/1] (0.00ns)   --->   "%specloopname_ln0 = specloopname void @_ssdm_op_SpecLoopName, void @VITIS_LOOP_14_1_VITIS_LOOP_15_2_str"   --->   Operation 45 'specloopname' 'specloopname_ln0' <Predicate = true> <Delay = 0.00>
+ST_6 : Operation 46 [1/1] (0.00ns)   --->   "%speclooptripcount_ln0 = speclooptripcount void @_ssdm_op_SpecLoopTripCount, i64 262144, i64 262144, i64 262144"   --->   Operation 46 'speclooptripcount' 'speclooptripcount_ln0' <Predicate = true> <Delay = 0.00>
+ST_6 : Operation 47 [1/1] (0.00ns)   --->   "%specpipeline_ln16 = specpipeline void @_ssdm_op_SpecPipeline, i32 1, i32 0, i32 0, i32 0, i32 4294967295, void @empty_26" [src/processing.cpp:16->src/main.cpp:99]   --->   Operation 47 'specpipeline' 'specpipeline_ln16' <Predicate = true> <Delay = 0.00>
+ST_6 : Operation 48 [1/1] (0.00ns)   --->   "%zext_ln23 = zext i32 %power" [src/processing.cpp:23->src/main.cpp:99]   --->   Operation 48 'zext' 'zext_ln23' <Predicate = true> <Delay = 0.00>
+ST_6 : Operation 49 [1/1] (1.01ns)   --->   "%add_ln23 = add i64 %up_acc_load, i64 %zext_ln23" [src/processing.cpp:23->src/main.cpp:99]   --->   Operation 49 'add' 'add_ln23' <Predicate = true> <Delay = 1.01> <CoreInst = "Adder">   --->   Core 1 'Adder' <Latency = 0> <II = 1> <Delay = 1.01> <FuncUnit> <Opcode : 'add' 'sub'> <InPorts = 2> <OutPorts = 1>
+ST_6 : Operation 50 [1/1] (0.46ns) (share mux size 2)   --->   "%muxLogicRAMData_to_store_ln23 = muxlogic i64 %add_ln23"   --->   Operation 50 'muxlogic' 'muxLogicRAMData_to_store_ln23' <Predicate = true> <Delay = 0.46>
+ST_6 : Operation 51 [1/1] (0.46ns) (share mux size 2)   --->   "%muxLogicRAMAddr_to_store_ln23 = muxlogic i11 %up_acc_addr"   --->   Operation 51 'muxlogic' 'muxLogicRAMAddr_to_store_ln23' <Predicate = true> <Delay = 0.46>
+ST_6 : Operation 52 [1/1] ( I:0.98ns O:0.98ns )   --->   "%store_ln23 = store i64 %add_ln23, i11 %up_acc_addr" [src/processing.cpp:23->src/main.cpp:99]   --->   Operation 52 'store' 'store_ln23' <Predicate = true> <Delay = 0.98> <CoreInst = "RAM">   --->   Core 86 'RAM' <Latency = 1> <II = 1> <Delay = 0.98> <Storage> <Opcode : 'load' 'store'> <Ports = 2> <Width = 64> <Depth = 2048> <RAM>
+ST_6 : Operation 53 [1/1] (0.00ns)   --->   "%br_ln15 = br void %for.inc.i" [src/processing.cpp:15->src/main.cpp:99]   --->   Operation 53 'br' 'br_ln15' <Predicate = true> <Delay = 0.00>
+
+
+============================================================
++ Verbose Summary: Timing violations
+============================================================
+Target clock period: 4.000ns, clock uncertainty: 1.080ns.
+
+ <State 1>: 1.646ns
+The critical path consists of the following:
+	'store' operation ('store_ln0') of constant 0 19 bit on local variable 'indvar_flatten' [6]  (0.421 ns)
+	'load' operation 19 bit ('indvar_flatten_load', src/processing.cpp:14->src/main.cpp:99) on local variable 'indvar_flatten' [10]  (0.000 ns)
+	'add' operation 19 bit ('add_ln14', src/processing.cpp:14->src/main.cpp:99) [11]  (0.804 ns)
+	'store' operation ('store_ln14', src/processing.cpp:14->src/main.cpp:99) of variable 'add_ln14', src/processing.cpp:14->src/main.cpp:99 19 bit on local variable 'indvar_flatten' [43]  (0.421 ns)
+
+ <State 2>: 0.775ns
+The critical path consists of the following:
+	axis read operation ('word', src/processing.cpp:17->src/main.cpp:99) on port 'in_u32_00' (src/processing.cpp:17->src/main.cpp:99) [22]  (0.092 ns)
+	'muxlogic' operation 32 bit ('muxLogicI0_to_mul_ln22') [27]  (0.000 ns)
+		interconnect muxlogic --> mul (0.288 ns)
+	'mul' operation 32 bit of DSP[33] ('mul_ln22', src/processing.cpp:22->src/main.cpp:99) [29]  (0.395 ns)
+	blocking operation 1.11022e-16 ns on control path)
+
+ <State 3>: 2.363ns
+The critical path consists of the following:
+	'muxlogic' operation 32 bit ('muxLogicI0_to_mul_ln22_1') [30]  (0.000 ns)
+		interconnect muxlogic --> mul (0.288 ns)
+	'mul' operation 32 bit ('mul_ln22_1', src/processing.cpp:22->src/main.cpp:99) [32]  (2.075 ns)
+
+ <State 4>: 2.744ns
+The critical path consists of the following:
+	'load' operation 12 bit ('bin_load', src/processing.cpp:15->src/main.cpp:99) on local variable 'bin', src/processing.cpp:15->src/main.cpp:99 [15]  (0.000 ns)
+	'icmp' operation 1 bit ('icmp_ln15', src/processing.cpp:15->src/main.cpp:99) [18]  (0.623 ns)
+	'select' operation 12 bit ('select_ln14', src/processing.cpp:14->src/main.cpp:99) [19]  (0.382 ns)
+	'getelementptr' operation 11 bit ('up_acc_addr', src/processing.cpp:23->src/main.cpp:99) [35]  (0.000 ns)
+	'muxlogic' operation 64 bit ('muxLogicRAMAddr_to_up_acc_load') [36]  (0.460 ns)
+		interconnect muxlogic --> load (0.299 ns)
+	'load' operation 64 bit ('up_acc_load', src/processing.cpp:23->src/main.cpp:99) on array 'up_acc' [37]  (0.981 ns)
+
+ <State 5>: 0.894ns
+The critical path consists of the following:
+	'load' operation 64 bit ('up_acc_load', src/processing.cpp:23->src/main.cpp:99) on array 'up_acc' [37]  (0.894 ns)
+
+ <State 6>: 2.955ns
+The critical path consists of the following:
+	'add' operation 64 bit ('add_ln23', src/processing.cpp:23->src/main.cpp:99) [38]  (1.014 ns)
+	'muxlogic' operation ('muxLogicRAMData_to_store_ln23') [39]  (0.460 ns)
+	blocking operation 1.481 ns on control path)
+
+
+============================================================
++ Verbose Summary: Binding
+============================================================
+N/A
+* FSMD analyzer results:
+  - Output states:
+ - Input state : 
+  - Chain level:
+	State 1
+	State 2
+	State 3
+	State 4
+	State 5
+	State 6
+
+
+============================================================
++ Verbose Summary: Datapath Resource usage 
+============================================================
+N/A

@@ -1,0 +1,205 @@
+
+
+================================================================
+== Vitis HLS Report for 'pair_picker'
+================================================================
+* Date:           Sun Dec 27 16:30:26 2026
+
+* Version:        2026.1 (Build 6493734 on Jun 16 2026)
+* Project:        PairProcessorComponent
+* Solution:       hls (Vitis Kernel Flow Target)
+* Product family: versalaiedge
+* Target device:  xcve2802-vsvh1760-2MP-e-S
+
+
+================================================================
+== Performance Estimates
+================================================================
++ Timing: 
+    * Summary: 
+    +--------+---------+----------+------------+
+    |  Clock |  Target | Estimated| Uncertainty|
+    +--------+---------+----------+------------+
+    |ap_clk  |  4.00 ns|  2.442 ns|     1.08 ns|
+    +--------+---------+----------+------------+
+
++ Latency: 
+    * Summary: 
+    +---------+---------+----------+----------+-----+-----+---------+
+    |  Latency (cycles) |  Latency (absolute) |  Interval | Pipeline|
+    |   min   |   max   |    min   |    max   | min | max |   Type  |
+    +---------+---------+----------+----------+-----+-----+---------+
+    |        ?|        ?|         ?|         ?|    ?|    ?|       no|
+    +---------+---------+----------+----------+-----+-----+---------+
+
+    + Detail: 
+        * Instance: 
+        +--------------------------------------------------+---------------------------------------+---------+---------+----------+----------+-----+-----+-------------------+
+        |                                                  |                                       |  Latency (cycles) |  Latency (absolute) |  Interval |      Pipeline     |
+        |                     Instance                     |                 Module                |   min   |   max   |    min   |    max   | min | max |        Type       |
+        +--------------------------------------------------+---------------------------------------+---------+---------+----------+----------+-----+-----+-------------------+
+        |grp_pair_picker_Pipeline_VITIS_LOOP_174_2_fu_138  |pair_picker_Pipeline_VITIS_LOOP_174_2  |        ?|        ?|         ?|         ?|    0|    0|  loop pipeline stp|
+        +--------------------------------------------------+---------------------------------------+---------+---------+----------+----------+-----+-----+-------------------+
+
+        * Loop: 
+        +--------------------+---------+---------+----------+-----------+-----------+------+----------+
+        |                    |  Latency (cycles) | Iteration|  Initiation Interval  | Trip |          |
+        |      Loop Name     |   min   |   max   |  Latency |  achieved |   target  | Count| Pipelined|
+        +--------------------+---------+---------+----------+-----------+-----------+------+----------+
+        |- VITIS_LOOP_163_1  |        ?|        ?|         ?|          -|          -|  2048|        no|
+        +--------------------+---------+---------+----------+-----------+-----------+------+----------+
+
+
+
+================================================================
+== Utilization Estimates
+================================================================
+* Summary: 
++-----------------+---------+------+---------+--------+-----+
+|       Name      | BRAM_18K|  DSP |    FF   |   LUT  | URAM|
++-----------------+---------+------+---------+--------+-----+
+|DSP              |        -|     -|        -|       -|    -|
+|Expression       |        -|     -|        0|     101|    -|
+|FIFO             |        -|     -|        -|       -|    -|
+|Instance         |        -|     -|     2132|    2187|    -|
+|Memory           |        4|     -|        0|       0|    -|
+|Multiplexer      |        -|     -|        0|     123|    -|
+|Register         |        -|     -|     6214|       -|    -|
++-----------------+---------+------+---------+--------+-----+
+|Total            |        4|     0|     8346|    2411|    0|
++-----------------+---------+------+---------+--------+-----+
+|Available        |     1200|  1312|  1041408|  520704|  264|
++-----------------+---------+------+---------+--------+-----+
+|Utilization (%)  |       ~0|     0|       ~0|      ~0|    0|
++-----------------+---------+------+---------+--------+-----+
+
++ Detail: 
+    * Instance: 
+    +--------------------------------------------------+---------------------------------------+---------+----+------+------+-----+
+    |                     Instance                     |                 Module                | BRAM_18K| DSP|  FF  |  LUT | URAM|
+    +--------------------------------------------------+---------------------------------------+---------+----+------+------+-----+
+    |bitselect_1ns_2048ns_11ns_1_1_1_U65               |bitselect_1ns_2048ns_11ns_1_1_1        |        0|   0|     0|   683|    0|
+    |grp_pair_picker_Pipeline_VITIS_LOOP_174_2_fu_138  |pair_picker_Pipeline_VITIS_LOOP_174_2  |        0|   0|  2132|  1504|    0|
+    +--------------------------------------------------+---------------------------------------+---------+----+------+------+-----+
+    |Total                                             |                                       |        0|   0|  2132|  2187|    0|
+    +--------------------------------------------------+---------------------------------------+---------+----+------+------+-----+
+
+    * DSP: 
+    N/A
+
+    * Memory: 
+    +-------------------------------------+-----------------------------------------------------------+---------+---+----+-----+------+-----+------+-------------+
+    |                Memory               |                           Module                          | BRAM_18K| FF| LUT| URAM| Words| Bits| Banks| W*Bits*Banks|
+    +-------------------------------------+-----------------------------------------------------------+---------+---+----+-----+------+-----+------+-------------+
+    |p_ZL25kDopplerDiagonalFirstCell_0_U  |pair_picker_p_ZL25kDopplerDiagonalFirstCell_0_ROM_AUTO_1R  |        2|  0|   0|    0|  2048|   11|     1|        22528|
+    |p_ZL25kDopplerDiagonalFirstCell_1_U  |pair_picker_p_ZL25kDopplerDiagonalFirstCell_1_ROM_AUTO_1R  |        2|  0|   0|    0|  2048|   11|     1|        22528|
+    +-------------------------------------+-----------------------------------------------------------+---------+---+----+-----+------+-----+------+-------------+
+    |Total                                |                                                           |        4|  0|   0|    0|  4096|   22|     2|        45056|
+    +-------------------------------------+-----------------------------------------------------------+---------+---+----+-----+------+-----+------+-------------+
+
+    * FIFO: 
+    N/A
+
+    * Expression: 
+    +---------------------------------+----------+----+---+----+------------+------------+
+    |          Variable Name          | Operation| DSP| FF| LUT| Bitwidth P0| Bitwidth P1|
+    +---------------------------------+----------+----+---+----+------------+------------+
+    |add_ln163_fu_161_p2              |         +|   0|  0|  12|          12|           1|
+    |add_ln174_1_fu_236_p2            |         +|   0|  0|  12|          12|          12|
+    |add_ln174_2_fu_242_p2            |         +|   0|  0|  12|          12|          12|
+    |add_ln174_fu_227_p2              |         +|   0|  0|  11|          11|           2|
+    |sub_ln174_fu_262_p2              |         -|   0|  0|  12|          12|          12|
+    |ap_block_state7_on_subcall_done  |       and|   0|  0|   2|           1|           1|
+    |ap_predicate_op58_call_state7    |       and|   0|  0|   2|           1|           1|
+    |empty_fu_248_p2                  |      icmp|   0|  0|   6|          12|          12|
+    |icmp_ln163_fu_167_p2             |      icmp|   0|  0|   5|          12|          13|
+    |ap_block_state1                  |        or|   0|  0|   2|           1|           1|
+    |ap_block_state2                  |        or|   0|  0|   2|           1|           1|
+    |or_ln171_fu_215_p2               |        or|   0|  0|  11|          11|          11|
+    |umax_fu_254_p3                   |    select|   0|  0|  12|           1|          12|
+    +---------------------------------+----------+----+---+----+------------+------------+
+    |Total                            |          |   0|  0| 101|          99|          91|
+    +---------------------------------+----------+----+---+----+------------+------------+
+
+    * Multiplexer: 
+    +------------------+----+-----------+-----+-----------+
+    |       Name       | LUT| Input Size| Bits| Total Bits|
+    +------------------+----+-----------+-----+-----------+
+    |ap_NS_fsm         |   3|          8|    1|          8|
+    |ap_done           |   1|          2|    1|          2|
+    |cw_bin_fu_66      |  16|          2|   12|         24|
+    |pair_amp_blk_n    |   1|          2|    1|          2|
+    |pair_amp_din      |  32|          2|   32|         64|
+    |pair_amp_write    |   1|          2|    1|          2|
+    |pair_angle_blk_n  |   1|          2|    1|          2|
+    |pair_angle_din    |  32|          2|   32|         64|
+    |pair_angle_write  |   1|          2|    1|          2|
+    |pair_corr_blk_n   |   1|          2|    1|          2|
+    |pair_corr_din     |  32|          2|   32|         64|
+    |pair_corr_write   |   1|          2|    1|          2|
+    |real_start        |   1|          2|    1|          2|
+    +------------------+----+-----------+-----+-----------+
+    |Total             | 123|         32|  117|        240|
+    +------------------+----+-----------+-----+-----------+
+
+    * Register: 
+    +---------------------------------------------------------------+------+----+------+-----------+
+    |                              Name                             |  FF  | LUT| Bits | Const Bits|
+    +---------------------------------------------------------------+------+----+------+-----------+
+    |add_ln163_reg_297                                              |    12|   0|    12|          0|
+    |ap_CS_fsm                                                      |     7|   0|     7|          0|
+    |ap_done_reg                                                    |     1|   0|     1|          0|
+    |cw_bin_fu_66                                                   |    12|   0|    12|          0|
+    |cw_mask_read_reg_279                                           |  2048|   0|  2048|          0|
+    |down_mask_read_reg_284                                         |  2048|   0|  2048|          0|
+    |grp_pair_picker_Pipeline_VITIS_LOOP_174_2_fu_138_ap_start_reg  |     1|   0|     1|          0|
+    |i_reg_319                                                      |    11|   0|    11|          0|
+    |j_reg_327                                                      |    11|   0|    11|          0|
+    |start_once_reg                                                 |     1|   0|     1|          0|
+    |sub_ln174_reg_338                                              |    12|   0|    12|          0|
+    |tmp_4_reg_334                                                  |     1|   0|     1|          0|
+    |tmp_reg_305                                                    |     1|   0|     1|          0|
+    |up_mask_read_reg_289                                           |  2048|   0|  2048|          0|
+    +---------------------------------------------------------------+------+----+------+-----------+
+    |Total                                                          |  6214|   0|  6214|          0|
+    +---------------------------------------------------------------+------+----+------+-----------+
+
+
+
+================================================================
+== Interface
+================================================================
+* Summary: 
++---------------------------+-----+------+------------+--------------+--------------+
+|         RTL Ports         | Dir | Bits |  Protocol  | Source Object|    C Type    |
++---------------------------+-----+------+------------+--------------+--------------+
+|ap_clk                     |   in|     1|  ap_ctrl_hs|   pair_picker|  return value|
+|ap_rst                     |   in|     1|  ap_ctrl_hs|   pair_picker|  return value|
+|ap_start                   |   in|     1|  ap_ctrl_hs|   pair_picker|  return value|
+|start_full_n               |   in|     1|  ap_ctrl_hs|   pair_picker|  return value|
+|ap_done                    |  out|     1|  ap_ctrl_hs|   pair_picker|  return value|
+|ap_continue                |   in|     1|  ap_ctrl_hs|   pair_picker|  return value|
+|ap_idle                    |  out|     1|  ap_ctrl_hs|   pair_picker|  return value|
+|ap_ready                   |  out|     1|  ap_ctrl_hs|   pair_picker|  return value|
+|start_out                  |  out|     1|  ap_ctrl_hs|   pair_picker|  return value|
+|start_write                |  out|     1|  ap_ctrl_hs|   pair_picker|  return value|
+|up_mask                    |   in|  2048|   ap_stable|       up_mask|        scalar|
+|down_mask                  |   in|  2048|   ap_stable|     down_mask|        scalar|
+|cw_mask                    |   in|  2048|   ap_stable|       cw_mask|        scalar|
+|pair_angle_din             |  out|    32|     ap_fifo|    pair_angle|       pointer|
+|pair_angle_full_n          |   in|     1|     ap_fifo|    pair_angle|       pointer|
+|pair_angle_write           |  out|     1|     ap_fifo|    pair_angle|       pointer|
+|pair_angle_num_data_valid  |   in|    32|     ap_fifo|    pair_angle|       pointer|
+|pair_angle_fifo_cap        |   in|    32|     ap_fifo|    pair_angle|       pointer|
+|pair_corr_din              |  out|    32|     ap_fifo|     pair_corr|       pointer|
+|pair_corr_full_n           |   in|     1|     ap_fifo|     pair_corr|       pointer|
+|pair_corr_write            |  out|     1|     ap_fifo|     pair_corr|       pointer|
+|pair_corr_num_data_valid   |   in|    32|     ap_fifo|     pair_corr|       pointer|
+|pair_corr_fifo_cap         |   in|    32|     ap_fifo|     pair_corr|       pointer|
+|pair_amp_din               |  out|    32|     ap_fifo|      pair_amp|       pointer|
+|pair_amp_full_n            |   in|     1|     ap_fifo|      pair_amp|       pointer|
+|pair_amp_write             |  out|     1|     ap_fifo|      pair_amp|       pointer|
+|pair_amp_num_data_valid    |   in|    32|     ap_fifo|      pair_amp|       pointer|
+|pair_amp_fifo_cap          |   in|    32|     ap_fifo|      pair_amp|       pointer|
++---------------------------+-----+------+------------+--------------+--------------+
+

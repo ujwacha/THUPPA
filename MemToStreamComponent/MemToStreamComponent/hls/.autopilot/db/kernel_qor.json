@@ -1,0 +1,30 @@
+{
+    "name": "mem_to_stream_kernel",
+    "type": "function",
+    "pipelined": "yes",
+    "dataflowed": "no",
+    "original_ti": 786432,
+    "original_tl": 786509,
+    "calculated_ti": -1,
+    "calculated_tl": -1,
+    "assume_ti": -1,
+    "assume_tl": -1,
+    "CIs": [],
+    "loops": [
+        {
+            "name": "VITIS_LOOP_31_1_VITIS_LOOP_33_2",
+            "type": "loop",
+            "trip_count": 262144,
+            "pipelined": "yes",
+            "dataflowed": "no",
+            "original_ti": 786432,
+            "original_tl": 786508,
+            "calculated_ti": -1,
+            "calculated_tl": -1,
+            "assume_ti": -1,
+            "assume_tl": -1,
+            "CIs": [],
+            "loops": []
+        }
+    ]
+}

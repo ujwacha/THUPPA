@@ -1,0 +1,23 @@
+{
+    "0": {
+        "name": "sink_kernel",
+        "file": "main.cpp",
+        "fileloc": "12",
+        "instructions": "18",
+        "total_instructions": "18",
+        "calls": "",
+        "basicblocks": "3",
+        "memory_accesses": "3",
+        "control_depth": "0",
+        "def_use_depth": "1",
+        "loads": {
+            "L": "1"
+        },
+        "stores": {
+            "L": "2"
+        },
+        "loops": {
+            "L": "1"
+        }
+    }
+}

@@ -97,7 +97,7 @@ public:
                                 4,      // TP_CASC_LEN
                                 0,      // TP_DYN_PT_SIZE
                                 2048,   // TP_WINDOW_VSIZE
-                                0,      // TP_API: 0 = window (ping-pong buffer)
+                                1,      // TP_API: 0 = window (ping-pong buffer)
                                 0       // TP_PARALLEL_POWER: 0 = single FFT
                                 >
         fft_inst_range0;
@@ -110,7 +110,7 @@ public:
                                 4,      // TP_CASC_LEN
                                 0,      // TP_DYN_PT_SIZE
                                 2048,   // TP_WINDOW_VSIZE
-                                0,      // TP_API: 0 = window (ping-pong buffer)
+                                1,      // TP_API: 0 = window (ping-pong buffer)
                                 0       // TP_PARALLEL_POWER: 0 = single FFT
                                 >
         fft_inst_range1;
@@ -123,7 +123,7 @@ public:
                                 4,      // TP_CASC_LEN
                                 0,      // TP_DYN_PT_SIZE
                                 2048,   // TP_WINDOW_VSIZE
-                                0,      // TP_API: 0 = window (ping-pong buffer)
+                                1,      // TP_API: 0 = window (ping-pong buffer)
                                 0       // TP_PARALLEL_POWER: 0 = single FFT
                                 >
         fft_inst_range2;

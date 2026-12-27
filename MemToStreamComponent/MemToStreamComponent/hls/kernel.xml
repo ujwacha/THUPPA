@@ -1,0 +1,19 @@
+<root versionMajor="1" versionMinor="5">
+    <kernel name="mem_to_stream_kernel" language="c" vlnv="xilinx.com:hls:mem_to_stream_kernel:1.0" attributes="" hash="" preferredWorkGroupSizeMultiple="0" workGroupSize="1" debug="false" compileOptions="" profileType="none" hwControlProtocol="ap_ctrl_chain" countedAutoRestart="0" interrupt="true" swReset="false" mailbox="none" deadlockDetection="local">
+        <ports>
+            <port name="M_AXI_GMEM" portType="addressable" mode="master" base="0x0" range="0xFFFFFFFF" dataWidth="32"/>
+            <port name="OUT_U32_00" mode="write_only" dataWidth="32" portType="stream"/>
+            <port name="OUT_U32_01" mode="write_only" dataWidth="32" portType="stream"/>
+            <port name="OUT_U32_02" mode="write_only" dataWidth="32" portType="stream"/>
+            <port name="S_AXI_CONTROL" portType="addressable" mode="slave" base="0x0" range="0x1C" dataWidth="32"/>
+        </ports>
+        <args>
+            <arg id="0" name="mm" addressQualifier="1" port="M_AXI_GMEM" hostOffset="0x0" hostSize="0x8" offset="0x10" size="0x8" type="void*"/>
+            <arg id="1" name="out_u32_00" addressQualifier="4" port="OUT_U32_00" hostOffset="0x0" hostSize="0x8" offset="0x0" size="0x0" type="stream&lt;ap_uint&lt;32&gt;, 0&gt;&amp;" origName="out_u32_00" origUse="variable"/>
+            <arg id="2" name="out_u32_01" addressQualifier="4" port="OUT_U32_01" hostOffset="0x0" hostSize="0x8" offset="0x0" size="0x0" type="stream&lt;ap_uint&lt;32&gt;, 0&gt;&amp;" origName="out_u32_01" origUse="variable"/>
+            <arg id="3" name="out_u32_02" addressQualifier="4" port="OUT_U32_02" hostOffset="0x0" hostSize="0x8" offset="0x0" size="0x0" type="stream&lt;ap_uint&lt;32&gt;, 0&gt;&amp;" origName="out_u32_02" origUse="variable"/>
+        </args>
+        <compileWorkGroupSize x="1" y="1" z="1"/>
+        <maxWorkGroupSize x="1" y="1" z="1"/>
+    </kernel>
+</root>

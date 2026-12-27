@@ -186,7 +186,7 @@ inline float correlation_zero(ap_uint<32>* powers0,
 // and then makes a copy of masks and summed up and down
 // and runs pair_picker, anglefft_chooser, storeback
 // and all three cost processors in parallell
-void kernel(hls::stream<ap_uint<32>> &in_u32_00,
+void pair_processor_kernel(hls::stream<ap_uint<32>> &in_u32_00,
             hls::stream<ap_uint<32>> &in_u32_01,
             hls::stream<ap_uint<32>> &in_u32_02,
             hls::stream<ap_uint<16>> &out_u16,

@@ -1,0 +1,180 @@
+
+
+================================================================
+== Vitis HLS Report for 'correlation_cost_processor'
+================================================================
+* Date:           Sun Dec 27 16:30:30 2026
+
+* Version:        2026.1 (Build 6493734 on Jun 16 2026)
+* Project:        PairProcessorComponent
+* Solution:       hls (Vitis Kernel Flow Target)
+* Product family: versalaiedge
+* Target device:  xcve2802-vsvh1760-2MP-e-S
+
+
+================================================================
+== Performance Estimates
+================================================================
++ Timing: 
+    * Summary: 
+    +--------+---------+----------+------------+
+    |  Clock |  Target | Estimated| Uncertainty|
+    +--------+---------+----------+------------+
+    |ap_clk  |  4.00 ns|  2.933 ns|     1.08 ns|
+    +--------+---------+----------+------------+
+
++ Latency: 
+    * Summary: 
+    +---------+---------+----------+----------+-----+-----+---------+
+    |  Latency (cycles) |  Latency (absolute) |  Interval | Pipeline|
+    |   min   |   max   |    min   |    max   | min | max |   Type  |
+    +---------+---------+----------+----------+-----+-----+---------+
+    |        ?|        ?|         ?|         ?|    ?|    ?|       no|
+    +---------+---------+----------+----------+-----+-----+---------+
+
+    + Detail: 
+        * Instance: 
+        +----------------------------------------------------------------+------------------------------------------------------+---------+---------+----------+----------+-----+-----+-------------------+
+        |                                                                |                                                      |  Latency (cycles) |  Latency (absolute) |  Interval |      Pipeline     |
+        |                            Instance                            |                        Module                        |   min   |   max   |    min   |    max   | min | max |        Type       |
+        +----------------------------------------------------------------+------------------------------------------------------+---------+---------+----------+----------+-----+-----+-------------------+
+        |grp_correlation_cost_processor_Pipeline_VITIS_LOOP_202_1_fu_63  |correlation_cost_processor_Pipeline_VITIS_LOOP_202_1  |        ?|        ?|         ?|         ?|    0|    0|  loop pipeline stp|
+        +----------------------------------------------------------------+------------------------------------------------------+---------+---------+----------+----------+-----+-----+-------------------+
+
+        * Loop: 
+        N/A
+
+
+
+================================================================
+== Utilization Estimates
+================================================================
+* Summary: 
++-----------------+---------+------+---------+--------+-----+
+|       Name      | BRAM_18K|  DSP |    FF   |   LUT  | URAM|
++-----------------+---------+------+---------+--------+-----+
+|DSP              |        -|     -|        -|       -|    -|
+|Expression       |        -|     -|        0|       2|    -|
+|FIFO             |        -|     -|        -|       -|    -|
+|Instance         |        -|    39|     6438|    4477|    -|
+|Memory           |        -|     -|        -|       -|    -|
+|Multiplexer      |        -|     -|        0|      67|    -|
+|Register         |        -|     -|        5|       -|    -|
++-----------------+---------+------+---------+--------+-----+
+|Total            |        0|    39|     6443|    4546|    0|
++-----------------+---------+------+---------+--------+-----+
+|Available        |     1200|  1312|  1041408|  520704|  264|
++-----------------+---------+------+---------+--------+-----+
+|Utilization (%)  |        0|     2|       ~0|      ~0|    0|
++-----------------+---------+------+---------+--------+-----+
+
++ Detail: 
+    * Instance: 
+    +----------------------------------------------------------------+------------------------------------------------------+---------+----+------+------+-----+
+    |                            Instance                            |                        Module                        | BRAM_18K| DSP|  FF  |  LUT | URAM|
+    +----------------------------------------------------------------+------------------------------------------------------+---------+----+------+------+-----+
+    |grp_correlation_cost_processor_Pipeline_VITIS_LOOP_202_1_fu_63  |correlation_cost_processor_Pipeline_VITIS_LOOP_202_1  |        0|  39|  6438|  4477|    0|
+    +----------------------------------------------------------------+------------------------------------------------------+---------+----+------+------+-----+
+    |Total                                                           |                                                      |        0|  39|  6438|  4477|    0|
+    +----------------------------------------------------------------+------------------------------------------------------+---------+----+------+------+-----+
+
+    * DSP: 
+    N/A
+
+    * Memory: 
+    N/A
+
+    * FIFO: 
+    N/A
+
+    * Expression: 
+    +-----------------+----------+----+---+----+------------+------------+
+    |  Variable Name  | Operation| DSP| FF| LUT| Bitwidth P0| Bitwidth P1|
+    +-----------------+----------+----+---+----+------------+------------+
+    |ap_block_state1  |        or|   0|  0|   2|           1|           1|
+    +-----------------+----------+----+---+----+------------+------------+
+    |Total            |          |   0|  0|   2|           1|           1|
+    +-----------------+----------+----+---+----+------------+------------+
+
+    * Multiplexer: 
+    +-----------------+----+-----------+-----+-----------+
+    |       Name      | LUT| Input Size| Bits| Total Bits|
+    +-----------------+----+-----------+-----+-----------+
+    |ap_NS_fsm        |   1|          4|    1|          4|
+    |ap_done          |   1|          2|    1|          2|
+    |cost_corr_blk_n  |   1|          2|    1|          2|
+    |cost_corr_din    |  63|          2|   64|        128|
+    |cost_corr_write  |   1|          2|    1|          2|
+    +-----------------+----+-----------+-----+-----------+
+    |Total            |  67|         12|   68|        138|
+    +-----------------+----+-----------+-----+-----------+
+
+    * Register: 
+    +-----------------------------------------------------------------------------+---+----+-----+-----------+
+    |                                     Name                                    | FF| LUT| Bits| Const Bits|
+    +-----------------------------------------------------------------------------+---+----+-----+-----------+
+    |ap_CS_fsm                                                                    |  3|   0|    3|          0|
+    |ap_done_reg                                                                  |  1|   0|    1|          0|
+    |grp_correlation_cost_processor_Pipeline_VITIS_LOOP_202_1_fu_63_ap_start_reg  |  1|   0|    1|          0|
+    +-----------------------------------------------------------------------------+---+----+-----+-----------+
+    |Total                                                                        |  5|   0|    5|          0|
+    +-----------------------------------------------------------------------------+---+----+-----+-----------+
+
+
+
+================================================================
+== Interface
+================================================================
+* Summary: 
++--------------------------+-----+-----+------------+----------------------------+--------------+
+|         RTL Ports        | Dir | Bits|  Protocol  |        Source Object       |    C Type    |
++--------------------------+-----+-----+------------+----------------------------+--------------+
+|ap_clk                    |   in|    1|  ap_ctrl_hs|  correlation_cost_processor|  return value|
+|ap_rst                    |   in|    1|  ap_ctrl_hs|  correlation_cost_processor|  return value|
+|ap_start                  |   in|    1|  ap_ctrl_hs|  correlation_cost_processor|  return value|
+|ap_done                   |  out|    1|  ap_ctrl_hs|  correlation_cost_processor|  return value|
+|ap_continue               |   in|    1|  ap_ctrl_hs|  correlation_cost_processor|  return value|
+|ap_idle                   |  out|    1|  ap_ctrl_hs|  correlation_cost_processor|  return value|
+|ap_ready                  |  out|    1|  ap_ctrl_hs|  correlation_cost_processor|  return value|
+|up_powers_0_address0      |  out|    9|   ap_stable|                 up_powers_0|         array|
+|up_powers_0_ce0           |  out|    1|   ap_stable|                 up_powers_0|         array|
+|up_powers_0_q0            |   in|   32|   ap_stable|                 up_powers_0|         array|
+|up_powers_1_address0      |  out|    9|   ap_stable|                 up_powers_1|         array|
+|up_powers_1_ce0           |  out|    1|   ap_stable|                 up_powers_1|         array|
+|up_powers_1_q0            |   in|   32|   ap_stable|                 up_powers_1|         array|
+|up_powers_2_address0      |  out|    9|   ap_stable|                 up_powers_2|         array|
+|up_powers_2_ce0           |  out|    1|   ap_stable|                 up_powers_2|         array|
+|up_powers_2_q0            |   in|   32|   ap_stable|                 up_powers_2|         array|
+|up_powers_3_address0      |  out|    9|   ap_stable|                 up_powers_3|         array|
+|up_powers_3_ce0           |  out|    1|   ap_stable|                 up_powers_3|         array|
+|up_powers_3_q0            |   in|   32|   ap_stable|                 up_powers_3|         array|
+|up_powers_4_address0      |  out|    9|   ap_stable|                 up_powers_4|         array|
+|up_powers_4_ce0           |  out|    1|   ap_stable|                 up_powers_4|         array|
+|up_powers_4_q0            |   in|   32|   ap_stable|                 up_powers_4|         array|
+|down_powers_0_address0    |  out|    9|   ap_stable|               down_powers_0|         array|
+|down_powers_0_ce0         |  out|    1|   ap_stable|               down_powers_0|         array|
+|down_powers_0_q0          |   in|   32|   ap_stable|               down_powers_0|         array|
+|down_powers_1_address0    |  out|    9|   ap_stable|               down_powers_1|         array|
+|down_powers_1_ce0         |  out|    1|   ap_stable|               down_powers_1|         array|
+|down_powers_1_q0          |   in|   32|   ap_stable|               down_powers_1|         array|
+|down_powers_2_address0    |  out|    9|   ap_stable|               down_powers_2|         array|
+|down_powers_2_ce0         |  out|    1|   ap_stable|               down_powers_2|         array|
+|down_powers_2_q0          |   in|   32|   ap_stable|               down_powers_2|         array|
+|down_powers_3_address0    |  out|    9|   ap_stable|               down_powers_3|         array|
+|down_powers_3_ce0         |  out|    1|   ap_stable|               down_powers_3|         array|
+|down_powers_3_q0          |   in|   32|   ap_stable|               down_powers_3|         array|
+|down_powers_4_address0    |  out|    9|   ap_stable|               down_powers_4|         array|
+|down_powers_4_ce0         |  out|    1|   ap_stable|               down_powers_4|         array|
+|down_powers_4_q0          |   in|   32|   ap_stable|               down_powers_4|         array|
+|pair_corr_dout            |   in|   32|     ap_fifo|                   pair_corr|       pointer|
+|pair_corr_empty_n         |   in|    1|     ap_fifo|                   pair_corr|       pointer|
+|pair_corr_read            |  out|    1|     ap_fifo|                   pair_corr|       pointer|
+|pair_corr_num_data_valid  |   in|    5|     ap_fifo|                   pair_corr|       pointer|
+|pair_corr_fifo_cap        |   in|    5|     ap_fifo|                   pair_corr|       pointer|
+|cost_corr_din             |  out|   64|     ap_fifo|                   cost_corr|       pointer|
+|cost_corr_full_n          |   in|    1|     ap_fifo|                   cost_corr|       pointer|
+|cost_corr_write           |  out|    1|     ap_fifo|                   cost_corr|       pointer|
+|cost_corr_num_data_valid  |   in|   32|     ap_fifo|                   cost_corr|       pointer|
+|cost_corr_fifo_cap        |   in|   32|     ap_fifo|                   cost_corr|       pointer|
++--------------------------+-----+-----+------------+----------------------------+--------------+
+
