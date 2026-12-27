@@ -32,7 +32,7 @@
 // Shared constants.
 // ---------------------------------------------------------------------------
 constexpr int kRangeBins  = 2048; // range bins per spectrum / mask bits
-constexpr int kChannels   = 2;  // RX channels per spectrum
+constexpr int kChannels   = 128;  // RX channels per spectrum
 constexpr int kAngleFftLen = 128; // angle-FFT bins per range bin
 
 // Channel sums of |cint16|^2 need 38 bits (128 * 2^31).  Shift right by 8 so
@@ -47,7 +47,7 @@ constexpr unsigned kNoiseFactor = 10; // peak must exceed 2*floor
 
 // Cost combination is done in float:
 // total = 0.55*angle + 0.40*corr + 0.05*amp, accepted when total <= 0.4.
-constexpr float kCostThreshold = 0.01f;
+constexpr float kCostThreshold = 0.4f;
 
 // End-of-stream marker.  Valid range bins are 0..2047, so 0xFFFF is free.
 constexpr unsigned kPairEnd = 0xFFFF;
@@ -186,7 +186,7 @@ inline float correlation_zero(ap_uint<32>* powers0,
 // and then makes a copy of masks and summed up and down
 // and runs pair_picker, anglefft_chooser, storeback
 // and all three cost processors in parallell
-void kernel(hls::stream<ap_uint<32>> &in_u32_00,
+void pair_processor_kernel(hls::stream<ap_uint<32>> &in_u32_00,
             hls::stream<ap_uint<32>> &in_u32_01,
             hls::stream<ap_uint<32>> &in_u32_02,
             hls::stream<ap_uint<16>> &out_u16,

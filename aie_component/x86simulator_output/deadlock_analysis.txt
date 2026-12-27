@@ -1,0 +1,8 @@
+Deadlock diagnosis:
+  1. main() is waiting on kernel 'mygraph.fft_inst_angle0.FFTstrproc.m_fftKernels[0]'
+     because Node 'mygraph.fft_inst_angle0.FFTstrproc.m_fftKernels[0]' is blocked while reading port 'mygraph.fft_inst_angle0.FFTstrproc.m_fftKernels[0].in[0]'
+  2. Node 'mygraph.fft_inst_angle0.FFTstrproc.m_fftKernels[0]' is blocked while reading port 'mygraph.fft_inst_angle0.FFTstrproc.m_fftKernels[0].in[0]'
+     because Data unavailable from port 'mygraph.fft_inst_angle0.FFTstrproc.m_fftKernels[0].in[0]'
+  3. Data unavailable from port 'mygraph.fft_inst_angle0.FFTstrproc.m_fftKernels[0].in[0]'
+     because Node 'platformIn_i7' is done (exhausted data file).
+Consider rerunning x86simulator with the --trace option.

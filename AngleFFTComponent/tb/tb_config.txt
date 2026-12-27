@@ -1,0 +1,31 @@
+# AngleFFTComponent csim testbench configuration.
+#
+# aie_channels  : number of AIE range-FFT channel frames per time frame.
+#                 The collector needs 128 angle channels, so these channel
+#                 frames are cyclically repeated to fill all 128 channels.
+#                 Must match the aie_channels used by PairProcessorComponent.
+# frames        : number of time frames to test.  Each temp_output file must
+#                 contain frames * aie_channels 2048-sample frames in
+#                 frame-major order: frame 0 channels 0..C-1, frame 1, ...
+# up_aie_file   : temp_output<N>.txt used for the UP range-FFT stream.
+# down_aie_file : temp_output<N>.txt used for the DOWN range-FFT stream.
+#                 In the current AIE graph, temp_output0 is UP, temp_output1
+#                 is CW and temp_output2 is DOWN.  AngleFFTComponent consumes
+#                 only UP and DOWN, hence defaults 0 and 2.  Set these keys
+#                 explicitly if a different AIE graph mapping is used.
+#
+# PairProcessorComponent/tb/golden/valid_in_f<f>.txt is the angle-FFT work
+# list source (the 0xFFFF-terminated output of anglefft_chooser).  Run
+# PairProcessorComponent/tb/pair_golden.m first, then this directory's
+# angle_golden.m.  The golden files and csim outputs are generated under
+# tb/golden/ and tb/out/ respectively.
+#
+# The Hamming-windowed out_fft beats (the angle-FFT inputs) are also exported
+# to aie_component/data/temp_input3.txt .. temp_input10.txt (UP lanes 0..3
+# then DOWN lanes 4..7) for use as AIE PLIO angle-FFT inputs.  Later time
+# frames append to the same files.  Override the directory with the
+# THUPPA_AIE_DATA_DIR environment variable.
+aie_channels=128
+frames=1
+up_aie_file=0
+down_aie_file=2

@@ -9,7 +9,7 @@ my_graph mygraph;
 
 int main(void) {
   mygraph.init();
-  mygraph.run(4);
+  mygraph.run(128);
   mygraph.end();
   return 0;
 }

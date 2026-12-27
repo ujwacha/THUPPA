@@ -12,5 +12,5 @@
 # tb/truth.mat with tb/adc_synth.m.  The AIE range-FFT graph must be run once
 # per total channel frame (frames * aie_channels), and downstream testbench
 # configs must select the same frames/aie_channels split.
-aie_channels=2
-frames=2
+aie_channels=128
+frames=1

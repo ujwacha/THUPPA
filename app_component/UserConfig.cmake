@@ -35,7 +35,7 @@ set(USER_INCLUDE_DIRECTORIES
 # Example 3: Adding ${CMAKE_SOURCE_DIR}/data/helloworld.c to add data/helloworld.c from this project.
 
 set(USER_COMPILE_SOURCES
-"main.cpp"
+"app.cpp"
 )
 
 # -----------------------------------------

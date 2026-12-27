@@ -59,6 +59,7 @@ const int kAngleMaskWords = kRangeBins * 4;
 struct TestConfig {
   int aie_channels;
   int frames;
+  int kernel_frames;
 };
 
 std::string join_path(const std::string& a, const std::string& b) {
@@ -96,7 +97,8 @@ std::string trim(const std::string& s) {
 
 bool read_tb_config(const std::string& path, TestConfig& cfg) {
   cfg.aie_channels = 2;
-  cfg.frames = 1;
+  cfg.frames = 2;
+  cfg.kernel_frames = 2;
   std::ifstream f(path.c_str());
   if (!f) {
     std::printf("ERROR: cannot open %s\n", path.c_str());
@@ -123,6 +125,8 @@ bool read_tb_config(const std::string& path, TestConfig& cfg) {
       cfg.aie_channels = static_cast<int>(v);
     } else if (key == "frames") {
       cfg.frames = static_cast<int>(v);
+    } else if (key == "kernel_frames") {
+      cfg.kernel_frames = static_cast<int>(v);
     } else {
       std::printf("WARNING: unknown config key \"%s\" ignored\n",
                   key.c_str());
@@ -135,6 +139,11 @@ bool read_tb_config(const std::string& path, TestConfig& cfg) {
   }
   if (cfg.frames < 1) {
     std::printf("ERROR: frames=%d must be >= 1\n", cfg.frames);
+    return false;
+  }
+  if (cfg.kernel_frames < 1 || cfg.frames % cfg.kernel_frames != 0) {
+    std::printf("ERROR: frames=%d must be a multiple of kernel_frames=%d\n",
+                cfg.frames, cfg.kernel_frames);
     return false;
   }
   return true;
@@ -424,6 +433,13 @@ bool write_counted_u32(const std::string& path,
 // ---------------------------------------------------------------------------
 // Synchronous AngleFFT communicator model
 // ---------------------------------------------------------------------------
+struct AngleFrameBuffers {
+  const std::vector<uint32_t>* buf_up;
+  const std::vector<uint32_t>* buf_down;
+  const std::vector<uint32_t>* mask_up;
+  const std::vector<uint32_t>* mask_down;
+};
+
 class AngleResponder : public hls::stream_delegate<sizeof(RequestIn)> {
  public:
   AngleResponder(hls::stream<ap_uint<32>>& response,
@@ -431,11 +447,23 @@ class AngleResponder : public hls::stream_delegate<sizeof(RequestIn)> {
                  const std::vector<uint32_t>& buf_down,
                  const std::vector<uint32_t>& mask_up,
                  const std::vector<uint32_t>& mask_down)
-      : response_(response),
-        buf_up_(buf_up),
-        buf_down_(buf_down),
-        mask_up_(mask_up),
-        mask_down_(mask_down) {}
+      : response_(response) {
+    AngleFrameBuffers frame;
+    frame.buf_up = &buf_up;
+    frame.buf_down = &buf_down;
+    frame.mask_up = &mask_up;
+    frame.mask_down = &mask_down;
+    frames_.push_back(frame);
+    mask_by_frame_.assign(1, 0);
+    values_by_frame_.assign(1, 0);
+  }
+
+  AngleResponder(hls::stream<ap_uint<32>>& response,
+                 const std::vector<AngleFrameBuffers>& frames)
+      : response_(response), frames_(frames) {
+    mask_by_frame_.assign(frames_.size(), 0);
+    values_by_frame_.assign(frames_.size(), 0);
+  }
 
   bool read(void* elem) override {
     if (elem)
@@ -455,16 +483,25 @@ class AngleResponder : public hls::stream_delegate<sizeof(RequestIn)> {
     n_requests++;
     if (req.end != 0) {
       saw_end = true;
+      ends_seen++;
+      if (frame_index_ + 1 < frames_.size())
+        frame_index_++;
       return;
     }
+    if (frames_.empty())
+      return;
 
+    const size_t fi = frame_index_;
+    const AngleFrameBuffers& frame = frames_[fi];
     const bool is_down = req.down != 0;
     const unsigned row = req.index.to_uint();
     const int centre = static_cast<int>(req.position.to_uint());
 
     if (req.mask_or_values != 0) {
       n_mask++;
-      const std::vector<uint32_t>& mask = is_down ? mask_down_ : mask_up_;
+      mask_by_frame_[fi]++;
+      const std::vector<uint32_t>& mask =
+          is_down ? *frame.mask_down : *frame.mask_up;
       for (int w = 0; w < 4; ++w) {
         uint32_t v = 0;
         if (row < static_cast<unsigned>(kRangeBins))
@@ -473,7 +510,9 @@ class AngleResponder : public hls::stream_delegate<sizeof(RequestIn)> {
       }
     } else {
       n_values++;
-      const std::vector<uint32_t>& buf = is_down ? buf_down_ : buf_up_;
+      values_by_frame_[fi]++;
+      const std::vector<uint32_t>& buf =
+          is_down ? *frame.buf_down : *frame.buf_up;
       for (int k = -2; k <= 2; ++k) {
         const int pos = centre + k;
         uint32_t v = 0;
@@ -489,14 +528,15 @@ class AngleResponder : public hls::stream_delegate<sizeof(RequestIn)> {
   long n_requests = 0;
   long n_mask = 0;
   long n_values = 0;
+  long ends_seen = 0;
   bool saw_end = false;
+  std::vector<long> mask_by_frame_;
+  std::vector<long> values_by_frame_;
 
  private:
   hls::stream<ap_uint<32>>& response_;
-  const std::vector<uint32_t>& buf_up_;
-  const std::vector<uint32_t>& buf_down_;
-  const std::vector<uint32_t>& mask_up_;
-  const std::vector<uint32_t>& mask_down_;
+  std::vector<AngleFrameBuffers> frames_;
+  size_t frame_index_ = 0;
 };
 
 // ---------------------------------------------------------------------------
@@ -577,6 +617,12 @@ int main() {
   std::printf("output dir   : %s\n", out_dir.c_str());
   std::printf("aie_channels : %d\n", cfg.aie_channels);
   std::printf("frames       : %d\n", cfg.frames);
+  std::printf("kernel_frames: %d\n", cfg.kernel_frames);
+
+  std::vector<std::vector<uint32_t>> all_angle_buf_up(cfg.frames);
+  std::vector<std::vector<uint32_t>> all_angle_buf_dn(cfg.frames);
+  std::vector<std::vector<uint32_t>> all_angle_mask_up(cfg.frames);
+  std::vector<std::vector<uint32_t>> all_angle_mask_dn(cfg.frames);
 
   // ---------------------------------------------------------------------
   // 0. Load x86sim AIE range-FFT outputs (all frames for all segments).
@@ -1078,68 +1124,146 @@ int main() {
                 golden_proc.size(), proc_n, proc_mask_reqs, proc_value_reqs,
                 frame_no);
 
-    // ------------------------------------------------------------------
-    // 4. Run the full kernel and check out_u16 + mm.
-    // ------------------------------------------------------------------
+    // Save this frame's angle model buffers for the batched kernel run.
+    all_angle_buf_up[frame_index] = angle_buf_up;
+    all_angle_buf_dn[frame_index] = angle_buf_dn;
+    all_angle_mask_up[frame_index] = angle_mask_up;
+    all_angle_mask_dn[frame_index] = angle_mask_dn;
+  }
+
+  // ------------------------------------------------------------------
+  // 4. Run the full kernel once per batch of kernel_frames time frames.
+  //    Every input stream is preloaded with all beats for the batch so
+  //    the frame loop inside kernel() sees back-to-back time frames.
+  // ------------------------------------------------------------------
+  for (int batch_start = 0; batch_start < cfg.frames;
+       batch_start += cfg.kernel_frames) {
+    const int batch_end = batch_start + cfg.kernel_frames;
+    std::printf("=== Full kernel batch: frames %d..%d / %d ===\n",
+                batch_start + 1, batch_end, cfg.frames);
+
+    hls::stream<ap_uint<32>> s_up, s_cw, s_down;
+    size_t total_beats = 0;
+    for (int f = batch_start; f < batch_end; ++f) {
+      std::vector<uint32_t> batch_inputs[kSegments];
+      for (int s = 0; s < kSegments; ++s)
+        build_frame_input(all_inputs[s], f, cfg.aie_channels,
+                          batch_inputs[s]);
+      for (size_t i = 0; i < batch_inputs[0].size(); ++i) {
+        s_up.write(ap_uint<32>(batch_inputs[0][i]));
+        s_cw.write(ap_uint<32>(batch_inputs[1][i]));
+        s_down.write(ap_uint<32>(batch_inputs[2][i]));
+      }
+      total_beats += batch_inputs[0].size();
+    }
+    std::printf("Preloaded %zu beats per input stream "
+                "(%d frame(s) x %d beats/frame)\n",
+                total_beats, cfg.kernel_frames,
+                kChannels * kRangeBins);
+
     std::vector<ap_uint<32>> mm(1 + 2 * kMaxStoredPairs + 16);
     for (size_t i = 0; i < mm.size(); ++i)
       mm[i] = 0;
 
-    hls::stream<ap_uint<32>> s_up, s_cw, s_down;
-    for (size_t i = 0; i < inputs[0].size(); ++i) {
-      s_up.write(ap_uint<32>(inputs[0][i]));
-      s_cw.write(ap_uint<32>(inputs[1][i]));
-      s_down.write(ap_uint<32>(inputs[2][i]));
-    }
     hls::stream<ap_uint<16>> out_u16;
     hls::stream<RequestIn> request_out;
     hls::stream<ap_uint<32>> response_in;
-    AngleResponder kernel_responder(response_in, angle_buf_up, angle_buf_dn,
-                                    angle_mask_up, angle_mask_dn);
+
+    std::vector<AngleFrameBuffers> batch_angle;
+    batch_angle.reserve(cfg.kernel_frames);
+    for (int f = batch_start; f < batch_end; ++f) {
+      AngleFrameBuffers frame;
+      frame.buf_up = &all_angle_buf_up[f];
+      frame.buf_down = &all_angle_buf_dn[f];
+      frame.mask_up = &all_angle_mask_up[f];
+      frame.mask_down = &all_angle_mask_dn[f];
+      batch_angle.push_back(frame);
+    }
+
+    AngleResponder kernel_responder(response_in, batch_angle);
     request_out.set_delegate(&kernel_responder);
 
-    kernel(s_up, s_cw, s_down, out_u16, request_out, response_in, mm.data());
+    pair_processor_kernel(s_up, s_cw, s_down, out_u16, request_out, response_in, mm.data());
 
     if (!s_up.empty() || !s_cw.empty() || !s_down.empty()) {
-      std::printf("ERROR: kernel left input stream words unread (frame %d)\n",
-                  frame_no);
+      std::printf("ERROR: kernel left input stream words unread "
+                  "(batch frames %d..%d)\n", batch_start + 1, batch_end);
       errors++;
     }
     if (!response_in.empty()) {
       std::printf("ERROR: kernel response_in has %zu unconsumed words "
-                  "(frame %d)\n", response_in.size(), frame_no);
+                  "(batch frames %d..%d)\n", response_in.size(),
+                  batch_start + 1, batch_end);
       errors++;
     }
-    if (!kernel_responder.saw_end) {
-      std::printf("ERROR: kernel did not send end request to AngleFFT "
-                  "(frame %d)\n", frame_no);
+    if (kernel_responder.ends_seen != cfg.kernel_frames) {
+      std::printf("ERROR: expected %d end request(s) from kernel loop, "
+                  "got %ld (batch frames %d..%d)\n",
+                  cfg.kernel_frames, kernel_responder.ends_seen,
+                  batch_start + 1, batch_end);
       errors++;
     }
 
-    std::vector<uint32_t> actual_valid;
-    while (!out_u16.empty())
-      actual_valid.push_back(static_cast<uint32_t>(out_u16.read().to_uint()));
-    const std::string valid_name = "valid_in" + suffix;
-    write_counted_u32(join_path(out_dir, valid_name + ".txt"), actual_valid);
-
-    std::vector<uint32_t> golden_valid;
-    if (!read_counted_u32(
-            join_path(golden_dir, "valid_in" + suffix + ".txt"),
-            golden_valid)) {
-      std::printf("ERROR: cannot read golden valid_in%s.txt\n",
-                  suffix.c_str());
-      return 1;
+    // Split concatenated out_u16 streams on the 0xFFFF terminator emitted
+    // by anglefft_chooser at the end of each kernel frame iteration.
+    std::vector<std::vector<uint32_t>> frame_outputs;
+    std::vector<uint32_t> current;
+    while (!out_u16.empty()) {
+      const uint32_t v =
+          static_cast<uint32_t>(out_u16.read().to_uint());
+      current.push_back(v);
+      if (v == 0xFFFFu) {
+        frame_outputs.push_back(current);
+        current.clear();
+      }
     }
-    u32_vectors_equal(actual_valid, golden_valid, valid_name.c_str(), errors);
+    if (!current.empty()) {
+      std::printf("ERROR: kernel out_u16 has %zu trailing word(s) without "
+                  "0xFFFF terminator\n", current.size());
+      errors++;
+    }
+    if (frame_outputs.size() != static_cast<size_t>(cfg.kernel_frames)) {
+      std::printf("FAIL: kernel emitted %zu out_u16 frame segment(s), "
+                  "expected %d\n", frame_outputs.size(), cfg.kernel_frames);
+      errors++;
+    }
 
+    for (int j = 0; j < cfg.kernel_frames; ++j) {
+      const int frame_no = batch_start + j + 1;
+      const std::string suffix = frame_suffix(frame_no);
+      std::vector<uint32_t> actual_valid;
+      if (j < static_cast<int>(frame_outputs.size()))
+        actual_valid = frame_outputs[j];
+
+      const std::string valid_name = "valid_in" + suffix;
+      write_counted_u32(join_path(out_dir, valid_name + ".txt"),
+                        actual_valid);
+      std::vector<uint32_t> golden_valid;
+      if (!read_counted_u32(
+              join_path(golden_dir, "valid_in" + suffix + ".txt"),
+              golden_valid)) {
+        std::printf("ERROR: cannot read golden valid_in%s.txt\n",
+                    suffix.c_str());
+        return 1;
+      }
+      u32_vectors_equal(actual_valid, golden_valid, valid_name.c_str(),
+                        errors);
+      std::printf("Kernel out_u16 checked for frame %d: %zu work item(s) "
+                  "plus terminator.\n", frame_no, actual_valid.size());
+    }
+
+    // storeback() overwrites mm on each frame iteration, so only the last
+    // frame of a multi-frame kernel call remains visible in the mm buffer.
+    const int last_frame_no = batch_end;
+    const std::string last_suffix = frame_suffix(last_frame_no);
     const int n_actual = static_cast<int>(mm[0].to_uint());
     if (n_actual < 0 || n_actual > kMaxStoredPairs) {
       std::printf("ERROR: invalid mm accepted count %d (frame %d)\n",
-                  n_actual, frame_no);
+                  n_actual, last_frame_no);
       errors++;
     }
     FILE* mf = std::fopen(
-        join_path(out_dir, "mm" + suffix + ".txt").c_str(), "w");
+        join_path(out_dir, "mm" + last_suffix + ".txt").c_str(), "w");
     if (mf) {
       std::fprintf(mf, "%d\n", n_actual);
       for (int i = 0; i < n_actual; ++i) {
@@ -1151,14 +1275,16 @@ int main() {
     }
 
     std::vector<GoldenMmEntry> golden_mm;
-    if (!read_golden_mm(join_path(golden_dir, "mm" + suffix + ".txt"),
-                        golden_mm)) {
-      std::printf("ERROR: cannot read golden mm%s.txt\n", suffix.c_str());
+    if (!read_golden_mm(
+            join_path(golden_dir, "mm" + last_suffix + ".txt"),
+            golden_mm)) {
+      std::printf("ERROR: cannot read golden mm%s.txt\n",
+                  last_suffix.c_str());
       return 1;
     }
     if (n_actual != static_cast<int>(golden_mm.size())) {
       std::printf("FAIL: frame %d mm accepted count actual=%d golden=%zu\n",
-                  frame_no, n_actual, golden_mm.size());
+                  last_frame_no, n_actual, golden_mm.size());
       errors++;
     } else {
       for (int i = 0; i < n_actual; ++i) {
@@ -1173,21 +1299,19 @@ int main() {
             !floats_close(actual_cost, golden_cost, 1e-4f)) {
           std::printf("FAIL: frame %d mm[%d] "
                       "actual=(%08x, %.9g) golden=(%08x, %.9g)\n",
-                      frame_no, i, pair_word, actual_cost,
+                      last_frame_no, i, pair_word, actual_cost,
                       golden_mm[i].pair_word, golden_cost);
           errors++;
           break;
         }
       }
     }
-    std::printf("Kernel outputs checked: valid_in=%zu, accepted pairs=%d "
-                "(frame %d).\n",
-                actual_valid.size(), n_actual, frame_no);
-    std::printf("Kernel AngleFFT requests: %ld (mask=%ld, values=%ld, end=%d) "
-                "(frame %d)\n",
-                kernel_responder.n_requests, kernel_responder.n_mask,
-                kernel_responder.n_values,
-                kernel_responder.saw_end ? 1 : 0, frame_no);
+    std::printf("Kernel mm checked for last frame %d: accepted pairs=%d.\n",
+                last_frame_no, n_actual);
+    std::printf("Kernel AngleFFT requests: %ld (mask=%ld, values=%ld, "
+                "end=%ld)\n", kernel_responder.n_requests,
+                kernel_responder.n_mask, kernel_responder.n_values,
+                kernel_responder.ends_seen);
   }
 
   if (errors == 0) {

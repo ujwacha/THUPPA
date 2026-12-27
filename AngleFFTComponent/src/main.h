@@ -43,7 +43,7 @@ constexpr int kNumAngleFfts    = 8;
 constexpr int kCint16PerBeat   = 4;
 constexpr int kPlioBits        = 128;
 constexpr int kBeatsPerAngle   = kAngleFftLen / kCint16PerBeat; // 32
-constexpr int kAngleBufferLen  = kRangeBins * kAngleFftLen;     // 2048 x 128 cint16
+constexpr int kAngleBufferLen  = kRangeBins * kAngleFftLen;     // 2048 x 128 cint16 = 1MB
 
 // Request-stream control header written by fft_controller before every
 // 128-sample frame, and once per lane to shut the persistent fft workers down.

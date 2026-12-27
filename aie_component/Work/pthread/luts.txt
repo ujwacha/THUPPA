@@ -1,3 +1,5 @@
+fft_128_tmp1
+fft_128_tmp2
 fft_2048_tmp1
 fft_2048_tmp2
 fft_lut_tw1024_cint16_half

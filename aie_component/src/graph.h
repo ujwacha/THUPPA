@@ -13,7 +13,7 @@ namespace dsp = xf::dsp::aie::fft::dit_1ch;
 // graph.cpp calls run(2)).  Set to 1 (or pass -DTHUPPA_ENABLE_ANGLE_FFT=1)
 // to include the angle FFTs again.
 #ifndef THUPPA_ENABLE_ANGLE_FFT
-#define THUPPA_ENABLE_ANGLE_FFT 0
+#define THUPPA_ENABLE_ANGLE_FFT 1
 #endif
 
 

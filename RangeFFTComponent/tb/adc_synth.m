@@ -25,7 +25,7 @@
 %   frame 0 elements 0..C-1, frame 1 elements 0..C-1, ...
 %
 % Frame timing: frames are back-to-back; each frame = 3 beat times.
-%   beat_time = 2048 / 0.98e9 = 2.09 us;  frame interval = 6.27 us.
+%   beat_time = 2048 / 1.0e9 = 2.048 us;  frame interval = 6.144 us.
 
 clear; clc; rng(7);
 
@@ -36,19 +36,19 @@ end
 tb_cfg = read_tb_config(fullfile(script_dir, 'tb_config.txt'));
 
 %% ==================== CONSTANTS ====================
-lambda = 1550e-9;
-c      = 299792458;
-fs     = 0.98e9;
-B      = 2.907e9;
-Tup    = 2.09e-6;
-Tdown  = 2.09e-6;
+lambda = 1.55e-6;
+c      = 300000000;
+fs     = 1.0e9;
+B      = 2477050781.25;
+Tup    = 3.382e-6;
+Tdown  = 3.382e-6;
 N      = 2048;              % samples per beat (all three beats)
-Tcw    = N/fs;              % 2.09 us  (CW truncated to 2048 samples)
+Tcw    = N/fs;              % 2.048 us (CW truncated to 2048 samples)
 M      = tb_cfg.aie_channels; % ULA elements = RX elements per time frame
 d      = lambda/2;
 N_frames = tb_cfg.frames;   % time frames
 N_beats  = 3;
-frame_sep = 3 * (N/fs);     % 6.27 us (back-to-back frames)
+frame_sep = 3 * (N/fs);     % 6.144 us (back-to-back frames)
 
 %% ==================== SCENE ====================
 cfg.B = B; cfg.fs = fs; cfg.Tup = Tup; cfg.Tdown = Tdown; cfg.Tcw = Tcw;
@@ -100,8 +100,8 @@ Nt      = numel(r_true);
 
 f_d_true  = 2*v_rad/lambda;
 f_r_true  = 2*B*r_true/(c*Tup);
-f_up_true = f_r_true + f_d_true;
-f_dn_true = f_r_true - f_d_true;
+f_up_true =  f_r_true + f_d_true;
+f_dn_true = -f_r_true + f_d_true;
 
 mm = (0:M-1)';
 steer = cos(th) .* exp(1j*pi*(mm*sin(th)));
@@ -268,8 +268,11 @@ function [R_hat, v_hat, th_hat, lev_hat] = run_golden_pipeline(S_up, S_cw, S_dn,
     P_dn = sum(abs(Sf_dn), 2);
     P_cw = fftshift(sum(abs(Sf_cw), 2));
 
-    f_axis_up = (0:N-1)' * (fs/N);
-    f_axis_dn = (0:N-1)' * (fs/N);
+    % Signed frequency axis for unshifted range FFTs: the first half is
+    % positive frequency and the second half is negative frequency.
+    f_axis_signed = [0:N/2-1, -N/2:-1]' * (fs/N);
+    f_axis_up = f_axis_signed;
+    f_axis_dn = f_axis_signed;
     f_axis_cw = ((0:N-1)' - floor(N/2)) * (fs/N);
 
     % Peak detector configs (same as original)
@@ -277,6 +280,8 @@ function [R_hat, v_hat, th_hat, lev_hat] = run_golden_pipeline(S_up, S_cw, S_dn,
     pc_up.noise_dB = 20; pc_up.min_sep = 3; pc_up.lmax_half = 2;
     pc_up.fmin = 20e6; pc_up.fmax = 0.96*fs;
     pc_dn = pc_up;
+    pc_dn.fmin = -0.96*fs;
+    pc_dn.fmax = -20e6;
     pc_cw = pc_up; pc_cw.noise_dB = 15; pc_cw.min_sep = 2;
     pc_cw.fmin = -0.25*fs; pc_cw.fmax = 0.25*fs;
 
@@ -291,7 +296,7 @@ function [R_hat, v_hat, th_hat, lev_hat] = run_golden_pipeline(S_up, S_cw, S_dn,
 
     % CW Doppler gate
     keys = pk_cw.f(:);
-    f_hat = (pk_up.f - pk_dn.f.') / 2;
+    f_hat = (pk_up.f + pk_dn.f.') / 2;
     dmin = inf(nU, nD);
     for kk = 1:numel(keys)
         dmin = min(dmin, abs(f_hat - keys(kk)));
@@ -375,8 +380,8 @@ function [R_hat, v_hat, th_hat, lev_hat] = run_golden_pipeline(S_up, S_cw, S_dn,
         i_up = matches(p,1);  cu = matches(p,2);
         j_dn = matches(p,3);  cd = matches(p,4);
         fup = pk_up.f(i_up);  fdn = pk_dn.f(j_dn);
-        R_hat(p) = (fup+fdn) * c * cfg.Tup / (4*cfg.B);
-        v_hat(p) = lambda * (fup-fdn) / 4;
+        R_hat(p) = (fup-fdn) * c * cfg.Tup / (4*cfg.B);
+        v_hat(p) = lambda * (fup+fdn) / 4;
         th_hat(p)  = 0.5*(compU{i_up}.th(cu) + compD{j_dn}.th(cd));
         lev_hat(p) = 0.5*(compU{i_up}.lev(cu) + compD{j_dn}.lev(cd));
     end
@@ -515,7 +520,7 @@ function c = angle_comps(a, min_sep, rel_dB, max_pts)
         q_center = k - 1 - M/2;
         u_int = 2*(q_center + delta)/M;
         u_int = max(min(u_int,1), -1);
-        th_int = asind(u_int);
+        th_int = -asind(u_int);
         q(end+1,1)=k;  lev(end+1,1)=sd(k);  th(end+1,1)=th_int;
         used(max(1,k-min_sep+1):min(M,k+min_sep-1)) = true;
     end

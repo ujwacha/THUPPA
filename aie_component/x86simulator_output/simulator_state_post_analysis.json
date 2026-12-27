@@ -1,0 +1,1602 @@
+{
+  "nodes": 
+  {
+    "n1": 
+    {
+      "label": "progress_monitor",
+      "name": "progress_monitor",
+      "kind": "progress monitor",
+      "inputs": 
+      [
+
+      ],
+      "outputs": 
+      [
+
+      ],
+      "state": 
+      {
+        "state": "running",
+        "iteration_count": 0,
+        "reading": 0
+      }
+    },
+    "n2": 
+    {
+      "label": "ker_i22",
+      "name": "mygraph.fft_inst_range0.FFTwinproc.m_fftKernels[3]",
+      "kind": "kernel",
+      "inputs": 
+      [
+        "c25"
+      ],
+      "outputs": 
+      [
+        "c2"
+      ],
+      "state": 
+      {
+        "state": "terminated",
+        "iteration_count": 128,
+        "reading": 0
+      }
+    },
+    "n3": 
+    {
+      "label": "ker_i23",
+      "name": "mygraph.fft_inst_range0.FFTwinproc.m_fftKernels[2]",
+      "kind": "kernel",
+      "inputs": 
+      [
+        "c24"
+      ],
+      "outputs": 
+      [
+        "c25"
+      ],
+      "state": 
+      {
+        "state": "terminated",
+        "iteration_count": 128,
+        "reading": 0
+      }
+    },
+    "n4": 
+    {
+      "label": "ker_i24",
+      "name": "mygraph.fft_inst_range0.FFTwinproc.m_fftKernels[1]",
+      "kind": "kernel",
+      "inputs": 
+      [
+        "c23"
+      ],
+      "outputs": 
+      [
+        "c24"
+      ],
+      "state": 
+      {
+        "state": "terminated",
+        "iteration_count": 128,
+        "reading": 0
+      }
+    },
+    "n5": 
+    {
+      "label": "ker_i25",
+      "name": "mygraph.fft_inst_range0.FFTwinproc.m_fftKernels[0]",
+      "kind": "kernel",
+      "inputs": 
+      [
+        "c1"
+      ],
+      "outputs": 
+      [
+        "c23"
+      ],
+      "state": 
+      {
+        "state": "terminated",
+        "iteration_count": 128,
+        "reading": 0
+      }
+    },
+    "n6": 
+    {
+      "label": "ker_i26",
+      "name": "mygraph.fft_inst_range1.FFTwinproc.m_fftKernels[3]",
+      "kind": "kernel",
+      "inputs": 
+      [
+        "c28"
+      ],
+      "outputs": 
+      [
+        "c4"
+      ],
+      "state": 
+      {
+        "state": "terminated",
+        "iteration_count": 128,
+        "reading": 0
+      }
+    },
+    "n7": 
+    {
+      "label": "ker_i27",
+      "name": "mygraph.fft_inst_range1.FFTwinproc.m_fftKernels[2]",
+      "kind": "kernel",
+      "inputs": 
+      [
+        "c27"
+      ],
+      "outputs": 
+      [
+        "c28"
+      ],
+      "state": 
+      {
+        "state": "terminated",
+        "iteration_count": 128,
+        "reading": 0
+      }
+    },
+    "n8": 
+    {
+      "label": "ker_i28",
+      "name": "mygraph.fft_inst_range1.FFTwinproc.m_fftKernels[1]",
+      "kind": "kernel",
+      "inputs": 
+      [
+        "c26"
+      ],
+      "outputs": 
+      [
+        "c27"
+      ],
+      "state": 
+      {
+        "state": "terminated",
+        "iteration_count": 128,
+        "reading": 0
+      }
+    },
+    "n9": 
+    {
+      "label": "ker_i29",
+      "name": "mygraph.fft_inst_range1.FFTwinproc.m_fftKernels[0]",
+      "kind": "kernel",
+      "inputs": 
+      [
+        "c3"
+      ],
+      "outputs": 
+      [
+        "c26"
+      ],
+      "state": 
+      {
+        "state": "terminated",
+        "iteration_count": 128,
+        "reading": 0
+      }
+    },
+    "n10": 
+    {
+      "label": "ker_i30",
+      "name": "mygraph.fft_inst_range2.FFTwinproc.m_fftKernels[3]",
+      "kind": "kernel",
+      "inputs": 
+      [
+        "c31"
+      ],
+      "outputs": 
+      [
+        "c6"
+      ],
+      "state": 
+      {
+        "state": "terminated",
+        "iteration_count": 128,
+        "reading": 0
+      }
+    },
+    "n11": 
+    {
+      "label": "ker_i31",
+      "name": "mygraph.fft_inst_range2.FFTwinproc.m_fftKernels[2]",
+      "kind": "kernel",
+      "inputs": 
+      [
+        "c30"
+      ],
+      "outputs": 
+      [
+        "c31"
+      ],
+      "state": 
+      {
+        "state": "terminated",
+        "iteration_count": 128,
+        "reading": 0
+      }
+    },
+    "n12": 
+    {
+      "label": "ker_i32",
+      "name": "mygraph.fft_inst_range2.FFTwinproc.m_fftKernels[1]",
+      "kind": "kernel",
+      "inputs": 
+      [
+        "c29"
+      ],
+      "outputs": 
+      [
+        "c30"
+      ],
+      "state": 
+      {
+        "state": "terminated",
+        "iteration_count": 128,
+        "reading": 0
+      }
+    },
+    "n13": 
+    {
+      "label": "ker_i33",
+      "name": "mygraph.fft_inst_range2.FFTwinproc.m_fftKernels[0]",
+      "kind": "kernel",
+      "inputs": 
+      [
+        "c5"
+      ],
+      "outputs": 
+      [
+        "c29"
+      ],
+      "state": 
+      {
+        "state": "terminated",
+        "iteration_count": 128,
+        "reading": 0
+      }
+    },
+    "n14": 
+    {
+      "label": "ker_i34",
+      "name": "mygraph.fft_inst_angle0.FFTstrproc.m_fftKernels[0]",
+      "kind": "kernel",
+      "inputs": 
+      [
+        "c7"
+      ],
+      "outputs": 
+      [
+        "c8"
+      ],
+      "state": 
+      {
+        "state": "running",
+        "iteration_count": 55,
+        "reading": 1,
+        "connector": "c7"
+      }
+    },
+    "n15": 
+    {
+      "label": "ker_i35",
+      "name": "mygraph.fft_inst_angle1.FFTstrproc.m_fftKernels[0]",
+      "kind": "kernel",
+      "inputs": 
+      [
+        "c9"
+      ],
+      "outputs": 
+      [
+        "c10"
+      ],
+      "state": 
+      {
+        "state": "running",
+        "iteration_count": 55,
+        "reading": 1,
+        "connector": "c9"
+      }
+    },
+    "n16": 
+    {
+      "label": "ker_i36",
+      "name": "mygraph.fft_inst_angle2.FFTstrproc.m_fftKernels[0]",
+      "kind": "kernel",
+      "inputs": 
+      [
+        "c11"
+      ],
+      "outputs": 
+      [
+        "c12"
+      ],
+      "state": 
+      {
+        "state": "running",
+        "iteration_count": 55,
+        "reading": 1,
+        "connector": "c11"
+      }
+    },
+    "n17": 
+    {
+      "label": "ker_i37",
+      "name": "mygraph.fft_inst_angle3.FFTstrproc.m_fftKernels[0]",
+      "kind": "kernel",
+      "inputs": 
+      [
+        "c13"
+      ],
+      "outputs": 
+      [
+        "c14"
+      ],
+      "state": 
+      {
+        "state": "running",
+        "iteration_count": 54,
+        "reading": 1,
+        "connector": "c13"
+      }
+    },
+    "n18": 
+    {
+      "label": "ker_i38",
+      "name": "mygraph.fft_inst_angle4.FFTstrproc.m_fftKernels[0]",
+      "kind": "kernel",
+      "inputs": 
+      [
+        "c15"
+      ],
+      "outputs": 
+      [
+        "c16"
+      ],
+      "state": 
+      {
+        "state": "running",
+        "iteration_count": 52,
+        "reading": 1,
+        "connector": "c15"
+      }
+    },
+    "n19": 
+    {
+      "label": "ker_i39",
+      "name": "mygraph.fft_inst_angle5.FFTstrproc.m_fftKernels[0]",
+      "kind": "kernel",
+      "inputs": 
+      [
+        "c17"
+      ],
+      "outputs": 
+      [
+        "c18"
+      ],
+      "state": 
+      {
+        "state": "running",
+        "iteration_count": 52,
+        "reading": 1,
+        "connector": "c17"
+      }
+    },
+    "n20": 
+    {
+      "label": "ker_i40",
+      "name": "mygraph.fft_inst_angle6.FFTstrproc.m_fftKernels[0]",
+      "kind": "kernel",
+      "inputs": 
+      [
+        "c19"
+      ],
+      "outputs": 
+      [
+        "c20"
+      ],
+      "state": 
+      {
+        "state": "running",
+        "iteration_count": 51,
+        "reading": 1,
+        "connector": "c19"
+      }
+    },
+    "n21": 
+    {
+      "label": "ker_i41",
+      "name": "mygraph.fft_inst_angle7.FFTstrproc.m_fftKernels[0]",
+      "kind": "kernel",
+      "inputs": 
+      [
+        "c21"
+      ],
+      "outputs": 
+      [
+        "c22"
+      ],
+      "state": 
+      {
+        "state": "running",
+        "iteration_count": 51,
+        "reading": 1,
+        "connector": "c21"
+      }
+    },
+    "n22": 
+    {
+      "label": "platformOut_i0",
+      "name": "platformOut_i0",
+      "kind": "PLIO file sink",
+      "inputs": 
+      [
+        "c2"
+      ],
+      "outputs": 
+      [
+
+      ],
+      "state": 
+      {
+        "state": "running",
+        "iteration_count": 0,
+        "reading": 1,
+        "connector": "c2"
+      }
+    },
+    "n23": 
+    {
+      "label": "platformIn_i1",
+      "name": "platformIn_i1",
+      "kind": "PLIO file source",
+      "inputs": 
+      [
+
+      ],
+      "outputs": 
+      [
+        "c1"
+      ],
+      "state": 
+      {
+        "state": "done",
+        "iteration_count": 0,
+        "reading": 0
+      }
+    },
+    "n24": 
+    {
+      "label": "platformOut_i2",
+      "name": "platformOut_i2",
+      "kind": "PLIO file sink",
+      "inputs": 
+      [
+        "c4"
+      ],
+      "outputs": 
+      [
+
+      ],
+      "state": 
+      {
+        "state": "running",
+        "iteration_count": 0,
+        "reading": 1,
+        "connector": "c4"
+      }
+    },
+    "n25": 
+    {
+      "label": "platformIn_i3",
+      "name": "platformIn_i3",
+      "kind": "PLIO file source",
+      "inputs": 
+      [
+
+      ],
+      "outputs": 
+      [
+        "c3"
+      ],
+      "state": 
+      {
+        "state": "done",
+        "iteration_count": 0,
+        "reading": 0
+      }
+    },
+    "n26": 
+    {
+      "label": "platformOut_i4",
+      "name": "platformOut_i4",
+      "kind": "PLIO file sink",
+      "inputs": 
+      [
+        "c6"
+      ],
+      "outputs": 
+      [
+
+      ],
+      "state": 
+      {
+        "state": "running",
+        "iteration_count": 0,
+        "reading": 1,
+        "connector": "c6"
+      }
+    },
+    "n27": 
+    {
+      "label": "platformIn_i5",
+      "name": "platformIn_i5",
+      "kind": "PLIO file source",
+      "inputs": 
+      [
+
+      ],
+      "outputs": 
+      [
+        "c5"
+      ],
+      "state": 
+      {
+        "state": "done",
+        "iteration_count": 0,
+        "reading": 0
+      }
+    },
+    "n28": 
+    {
+      "label": "platformOut_i6",
+      "name": "platformOut_i6",
+      "kind": "PLIO file sink",
+      "inputs": 
+      [
+        "c8"
+      ],
+      "outputs": 
+      [
+
+      ],
+      "state": 
+      {
+        "state": "running",
+        "iteration_count": 0,
+        "reading": 1,
+        "connector": "c8"
+      }
+    },
+    "n29": 
+    {
+      "label": "platformIn_i7",
+      "name": "platformIn_i7",
+      "kind": "PLIO file source",
+      "inputs": 
+      [
+
+      ],
+      "outputs": 
+      [
+        "c7"
+      ],
+      "state": 
+      {
+        "state": "done",
+        "iteration_count": 0,
+        "reading": 0
+      }
+    },
+    "n30": 
+    {
+      "label": "platformOut_i8",
+      "name": "platformOut_i8",
+      "kind": "PLIO file sink",
+      "inputs": 
+      [
+        "c10"
+      ],
+      "outputs": 
+      [
+
+      ],
+      "state": 
+      {
+        "state": "running",
+        "iteration_count": 0,
+        "reading": 1,
+        "connector": "c10"
+      }
+    },
+    "n31": 
+    {
+      "label": "platformIn_i9",
+      "name": "platformIn_i9",
+      "kind": "PLIO file source",
+      "inputs": 
+      [
+
+      ],
+      "outputs": 
+      [
+        "c9"
+      ],
+      "state": 
+      {
+        "state": "done",
+        "iteration_count": 0,
+        "reading": 0
+      }
+    },
+    "n32": 
+    {
+      "label": "platformOut_i10",
+      "name": "platformOut_i10",
+      "kind": "PLIO file sink",
+      "inputs": 
+      [
+        "c12"
+      ],
+      "outputs": 
+      [
+
+      ],
+      "state": 
+      {
+        "state": "running",
+        "iteration_count": 0,
+        "reading": 1,
+        "connector": "c12"
+      }
+    },
+    "n33": 
+    {
+      "label": "platformIn_i11",
+      "name": "platformIn_i11",
+      "kind": "PLIO file source",
+      "inputs": 
+      [
+
+      ],
+      "outputs": 
+      [
+        "c11"
+      ],
+      "state": 
+      {
+        "state": "done",
+        "iteration_count": 0,
+        "reading": 0
+      }
+    },
+    "n34": 
+    {
+      "label": "platformOut_i12",
+      "name": "platformOut_i12",
+      "kind": "PLIO file sink",
+      "inputs": 
+      [
+        "c14"
+      ],
+      "outputs": 
+      [
+
+      ],
+      "state": 
+      {
+        "state": "running",
+        "iteration_count": 0,
+        "reading": 1,
+        "connector": "c14"
+      }
+    },
+    "n35": 
+    {
+      "label": "platformIn_i13",
+      "name": "platformIn_i13",
+      "kind": "PLIO file source",
+      "inputs": 
+      [
+
+      ],
+      "outputs": 
+      [
+        "c13"
+      ],
+      "state": 
+      {
+        "state": "done",
+        "iteration_count": 0,
+        "reading": 0
+      }
+    },
+    "n36": 
+    {
+      "label": "platformOut_i14",
+      "name": "platformOut_i14",
+      "kind": "PLIO file sink",
+      "inputs": 
+      [
+        "c16"
+      ],
+      "outputs": 
+      [
+
+      ],
+      "state": 
+      {
+        "state": "running",
+        "iteration_count": 0,
+        "reading": 1,
+        "connector": "c16"
+      }
+    },
+    "n37": 
+    {
+      "label": "platformIn_i15",
+      "name": "platformIn_i15",
+      "kind": "PLIO file source",
+      "inputs": 
+      [
+
+      ],
+      "outputs": 
+      [
+        "c15"
+      ],
+      "state": 
+      {
+        "state": "done",
+        "iteration_count": 0,
+        "reading": 0
+      }
+    },
+    "n38": 
+    {
+      "label": "platformOut_i16",
+      "name": "platformOut_i16",
+      "kind": "PLIO file sink",
+      "inputs": 
+      [
+        "c18"
+      ],
+      "outputs": 
+      [
+
+      ],
+      "state": 
+      {
+        "state": "running",
+        "iteration_count": 0,
+        "reading": 1,
+        "connector": "c18"
+      }
+    },
+    "n39": 
+    {
+      "label": "platformIn_i17",
+      "name": "platformIn_i17",
+      "kind": "PLIO file source",
+      "inputs": 
+      [
+
+      ],
+      "outputs": 
+      [
+        "c17"
+      ],
+      "state": 
+      {
+        "state": "done",
+        "iteration_count": 0,
+        "reading": 0
+      }
+    },
+    "n40": 
+    {
+      "label": "platformOut_i18",
+      "name": "platformOut_i18",
+      "kind": "PLIO file sink",
+      "inputs": 
+      [
+        "c20"
+      ],
+      "outputs": 
+      [
+
+      ],
+      "state": 
+      {
+        "state": "running",
+        "iteration_count": 0,
+        "reading": 1,
+        "connector": "c20"
+      }
+    },
+    "n41": 
+    {
+      "label": "platformIn_i19",
+      "name": "platformIn_i19",
+      "kind": "PLIO file source",
+      "inputs": 
+      [
+
+      ],
+      "outputs": 
+      [
+        "c19"
+      ],
+      "state": 
+      {
+        "state": "done",
+        "iteration_count": 0,
+        "reading": 0
+      }
+    },
+    "n42": 
+    {
+      "label": "platformOut_i20",
+      "name": "platformOut_i20",
+      "kind": "PLIO file sink",
+      "inputs": 
+      [
+        "c22"
+      ],
+      "outputs": 
+      [
+
+      ],
+      "state": 
+      {
+        "state": "running",
+        "iteration_count": 0,
+        "reading": 1,
+        "connector": "c22"
+      }
+    },
+    "n43": 
+    {
+      "label": "platformIn_i21",
+      "name": "platformIn_i21",
+      "kind": "PLIO file source",
+      "inputs": 
+      [
+
+      ],
+      "outputs": 
+      [
+        "c21"
+      ],
+      "state": 
+      {
+        "state": "done",
+        "iteration_count": 0,
+        "reading": 0
+      }
+    }
+  },
+  "pkt_split_nodes": 
+  {
+
+  },
+  "connectors": 
+  {
+    "c1": 
+    {
+      "label": "wcon_i1_po0_i25_pi0",
+      "source_name": "mygraph.tempin0.out[0]",
+      "sink_name": "mygraph.fft_inst_range0.FFTwinproc.m_fftKernels[0].in[0]",
+      "inputs": 
+      [
+        "n23"
+      ],
+      "outputs": 
+      [
+        "n5"
+      ],
+      "state": 
+      {
+        "num_stream_items": -1,
+        "cur_buf_id_r": 0,
+        "cur_buf_id_w": 0,
+        "bufAssignment": "ww"
+      }
+    },
+    "c2": 
+    {
+      "label": "wcon_i22_po0_i0_pi0",
+      "source_name": "mygraph.fft_inst_range0.FFTwinproc.m_fftKernels[3].out[0]",
+      "sink_name": "mygraph.tempout0.in[0]",
+      "inputs": 
+      [
+        "n2"
+      ],
+      "outputs": 
+      [
+        "n22"
+      ],
+      "state": 
+      {
+        "num_stream_items": -1,
+        "cur_buf_id_r": 0,
+        "cur_buf_id_w": 0,
+        "bufAssignment": "ww"
+      }
+    },
+    "c3": 
+    {
+      "label": "wcon_i3_po0_i29_pi0",
+      "source_name": "mygraph.tempin1.out[0]",
+      "sink_name": "mygraph.fft_inst_range1.FFTwinproc.m_fftKernels[0].in[0]",
+      "inputs": 
+      [
+        "n25"
+      ],
+      "outputs": 
+      [
+        "n9"
+      ],
+      "state": 
+      {
+        "num_stream_items": -1,
+        "cur_buf_id_r": 0,
+        "cur_buf_id_w": 0,
+        "bufAssignment": "ww"
+      }
+    },
+    "c4": 
+    {
+      "label": "wcon_i26_po0_i2_pi0",
+      "source_name": "mygraph.fft_inst_range1.FFTwinproc.m_fftKernels[3].out[0]",
+      "sink_name": "mygraph.tempout1.in[0]",
+      "inputs": 
+      [
+        "n6"
+      ],
+      "outputs": 
+      [
+        "n24"
+      ],
+      "state": 
+      {
+        "num_stream_items": -1,
+        "cur_buf_id_r": 0,
+        "cur_buf_id_w": 0,
+        "bufAssignment": "ww"
+      }
+    },
+    "c5": 
+    {
+      "label": "wcon_i5_po0_i33_pi0",
+      "source_name": "mygraph.tempin2.out[0]",
+      "sink_name": "mygraph.fft_inst_range2.FFTwinproc.m_fftKernels[0].in[0]",
+      "inputs": 
+      [
+        "n27"
+      ],
+      "outputs": 
+      [
+        "n13"
+      ],
+      "state": 
+      {
+        "num_stream_items": -1,
+        "cur_buf_id_r": 0,
+        "cur_buf_id_w": 0,
+        "bufAssignment": "ww"
+      }
+    },
+    "c6": 
+    {
+      "label": "wcon_i30_po0_i4_pi0",
+      "source_name": "mygraph.fft_inst_range2.FFTwinproc.m_fftKernels[3].out[0]",
+      "sink_name": "mygraph.tempout2.in[0]",
+      "inputs": 
+      [
+        "n10"
+      ],
+      "outputs": 
+      [
+        "n26"
+      ],
+      "state": 
+      {
+        "num_stream_items": -1,
+        "cur_buf_id_r": 0,
+        "cur_buf_id_w": 0,
+        "bufAssignment": "ww"
+      }
+    },
+    "c7": 
+    {
+      "label": "scon_i7_po0_i34_pi0",
+      "source_name": "mygraph.tempin3.out[0]",
+      "sink_name": "mygraph.fft_inst_angle0.FFTstrproc.m_fftKernels[0].in[0]",
+      "inputs": 
+      [
+        "n29"
+      ],
+      "outputs": 
+      [
+        "n14"
+      ],
+      "state": 
+      {
+        "num_stream_items": -1,
+        "cur_buf_id_r": -1,
+        "cur_buf_id_w": -1,
+        "bufAssignment": "xx"
+      }
+    },
+    "c8": 
+    {
+      "label": "scon_i34_po0_i6_pi0",
+      "source_name": "mygraph.fft_inst_angle0.FFTstrproc.m_fftKernels[0].out[0]",
+      "sink_name": "mygraph.tempout3.in[0]",
+      "inputs": 
+      [
+        "n14"
+      ],
+      "outputs": 
+      [
+        "n28"
+      ],
+      "state": 
+      {
+        "num_stream_items": -1,
+        "cur_buf_id_r": -1,
+        "cur_buf_id_w": -1,
+        "bufAssignment": "xx"
+      }
+    },
+    "c9": 
+    {
+      "label": "scon_i9_po0_i35_pi0",
+      "source_name": "mygraph.tempin4.out[0]",
+      "sink_name": "mygraph.fft_inst_angle1.FFTstrproc.m_fftKernels[0].in[0]",
+      "inputs": 
+      [
+        "n31"
+      ],
+      "outputs": 
+      [
+        "n15"
+      ],
+      "state": 
+      {
+        "num_stream_items": -1,
+        "cur_buf_id_r": -1,
+        "cur_buf_id_w": -1,
+        "bufAssignment": "xx"
+      }
+    },
+    "c10": 
+    {
+      "label": "scon_i35_po0_i8_pi0",
+      "source_name": "mygraph.fft_inst_angle1.FFTstrproc.m_fftKernels[0].out[0]",
+      "sink_name": "mygraph.tempout4.in[0]",
+      "inputs": 
+      [
+        "n15"
+      ],
+      "outputs": 
+      [
+        "n30"
+      ],
+      "state": 
+      {
+        "num_stream_items": -1,
+        "cur_buf_id_r": -1,
+        "cur_buf_id_w": -1,
+        "bufAssignment": "xx"
+      }
+    },
+    "c11": 
+    {
+      "label": "scon_i11_po0_i36_pi0",
+      "source_name": "mygraph.tempin5.out[0]",
+      "sink_name": "mygraph.fft_inst_angle2.FFTstrproc.m_fftKernels[0].in[0]",
+      "inputs": 
+      [
+        "n33"
+      ],
+      "outputs": 
+      [
+        "n16"
+      ],
+      "state": 
+      {
+        "num_stream_items": -1,
+        "cur_buf_id_r": -1,
+        "cur_buf_id_w": -1,
+        "bufAssignment": "xx"
+      }
+    },
+    "c12": 
+    {
+      "label": "scon_i36_po0_i10_pi0",
+      "source_name": "mygraph.fft_inst_angle2.FFTstrproc.m_fftKernels[0].out[0]",
+      "sink_name": "mygraph.tempout5.in[0]",
+      "inputs": 
+      [
+        "n16"
+      ],
+      "outputs": 
+      [
+        "n32"
+      ],
+      "state": 
+      {
+        "num_stream_items": -1,
+        "cur_buf_id_r": -1,
+        "cur_buf_id_w": -1,
+        "bufAssignment": "xx"
+      }
+    },
+    "c13": 
+    {
+      "label": "scon_i13_po0_i37_pi0",
+      "source_name": "mygraph.tempin6.out[0]",
+      "sink_name": "mygraph.fft_inst_angle3.FFTstrproc.m_fftKernels[0].in[0]",
+      "inputs": 
+      [
+        "n35"
+      ],
+      "outputs": 
+      [
+        "n17"
+      ],
+      "state": 
+      {
+        "num_stream_items": -1,
+        "cur_buf_id_r": -1,
+        "cur_buf_id_w": -1,
+        "bufAssignment": "xx"
+      }
+    },
+    "c14": 
+    {
+      "label": "scon_i37_po0_i12_pi0",
+      "source_name": "mygraph.fft_inst_angle3.FFTstrproc.m_fftKernels[0].out[0]",
+      "sink_name": "mygraph.tempout6.in[0]",
+      "inputs": 
+      [
+        "n17"
+      ],
+      "outputs": 
+      [
+        "n34"
+      ],
+      "state": 
+      {
+        "num_stream_items": -1,
+        "cur_buf_id_r": -1,
+        "cur_buf_id_w": -1,
+        "bufAssignment": "xx"
+      }
+    },
+    "c15": 
+    {
+      "label": "scon_i15_po0_i38_pi0",
+      "source_name": "mygraph.tempin7.out[0]",
+      "sink_name": "mygraph.fft_inst_angle4.FFTstrproc.m_fftKernels[0].in[0]",
+      "inputs": 
+      [
+        "n37"
+      ],
+      "outputs": 
+      [
+        "n18"
+      ],
+      "state": 
+      {
+        "num_stream_items": -1,
+        "cur_buf_id_r": -1,
+        "cur_buf_id_w": -1,
+        "bufAssignment": "xx"
+      }
+    },
+    "c16": 
+    {
+      "label": "scon_i38_po0_i14_pi0",
+      "source_name": "mygraph.fft_inst_angle4.FFTstrproc.m_fftKernels[0].out[0]",
+      "sink_name": "mygraph.tempout7.in[0]",
+      "inputs": 
+      [
+        "n18"
+      ],
+      "outputs": 
+      [
+        "n36"
+      ],
+      "state": 
+      {
+        "num_stream_items": -1,
+        "cur_buf_id_r": -1,
+        "cur_buf_id_w": -1,
+        "bufAssignment": "xx"
+      }
+    },
+    "c17": 
+    {
+      "label": "scon_i17_po0_i39_pi0",
+      "source_name": "mygraph.tempin8.out[0]",
+      "sink_name": "mygraph.fft_inst_angle5.FFTstrproc.m_fftKernels[0].in[0]",
+      "inputs": 
+      [
+        "n39"
+      ],
+      "outputs": 
+      [
+        "n19"
+      ],
+      "state": 
+      {
+        "num_stream_items": -1,
+        "cur_buf_id_r": -1,
+        "cur_buf_id_w": -1,
+        "bufAssignment": "xx"
+      }
+    },
+    "c18": 
+    {
+      "label": "scon_i39_po0_i16_pi0",
+      "source_name": "mygraph.fft_inst_angle5.FFTstrproc.m_fftKernels[0].out[0]",
+      "sink_name": "mygraph.tempout8.in[0]",
+      "inputs": 
+      [
+        "n19"
+      ],
+      "outputs": 
+      [
+        "n38"
+      ],
+      "state": 
+      {
+        "num_stream_items": -1,
+        "cur_buf_id_r": -1,
+        "cur_buf_id_w": -1,
+        "bufAssignment": "xx"
+      }
+    },
+    "c19": 
+    {
+      "label": "scon_i19_po0_i40_pi0",
+      "source_name": "mygraph.tempin9.out[0]",
+      "sink_name": "mygraph.fft_inst_angle6.FFTstrproc.m_fftKernels[0].in[0]",
+      "inputs": 
+      [
+        "n41"
+      ],
+      "outputs": 
+      [
+        "n20"
+      ],
+      "state": 
+      {
+        "num_stream_items": -1,
+        "cur_buf_id_r": -1,
+        "cur_buf_id_w": -1,
+        "bufAssignment": "xx"
+      }
+    },
+    "c20": 
+    {
+      "label": "scon_i40_po0_i18_pi0",
+      "source_name": "mygraph.fft_inst_angle6.FFTstrproc.m_fftKernels[0].out[0]",
+      "sink_name": "mygraph.tempout9.in[0]",
+      "inputs": 
+      [
+        "n20"
+      ],
+      "outputs": 
+      [
+        "n40"
+      ],
+      "state": 
+      {
+        "num_stream_items": -1,
+        "cur_buf_id_r": -1,
+        "cur_buf_id_w": -1,
+        "bufAssignment": "xx"
+      }
+    },
+    "c21": 
+    {
+      "label": "scon_i21_po0_i41_pi0",
+      "source_name": "mygraph.tempin10.out[0]",
+      "sink_name": "mygraph.fft_inst_angle7.FFTstrproc.m_fftKernels[0].in[0]",
+      "inputs": 
+      [
+        "n43"
+      ],
+      "outputs": 
+      [
+        "n21"
+      ],
+      "state": 
+      {
+        "num_stream_items": -1,
+        "cur_buf_id_r": -1,
+        "cur_buf_id_w": -1,
+        "bufAssignment": "xx"
+      }
+    },
+    "c22": 
+    {
+      "label": "scon_i41_po0_i20_pi0",
+      "source_name": "mygraph.fft_inst_angle7.FFTstrproc.m_fftKernels[0].out[0]",
+      "sink_name": "mygraph.tempout10.in[0]",
+      "inputs": 
+      [
+        "n21"
+      ],
+      "outputs": 
+      [
+        "n42"
+      ],
+      "state": 
+      {
+        "num_stream_items": -1,
+        "cur_buf_id_r": -1,
+        "cur_buf_id_w": -1,
+        "bufAssignment": "xx"
+      }
+    },
+    "c23": 
+    {
+      "label": "wcon_i25_po0_i24_pi0",
+      "source_name": "mygraph.fft_inst_range0.FFTwinproc.m_fftKernels[0].out[0]",
+      "sink_name": "mygraph.fft_inst_range0.FFTwinproc.m_fftKernels[1].in[0]",
+      "inputs": 
+      [
+        "n5"
+      ],
+      "outputs": 
+      [
+        "n4"
+      ],
+      "state": 
+      {
+        "num_stream_items": -1,
+        "cur_buf_id_r": 0,
+        "cur_buf_id_w": 0,
+        "bufAssignment": "ww"
+      }
+    },
+    "c24": 
+    {
+      "label": "wcon_i24_po0_i23_pi0",
+      "source_name": "mygraph.fft_inst_range0.FFTwinproc.m_fftKernels[1].out[0]",
+      "sink_name": "mygraph.fft_inst_range0.FFTwinproc.m_fftKernels[2].in[0]",
+      "inputs": 
+      [
+        "n4"
+      ],
+      "outputs": 
+      [
+        "n3"
+      ],
+      "state": 
+      {
+        "num_stream_items": -1,
+        "cur_buf_id_r": 0,
+        "cur_buf_id_w": 0,
+        "bufAssignment": "ww"
+      }
+    },
+    "c25": 
+    {
+      "label": "wcon_i23_po0_i22_pi0",
+      "source_name": "mygraph.fft_inst_range0.FFTwinproc.m_fftKernels[2].out[0]",
+      "sink_name": "mygraph.fft_inst_range0.FFTwinproc.m_fftKernels[3].in[0]",
+      "inputs": 
+      [
+        "n3"
+      ],
+      "outputs": 
+      [
+        "n2"
+      ],
+      "state": 
+      {
+        "num_stream_items": -1,
+        "cur_buf_id_r": 0,
+        "cur_buf_id_w": 0,
+        "bufAssignment": "ww"
+      }
+    },
+    "c26": 
+    {
+      "label": "wcon_i29_po0_i28_pi0",
+      "source_name": "mygraph.fft_inst_range1.FFTwinproc.m_fftKernels[0].out[0]",
+      "sink_name": "mygraph.fft_inst_range1.FFTwinproc.m_fftKernels[1].in[0]",
+      "inputs": 
+      [
+        "n9"
+      ],
+      "outputs": 
+      [
+        "n8"
+      ],
+      "state": 
+      {
+        "num_stream_items": -1,
+        "cur_buf_id_r": 0,
+        "cur_buf_id_w": 0,
+        "bufAssignment": "ww"
+      }
+    },
+    "c27": 
+    {
+      "label": "wcon_i28_po0_i27_pi0",
+      "source_name": "mygraph.fft_inst_range1.FFTwinproc.m_fftKernels[1].out[0]",
+      "sink_name": "mygraph.fft_inst_range1.FFTwinproc.m_fftKernels[2].in[0]",
+      "inputs": 
+      [
+        "n8"
+      ],
+      "outputs": 
+      [
+        "n7"
+      ],
+      "state": 
+      {
+        "num_stream_items": -1,
+        "cur_buf_id_r": 0,
+        "cur_buf_id_w": 0,
+        "bufAssignment": "ww"
+      }
+    },
+    "c28": 
+    {
+      "label": "wcon_i27_po0_i26_pi0",
+      "source_name": "mygraph.fft_inst_range1.FFTwinproc.m_fftKernels[2].out[0]",
+      "sink_name": "mygraph.fft_inst_range1.FFTwinproc.m_fftKernels[3].in[0]",
+      "inputs": 
+      [
+        "n7"
+      ],
+      "outputs": 
+      [
+        "n6"
+      ],
+      "state": 
+      {
+        "num_stream_items": -1,
+        "cur_buf_id_r": 0,
+        "cur_buf_id_w": 0,
+        "bufAssignment": "ww"
+      }
+    },
+    "c29": 
+    {
+      "label": "wcon_i33_po0_i32_pi0",
+      "source_name": "mygraph.fft_inst_range2.FFTwinproc.m_fftKernels[0].out[0]",
+      "sink_name": "mygraph.fft_inst_range2.FFTwinproc.m_fftKernels[1].in[0]",
+      "inputs": 
+      [
+        "n13"
+      ],
+      "outputs": 
+      [
+        "n12"
+      ],
+      "state": 
+      {
+        "num_stream_items": -1,
+        "cur_buf_id_r": 0,
+        "cur_buf_id_w": 0,
+        "bufAssignment": "ww"
+      }
+    },
+    "c30": 
+    {
+      "label": "wcon_i32_po0_i31_pi0",
+      "source_name": "mygraph.fft_inst_range2.FFTwinproc.m_fftKernels[1].out[0]",
+      "sink_name": "mygraph.fft_inst_range2.FFTwinproc.m_fftKernels[2].in[0]",
+      "inputs": 
+      [
+        "n12"
+      ],
+      "outputs": 
+      [
+        "n11"
+      ],
+      "state": 
+      {
+        "num_stream_items": -1,
+        "cur_buf_id_r": 0,
+        "cur_buf_id_w": 0,
+        "bufAssignment": "ww"
+      }
+    },
+    "c31": 
+    {
+      "label": "wcon_i31_po0_i30_pi0",
+      "source_name": "mygraph.fft_inst_range2.FFTwinproc.m_fftKernels[2].out[0]",
+      "sink_name": "mygraph.fft_inst_range2.FFTwinproc.m_fftKernels[3].in[0]",
+      "inputs": 
+      [
+        "n11"
+      ],
+      "outputs": 
+      [
+        "n10"
+      ],
+      "state": 
+      {
+        "num_stream_items": -1,
+        "cur_buf_id_r": 0,
+        "cur_buf_id_w": 0,
+        "bufAssignment": "ww"
+      }
+    }
+  },
+  "ps": 
+  {
+    "label": "ps",
+    "name": "ps",
+    "inputs": 
+    [
+
+    ],
+    "outputs": 
+    [
+
+    ],
+    "state": 
+    {
+      "state": "waiting",
+      "node": "n14"
+    }
+  },
+  "causes": 
+  {
+    "0": 
+    {
+      "kind": "kMainWaitingForNode",
+      "subject": "ps",
+      "to_blame": "n14",
+      "antecedents": 
+      [
+        1
+      ]
+    },
+    "1": 
+    {
+      "kind": "kNodeWaitingForReadConnector",
+      "subject": "n14",
+      "to_blame": "c7",
+      "antecedents": 
+      [
+        2
+      ]
+    },
+    "2": 
+    {
+      "kind": "kConnectorEmpty",
+      "subject": "c7",
+      "to_blame": "n29",
+      "antecedents": 
+      [
+        3
+      ]
+    },
+    "3": 
+    {
+      "kind": "kNodeIsDone",
+      "subject": "n29",
+      "antecedents": 
+      [
+
+      ]
+    }
+  }
+}

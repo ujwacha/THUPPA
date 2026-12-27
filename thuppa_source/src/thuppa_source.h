@@ -16,13 +16,8 @@
  * by RangeFFT, the kernel emits the valid_in list followed by 0xFFFF and then
  * emits the request words (including the final end request).
  */
-void thuppa_source(ap_uint<32> *mm,
-                   hls::stream<ap_uint<32>> &out_beat_00,
+void thuppa_source(ap_uint<32> *mm, hls::stream<ap_uint<32>> &out_beat_00,
                    hls::stream<ap_uint<32>> &out_beat_01,
-                   hls::stream<ap_uint<32>> &out_beat_02,
-                   hls::stream<ap_uint<16>> &out_valid,
-                   hls::stream<ap_uint<32>> &out_request,
-                   unsigned int num_valid_items,
-                   unsigned int num_request_words);
+                   hls::stream<ap_uint<32>> &out_beat_02);
 
 #endif /* THUPPA_SOURCE_H */

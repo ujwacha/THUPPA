@@ -7,8 +7,13 @@
 # frames       : number of time frames to test.  Each temp_output{0,1,2}.txt
 #                must contain frames * aie_channels 2048-sample frames in
 #                frame-major order: frame 0 channels 0..C-1, frame 1, ...
+# kernel_frames: number of time frames consumed by one kernel() call.  Must
+#                match the frame loop inside src/main.cpp (currently 2).
+#                frames must be a multiple of kernel_frames.  All input
+#                beats for a batch are preloaded into the streams at once.
 #
-# Defaults match the current AIE x86simulator output (2 frames per file,
-# treated as 2 RX channels for 1 time frame).
-aie_channels=2
-frames=2
+# Defaults match the current AIE x86simulator output (4 frames per file,
+# treated as 2 RX channels x 2 time frames).
+aie_channels=128
+frames=1
+kernel_frames=1

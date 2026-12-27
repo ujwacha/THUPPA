@@ -117,8 +117,8 @@ function ok = verify_range_fft(output_dir)
       frame_exact = 100 * mean(diff_complex(:, f) == 0);
       fprintf('  frame %d: max |error| = %.3f, rms |error| = %.3f, exact = %.2f%%\n', ...
               f - 1, frame_max, frame_rms, frame_exact);
-      visualize_comparison(stream, f - 1, golden(:, f), y(:, f), TOL, ...
-                           output_dir);
+      % visualize_comparison(stream, f - 1, golden(:, f), y(:, f), TOL, ...
+      %                      output_dir);
     end
 
     fprintf('  max |error| : %.3f\n', max_err);
@@ -204,115 +204,115 @@ function output_dir = resolve_output_dir(arg, script_dir)
   end
 end
 
-function visualize_comparison(stream, frame, golden, actual, TOL, ...
-                              output_dir)
-%VISUALIZE_COMPARISON Plot golden vs AIE output for one frame.
+% function visualize_comparison(stream, frame, golden, actual, TOL, ...
+%                               output_dir)
+% %VISUALIZE_COMPARISON Plot golden vs AIE output for one frame.
 
-  N = numel(golden);
-  idx = 0:(N - 1);
-  err_c = actual - golden;
-  err = abs(err_c);
-  max_err = max(err);
-  rms_err = sqrt(mean(err .^ 2));
+%   N = numel(golden);
+%   idx = 0:(N - 1);
+%   err_c = actual - golden;
+%   err = abs(err_c);
+%   max_err = max(err);
+%   rms_err = sqrt(mean(err .^ 2));
 
-  % Open a normal MATLAB figure window and keep it open.  Standard MATLAB
-  % figure interactions (zoom, pan, data tips, legend toggling, etc.) are
-  % enabled on every axes.
-  fig = figure('Name', sprintf('Range FFT stream %d, frame %d', stream, frame), ...
-               'NumberTitle', 'off', 'Color', 'w', 'Visible', 'on', ...
-               'WindowStyle', 'normal', ...
-               'Position', [100, 100, 1200, 800]);
+%   % Open a normal MATLAB figure window and keep it open.  Standard MATLAB
+%   % figure interactions (zoom, pan, data tips, legend toggling, etc.) are
+%   % enabled on every axes.
+%   fig = figure('Name', sprintf('Range FFT stream %d, frame %d', stream, frame), ...
+%                'NumberTitle', 'off', 'Color', 'w', 'Visible', 'on', ...
+%                'WindowStyle', 'normal', ...
+%                'Position', [100, 100, 1200, 800]);
 
-  % 1) Magnitude, linear scale
-  ax1 = subplot(2, 2, 1);
-  plot(idx, abs(golden), 'b-', 'LineWidth', 1.2);
-  hold on;
-  plot(idx, abs(actual), 'r--', 'LineWidth', 1.1);
-  grid on;
-  xlim([0, N - 1]);
-  xlabel('Sample index');
-  ylabel('Magnitude');
-  title('|FFT| linear: golden vs AIE output');
-  legend('golden', 'AIE output', 'Location', 'best');
-  make_axes_interactive(ax1);
+%   % 1) Magnitude, linear scale
+%   ax1 = subplot(2, 2, 1);
+%   plot(idx, abs(golden), 'b-', 'LineWidth', 1.2);
+%   hold on;
+%   plot(idx, abs(actual), 'r--', 'LineWidth', 1.1);
+%   grid on;
+%   xlim([0, N - 1]);
+%   xlabel('Sample index');
+%   ylabel('Magnitude');
+%   title('|FFT| linear: golden vs AIE output');
+%   legend('golden', 'AIE output', 'Location', 'best');
+%   make_axes_interactive(ax1);
 
-  % 2) Magnitude, dB scale
-  gdb = 20 * log10(max(abs(golden), 1e-12));
-  adb = 20 * log10(max(abs(actual), 1e-12));
-  top_db = max([gdb; adb]) + 5;
-  bot_db = top_db - 100;
-  ax2 = subplot(2, 2, 2);
-  plot(idx, gdb, 'b-', 'LineWidth', 1.2);
-  hold on;
-  plot(idx, adb, 'r--', 'LineWidth', 1.1);
-  grid on;
-  xlim([0, N - 1]);
-  ylim([bot_db, top_db]);
-  xlabel('Sample index');
-  ylabel('Magnitude (dB)');
-  title('|FFT| dB: golden vs AIE output');
-  legend('golden', 'AIE output', 'Location', 'best');
-  make_axes_interactive(ax2);
+%   % 2) Magnitude, dB scale
+%   gdb = 20 * log10(max(abs(golden), 1e-12));
+%   adb = 20 * log10(max(abs(actual), 1e-12));
+%   top_db = max([gdb; adb]) + 5;
+%   bot_db = top_db - 100;
+%   ax2 = subplot(2, 2, 2);
+%   plot(idx, gdb, 'b-', 'LineWidth', 1.2);
+%   hold on;
+%   plot(idx, adb, 'r--', 'LineWidth', 1.1);
+%   grid on;
+%   xlim([0, N - 1]);
+%   ylim([bot_db, top_db]);
+%   xlabel('Sample index');
+%   ylabel('Magnitude (dB)');
+%   title('|FFT| dB: golden vs AIE output');
+%   legend('golden', 'AIE output', 'Location', 'best');
+%   make_axes_interactive(ax2);
 
-  % 3) Complex error (real and imaginary parts)
-  ax3 = subplot(2, 2, 3);
-  plot(idx, real(err_c), 'b-', 'LineWidth', 1.0);
-  hold on;
-  plot(idx, imag(err_c), 'r-', 'LineWidth', 1.0);
-  grid on;
-  xlim([0, N - 1]);
-  xlabel('Sample index');
-  ylabel('Error');
-  title('Complex error: output - golden');
-  legend('Re(error)', 'Im(error)', 'Location', 'best');
-  make_axes_interactive(ax3);
+%   % 3) Complex error (real and imaginary parts)
+%   ax3 = subplot(2, 2, 3);
+%   plot(idx, real(err_c), 'b-', 'LineWidth', 1.0);
+%   hold on;
+%   plot(idx, imag(err_c), 'r-', 'LineWidth', 1.0);
+%   grid on;
+%   xlim([0, N - 1]);
+%   xlabel('Sample index');
+%   ylabel('Error');
+%   title('Complex error: output - golden');
+%   legend('Re(error)', 'Im(error)', 'Location', 'best');
+%   make_axes_interactive(ax3);
 
-  % 4) Error magnitude with tolerance
-  ax4 = subplot(2, 2, 4);
-  plot(idx, err, 'k-', 'LineWidth', 1.1);
-  hold on;
-  yline(TOL, 'r--', sprintf('TOL = %.1f', TOL), 'LineWidth', 1.2);
-  grid on;
-  xlim([0, N - 1]);
-  ylim([0, max([err(:); TOL]) * 1.15 + 1e-3]);
-  xlabel('Sample index');
-  ylabel('|error|');
-  title(sprintf('|error| (max %.3f, rms %.3f)', max_err, rms_err));
-  make_axes_interactive(ax4);
+%   % 4) Error magnitude with tolerance
+%   ax4 = subplot(2, 2, 4);
+%   plot(idx, err, 'k-', 'LineWidth', 1.1);
+%   hold on;
+%   yline(TOL, 'r--', sprintf('TOL = %.1f', TOL), 'LineWidth', 1.2);
+%   grid on;
+%   xlim([0, N - 1]);
+%   ylim([0, max([err(:); TOL]) * 1.15 + 1e-3]);
+%   xlabel('Sample index');
+%   ylabel('|error|');
+%   title(sprintf('|error| (max %.3f, rms %.3f)', max_err, rms_err));
+%   make_axes_interactive(ax4);
 
-  % Enable data cursor/zoom/pan toolbar and let MATLAB manage the figure.
-  try
-    fig.MenuBar = 'figure';
-    fig.ToolBar = 'figure';
-  catch
-  end
-  sgtitle(sprintf('Range FFT stream %d, frame %d: golden vs AIE output', ...
-                  stream, frame));
+%   % Enable data cursor/zoom/pan toolbar and let MATLAB manage the figure.
+%   try
+%     fig.MenuBar = 'figure';
+%     fig.ToolBar = 'figure';
+%   catch
+%   end
+%   sgtitle(sprintf('Range FFT stream %d, frame %d: golden vs AIE output', ...
+%                   stream, frame));
 
-  % Always generate the comparison graph as a PNG file too.
-  png_path = fullfile(output_dir, ...
-                      sprintf('verify_range_fft_stream%d_frame%d.png', ...
-                              stream, frame));
-  if exist('exportgraphics', 'file') == 2
-    exportgraphics(fig, png_path, 'Resolution', 150);
-  else
-    print(fig, png_path, '-dpng', '-r150');
-  end
-  fprintf('  saved comparison plot: %s\n', png_path);
+%   % Always generate the comparison graph as a PNG file too.
+%   png_path = fullfile(output_dir, ...
+%                       sprintf('verify_range_fft_stream%d_frame%d.png', ...
+%                               stream, frame));
+%   if exist('exportgraphics', 'file') == 2
+%     exportgraphics(fig, png_path, 'Resolution', 150);
+%   else
+%     print(fig, png_path, '-dpng', '-r150');
+%   end
+%   fprintf('  saved comparison plot: %s\n', png_path);
 
-  % Keep the MATLAB figure window open so it can be explored interactively.
-  drawnow;
-end
+%   % Keep the MATLAB figure window open so it can be explored interactively.
+%   drawnow;
+% end
 
-function make_axes_interactive(ax)
-%MAKE_AXES_INTERACTIVE Enable MATLAB default interactions on an axes.
+% function make_axes_interactive(ax)
+% %MAKE_AXES_INTERACTIVE Enable MATLAB default interactions on an axes.
 
-  try
-    enableDefaultInteractivity(ax);
-  catch
-    % Older MATLAB releases have default interactions enabled already.
-  end
-end
+%   try
+%     enableDefaultInteractivity(ax);
+%   catch
+%     % Older MATLAB releases have default interactions enabled already.
+%   end
+% end
 
 function frames = read_plio_txt(path, lines_per_frame)
 %READ_PLIO_TXT Read 128-bit PLIO TXT into frames x N complex samples.

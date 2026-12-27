@@ -74,7 +74,7 @@ function pair_golden(input_dir, golden_dir, num_aie_channels, num_frames)
   half_range  = 0;    % PairProcessorComponent main.h kMaskHalfWidth
   alpha_angle = 25;   % AngleFFTComponent fft_controller.cpp
   half_angle  = 1;    % AngleFFTComponent fft_controller.cpp
-  cost_threshold = single(0.01); % PairProcessorComponent main.h
+  cost_threshold = single(0.4); % PairProcessorComponent main.h
 
   fprintf('=== pair_golden ===\n');
   fprintf('input_dir   : %s\n', input_dir);

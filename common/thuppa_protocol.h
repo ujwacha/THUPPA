@@ -1,6 +1,7 @@
 #ifndef THUPPA_PROTOCOL_H
 #define THUPPA_PROTOCOL_H
 
+#include <cstdint>
 #include <stdint.h>
 
 /* -------------------------------------------------------------------------
@@ -25,6 +26,8 @@ constexpr uint32_t kAngleFftLen      = 128u;
 constexpr uint32_t kBeatsPerAngle    = kAngleFftLen / kCint16PerBeat; // 32
 constexpr uint32_t kAngleBufferLen   = kRangeBins * kAngleFftLen;     // 262144
 constexpr uint32_t kMaskWordsPerDir  = kRangeBins * 4u;               // 8192
+constexpr uint32_t kMaxStoredPairs = 2048u;
+constexpr uint32_t kPairsBufSize = kMaxStoredPairs * 2u + 1u; 
 
 // -------------------------------------------------------------------------
 // valid_in work-item encoding (16-bit stream):
@@ -82,11 +85,7 @@ inline uint32_t pack_request(bool down, bool end, bool mask_or_values,
 constexpr uint32_t kSrcRawUpOffset   = 0u;
 constexpr uint32_t kSrcRawCwOffset   = kWordsPerSegment;
 constexpr uint32_t kSrcRawDownOffset = 2u * kWordsPerSegment;
-constexpr uint32_t kSrcValidOffset   = 3u * kWordsPerSegment;
-constexpr uint32_t kMaxValidEntries  = 4096u;
-constexpr uint32_t kSrcRequestOffset = kSrcValidOffset + kMaxValidEntries;
-constexpr uint32_t kMaxRequestWords  = 4096u;
-constexpr uint32_t kSourceWords      = kSrcRequestOffset + kMaxRequestWords;
+constexpr uint32_t kSrcBufSize = 3u * kWordsPerSegment;
 
 // -------------------------------------------------------------------------
 // thuppa_sink DDR buffer layout (32-bit words):
@@ -95,13 +94,13 @@ constexpr uint32_t kSourceWords      = kSrcRequestOffset + kMaxRequestWords;
 //                                        DOWN(primary)
 //   [kSinkResponseOffset .. +20480)      AngleFFT response_out words
 // -------------------------------------------------------------------------
-constexpr uint32_t kSinkRangeUpOffset   = 0u;
-constexpr uint32_t kSinkRangeCw0Offset  = kWordsPerSegment;
-constexpr uint32_t kSinkRangeCw1Offset  = 2u * kWordsPerSegment;
-constexpr uint32_t kSinkRangeDownOffset = 3u * kWordsPerSegment;
-constexpr uint32_t kSinkResponseOffset  = 4u * kWordsPerSegment;
-constexpr uint32_t kMaxResponseWords    = 5u * kMaxRequestWords;
-constexpr uint32_t kSinkWords           = kSinkResponseOffset + kMaxResponseWords;
+// constexpr uint32_t kSinkRangeUpOffset   = 0u;
+// constexpr uint32_t kSinkRangeCw0Offset  = kWordsPerSegment;
+// constexpr uint32_t kSinkRangeCw1Offset  = 2u * kWordsPerSegment;
+// constexpr uint32_t kSinkRangeDownOffset = 3u * kWordsPerSegment;
+// constexpr uint32_t kSinkResponseOffset  = 4u * kWordsPerSegment;
+// constexpr uint32_t kMaxResponseWords    = 5u * kMaxRequestWords;
+// constexpr uint32_t kSinkWords           = kSinkResponseOffset + kMaxResponseWords;
 
 // -------------------------------------------------------------------------
 // AngleFFTComponent mm writeback layout (32-bit words):

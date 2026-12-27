@@ -57,12 +57,13 @@ pair_pipeline(ap_uint<2048> up_mask_pair, ap_uint<2048> down_mask_pair,
   storeback(cost_angle, cost_corr, cost_amp, mm);
 }
 
-void kernel(hls::stream<ap_uint<32>> &in_u32_00,
+void pair_processor_kernel(hls::stream<ap_uint<32>> &in_u32_00,
             hls::stream<ap_uint<32>> &in_u32_01,
             hls::stream<ap_uint<32>> &in_u32_02,
             hls::stream<ap_uint<16>> &out_u16,
             hls::stream<RequestIn> &request_out,
             hls::stream<ap_uint<32>> &response_in, ap_uint<32> *mm) {
+
   /* --- AXI-MM master for the 32-bit memory-mapped buffer ------------- */
 #pragma HLS INTERFACE m_axi port = mm offset = slave bundle = gmem depth = 32
 #pragma HLS INTERFACE s_axilite port = mm bundle = control
@@ -82,6 +83,7 @@ void kernel(hls::stream<ap_uint<32>> &in_u32_00,
   /* --- AXI-Lite control (ap_start / ap_done / ap_idle) ---------------- */
 #pragma HLS INTERFACE s_axilite port = return bundle = control
 
+#pragma HLS DATAFLOW
   ap_uint<64> up_acc[kRangeBins];
   ap_uint<64> cw_acc[kRangeBins];
   ap_uint<64> down_acc[kRangeBins];

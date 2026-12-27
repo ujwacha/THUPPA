@@ -30,7 +30,7 @@
 constexpr int kRangeFftLen     = 2048;
 constexpr int kCint16PerBeat   = 4;
 constexpr int kBeatsPerSegment = kRangeFftLen / kCint16PerBeat; // 512
-constexpr int kTotalRxElements = 2;
+constexpr int kTotalRxElements = 128;
 
 
 void singlefft(hls::stream<ap_uint<32>>  &in_beat_00,
