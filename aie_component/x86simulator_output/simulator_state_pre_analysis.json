@@ -277,7 +277,7 @@
       "state": 
       {
         "state": "running",
-        "iteration_count": 55,
+        "iteration_count": 40,
         "reading": 1,
         "connector": "c7"
       }
@@ -298,7 +298,7 @@
       "state": 
       {
         "state": "running",
-        "iteration_count": 55,
+        "iteration_count": 40,
         "reading": 1,
         "connector": "c9"
       }
@@ -319,7 +319,7 @@
       "state": 
       {
         "state": "running",
-        "iteration_count": 55,
+        "iteration_count": 40,
         "reading": 1,
         "connector": "c11"
       }
@@ -340,7 +340,7 @@
       "state": 
       {
         "state": "running",
-        "iteration_count": 54,
+        "iteration_count": 39,
         "reading": 1,
         "connector": "c13"
       }
@@ -361,7 +361,7 @@
       "state": 
       {
         "state": "running",
-        "iteration_count": 52,
+        "iteration_count": 35,
         "reading": 1,
         "connector": "c15"
       }
@@ -382,7 +382,7 @@
       "state": 
       {
         "state": "running",
-        "iteration_count": 52,
+        "iteration_count": 34,
         "reading": 1,
         "connector": "c17"
       }
@@ -403,7 +403,7 @@
       "state": 
       {
         "state": "running",
-        "iteration_count": 51,
+        "iteration_count": 34,
         "reading": 1,
         "connector": "c19"
       }
@@ -424,7 +424,7 @@
       "state": 
       {
         "state": "running",
-        "iteration_count": 51,
+        "iteration_count": 34,
         "reading": 1,
         "connector": "c21"
       }

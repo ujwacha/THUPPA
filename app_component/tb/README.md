@@ -9,6 +9,8 @@ hardware, using the real outputs from the component testbenches:
 - **AngleFFTComponent**: `AngleFFTComponent/tb/out/writeback_f1.bin`
   - Exact `angle_bo` DDR image: `buffer_up`, `buffer_down`, `mask_up`,
     `mask_down` (`540,672` 32-bit words).
+- **RangeFFTComponent golden**: `RangeFFTComponent/tb/golden.bin`
+  - End-to-end golden point cloud for frame 1 (`R`, `v`, `theta`).
 
 ## How it works
 
@@ -32,7 +34,10 @@ hardware, using the real outputs from the component testbenches:
    independent reference computed from the two component outputs.
 4. Verifies every output point references a real UP/DOWN angle mask bit and
    nonzero AngleFFT buffer peaks, plus exact range/velocity/angle/cost values.
-5. Runs the standalone no-hardware CLI binary on the same `pair_bo` and
+5. Compares the reconstructed frame-1 point cloud against
+   `RangeFFTComponent/tb/golden.bin` with one-to-one matching within
+   bin-scale tolerances (`0.0605 m`, `0.25 m/s`, `1.5 deg`).
+6. Runs the standalone no-hardware CLI binary on the same `pair_bo` and
    `angle_bo` images and checks its CSV output.
 
 ## Run
@@ -55,6 +60,7 @@ Override component output paths if needed:
 ```bash
 PAIR_MM=/path/to/mm_f1.txt \
 ANGLE_WB=/path/to/writeback_f1.bin \
+GOLDEN_BIN=/path/to/golden.bin \
 app_component/tb/run_tb.sh
 ```
 

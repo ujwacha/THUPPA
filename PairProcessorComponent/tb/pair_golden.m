@@ -70,11 +70,16 @@ function pair_golden(input_dir, golden_dir, num_aie_channels, num_frames)
   if exist(golden_dir, 'dir') ~= 7
     mkdir(golden_dir);
   end
-  alpha_range = 10;   % PairProcessorComponent main.h kNoiseFactor
-  half_range  = 0;    % PairProcessorComponent main.h kMaskHalfWidth
-  alpha_angle = 25;   % AngleFFTComponent fft_controller.cpp
-  half_angle  = 1;    % AngleFFTComponent fft_controller.cpp
-  cost_threshold = single(0.4); % PairProcessorComponent main.h
+  root_cfg = read_key_value_config(fullfile(script_dir, '..', '..', ...
+                                            'thuppa_config.cfg'));
+  alpha_range = root_cfg.range_noise_factor; % PairProcessor main.h
+  half_range  = root_cfg.range_mask_half_width;
+  alpha_angle = root_cfg.angle_noise_factor; % AngleFFT fft_controller.cpp
+  half_angle  = root_cfg.angle_mask_half_width;
+  cost_w_angle = single(root_cfg.cost_w_angle);
+  cost_w_corr  = single(root_cfg.cost_w_corr);
+  cost_w_amp   = single(root_cfg.cost_w_amp);
+  cost_threshold = single(root_cfg.cost_threshold);
 
   fprintf('=== pair_golden ===\n');
   fprintf('input_dir   : %s\n', input_dir);
@@ -193,7 +198,9 @@ function pair_golden(input_dir, golden_dir, num_aie_channels, num_frames)
         corr_costs, amp_costs, angle_costs);
 
     % ---- 6. storeback golden ------------------------------------------
-    total_costs = single(angle_costs);
+    total_costs = cost_w_angle * single(angle_costs) + ...
+                  cost_w_corr * single(corr_costs) + ...
+                  cost_w_amp * single(amp_costs);
     accepted = find(total_costs <= cost_threshold);
     fprintf('  accepted pairs (storeback): %d\n', numel(accepted));
 
@@ -246,7 +253,9 @@ function pair_golden(input_dir, golden_dir, num_aie_channels, num_frames)
         sprintf('processor_candidates%s.txt', suffix)), ...
         proc_pairs, proc_corr, proc_amp, proc_angle);
 
-    proc_total = single(proc_angle);
+    proc_total = cost_w_angle * single(proc_angle) + ...
+                 cost_w_corr * single(proc_corr) + ...
+                 cost_w_amp * single(proc_amp);
     proc_accepted = find(proc_total <= cost_threshold);
     fprintf('  supplemental processor pairs accepted: %d / %d\n', ...
             numel(proc_accepted), n_proc);
@@ -268,6 +277,38 @@ function pair_golden(input_dir, golden_dir, num_aie_channels, num_frames)
   end
 
   fprintf('Golden files written to %s\n', golden_dir);
+end
+
+% -------------------------------------------------------------------------
+function cfg = read_key_value_config(path)
+  cfg = struct('range_noise_factor', 10, 'range_mask_half_width', 0, ...
+               'angle_noise_factor', 25, 'angle_mask_half_width', 1, ...
+               'cost_w_angle', 1.0, 'cost_w_corr', 0.0, ...
+               'cost_w_amp', 0.0, 'cost_threshold', 0.4);
+  fid = fopen(path, 'r');
+  if fid < 0
+    return;
+  end
+  while true
+    ln = fgetl(fid);
+    if ~ischar(ln)
+      break;
+    end
+    ln = strtrim(ln);
+    if isempty(ln) || ln(1) == '#' || ln(1) == '%'
+      continue;
+    end
+    eq = find(ln == '=', 1);
+    if isempty(eq)
+      continue;
+    end
+    key = strtrim(ln(1:eq - 1));
+    val = str2double(strtrim(ln(eq + 1:end)));
+    if isfinite(val) && isfield(cfg, key)
+      cfg.(key) = val;
+    end
+  end
+  fclose(fid);
 end
 
 % -------------------------------------------------------------------------

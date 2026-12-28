@@ -99,12 +99,13 @@ static inline ap_uint<32> cint16_to_bits(cint16 c) {
 void fft_rx(hls::stream<ap_uint<32>> &out,
             hls::stream<ap_uint<128>> &in_fft_00,
             hls::stream<ap_uint<1>> &frame_cmd) {
-  constexpr int kHistBins = 100;
-  constexpr int kHistSpan = 4;
-  // 100 bins over [0, 4*mean] -> bin = p * 100 / (4*mean) = p*25/mean.
-  constexpr uint32_t kBinScale = 25u;
-  constexpr uint32_t kNoiseFactor = 25u;
-  constexpr int kMaskHalfWidth = 1; // local-max half width (lmax_half)
+  constexpr int kHistBins = thuppa_cfg::kAngleHistBins;
+  constexpr int kHistSpan = thuppa_cfg::kAngleHistSpan;
+  // kHistSpan*kHistBins/kHistSpan scaling keeps the same bin width when the
+  // shared angle histogram parameters change.
+  constexpr uint32_t kBinScale = (uint32_t)((thuppa_cfg::kAngleHistBins + thuppa_cfg::kAngleHistSpan - 1) / thuppa_cfg::kAngleHistSpan);
+  constexpr uint32_t kNoiseFactor = thuppa_cfg::kAngleNoiseFactor;
+  constexpr int kMaskHalfWidth = thuppa_cfg::kAngleMaskHalfWidth;
   constexpr int kMaskWords = kAngleFftLen / 32; // 4
 
   cint16 in_data[kAngleFftLen];

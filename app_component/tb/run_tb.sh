@@ -9,6 +9,7 @@ CXX="${CXX:-g++}"
 # Actual component testbench outputs consumed by the no-HW app.
 PAIR_MM="${PAIR_MM:-$ROOT/PairProcessorComponent/tb/out/mm_f1.txt}"
 ANGLE_WB="${ANGLE_WB:-$ROOT/AngleFFTComponent/tb/out/writeback_f1.bin}"
+GOLDEN_BIN="${GOLDEN_BIN:-$ROOT/RangeFFTComponent/tb/golden.bin}"
 
 if [[ ! -f "$PAIR_MM" ]]; then
   echo "ERROR: missing PairProcessor output: $PAIR_MM" >&2
@@ -18,6 +19,11 @@ fi
 if [[ ! -f "$ANGLE_WB" ]]; then
   echo "ERROR: missing AngleFFT writeback: $ANGLE_WB" >&2
   echo "Run AngleFFTComponent/tb/test.cpp first." >&2
+  exit 1
+fi
+if [[ ! -f "$GOLDEN_BIN" ]]; then
+  echo "ERROR: missing golden point cloud: $GOLDEN_BIN" >&2
+  echo "Run RangeFFTComponent/tb/adc_synth.m first." >&2
   exit 1
 fi
 
@@ -37,5 +43,6 @@ mkdir -p "$OUT"
 "$OUT/test_app" \
   --pair-mm "$PAIR_MM" \
   --angle-wb "$ANGLE_WB" \
+  --golden-bin "$GOLDEN_BIN" \
   --out-dir "$OUT" \
   --cli-app "$OUT/app_nohw"

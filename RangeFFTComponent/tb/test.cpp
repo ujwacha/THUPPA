@@ -621,6 +621,80 @@ bool test_kernel_all_frames() {
   return mismatches == 0;
 }
 
+bool test_linear_units() {
+  std::printf("\n[0] deterministic Q15 Hamming + pack/unpack unit tests\n");
+  int mismatches = 0;
+
+  // tx(): every sample uses the same packed cint16 word; check all 512 beats
+  // against sample * hamming_window_2048[n] (Q15 complex multiply).
+  {
+    hls::stream<ap_uint<32>> in_beat;
+    hls::stream<ap_uint<128>> out_fft;
+    const ap_uint<32> word =
+        (ap_uint<32>(uint16_t(int16_t(-4321))) << 16) |
+        ap_uint<32>(uint16_t(int16_t(12345)));
+    for (int i = 0; i < kWordsPerFrameSegment; ++i)
+      in_beat.write(word);
+    tx(in_beat, out_fft);
+
+    bool ok = in_beat.empty();
+    const cint16 sample(word);
+    for (int b = 0; b < kBeatsPerFrameSegment; ++b) {
+      ap_uint<128> got = out_fft.read();
+      for (int lane = 0; lane < 4; ++lane) {
+        const int n = (b * kCint16PerBeat + lane) % kRangeFftLen;
+        const ap_uint<32> exp =
+            ap_uint<32>(sample * hamming_window_2048[n]);
+        const uint32_t g = got.range(lane * 32 + 31, lane * 32).to_uint();
+        if (g != exp.to_uint()) {
+          if (ok)
+            std::printf("    MISMATCH tx beat %d lane %d got=%08x exp=%08x\n",
+                        b, lane, g, exp.to_uint());
+          ok = false;
+        }
+      }
+    }
+    if (!out_fft.empty()) ok = false;
+    if (!ok) mismatches++;
+  }
+
+  // rx(): synthetic beat lanes must unpack in little-endian lane order and
+  // mirror to both output streams.
+  {
+    hls::stream<ap_uint<128>> in_fft;
+    hls::stream<ap_uint<32>> out_a, out_b;
+    const uint32_t lane_val[4] = {0x11223344u, 0x55667788u,
+                                  0x99AABBCCu, 0xDDEEFF00u};
+    for (int b = 0; b < kBeatsPerFrameSegment; ++b) {
+      ap_uint<128> beat = 0;
+      for (int lane = 0; lane < 4; ++lane)
+        beat |= ap_uint<128>(lane_val[lane] + (uint32_t)b) << (lane * 32);
+      in_fft.write(beat);
+    }
+    rx(in_fft, out_a, out_b);
+    bool ok = in_fft.empty() && out_a.size() == kWordsPerFrameSegment &&
+              out_b.size() == kWordsPerFrameSegment;
+    for (int b = 0; b < kBeatsPerFrameSegment && ok; ++b) {
+      for (int lane = 0; lane < 4; ++lane) {
+        const uint32_t exp = lane_val[lane] + (uint32_t)b;
+        if (out_a.read().to_uint() != exp ||
+            out_b.read().to_uint() != exp) {
+          ok = false;
+          break;
+        }
+      }
+    }
+    if (!out_a.empty() || !out_b.empty()) ok = false;
+    if (!ok) mismatches++;
+  }
+
+  if (mismatches == 0)
+    std::printf("    PASS: Hamming Q15 tx and little-endian rx unit tests\n");
+  else
+    std::printf("    FAIL: %d unit test group(s)\n", mismatches);
+  return mismatches == 0;
+}
+
 }  // namespace
 
 int main(int argc, char** argv) {
@@ -657,6 +731,7 @@ int main(int argc, char** argv) {
     return 1;
 
   bool ok = true;
+  ok = test_linear_units() && ok;
   ok = write_aie_range_inputs() && ok;
   ok = test_tx_direct() && ok;
   ok = test_rx_direct() && ok;

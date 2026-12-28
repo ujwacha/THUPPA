@@ -1032,6 +1032,114 @@ int run_single_frame(int frame_no) {
 }
 
 // ---------------------------------------------------------------------------
+// Deterministic linear unit tests for fft_tx/fft_rx (no AIE/golden files).
+// ---------------------------------------------------------------------------
+namespace test_angle_hamming {
+#include "../src/hamming.h"
+}
+
+bool run_linear_unit_tests() {
+  int errors = 0;
+
+  // fft_tx: Q15 Hamming window + 128-bit little-endian lane packing.
+  {
+    hls::stream<ap_uint<32>> req;
+    hls::stream<ap_uint<128>> out_fft;
+    hls::stream<ap_uint<1>> frame_cmd;
+    req.write(ap_uint<32>(kFftCmdFrame));
+    uint32_t in_words[kAngleFftLen];
+    for (int i = 0; i < kAngleFftLen; ++i) {
+      int re = (i - 64) * 100;
+      int im = (127 - i) * 50;
+      in_words[i] = (uint32_t(uint16_t(int16_t(im))) << 16) |
+                    uint32_t(uint16_t(int16_t(re)));
+      req.write(ap_uint<32>(in_words[i]));
+    }
+    req.write(ap_uint<32>(kFftCmdStop));
+    fft_tx(req, out_fft, frame_cmd);
+
+    bool ok = req.empty();
+    ap_uint<1> fc0 = frame_cmd.read();
+    ap_uint<1> fc1 = frame_cmd.read();
+    if (fc0 != 1 || fc1 != 0 || !frame_cmd.empty()) ok = false;
+    for (int jj = 0; jj < kBeatsPerAngle; ++jj) {
+      ap_uint<128> beat = out_fft.read();
+      for (int lane = 0; lane < 4; ++lane) {
+        const int i = jj * 4 + lane;
+        const int16_t coef =
+            (int16_t)test_angle_hamming::hamming_window_128[i].real;
+        const uint32_t w = in_words[i];
+        const int16_t re = (int16_t)(short)(w & 0xFFFFu);
+        const int16_t im = (int16_t)(short)((w >> 16) & 0xFFFFu);
+        const int16_t re_w = (int16_t)(((int32_t)re * (int32_t)coef) >> 15);
+        const int16_t im_w = (int16_t)(((int32_t)im * (int32_t)coef) >> 15);
+        const uint32_t exp = (uint32_t(uint16_t(im_w)) << 16) |
+                             uint32_t(uint16_t(re_w));
+        const uint32_t got =
+            beat.range(lane * 32 + 31, lane * 32).to_uint();
+        if (got != exp) {
+          if (ok)
+            std::printf("FAIL: fft_tx hamming unit test i=%d got=%08x exp=%08x\n",
+                        i, got, exp);
+          ok = false;
+        }
+      }
+    }
+    if (!out_fft.empty()) ok = false;
+    if (!ok) {
+      std::printf("FAIL: fft_tx linear unit test\n");
+      errors++;
+    } else {
+      std::printf("PASS: fft_tx Hamming/packing unit test\n");
+    }
+  }
+
+  // fft_rx: output echo + linear-power histogram mask detector.
+  {
+    hls::stream<ap_uint<128>> in_fft;
+    hls::stream<ap_uint<32>> out;
+    hls::stream<ap_uint<1>> frame_cmd;
+    uint32_t in_words[kAngleFftLen];
+    for (int i = 0; i < kAngleFftLen; ++i) {
+      int re = (i == 0) ? 1000 : 10;
+      int im = 0;
+      in_words[i] = (uint32_t(uint16_t(int16_t(im))) << 16) |
+                    uint32_t(uint16_t(int16_t(re)));
+    }
+    for (int jj = 0; jj < kBeatsPerAngle; ++jj) {
+      ap_uint<128> beat = 0;
+      for (int lane = 0; lane < 4; ++lane)
+        beat |= ap_uint<128>(in_words[jj * 4 + lane]) << (lane * 32);
+      in_fft.write(beat);
+    }
+    frame_cmd.write(ap_uint<1>(1));
+    frame_cmd.write(ap_uint<1>(0));
+    fft_rx(out, in_fft, frame_cmd);
+
+    bool ok = in_fft.empty() && frame_cmd.empty();
+    std::vector<uint32_t> words;
+    while (!out.empty()) words.push_back(out.read().to_uint());
+    // 128 echoed samples + 4 mask words.
+    if (words.size() != 132) ok = false;
+    if (ok) {
+      for (int i = 0; i < 128; ++i)
+        if (words[i] != in_words[i]) ok = false;
+      if (words[128] != 1u || words[129] != 0u ||
+          words[130] != 0u || words[131] != 0u)
+        ok = false;
+    }
+    if (!ok) {
+      std::printf("FAIL: fft_rx linear unit test (words=%zu)\n", words.size());
+      errors++;
+    } else {
+      std::printf("PASS: fft_rx echo/mask unit test\n");
+    }
+  }
+
+  return errors == 0;
+}
+
+// ---------------------------------------------------------------------------
 // Parent: run each configured frame in a fresh child process so static kernel
 // working buffers start zeroed for every frame.
 // ---------------------------------------------------------------------------
@@ -1046,6 +1154,9 @@ int run_parent() {
     std::printf("ERROR: invalid testbench configuration\n");
     return 1;
   }
+
+  int unit_errors = 0;
+  if (!run_linear_unit_tests()) unit_errors = 1;
 
   std::printf("=== AngleFFTComponent csim test ===\n");
   std::printf("tb dir   : %s\n", tb_dir.c_str());
@@ -1094,11 +1205,12 @@ int run_parent() {
     }
   }
 
-  if (failures == 0) {
+  if (failures == 0 && unit_errors == 0) {
     std::printf("OVERALL: PASS\n");
     return 0;
   }
-  std::printf("OVERALL: FAIL (%d frame process failure(s))\n", failures);
+  std::printf("OVERALL: FAIL (%d frame process failure(s), %d unit failure(s))\n",
+              failures, unit_errors);
   return 1;
 }
 

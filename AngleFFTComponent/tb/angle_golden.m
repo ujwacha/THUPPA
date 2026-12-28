@@ -82,8 +82,10 @@ function angle_golden(input_dir, golden_dir, worklist_dir, ...
     mkdir(golden_dir);
   end
 
-  alpha_angle = 25;   % AngleFFTComponent fft_controller.cpp kNoiseFactor
-  half_angle  = 1;    % AngleFFTComponent fft_controller.cpp kMaskHalfWidth
+  root_cfg = read_key_value_config(fullfile(script_dir, '..', '..', ...
+                                            'thuppa_config.cfg'));
+  alpha_angle = root_cfg.angle_noise_factor;
+  half_angle  = root_cfg.angle_mask_half_width;
   w128 = round(32767 * (0.54 - 0.46 * cos(2 * pi * (0:127) / 127)));
 
   fprintf('=== angle_golden ===\n');
@@ -216,6 +218,35 @@ function angle_golden(input_dir, golden_dir, worklist_dir, ...
   end
 
   fprintf('Golden files written to %s\n', golden_dir);
+end
+
+% -------------------------------------------------------------------------
+function cfg = read_key_value_config(path)
+  cfg = struct('angle_noise_factor', 25, 'angle_mask_half_width', 1);
+  fid = fopen(path, 'r');
+  if fid < 0
+    return;
+  end
+  while true
+    ln = fgetl(fid);
+    if ~ischar(ln)
+      break;
+    end
+    ln = strtrim(ln);
+    if isempty(ln) || ln(1) == '#' || ln(1) == '%'
+      continue;
+    end
+    eq = find(ln == '=', 1);
+    if isempty(eq)
+      continue;
+    end
+    key = strtrim(ln(1:eq - 1));
+    val = str2double(strtrim(ln(eq + 1:end)));
+    if isfinite(val) && isfield(cfg, key)
+      cfg.(key) = val;
+    end
+  end
+  fclose(fid);
 end
 
 % -------------------------------------------------------------------------

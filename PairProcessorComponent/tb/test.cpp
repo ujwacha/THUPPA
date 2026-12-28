@@ -579,8 +579,205 @@ bool u32_vectors_equal(const std::vector<uint32_t>& a,
 
 } // namespace
 
+// ---------------------------------------------------------------------------
+// Deterministic linear unit tests (no golden/AIE files required).
+// ---------------------------------------------------------------------------
+bool run_linear_unit_tests() {
+  int errors = 0;
+
+  // accumulate_power: 128 channels x 2048 bins of (re=3, im=4) -> 25 each.
+  {
+    hls::stream<ap_uint<32>> in;
+    std::vector<ap_uint<64>> acc(kRangeBins, 0);
+    const ap_uint<32> word = (ap_uint<32>(4) << 16) | ap_uint<32>(3);
+    for (int ch = 0; ch < kChannels; ++ch)
+      for (int bin = 0; bin < kRangeBins; ++bin)
+        in.write(word);
+    accumulate_power(in, acc.data());
+    bool ok = in.empty();
+    for (int bin = 0; bin < kRangeBins && ok; ++bin)
+      if (acc[bin].to_uint64() != 3200u) ok = false;
+    if (!ok) {
+      std::printf("FAIL: accumulate_power unit test\n");
+      errors++;
+    } else {
+      std::printf("PASS: accumulate_power unit test\n");
+    }
+  }
+
+  // mask_generator: flat noise 100 + single spike 100000 at bin 500.
+  {
+    std::vector<ap_uint<32>> p(kRangeBins, 100u);
+    p[500] = 100000u;
+    ap_uint<2048> m = mask_generator(p.data(), kMaskHalfWidth,
+                                     kNoiseFactor);
+    bool ok = (m.to_string().find('1') != std::string::npos);
+    // Check exact bit: only bin 500 must be set.
+    for (int k = 0; k < kRangeBins; ++k) {
+      bool bit = m[k] != 0;
+      if (bit != (k == 500)) ok = false;
+    }
+    std::vector<ap_uint<32>> z(kRangeBins, 0u);
+    ap_uint<2048> mz = mask_generator(z.data(), kMaskHalfWidth,
+                                      kNoiseFactor);
+    if (mz != 0) ok = false;
+    if (!ok) {
+      std::printf("FAIL: mask_generator unit test\n");
+      errors++;
+    } else {
+      std::printf("PASS: mask_generator unit test\n");
+    }
+  }
+
+  // correlation_zero: identical/scaled/orthogonal/zero windows.
+  {
+    ap_uint<32> a[5] = {1, 2, 3, 4, 5};
+    ap_uint<32> b[5] = {2, 4, 6, 8, 10};
+    ap_uint<32> c[5] = {0, 0, 0, 0, 0};
+    ap_uint<32> d[5] = {5, 4, 3, 2, 1};
+    float r1 = correlation_zero(a, a);
+    float r2 = correlation_zero(a, b);
+    float r3 = correlation_zero(a, c);
+    float r4 = correlation_zero(a, d);
+    // a.a=55, a.d=35 -> corr=35/55
+    bool ok = std::fabs(r1 - 1.0f) < 1e-6f &&
+              std::fabs(r2 - 1.0f) < 1e-6f &&
+              std::fabs(r3) < 1e-6f &&
+              std::fabs(r4 - (35.0f / 55.0f)) < 1e-5f;
+    if (!ok) {
+      std::printf("FAIL: correlation_zero unit test (%g %g %g %g)\n",
+                  r1, r2, r3, r4);
+      errors++;
+    } else {
+      std::printf("PASS: correlation_zero unit test\n");
+    }
+  }
+
+  // amplitude_cost_processor and correlation_cost_processor.
+  {
+    std::vector<ap_uint<32>> up(kRangeBins, 0u), dn(kRangeBins, 0u);
+    for (int k = 9; k <= 15; ++k) {
+      up[k] = (ap_uint<32>)(k - 8) * 10u;
+      dn[k] = up[k];
+    }
+    up[20] = 100u; dn[30] = 60u; // amp = |40|/160 = 0.25
+
+    hls::stream<Pair> pair_amp, pair_corr;
+    Pair p1; p1.up = 20; p1.down = 30;
+    Pair p2; p2.up = 10; p2.down = 10; // identical windows -> corr=1, amp=0
+    Pair end; end.up = kPairEnd; end.down = kPairEnd;
+    pair_amp.write(p1); pair_amp.write(p2); pair_amp.write(end);
+    pair_corr.write(p1); pair_corr.write(p2); pair_corr.write(end);
+
+    hls::stream<PairCost> out_amp, out_corr;
+    amplitude_cost_processor(up.data(), dn.data(), pair_amp, out_amp);
+    correlation_cost_processor(up.data(), dn.data(), pair_corr, out_corr);
+
+    bool ok = true;
+    PairCost a1 = out_amp.read(), a2 = out_amp.read(), a3 = out_amp.read();
+    PairCost c1 = out_corr.read(), c2 = out_corr.read(), c3 = out_corr.read();
+    if (!floats_close(a1.cost, 0.25f, 1e-6f)) ok = false;
+    if (!floats_close(a2.cost, 0.0f, 1e-6f)) ok = false;
+    if (!floats_close(a3.cost, 0.0f, 1e-6f)) ok = false;
+    // p1 windows up[18..22]={0,0,100,0,0}; dn[28..32]={0,0,60,0,0}
+    // cosine = 1 (collinear) -> correlation cost 0.
+    if (!floats_close(c1.cost, 0.0f, 1e-6f)) ok = false;
+    if (!floats_close(c2.cost, 0.0f, 1e-6f)) ok = false;
+    if (!floats_close(c3.cost, 0.0f, 1e-6f)) ok = false;
+    if (!out_amp.empty() || !out_corr.empty()) ok = false;
+    if (!ok) {
+      std::printf("FAIL: cost processor unit test\n");
+      errors++;
+    } else {
+      std::printf("PASS: cost processor unit test\n");
+    }
+  }
+
+  // storeback: shared weights, threshold boundary, pair word packing.
+  {
+    hls::stream<PairCost> sa, sc, sm;
+    auto push = [&](uint16_t up, uint16_t down, float angle,
+                    float corr, float amp) {
+      PairCost a, c, m;
+      a.p.up = up; a.p.down = down; a.cost = angle;
+      c.p = a.p; c.cost = corr;
+      m.p = a.p; m.cost = amp;
+      sa.write(a); sc.write(c); sm.write(m);
+    };
+    push(10, 20, 0.10f, 0.90f, 0.80f);
+    push(11, 21, 0.39f, 0.90f, 0.80f);
+    push(12, 22, 0.50f, 0.00f, 0.00f);
+    PairCost end; end.p.up = kPairEnd; end.p.down = kPairEnd; end.cost = 0;
+    sa.write(end); sc.write(end); sm.write(end);
+
+    std::vector<ap_uint<32>> mm(1 + 2 * kMaxStoredPairs, 0);
+    storeback(sa, sc, sm, mm.data());
+    const int n = (int)mm[0].to_uint();
+    float c0 = 0, c1 = 0;
+    uint32_t b0 = mm[2].to_uint(), b1 = mm[4].to_uint();
+    std::memcpy(&c0, &b0, sizeof(c0));
+    std::memcpy(&c1, &b1, sizeof(c1));
+    const float e0 = kCostWAngle * 0.10f + kCostWCorr * 0.90f +
+                     kCostWAmp * 0.80f;
+    const float e1 = kCostWAngle * 0.39f + kCostWCorr * 0.90f +
+                     kCostWAmp * 0.80f;
+    const uint32_t w0 = (uint32_t(20) << 16) | 10u;
+    const uint32_t w1 = (uint32_t(21) << 16) | 11u;
+    bool ok = (n == 2) && (mm[1].to_uint() == w0) &&
+              (mm[3].to_uint() == w1) &&
+              floats_close(c0, e0, 1e-6f) &&
+              floats_close(c1, e1, 1e-6f);
+    if (!ok) {
+      std::printf("FAIL: storeback unit test (n=%d c0=%g e0=%g c1=%g e1=%g)\n",
+                  n, c0, e0, c1, e1);
+      errors++;
+    } else {
+      std::printf("PASS: storeback unit test\n");
+    }
+  }
+
+  // pair_picker and anglefft_chooser deterministic masks.
+  {
+    ap_uint<2048> up_mask = 0, dn_mask = 0, cw_mask = 0;
+    up_mask[10] = 1;
+    dn_mask[2043] = 1; // j = 2048 - 2043 = 5
+    cw_mask[5] = 1;    // d = +5 -> diagonal cell (10,5)
+    hls::stream<Pair> p0, p1, p2;
+    pair_picker(up_mask, dn_mask, cw_mask, p0, p1, p2);
+    Pair got = p0.read();
+    Pair got1 = p1.read();
+    Pair got2 = p2.read();
+    Pair sent = p0.read();
+    Pair sent1 = p1.read();
+    Pair sent2 = p2.read();
+    bool ok = got.up == 10 && got.down == 2043 &&
+              got1.up == got.up && got1.down == got.down &&
+              got2.up == got.up && got2.down == got.down &&
+              sent.up == kPairEnd && sent1.up == kPairEnd &&
+              sent2.up == kPairEnd && p0.empty() && p1.empty() && p2.empty();
+
+    hls::stream<ap_uint<16>> work;
+    ap_uint<2048> ua = 0, da = 0;
+    ua[3] = 1; ua[100] = 1; da[4] = 1;
+    anglefft_chooser(ua, da, work);
+    std::vector<uint32_t> gotw;
+    while (!work.empty()) gotw.push_back(work.read().to_uint());
+    bool ok2 = gotw.size() == 4 && gotw[0] == 3 && gotw[1] == 0x8004 &&
+               gotw[2] == 100 && gotw[3] == 0xFFFF;
+    if (!ok || !ok2) {
+      std::printf("FAIL: pair_picker/chooser unit test\n");
+      errors++;
+    } else {
+      std::printf("PASS: pair_picker/chooser unit test\n");
+    }
+  }
+
+  return errors == 0;
+}
+
 int main() {
   int errors = 0;
+  if (!run_linear_unit_tests()) errors++;
 
   const std::string tb_dir = find_tb_dir();
   if (tb_dir.empty()) {

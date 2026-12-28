@@ -6,6 +6,7 @@
 #include <hls_x_complex.h>
 
 #include "../../common/thuppa_protocol.h"
+#include "../../common/thuppa_config.h"
 
 // Complex 16-bit sample type used by the angle-FFT row buffers.
 using cint16 = hls::x_complex<ap_int<16>>;

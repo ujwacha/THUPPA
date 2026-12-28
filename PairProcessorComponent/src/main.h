@@ -6,6 +6,7 @@
 #include <hls_math.h>
 
 #include "doppler_diagonals.h"
+#include "../../common/thuppa_config.h"
 
 /* -------------------------------------------------------------------------
  * PairProcessorComponent -- top-level HLS kernel.
@@ -37,23 +38,27 @@ constexpr int kAngleFftLen = 128; // angle-FFT bins per range bin
 
 // Channel sums of |cint16|^2 need 38 bits (128 * 2^31).  Shift right by 8 so
 // the 32-bit powers saturate below 2^30 instead of overflowing.
-constexpr int kPowerShift = 8;
+constexpr int kPowerShift = thuppa_cfg::kPowerShift;
 
 // mask_generator parameters (linear-power branch of processing.m).
-constexpr int kHistBins     = 100; // histogram bins
-constexpr int kHistSpan     = 4;   // histogram spans 0 .. 4*mean
-constexpr int kMaskHalfWidth = 0;  // local-max half width (lmax_half)
-constexpr unsigned kNoiseFactor = 10; // peak must exceed 2*floor
+constexpr int kHistBins     = thuppa_cfg::kRangeHistBins; // histogram bins
+constexpr int kHistSpan     = thuppa_cfg::kRangeHistSpan; // histogram spans 0 .. span*mean
+constexpr int kMaskHalfWidth = thuppa_cfg::kRangeMaskHalfWidth; // local-max half width
+constexpr unsigned kNoiseFactor = thuppa_cfg::kRangeNoiseFactor; // peak > factor*floor
 
-// Cost combination is done in float:
-// total = 0.55*angle + 0.40*corr + 0.05*amp, accepted when total <= 0.4.
-constexpr float kCostThreshold = 0.4f;
+// Cost combination is done in float using the shared coefficients from
+// thuppa_config.cfg / common/thuppa_config.h.  The current configuration keeps
+// only the angle cost (1.0 * angle), matching storeback().
+constexpr float kCostWAngle    = thuppa_cfg::kCostWAngle;
+constexpr float kCostWCorr     = thuppa_cfg::kCostWCorr;
+constexpr float kCostWAmp      = thuppa_cfg::kCostWAmp;
+constexpr float kCostThreshold = thuppa_cfg::kCostThreshold;
 
 // End-of-stream marker.  Valid range bins are 0..2047, so 0xFFFF is free.
 constexpr unsigned kPairEnd = 0xFFFF;
 
 // Maximum number of accepted pairs written to memory by storeback().
-constexpr int kMaxStoredPairs = 2048;
+constexpr int kMaxStoredPairs = thuppa_cfg::kMaxStoredPairs;
 
 // Request message shared with AngleFFTComponent.  The pair processor sends
 // these to request either a whole angle mask or a five-value angle window.

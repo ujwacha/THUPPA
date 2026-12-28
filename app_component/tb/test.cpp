@@ -8,12 +8,15 @@
 //   AngleFFTComponent/tb/out/writeback_f1.bin
 //       exact AngleFFT mm writeback image:
 //       buffer_up, buffer_down, mask_up, mask_down
+//   RangeFFTComponent/tb/golden.bin
+//       end-to-end golden point cloud (frame R v theta level)
 //
 // The PairProcessor text output is converted into the exact 4097-word
 // pair_bo DDR image expected by app.cpp's no-hardware CLI.  The test checks
 // app.cpp's reconstruction against an independent reference derived from the
-// component outputs, validates range/velocity/angle/mask metadata, and runs
-// the standalone no-hardware app CLI on the same two DDR images.
+// component outputs, validates range/velocity/angle/mask metadata, compares
+// the reconstructed point cloud against RangeFFTComponent/tb/golden.bin, and
+// runs the standalone no-hardware app CLI on the same two DDR images.
 //
 // Build/run:
 //   app_component/tb/run_tb.sh
@@ -474,11 +477,246 @@ std::string find_existing(const std::vector<std::string> &candidates) {
   return "";
 }
 
+struct GoldenPoint {
+  double range_m;
+  double velocity_mps;
+  double angle_deg;
+  double level;
+};
+
+bool read_golden_points(const std::string &path, int frame,
+                        std::vector<GoldenPoint> &out) {
+  std::ifstream f(path);
+  if (!f) {
+    std::cerr << "ERROR: cannot open golden point cloud " << path << "\n";
+    return false;
+  }
+  out.clear();
+  std::string line;
+  size_t line_no = 0;
+  while (std::getline(f, line)) {
+    ++line_no;
+    const size_t first = line.find_first_not_of(" \t\r\n");
+    if (first == std::string::npos || line[first] == '#')
+      continue;
+    std::istringstream iss(line);
+    int fr = 0;
+    GoldenPoint p{};
+    if (!(iss >> fr >> p.range_m >> p.velocity_mps >> p.angle_deg)) {
+      std::cerr << "ERROR: malformed golden line " << line_no << " in "
+                << path << "\n";
+      return false;
+    }
+    if (!(iss >> p.level))
+      p.level = 0.0;
+    if (fr == frame)
+      out.push_back(p);
+  }
+  if (out.empty()) {
+    std::cerr << "ERROR: golden point cloud " << path
+              << " has no points for frame " << frame << "\n";
+    return false;
+  }
+  return true;
+}
+
+// Compare two point clouds within physical bin-scale tolerances using a
+// one-to-one greedy nearest match.  Both clouds must match completely.
+bool compare_golden_points(const std::vector<Point> &got,
+                           const std::vector<GoldenPoint> &golden,
+                           const std::string &golden_path) {
+  // One range bin ~= c/(2B) = 0.0605 m; one UP/DOWN Doppler bin ~= 0.189 m/s;
+  // angle tolerance covers one 128-point FFT bin (~1.8 deg) with margin.
+  const double kRangeTolM = 0.0605;
+  const double kVelTolMps = 0.25;
+  const double kAngleTolDeg = 1.5;
+
+  struct MatchCand {
+    size_t got_idx;
+    size_t golden_idx;
+    double dist2;
+  };
+  std::vector<MatchCand> cands;
+  for (size_t i = 0; i < got.size(); ++i) {
+    for (size_t j = 0; j < golden.size(); ++j) {
+      const double dr = got[i].range_m - golden[j].range_m;
+      const double dv = got[i].velocity_mps - golden[j].velocity_mps;
+      const double da = got[i].angle_deg - golden[j].angle_deg;
+      if (std::fabs(dr) > kRangeTolM || std::fabs(dv) > kVelTolMps ||
+          std::fabs(da) > kAngleTolDeg)
+        continue;
+      const double nr = dr / kRangeTolM;
+      const double nv = dv / kVelTolMps;
+      const double na = da / kAngleTolDeg;
+      cands.push_back({i, j, nr * nr + nv * nv + na * na});
+    }
+  }
+  std::sort(cands.begin(), cands.end(),
+            [](const MatchCand &a, const MatchCand &b) {
+              if (a.dist2 != b.dist2)
+                return a.dist2 < b.dist2;
+              if (a.got_idx != b.got_idx)
+                return a.got_idx < b.got_idx;
+              return a.golden_idx < b.golden_idx;
+            });
+  std::vector<uint8_t> used_got(got.size(), 0);
+  std::vector<uint8_t> used_golden(golden.size(), 0);
+  size_t matched = 0;
+  for (const MatchCand &c : cands) {
+    if (used_got[c.got_idx] || used_golden[c.golden_idx])
+      continue;
+    used_got[c.got_idx] = 1;
+    used_golden[c.golden_idx] = 1;
+    ++matched;
+  }
+
+  const size_t missed_got = got.size() - matched;
+  const size_t missed_golden = golden.size() - matched;
+  std::cout << std::fixed << std::setprecision(4)
+            << "Golden input        : " << golden_path << " ("
+            << golden.size() << " points, frame 1)\n";
+  std::cout << "Golden match        : " << matched << "/" << got.size()
+            << " app points, " << matched << "/" << golden.size()
+            << " golden points within (" << kRangeTolM << " m, "
+            << kVelTolMps << " m/s, " << kAngleTolDeg << " deg)\n";
+
+  if (missed_got != 0 || missed_golden != 0) {
+    size_t shown = 0;
+    for (size_t i = 0; i < got.size() && shown < 5; ++i) {
+      if (!used_got[i]) {
+        std::cerr << "FAIL: unmatched app point: R=" << got[i].range_m
+                  << " v=" << got[i].velocity_mps
+                  << " ang=" << got[i].angle_deg << "\n";
+        ++shown;
+      }
+    }
+    shown = 0;
+    for (size_t j = 0; j < golden.size() && shown < 5; ++j) {
+      if (!used_golden[j]) {
+        std::cerr << "FAIL: uncovered golden point: R="
+                  << golden[j].range_m << " v=" << golden[j].velocity_mps
+                  << " ang=" << golden[j].angle_deg << "\n";
+        ++shown;
+      }
+    }
+    std::cerr << "FAIL: golden point-cloud comparison: " << missed_got
+              << " unmatched app point(s), " << missed_golden
+              << " uncovered golden point(s)\n";
+    return false;
+  }
+  return true;
+}
+
+bool test_linear_units() {
+  bool ok = true;
+
+  if (signed_bin(0, 2048) != 0 || signed_bin(1023, 2048) != 1023 ||
+      signed_bin(1024, 2048) != -1024 || signed_bin(2047, 2048) != -1) {
+    std::cerr << "FAIL: app signed_bin unit test\n";
+    ok = false;
+  }
+  if (shifted_pos(0) != 64 || shifted_pos(64) != 0 ||
+      shifted_pos(127) != 63 || shifted_pos(65) != 1) {
+    std::cerr << "FAIL: app shifted_pos unit test\n";
+    ok = false;
+  }
+
+  // Angle conversion: peak at raw bin 32 (signed +32) -> -30 deg.
+  {
+    std::vector<uint32_t> angle(thuppa::kAngleWritebackWords, 0);
+    auto set_power = [&](int raw, int re) {
+      uint32_t w = static_cast<uint32_t>(static_cast<uint16_t>(
+          static_cast<int16_t>(re)));
+      angle[thuppa::kAngleWbBufferUpOffset + raw] = w;
+    };
+    set_power(31, 0);
+    set_power(32, 100);
+    set_power(33, 0);
+    const double a0 = angle_from_raw_bin(
+        angle.data(), thuppa::kAngleWbBufferUpOffset, 0, 32);
+    if (std::fabs(a0 + 30.0) > 1e-9) {
+      std::cerr << "FAIL: app angle_from_raw_bin unit test (got " << a0
+                << ")\n";
+      ok = false;
+    }
+    // Parabolic interpolation with y1=50, y2=100, y3=25 -> delta=-0.1.
+    set_power(31, 0); // re=0 gives power 0; use im/other values instead
+    auto set_re = [&](int raw, int16_t re) {
+      angle[thuppa::kAngleWbBufferUpOffset + raw] =
+          static_cast<uint32_t>(static_cast<uint16_t>(re));
+    };
+    set_re(31, 0);
+    // power values: 50,100,25 cannot be exact integer squares; use 64,100,36
+    // (8^2,10^2,6^2): den=64-200+36=-100, delta=0.5*(64-36)/-100=-0.14.
+    set_re(31, 8);
+    set_re(32, 10);
+    set_re(33, 6);
+    const double a1 = angle_from_raw_bin(
+        angle.data(), thuppa::kAngleWbBufferUpOffset, 0, 32);
+    const double kc = 32.0 - 0.14;
+    const double exp1 =
+        -std::asin(2.0 * kc / 128.0) * 180.0 /
+        3.14159265358979323846;
+    if (std::fabs(a1 - exp1) > 1e-9) {
+      std::cerr << "FAIL: app angle parabolic unit test (got " << a1
+                << " exp " << exp1 << ")\n";
+      ok = false;
+    }
+  }
+
+  // Malformed pair count must throw before touching out-of-range entries.
+  {
+    std::vector<uint32_t> pair_bo(1, thuppa::kMaxStoredPairs + 1);
+    std::vector<uint32_t> angle(thuppa::kAngleWritebackWords, 0);
+    bool threw = false;
+    try {
+      reconstruct_point_cloud(pair_bo.data(), angle.data());
+    } catch (const std::runtime_error &) {
+      threw = true;
+    }
+    if (!threw) {
+      std::cerr << "FAIL: app malformed pair count unit test\n";
+      ok = false;
+    }
+  }
+
+  // Deterministic single-point reconstruction: pair (0,0), angle bin 0.
+  {
+    std::vector<uint32_t> pair_bo(thuppa::kPairsBufSize, 0);
+    std::vector<uint32_t> angle(thuppa::kAngleWritebackWords, 0);
+    pair_bo[0] = 1;
+    pair_bo[1] = 0; // up=0, down=0
+    float cost = 0.25f;
+    std::memcpy(&pair_bo[2], &cost, sizeof(cost));
+    const int re = 100;
+    const uint32_t w = static_cast<uint32_t>(
+        static_cast<uint16_t>(static_cast<int16_t>(re)));
+    angle[thuppa::kAngleWbBufferUpOffset + 0] = w;
+    angle[thuppa::kAngleWbBufferDownOffset + 0] = w;
+    angle[thuppa::kAngleWbMaskUpOffset + 0] = 1u << 0;
+    angle[thuppa::kAngleWbMaskDownOffset + 0] = 1u << 0;
+    const std::vector<Point> pts =
+        reconstruct_point_cloud(pair_bo.data(), angle.data());
+    if (pts.size() != 1 || pts[0].range_m != 0.0 ||
+        pts[0].velocity_mps != 0.0 ||
+        std::fabs(pts[0].angle_deg) > 1e-9 ||
+        std::fabs(pts[0].cost - 0.25) > 1e-9) {
+      std::cerr << "FAIL: app deterministic reconstruction unit test\n";
+      ok = false;
+    }
+  }
+
+  if (ok)
+    std::cout << "PASS: app linear unit tests\n";
+  return ok;
+}
+
 } // namespace
 
 int main(int argc, char **argv) {
   std::string pair_mm_path;
   std::string angle_wb_path;
+  std::string golden_path;
   std::string out_dir = "app_component/tb/out";
   std::string cli_app;
 
@@ -486,6 +724,8 @@ int main(int argc, char **argv) {
     pair_mm_path = env;
   if (const char *env = std::getenv("THUPPA_APP_ANGLE_WB"))
     angle_wb_path = env;
+  if (const char *env = std::getenv("THUPPA_GOLDEN_BIN"))
+    golden_path = env;
 
   for (int i = 1; i < argc; ++i) {
     const std::string arg = argv[i];
@@ -493,6 +733,8 @@ int main(int argc, char **argv) {
       pair_mm_path = argv[++i];
     } else if (arg == "--angle-wb" && i + 1 < argc) {
       angle_wb_path = argv[++i];
+    } else if (arg == "--golden-bin" && i + 1 < argc) {
+      golden_path = argv[++i];
     } else if (arg == "--out-dir" && i + 1 < argc) {
       out_dir = argv[++i];
     } else if (arg == "--cli-app" && i + 1 < argc) {
@@ -501,7 +743,8 @@ int main(int argc, char **argv) {
       std::cerr
           << "usage: " << argv[0]
           << " [--pair-mm mm_f1.txt] [--angle-wb writeback_f1.bin]"
-             " [--out-dir dir] [--cli-app app_nohw]\n";
+             " [--golden-bin golden.bin] [--out-dir dir]"
+             " [--cli-app app_nohw]\n";
       return 0;
     } else {
       std::cerr << "ERROR: unknown argument: " << arg << "\n";
@@ -509,6 +752,21 @@ int main(int argc, char **argv) {
     }
   }
 
+  if (!test_linear_units())
+    return 1;
+
+  if (golden_path.empty()) {
+    golden_path = find_existing({
+        "RangeFFTComponent/tb/golden.bin",
+        "../../RangeFFTComponent/tb/golden.bin",
+        "../RangeFFTComponent/tb/golden.bin",
+    });
+  }
+  if (golden_path.empty()) {
+    std::cerr << "ERROR: cannot locate RangeFFTComponent/tb/golden.bin; "
+                 "run RangeFFTComponent/tb/adc_synth.m or pass --golden-bin\n";
+    return 2;
+  }
   if (pair_mm_path.empty()) {
     pair_mm_path = find_existing({
         "PairProcessorComponent/tb/out/mm_f1.txt",
@@ -541,6 +799,9 @@ int main(int argc, char **argv) {
   std::vector<uint32_t> angle_words;
   if (!read_angle_writeback(angle_wb_path, angle_words))
     return 1;
+  std::vector<GoldenPoint> golden_points;
+  if (!read_golden_points(golden_path, 1, golden_points))
+    return 1;
 
   std::error_code ec;
   std::filesystem::create_directories(out_dir, ec);
@@ -567,6 +828,8 @@ int main(int argc, char **argv) {
             << " accepted pairs)\n";
   std::cout << "AngleFFT input      : " << angle_wb_path << " ("
             << angle_words.size() << " words)\n";
+  std::cout << "Golden input        : " << golden_path << " ("
+            << golden_points.size() << " frame-1 points)\n";
 
   if (pairs.empty()) {
     std::cerr << "FAIL: PairProcessor output contains no accepted pairs\n";
@@ -600,6 +863,9 @@ int main(int argc, char **argv) {
             << pairs.size() << "\n";
   std::cout << "reconstructed points: " << got.size()
             << " (matches independent reference)\n";
+
+  if (!compare_golden_points(got, golden_points, golden_path))
+    return 1;
 
   if (!cli_app.empty()) {
     const std::string csv_path =

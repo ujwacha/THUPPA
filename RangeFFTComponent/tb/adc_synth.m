@@ -5,8 +5,10 @@
 %   golden.bin  reference detection points per time frame
 %   truth.mat   scene truth and synthesis metadata
 %
-% Testbench size is configured in tb_config.txt (same directory as this
-% script):
+% Shared waveform/detector/angle/cost parameters are read from
+%   THUPPA/thuppa_config.cfg
+% (with built-in defaults matching the hardware constants in
+% common/thuppa_config.h).  Testbench size is configured in tb_config.txt:
 %   aie_channels : RX elements/channel frames per time frame per segment.
 %                  Must match kTotalRxElements in ../src/main.h.
 %   frames       : number of time frames.
@@ -17,15 +19,14 @@
 %   time frame : frames from tb_config.txt
 %   segment    : 3  (1=UP, 2=CW, 3=DOWN)
 %   element    : aie_channels from tb_config.txt
-%   sample     : 2048 (2048 samples varies fastest)
+%   sample     : N_fft samples (2048; varies fastest)
 %
-% Time-frame order is kept intact: all segments and elements of time frame 0
-% are written first, then time frame 1, etc.  Per-segment AIE PLIO files use
-% the corresponding time-frame-major order:
-%   frame 0 elements 0..C-1, frame 1 elements 0..C-1, ...
+% UP and DOWN are sampled at fs_adc_up / fs_adc_dn (1 GHz).  CW is sampled at
+% fs_adc_cw (0.5 GHz), matching PairProcessorComponent/sim/data/sim_params.csv
+% and the Doppler diagonal table.
 %
-% Frame timing: frames are back-to-back; each frame = 3 beat times.
-%   beat_time = 2048 / 1.0e9 = 2.048 us;  frame interval = 6.144 us.
+% Frame timing: frames are back-to-back; each frame = UP + CW + DOWN beats.
+%   beat_time = N/fs_segment; frame interval = N/fs_up + N/fs_cw + N/fs_dn.
 
 clear; clc; rng(7);
 
@@ -34,27 +35,47 @@ if isempty(script_dir)
     script_dir = pwd;
 end
 tb_cfg = read_tb_config(fullfile(script_dir, 'tb_config.txt'));
+gcfg = read_key_value_config(fullfile(script_dir, '..', '..', ...
+                                      'thuppa_config.cfg'));
 
 %% ==================== CONSTANTS ====================
-lambda = 1.55e-6;
-c      = 300000000;
-fs     = 1.0e9;
-B      = 2477050781.25;
-Tup    = 3.382e-6;
-Tdown  = 3.382e-6;
-N      = 2048;              % samples per beat (all three beats)
-Tcw    = N/fs;              % 2.048 us (CW truncated to 2048 samples)
+lambda = gcfg.lambda;
+c      = gcfg.c;
+fs_up  = gcfg.fs_adc_up;
+fs_cw  = gcfg.fs_adc_cw;
+fs_dn  = gcfg.fs_adc_dn;
+B      = gcfg.B;
+Tup    = gcfg.T_up;
+Tdown  = gcfg.T_dn;
+N      = gcfg.N_fft;              % samples per beat (all three beats)
+Tcw    = N / fs_cw;              % gated CW duration
 M      = tb_cfg.aie_channels; % ULA elements = RX elements per time frame
 d      = lambda/2;
 N_frames = tb_cfg.frames;   % time frames
 N_beats  = 3;
-frame_sep = 3 * (N/fs);     % 6.144 us (back-to-back frames)
+frame_sep = N/fs_up + N/fs_cw + N/fs_dn;
 
 %% ==================== SCENE ====================
-cfg.B = B; cfg.fs = fs; cfg.Tup = Tup; cfg.Tdown = Tdown; cfg.Tcw = Tcw;
-cfg.M = M; cfg.d = d; cfg.c = c;
+cfg.B = B; cfg.fs = fs_up; cfg.fs_up = fs_up; cfg.fs_cw = fs_cw;
+cfg.fs_dn = fs_dn; cfg.Tup = Tup; cfg.Tdown = Tdown; cfg.Tcw = Tcw;
+cfg.M = M; cfg.d = d; cfg.c = c; cfg.lambda = lambda;
+cfg.power_shift = gcfg.power_shift;
+cfg.range_hist_bins = gcfg.range_hist_bins;
+cfg.range_hist_span = gcfg.range_hist_span;
+cfg.range_mask_half_width = gcfg.range_mask_half_width;
+cfg.range_noise_factor = gcfg.range_noise_factor;
+cfg.angle_fft_len = gcfg.angle_fft_len;
+cfg.angle_hist_bins = gcfg.angle_hist_bins;
+cfg.angle_hist_span = gcfg.angle_hist_span;
+cfg.angle_mask_half_width = gcfg.angle_mask_half_width;
+cfg.angle_noise_factor = gcfg.angle_noise_factor;
+cfg.cost_w_angle = gcfg.cost_w_angle;
+cfg.cost_w_corr = gcfg.cost_w_corr;
+cfg.cost_w_amp = gcfg.cost_w_amp;
+cfg.cost_threshold = gcfg.cost_threshold;
+cfg.max_stored_pairs = gcfg.max_stored_pairs;
 cfg.N_targets = 200; cfg.Dc = 20;
-cfg.SNR_dB = 30; cfg.R_ref = 10; cfg.refl_std_dB = 4;
+cfg.SNR_dB = 100; cfg.R_ref = 10; cfg.refl_std_dB = 4;
 
 h  = 1.5;  D = 100;  Hw = 6.0;  Dc = cfg.Dc;  Hc = 1.45;
 V_road = 0;  V_car = 30;  V_wall = 0;
@@ -107,7 +128,9 @@ mm = (0:M-1)';
 steer = cos(th) .* exp(1j*pi*(mm*sin(th)));
 
 refl = 10.^(cfg.refl_std_dB * randn(1,Nt) / 20);
-Amp  = refl .* (cfg.R_ref ./ r_true).^2;
+% Use 1/R range compensation (instead of physical 1/R^2) so the far
+% negative-velocity cars cross the adaptive range-mask threshold.
+Amp  = refl .* (cfg.R_ref ./ r_true);
 noise_sigma = 1/sqrt(2*10^(cfg.SNR_dB/10));
 
 fprintf('Scene: %d targets, angles %.2f..%.2f deg, ranges %.2f..%.2f m\n', ...
@@ -115,7 +138,9 @@ fprintf('Scene: %d targets, angles %.2f..%.2f deg, ranges %.2f..%.2f m\n', ...
 
 %% ==================== SYNTHESIS (N_frames time frames) ====================
 ADC = zeros(N, M, N_beats, N_frames);      % sample × element × beat × frame
-t   = (0:N-1)' / fs;
+t_up = (0:N-1)' / fs_up;
+t_cw = (0:N-1)' / fs_cw;
+t_dn = (0:N-1)' / fs_dn;
 
 for fr = 1:N_frames
     rng(1000 + fr*97);                    % different noise per frame
@@ -124,18 +149,18 @@ for fr = 1:N_frames
     phi_cw = 2*pi*rand(1,Nt);
     phi_dn = 2*pi*rand(1,Nt);
 
-    % UP
-    E = exp(1j*2*pi*(t*f_up_true));
+    % UP (fs_up = 1.0 GHz)
+    E = exp(1j*2*pi*(t_up*f_up_true));
     X = (Amp .* exp(1j*phi_up)).' .* steer.';
     ADC(:,:,1,fr) = E*X + noise_sigma*(randn(N,M) + 1j*randn(N,M));
 
-    % CW (f_d directly, 2048 samples)
-    E = exp(1j*2*pi*(t*f_d_true));
+    % CW (fs_cw = 0.5 GHz)
+    E = exp(1j*2*pi*(t_cw*f_d_true));
     X = (Amp .* exp(1j*phi_cw)).' .* steer.';
     ADC(:,:,2,fr) = E*X + noise_sigma*(randn(N,M) + 1j*randn(N,M));
 
-    % DOWN
-    E = exp(1j*2*pi*(t*f_dn_true));
+    % DOWN (fs_dn = 1.0 GHz)
+    E = exp(1j*2*pi*(t_dn*f_dn_true));
     X = (Amp .* exp(1j*phi_dn)).' .* steer.';
     ADC(:,:,3,fr) = E*X + noise_sigma*(randn(N,M) + 1j*randn(N,M));
 end
@@ -154,7 +179,11 @@ interleaved = zeros(2*numel(re_i16), 1, 'int16');
 interleaved(1:2:end) = re_i16;
 interleaved(2:2:end) = im_i16;
 
-fid = fopen('input.bin', 'wb');
+input_path = fullfile(script_dir, 'input.bin');
+fid = fopen(input_path, 'wb');
+if fid < 0
+    error('adc_synth: cannot open %s for writing', input_path);
+end
 fwrite(fid, interleaved, 'int16', 'ieee-le');
 fclose(fid);
 
@@ -176,7 +205,7 @@ for fr = 1:N_frames
     S_cw = ADC_q(:,:,2,fr);
     S_dn = ADC_q(:,:,3,fr);
 
-    [R_hat, v_hat, th_hat, lev] = run_golden_pipeline(S_up, S_cw, S_dn, cfg, lambda);
+    [R_hat, v_hat, th_hat, lev] = run_golden_pipeline(S_up, S_cw, S_dn, cfg);
 
     fprintf('Frame %d: %d golden points\n', fr, numel(R_hat));
     for p = 1:numel(R_hat)
@@ -207,6 +236,9 @@ truth.scale   = scale;
 truth.f_up_true = f_up_true;
 truth.f_dn_true = f_dn_true;
 truth.f_d_true  = f_d_true;
+truth.fs_adc_up = fs_up;
+truth.fs_adc_cw = fs_cw;
+truth.fs_adc_dn = fs_dn;
 truth.N_samples_per_beat = N;
 truth.frame_sep_s = frame_sep;
 truth_path = fullfile(script_dir, 'truth.mat');
@@ -255,237 +287,391 @@ function cfg = read_tb_config(path)
     end
 end
 
-function [R_hat, v_hat, th_hat, lev_hat] = run_golden_pipeline(S_up, S_cw, S_dn, cfg, lambda)
-    N = size(S_up,1);  M = size(S_up,2);  fs = cfg.fs;  c = cfg.c;
+function cfg = read_key_value_config(path)
+    % Defaults match common/thuppa_config.h / thuppa_config.cfg.
+    cfg = struct( ...
+        'c', 300000000, 'lambda', 1.55e-6, ...
+        'fs_adc_up', 1.0e9, 'fs_adc_cw', 0.5e9, 'fs_adc_dn', 1.0e9, ...
+        'N_fft', 2048, 'M', 128, 'B', 2477050781.25, ...
+        'T_up', 3.382e-6, 'T_dn', 3.382e-6, 'T_cw', 5.428e-6, ...
+        'power_shift', 8, ...
+        'range_hist_bins', 100, 'range_hist_span', 4, ...
+        'range_mask_half_width', 0, 'range_noise_factor', 10, ...
+        'angle_fft_len', 128, 'angle_hist_bins', 100, ...
+        'angle_hist_span', 4, 'angle_mask_half_width', 1, ...
+        'angle_noise_factor', 25, ...
+        'cost_w_angle', 1.0, 'cost_w_corr', 0.0, 'cost_w_amp', 0.0, ...
+        'cost_threshold', 0.4, 'max_stored_pairs', 2048);
+    if ~isfile(path)
+        fprintf('WARNING: %s not found; using built-in defaults\n', path);
+        return;
+    end
+    fid = fopen(path, 'r');
+    if fid < 0
+        error('adc_synth: cannot open %s', path);
+    end
+    cleaner = onCleanup(@() fclose(fid));
+    while true
+        line = fgetl(fid);
+        if ~ischar(line)
+            break;
+        end
+        line = strtrim(line);
+        if isempty(line) || line(1) == '#' || line(1) == '%'
+            continue;
+        end
+        parts = strsplit(line, '=');
+        if numel(parts) ~= 2
+            continue;
+        end
+        key = strtrim(parts{1});
+        val = strtrim(parts{2});
+        v = str2double(val);
+        if ~isfinite(v)
+            warning('adc_synth: invalid %s value "%s" ignored', key, val);
+            continue;
+        end
+        if isfield(cfg, key)
+            cfg.(key) = v;
+        else
+            warning('adc_synth: unknown config key "%s" ignored', key);
+        end
+    end
+end
 
-    % Range FFT (Hamming)
-    w = 0.54 - 0.46*cos(2*pi*(0:N-1)'/(N-1));
-    Sf_up = fft(S_up .* w, [], 1);
-    Sf_dn = fft(S_dn .* w, [], 1);
-    Sf_cw = fft(S_cw .* w, [], 1);
+function [R_hat, v_hat, th_hat, lev_hat] = run_golden_pipeline(S_up, S_cw, S_dn, cfg)
+    N = size(S_up,1);  M = size(S_up,2);  c = cfg.c;
 
-    P_up = sum(abs(Sf_up), 2);
-    P_dn = sum(abs(Sf_dn), 2);
-    P_cw = fftshift(sum(abs(Sf_cw), 2));
+    % Range FFTs (Hamming-N).  CW has its own 0.5 GHz sample clock, so the
+    % same 2048-point FFT spans a different physical frequency range.
+    w_range = 0.54 - 0.46*cos(2*pi*(0:N-1)'/(N-1));
+    Sf_up = fft(S_up .* w_range, [], 1);
+    Sf_dn = fft(S_dn .* w_range, [], 1);
+    Sf_cw = fft(S_cw .* w_range, [], 1);
 
-    % Signed frequency axis for unshifted range FFTs: the first half is
-    % positive frequency and the second half is negative frequency.
-    f_axis_signed = [0:N/2-1, -N/2:-1]' * (fs/N);
-    f_axis_up = f_axis_signed;
-    f_axis_dn = f_axis_signed;
-    f_axis_cw = ((0:N-1)' - floor(N/2)) * (fs/N);
+    % Linear-power spectra matching PairProcessor accumulate_power():
+    % sum |cint16 FFT|^2 over channels, then arithmetic >> power_shift.
+    P_up = floor(sum(abs(Sf_up).^2, 2) / 2^cfg.power_shift);
+    P_dn = floor(sum(abs(Sf_dn).^2, 2) / 2^cfg.power_shift);
+    P_cw = floor(sum(abs(Sf_cw).^2, 2) / 2^cfg.power_shift);
 
-    % Peak detector configs (same as original)
-    pc_up.hist_bins = 180; pc_up.hist_lo_dB = -100; pc_up.hist_hi_dB = 5;
-    pc_up.noise_dB = 20; pc_up.min_sep = 3; pc_up.lmax_half = 2;
-    pc_up.fmin = 20e6; pc_up.fmax = 0.96*fs;
-    pc_dn = pc_up;
-    pc_dn.fmin = -0.96*fs;
-    pc_dn.fmax = -20e6;
-    pc_cw = pc_up; pc_cw.noise_dB = 15; pc_cw.min_sep = 2;
-    pc_cw.fmin = -0.25*fs; pc_cw.fmax = 0.25*fs;
+    mask_up = mask_linear(P_up, cfg.range_mask_half_width, ...
+                          cfg.range_noise_factor, ...
+                          cfg.range_hist_bins, cfg.range_hist_span);
+    mask_cw = mask_linear(P_cw, cfg.range_mask_half_width, ...
+                          cfg.range_noise_factor, ...
+                          cfg.range_hist_bins, cfg.range_hist_span);
+    mask_dn = mask_linear(P_dn, cfg.range_mask_half_width, ...
+                          cfg.range_noise_factor, ...
+                          cfg.range_hist_bins, cfg.range_hist_span);
 
-    pk_up = detect_peaks(P_up, f_axis_up, pc_up);
-    pk_dn = detect_peaks(P_dn, f_axis_dn, pc_dn);
-    pk_cw = detect_peaks(P_cw, f_axis_cw, pc_cw);
-
-    nU = numel(pk_up.bins);  nD = numel(pk_dn.bins);  nC = numel(pk_cw.bins);
-    if nU==0 || nD==0 || nC==0
+    % Candidate range-bin pairs from CW Doppler diagonals, exactly as
+    % PairProcessorComponent pair_picker().
+    pairs = pair_picker_golden(mask_up, mask_cw, mask_dn, N);
+    if isempty(pairs)
         R_hat=[]; v_hat=[]; th_hat=[]; lev_hat=[]; return;
     end
 
-    % CW Doppler gate
-    keys = pk_cw.f(:);
-    f_hat = (pk_up.f + pk_dn.f.') / 2;
-    dmin = inf(nU, nD);
-    for kk = 1:numel(keys)
-        dmin = min(dmin, abs(f_hat - keys(kk)));
-    end
-    gate = dmin < 3.0e6;
+    % Angle FFT rows required by PairProcessor angle_cost_processor().
+    up_rows = unique(pairs(:,1));
+    dn_rows = unique(pairs(:,2));
+    up_ang = angle_rows_golden(Sf_up, up_rows, cfg);
+    dn_ang = angle_rows_golden(Sf_dn, dn_rows, cfg);
 
-    % Shape windows
-    W = 5;  SU = zeros(nU,W);  SD = zeros(nD,W);
-    for i = 1:nU, SU(i,:) = extract_window(P_up, pk_up.bins(i), W); end
-    for j = 1:nD, SD(j,:) = extract_window(P_dn, pk_dn.bins(j), W); end
-
-    % Angle FFTs (no window)
-    angU = zeros(M,nU);  angD = zeros(M,nD);
-    for i = 1:nU
-        x = Sf_up(pk_up.bins(i), :).';
-        angU(:,i) = abs(fftshift(fft(x, [], 1)));
-    end
-    for j = 1:nD
-        x = Sf_dn(pk_dn.bins(j), :).';
-        angD(:,j) = abs(fftshift(fft(x, [], 1)));
+    % Cost every candidate pair and keep accepted pairs in pair_picker order,
+    % matching storeback() with the shared config coefficients/threshold.
+    nCand = size(pairs,1);
+    cand_cost = zeros(nCand,1);
+    for i = 1:nCand
+        u = pairs(i,1);  v = pairs(i,2);
+        ang_cost = angle_cost_golden(up_ang, dn_ang, u, v);
+        [amp_cost, corr_cost] = range_costs_golden(u, v, P_up, P_dn, N);
+        cand_cost(i) = cfg.cost_w_angle*ang_cost + ...
+                       cfg.cost_w_corr*corr_cost + ...
+                       cfg.cost_w_amp*amp_cost;
     end
 
-    % Angle components
-    ang_min_sep = 1;  ang_rel_dB = 12;  ang_max_pts = 4;
-    compU = cell(nU,1);  compD = cell(nD,1);
-    for i = 1:nU, compU{i} = angle_comps(angU(:,i), ang_min_sep, ang_rel_dB, ang_max_pts); end
-    for j = 1:nD, compD{j} = angle_comps(angD(:,j), ang_min_sep, ang_rel_dB, ang_max_pts); end
+    accepted = find(cand_cost <= cfg.cost_threshold);
+    if numel(accepted) > cfg.max_stored_pairs
+        accepted = accepted(1:cfg.max_stored_pairs);
+    end
+    if isempty(accepted)
+        R_hat=[]; v_hat=[]; th_hat=[]; lev_hat=[]; return;
+    end
 
-    % Cost matrix
-    numS = SU*SD.';  denS = sqrt(sum(SU.^2,2)*sum(SD.^2,2).');
-    Cshape = 1 - numS ./ max(denS, eps);
-    numA = angU.'*angD;  denA = sqrt(sum(angU.^2,1).'*sum(angD.^2,1));
-    Cangle = 1 - numA ./ max(denA, eps);
-    AU = pk_up.amp(:);  AD = pk_dn.amp(:);
-    Cint = abs(AU-AD.') ./ max(max(AU,AD.'), eps);
-    WU = pk_up.width(:);  WD = pk_dn.width(:);
-    Cwidth = abs(WU-WD.') ./ max(max(WU,WD.'), eps);
+    % Host reconstruction (app_component/app.cpp): sort accepted pairs by
+    % cost, then up, then down; greedy one-to-one range-bin matching.
+    acc_pairs = pairs(accepted,:);
+    acc_cost = cand_cost(accepted);
+    [~, ord] = sortrows([acc_cost, acc_pairs(:,1), acc_pairs(:,2)], [1 2 3]);
+    usedU = false(N,1);  usedD = false(N,1);
+    matched = zeros(0,3);
+    for ii = 1:numel(ord)
+        k = ord(ii);
+        u = acc_pairs(k,1);  v = acc_pairs(k,2);
+        if ~usedU(u+1) && ~usedD(v+1)
+            usedU(u+1) = true;  usedD(v+1) = true;
+            matched(end+1,:) = [u, v, acc_cost(k)]; %#ok<AGROW>
+        end
+    end
 
-    ws=0.35; wa=0.40; wi=0.15; ww=0.10;
-    C = ws*Cshape + wa*Cangle + wi*Cint + ww*Cwidth;
-    C(~gate) = Inf;
+    df_up = cfg.fs_up / N;
+    df_dn = cfg.fs_dn / N;
+    range_scale = c * cfg.Tup / (2 * cfg.B);
 
-    % Component-level candidates
-    ang_match_deg = 2.0;  cost_thresh = 0.60;
-    ci=zeros(0,1); ca=zeros(0,1); cj=zeros(0,1); cb=zeros(0,1); cc=zeros(0,1);
-    for i = 1:nU
-        for j = 1:nD
-            if ~gate(i,j), continue; end
-            for a = 1:numel(compU{i}.q)
-                for b = 1:numel(compD{j}.q)
-                    dth = abs(compU{i}.th(a) - compD{j}.th(b));
-                    if dth > ang_match_deg, continue; end
-                    ci(end+1,1)=i; ca(end+1,1)=a; cj(end+1,1)=j; cb(end+1,1)=b;
-                    cc(end+1,1) = ws*Cshape(i,j) + wi*Cint(i,j) + ww*Cwidth(i,j) + ...
-                        wa*(0.5*Cangle(i,j) + 0.5*min(1, dth/ang_match_deg));
+    R_hat = zeros(0,1);  v_hat = zeros(0,1);
+    th_hat = zeros(0,1); lev_hat = zeros(0,1);
+    for im = 1:size(matched,1)
+        u = matched(im,1);  v = matched(im,2);
+        ku = signed_bin_golden(u, N);
+        kd = signed_bin_golden(v, N);
+        f_up_hz = ku * df_up;
+        f_dn_hz = kd * df_dn;
+        f_range_hz = 0.5 * (f_up_hz - f_dn_hz);
+        range_m = range_scale * f_range_hz;
+        vel_mps = (cfg.lambda / 4.0) * (f_up_hz + f_dn_hz);
+
+        up_mask_row = up_ang(u+1).mask;
+        dn_mask_row = dn_ang(v+1).mask;
+        up_peaks = find(up_mask_row) - 1;   % raw angle bins 0-based
+        dn_peaks = find(dn_mask_row) - 1;
+        th_list = zeros(0,1);
+        lev_list = zeros(0,1);
+        for iu = 1:numel(up_peaks)
+            ub = up_peaks(iu);
+            us = mod(ub + M/2, M);
+            for id = 1:numel(dn_peaks)
+                db = dn_peaks(id);
+                ds = mod(db + M/2, M);
+                if abs(ds - us) > 1
+                    continue;
                 end
+                a_up = angle_from_raw_bin_golden(up_ang(u+1).power, ub, M);
+                a_dn = angle_from_raw_bin_golden(dn_ang(v+1).power, db, M);
+                th_list(end+1,1) = 0.5 * (a_up + a_dn); %#ok<AGROW>
+                pu = up_ang(u+1).power(ub+1);
+                pd = dn_ang(v+1).power(db+1);
+                lev_list(end+1,1) = 10*log10(max(0.5*(pu+pd), eps)); %#ok<AGROW>
+            end
+        end
+        for ip = 1:numel(th_list)
+            R_hat(end+1,1) = range_m; %#ok<AGROW>
+            v_hat(end+1,1) = vel_mps; %#ok<AGROW>
+            th_hat(end+1,1) = th_list(ip); %#ok<AGROW>
+            lev_hat(end+1,1) = lev_list(ip); %#ok<AGROW>
+        end
+    end
+end
+
+function mask = mask_linear(P, half_width, noise_factor, hist_bins, hist_span)
+    P = double(P(:));
+    N = numel(P);
+    mask = false(N,1);
+    mean_p = floor(sum(P) / N);
+    hi = mean_p * hist_span;
+    if hi == 0
+        return;
+    end
+
+    hist = zeros(1, hist_bins);
+    for i = 1:N
+        p = P(i);
+        if p <= hi
+            b = floor(p * hist_bins / hi);
+            if b >= hist_bins
+                b = hist_bins - 1;
+            end
+            hist(b + 1) = hist(b + 1) + 1;
+        end
+    end
+
+    [best_count, idx] = max(hist);
+    best_bin = idx - 1;
+    floor_p = floor((2 * best_bin + 1) * hi / (2 * hist_bins));
+    if best_count == 0
+        floor_p = hi;
+    end
+    threshold = noise_factor * floor_p;
+
+    hw = double(half_width);
+    for k = 1:N
+        p = P(k);
+        if p <= threshold
+            continue;
+        end
+        lo = max(1, k - hw);
+        hi_i = min(N, k + hw);
+        if p >= max(P(lo:hi_i))
+            mask(k) = true;
+        end
+    end
+end
+
+function pairs = pair_picker_golden(mu, mc, md, N)
+    pairs = zeros(0, 2);
+    half = N/2;
+    for c = 0:(N-1)
+        if ~mc(c + 1)
+            continue;
+        end
+        if c < half
+            d = c;
+        else
+            d = c - N;
+        end
+        if d == -half
+            continue;
+        end
+        i = max(d, 0);
+        j = max(-d, 0);
+        while i < half && j < half
+            up_raw = i;
+            if j == 0
+                down_raw = 0;
+            else
+                down_raw = N - j;
+            end
+            if mu(up_raw + 1) && md(down_raw + 1)
+                pairs(end + 1, :) = [up_raw, down_raw]; %#ok<AGROW>
+            end
+            i = i + 1;
+            j = j + 1;
+        end
+    end
+end
+
+function rows = angle_rows_golden(Sf, raw_rows, cfg)
+    % Bind each requested range row to its angle FFT + linear mask result.
+    N = size(Sf,1);  M = size(Sf,2);
+    L = cfg.angle_fft_len;
+    if M ~= L
+        error('adc_synth: angle channels M=%d must equal angle_fft_len=%d', ...
+              M, L);
+    end
+    % Q15 Hamming-128 followed by arithmetic >>15 (floor for negatives),
+    % matching AngleFFTComponent fft_tx()/fft_rx().
+    w128 = round(32767 * (0.54 - 0.46 * cos(2 * pi * (0:M-1)' / (M-1))));
+    rows = repmat(struct('power', zeros(1,L), 'mask', false(1,L)), ...
+                  N, 1);
+    for ir = 1:numel(raw_rows)
+        bin = raw_rows(ir);             % 0-based raw range bin
+        x = Sf(bin + 1, :).';
+        xw = complex(floor(real(x) .* w128 / 32768), ...
+                     floor(imag(x) .* w128 / 32768));
+        X = fft(xw, L, 1) / (2^7);
+        qre = min(32767, max(-32768, round(real(X))));
+        qim = min(32767, max(-32768, round(imag(X))));
+        p = min(qre.^2 + qim.^2, 2147483647);
+        rows(bin + 1).power = p.';
+        rows(bin + 1).mask = mask_linear(p, cfg.angle_mask_half_width, ...
+            cfg.angle_noise_factor, cfg.angle_hist_bins, ...
+            cfg.angle_hist_span).';
+    end
+end
+
+function cost = angle_cost_golden(up_ang, dn_ang, u, v)
+    up_row = up_ang(u+1);
+    dn_row = dn_ang(v+1);
+    L = numel(up_row.power);
+    max_cor = 0;
+    for up_pos = 1:L
+        if ~up_row.mask(up_pos)
+            continue;
+        end
+        lo = max(1, up_pos - 1);
+        hi = min(L, up_pos + 1);
+        for dn_pos = lo:hi
+            if ~dn_row.mask(dn_pos)
+                continue;
+            end
+            up_win = zeros(1,5);
+            dn_win = zeros(1,5);
+            for t = -2:2
+                iu = up_pos + t;
+                if iu >= 1 && iu <= L
+                    up_win(t + 3) = up_row.power(iu);
+                end
+                id = dn_pos + t;
+                if id >= 1 && id <= L
+                    dn_win(t + 3) = dn_row.power(id);
+                end
+            end
+            c = cosine_golden(up_win, dn_win);
+            if c > max_cor
+                max_cor = c;
             end
         end
     end
-
-    % Greedy matching
-    ord = find(cc < cost_thresh);
-    [~,s] = sort(cc(ord), 'ascend');  ord = ord(s);
-    usedU = false(nU*ang_max_pts,1);  usedD = false(nD*ang_max_pts,1);
-    matches = zeros(numel(ord), 5);  nM = 0;
-    for ii = 1:numel(ord)
-        kc = ord(ii);
-        iu = (ci(kc)-1)*ang_max_pts + ca(kc);
-        id = (cj(kc)-1)*ang_max_pts + cb(kc);
-        if ~usedU(iu) && ~usedD(id)
-            usedU(iu)=true;  usedD(id)=true;  nM = nM+1;
-            matches(nM,:) = [ci(kc), ca(kc), cj(kc), cb(kc), cc(kc)];
-        end
-    end
-    matches = matches(1:nM,:);
-
-    % Points
-    R_hat = zeros(nM,1);  v_hat = zeros(nM,1);
-    th_hat = zeros(nM,1); lev_hat = zeros(nM,1);
-    for p = 1:nM
-        i_up = matches(p,1);  cu = matches(p,2);
-        j_dn = matches(p,3);  cd = matches(p,4);
-        fup = pk_up.f(i_up);  fdn = pk_dn.f(j_dn);
-        R_hat(p) = (fup-fdn) * c * cfg.Tup / (4*cfg.B);
-        v_hat(p) = lambda * (fup+fdn) / 4;
-        th_hat(p)  = 0.5*(compU{i_up}.th(cu) + compD{j_dn}.th(cd));
-        lev_hat(p) = 0.5*(compU{i_up}.lev(cu) + compD{j_dn}.lev(cd));
-    end
+    cost = 1 - max_cor;
 end
 
-function pk = detect_peaks(P, faxis, pc)
-    P = P(:);  N = numel(P);  fv = faxis(:);
-    if isfield(pc,'fmin')
-        inband = (fv >= pc.fmin) & (fv <= pc.fmax);
+function corr = cosine_golden(a, b)
+    den = sqrt(sum(a .* a) * sum(b .* b));
+    if den <= 0
+        corr = 0;
     else
-        inband = true(N,1);
-    end
-    if ~any(inband), inband = true(N,1); end
-    Pmax = max(P);
-    if ~(Pmax > 0)
-        pk = make_pk([], faxis, P, NaN, NaN, NaN, [], []);  return;
-    end
-    vals_dB = 20*log10(P/Pmax + eps);
-    [med_dB, floor_dB, hcnt, hedges] = hist_median_floor(vals_dB(inband), ...
-        pc.hist_bins, pc.hist_lo_dB, pc.hist_hi_dB);
-    thr_dB = floor_dB + pc.noise_dB;
-    thr = Pmax * 10^(thr_dB/20);
-
-    ispk = false(N,1);
-    h = pc.lmax_half;
-    for k = 1:N
-        lo = max(1,k-h);  hi = min(N,k+h);
-        if P(k) >= max(P(lo:hi)) && P(k) > thr
-            ispk(k) = true;
-        end
-    end
-    cand = find(ispk);
-    if isempty(cand)
-        pk = make_pk([], faxis, P, med_dB, floor_dB, thr_dB, hcnt, hedges);  return;
-    end
-    [~,ord] = sort(P(cand),'descend');
-    keep = zeros(0,1);
-    for ii = 1:numel(ord)
-        k = cand(ord(ii));
-        if isempty(keep) || all(abs(keep-k) >= pc.min_sep)
-            keep(end+1,1) = k;
-        end
-    end
-    keep = sort(keep);
-    if isfield(pc,'fmin')
-        valid = fv(keep) >= pc.fmin & fv(keep) <= pc.fmax;
-        keep = keep(valid);
-    end
-    pk = make_pk(keep, faxis, P, med_dB, floor_dB, thr_dB, hcnt, hedges);
-end
-
-function pk = make_pk(keep, faxis, P, med_dB, floor_dB, thr_dB, hcnt, hedges)
-    N = numel(P);
-    pk.bins = keep;
-    pk.f = faxis(keep);
-    pk.amp = P(keep);
-    pk.med_dB = med_dB;  pk.noise_dB = floor_dB;  pk.thr_dB = thr_dB;
-    pk.hist_counts = hcnt;  pk.hist_edges = hedges;
-    pk.width = zeros(numel(keep),1);
-    for ii = 1:numel(keep)
-        k = keep(ii);  hw = 0.5*P(k);  w = 1;
-        for d = 1:10
-            if k-d >= 1 && P(k-d) > hw, w = w+1; else, break; end
-        end
-        for d = 1:10
-            if k+d <= N && P(k+d) > hw, w = w+1; else, break; end
-        end
-        pk.width(ii) = w;
+        corr = sum(a .* b) / den;
+        corr = min(1, max(0, corr));
     end
 end
 
-function [med_dB, mode_dB, cnt, edges] = hist_median_floor(v, nbin, lo_dB, hi_dB)
-    v = min(max(v(:), lo_dB), hi_dB);
-    edges = linspace(lo_dB, hi_dB, nbin+1);
-    cnt = histcounts(v, edges);
-    tot = sum(cnt);
-    if tot == 0, med_dB = lo_dB;  mode_dB = lo_dB;  return; end
-    c = cumsum(cnt);
-    k = find(c >= tot/2, 1);
-    below = c(k) - cnt(k);
-    w = (tot/2 - below) / max(cnt(k),1);
-    med_dB = edges(k) + w*(edges(k+1)-edges(k));
-    sub = cnt;  sub(edges(1:end-1) >= med_dB) = 0;
-    [~,km] = max(sub);
+function [amp, corr] = range_costs_golden(u, v, p_up, p_dn, N)
+    a = zeros(1,5);  b = zeros(1,5);
+    for t = -2:2
+        iu = u + t + 1;
+        if iu >= 1 && iu <= N
+            a(t + 3) = p_up(iu);
+        end
+        iv = v + t + 1;
+        if iv >= 1 && iv <= N
+            b(t + 3) = p_dn(iv);
+        end
+    end
+    corr = 1 - cosine_golden(a, b);
+    pu = p_up(u + 1);
+    pd = p_dn(v + 1);
+    denom = pu + pd;
+    if denom > 0
+        amp = min(1, abs(pu - pd) / denom);
+    else
+        amp = 0;
+    end
+end
+
+function k = signed_bin_golden(raw, N)
+    if raw < N/2
+        k = raw;
+    else
+        k = raw - N;
+    end
+end
+
+function ang = angle_from_raw_bin_golden(power_row, raw_bin, M)
+    % Same conversion as app_component/app.cpp angle_from_raw_bin().
+    s = mod(raw_bin + M/2, M);
     delta = 0;
-    if km > 1 && km < nbin && sub(km) > 0
-        y1 = sub(km-1);  y2 = sub(km);  y3 = sub(km+1);
+    if s > 0 && s < M - 1
+        idx1 = mod(raw_bin - 1, M) + 1;
+        idx2 = raw_bin + 1;
+        idx3 = mod(raw_bin + 1, M) + 1;
+        y1 = power_row(idx1);
+        y2 = power_row(idx2);
+        y3 = power_row(idx3);
         den = y1 - 2*y2 + y3;
-        if den ~= 0, delta = 0.5*(y1-y3)/den; end
+        if abs(den) > 1e-300
+            delta = 0.5*(y1 - y3)/den;
+        end
+        delta = max(-0.5, min(0.5, delta));
     end
-    binw = edges(2)-edges(1);
-    mode_dB = 0.5*(edges(km)+edges(km+1)) + delta*binw;
-end
-
-function w = extract_window(P, k, W)
-    P = P(:);  N = numel(P);
-    w = zeros(1,W);  half = floor(W/2);
-    lo = k - half;  hi = lo + W - 1;
-    a = max(1,lo);  b = min(N,hi);
-    w((a-lo+1):(b-lo+1)) = P(a:b).';
+    raw_signed = signed_bin_golden(raw_bin, M);
+    k_center = raw_signed + delta;
+    arg = 2 * k_center / M;
+    arg = max(-1, min(1, arg));
+    ang = -asind(arg);
 end
 
 function r = ray_polygon(th, poly)
-    N = numel(th);  r = inf(1,N);
+    N = numel(th); r = inf(1,N);
     d = [cos(th(:)).'; sin(th(:)).'];
     for e = 1:size(poly,1)-1
         A = poly(e,:);  B = poly(e+1,:);  s = B-A;
@@ -496,33 +682,4 @@ function r = ray_polygon(th, poly)
         hit = ok & t > 1e-9 & u >= 0 & u <= 1;
         r(hit) = min(r(hit), t(hit));
     end
-end
-
-function c = angle_comps(a, min_sep, rel_dB, max_pts)
-    a = a(:);  M = numel(a);
-    sd = 20*log10(a/max([max(a), eps]) + eps);
-    [~,ord] = sort(sd,'descend');
-    q = zeros(0,1);  lev = zeros(0,1);  th = zeros(0,1);
-    used = false(M,1);
-    for t = 1:M
-        k = ord(t);
-        if sd(k) < -rel_dB || numel(q) >= max_pts, break; end
-        if used(k), continue; end
-        delta = 0;
-        if k > 1 && k < M
-            y1 = a(k-1); y2 = a(k); y3 = a(k+1);
-            den = y1 - 2*y2 + y3;
-            if abs(den) > 1e-12
-                delta = 0.5*(y1-y3)/den;
-                delta = max(min(delta,0.5), -0.5);
-            end
-        end
-        q_center = k - 1 - M/2;
-        u_int = 2*(q_center + delta)/M;
-        u_int = max(min(u_int,1), -1);
-        th_int = -asind(u_int);
-        q(end+1,1)=k;  lev(end+1,1)=sd(k);  th(end+1,1)=th_int;
-        used(max(1,k-min_sep+1):min(M,k+min_sep-1)) = true;
-    end
-    c.q = q;  c.lev = lev;  c.th = th;
 end

@@ -11,8 +11,9 @@
  * All three streams carry the same pairs in the same order, followed by the
  * kPairEnd sentinel.  The streams are read in lockstep.
  *
- * total = 0.55*angle + 0.40*corr + 0.05*amp, and a pair is kept when
- * total <= kCostThreshold (0.4).
+ * total = kCostWAngle*angle + kCostWCorr*corr + kCostWAmp*amp, and a pair
+ * is kept when total <= kCostThreshold.  The coefficients and threshold are
+ * shared with the golden model via thuppa_config.cfg.
  *
  * Memory layout (32-bit words):
  *   mm[0]         = number of accepted pairs
@@ -43,8 +44,8 @@ void storeback(hls::stream<PairCost> &cost_angle,
       break;
 
 
-    //    float total = 0.55f * a.cost + 0.35f * c.cost + 0.1f * m.cost;
-    float total = 1 * a.cost + 0.0 * m.cost + 0.00 * c.cost;
+    float total = kCostWAngle * a.cost + kCostWCorr * c.cost +
+                  kCostWAmp * m.cost;
 
     if (total <= kCostThreshold && n < kMaxStoredPairs) {
       mm[1 + 2 * n] = ((ap_uint<32>)a.p.down << 16) | (ap_uint<32>)a.p.up;
