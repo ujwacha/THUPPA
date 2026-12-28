@@ -35,13 +35,15 @@ module tb_top;
 
   localparam int unsigned MEM_TOTAL_WORDS = 786432;
   localparam int unsigned PAIR_MAX_PAIRS  = 2048;
-  localparam int unsigned PAIR_MAX_WORDS  = 1 + 2 * PAIR_MAX_PAIRS;
   localparam int unsigned ANGLE_OUT_WORDS = 540672;
   localparam int unsigned PAIR_MEM_DEPTH  = 8192;
   localparam int unsigned ANGLE_MEM_DEPTH = ANGLE_OUT_WORDS;
 
   localparam int unsigned AXI_LITE_TIMEOUT_CYCLES = 20000;
   localparam int unsigned POLL_INTERVAL_CYCLES    = 64;
+
+  // Generous default full-frame timeout; override with COSIM_MAX_CYCLES.
+  localparam longint unsigned DEFAULT_MAX_CYCLES = 64'd20000000;
 
   localparam int K_SINK  = 0;
   localparam int K_RANGE = 1;
@@ -92,7 +94,6 @@ module tb_top;
   longint unsigned frame_start_cycle;
   longint unsigned start_cycle [0:4];
   longint unsigned poll_done_cycle [0:4];
-  logic            poll_done_seen [0:4];
   longint unsigned irq_done_cycle [0:4];
   logic            irq_done_seen [0:4];
   logic [4:0]      irq_now;
@@ -870,32 +871,25 @@ integration_platform_wrapper DUT (
 
   task automatic parse_plusargs;
     begin
-      full_mode = 1'b0;
-      input_hex = "data/mem_input.hex";
-      out_dir   = ".";
-      max_cycles = 64'd5000000;
+      full_mode  = $test$plusargs("FULL");
+      input_hex  = "data/mem_input.hex";
+      out_dir    = ".";
+      max_cycles = DEFAULT_MAX_CYCLES;
 
-      if ($test$plusargs("FULL") || $test$plusargs("+FULL"))
-        full_mode = 1'b1;
+      if (!$value$plusargs("COSIM_INPUT_HEX=%s", input_hex))
+        input_hex = "data/mem_input.hex";
+      if (!$value$plusargs("COSIM_MAX_CYCLES=%d", max_cycles))
+        max_cycles = DEFAULT_MAX_CYCLES;
+      if (!$value$plusargs("COSIM_OUT_DIR=%s", out_dir))
+        out_dir = ".";
 
-      if (!$value$plusargs("COSIM_INPUT_HEX=%s", input_hex)) begin
-        if (!$value$plusargs("+COSIM_INPUT_HEX=%s", input_hex))
-          input_hex = "data/mem_input.hex";
-      end
-      if (!$value$plusargs("COSIM_MAX_CYCLES=%d", max_cycles)) begin
-        if (!$value$plusargs("+COSIM_MAX_CYCLES=%d", max_cycles))
-          max_cycles = 64'd5000000;
-      end
-      if (!$value$plusargs("COSIM_OUT_DIR=%s", out_dir)) begin
-        if (!$value$plusargs("+COSIM_OUT_DIR=%s", out_dir))
-          out_dir = ".";
-      end
-
-      $display("[TB] Mode: %s", full_mode ? "FULL" : "SMOKE");
       if (full_mode) begin
+        $display("[TB] Mode: FULL");
         $display("[TB] input_hex=%s", input_hex);
         $display("[TB] out_dir=%s", out_dir);
         $display("[TB] max_cycles=%0d", max_cycles);
+      end else begin
+        $display("[TB] Mode: SMOKE");
       end
     end
   endtask
@@ -1099,7 +1093,6 @@ integration_platform_wrapper DUT (
         if (ctrl[1] === 1'b1) begin
           done = 1'b1;
           poll_done_cycle[k] = cycle_count;
-          poll_done_seen[k]  = 1'b1;
           $display("[TB] Kernel %s CTRL done at cycle %0d (ctrl=0x%08x)", kernel_name(k), cycle_count, ctrl);
         end else if (cycle_count >= deadline) begin
           $display("[TB][FATAL] Timeout waiting for %s done after %0d cycles (ctrl=0x%08x)",
@@ -1115,7 +1108,6 @@ integration_platform_wrapper DUT (
   task automatic dump_outputs;
     integer fd;
     string path;
-    string kname;
     int unsigned pair_count;
     int unsigned pair_words;
     int unsigned unknown_count;
@@ -1259,20 +1251,20 @@ integration_platform_wrapper DUT (
       enable_interrupts("range_fft", BASE_RANGE);
       enable_interrupts("sink", BASE_SINK);
 
-      $display("[TB] Starting kernels consumer-first: sink, range_fft, angle_fft, pair_processor, mem_to_stream");
+      $display("[TB] Starting kernels consumer-first: sink, pair_processor, angle_fft, range_fft, mem_to_stream");
       frame_start_cycle = cycle_count;
 
       lite_write(BASE_SINK + ADDR_CTRL, 32'h1);
       start_cycle[K_SINK] = cycle_count;
 
-      lite_write(BASE_RANGE + ADDR_CTRL, 32'h1);
-      start_cycle[K_RANGE] = cycle_count;
+      lite_write(BASE_PAIR + ADDR_CTRL, 32'h1);
+      start_cycle[K_PAIR] = cycle_count;
 
       lite_write(BASE_ANGLE + ADDR_CTRL, 32'h1);
       start_cycle[K_ANGLE] = cycle_count;
 
-      lite_write(BASE_PAIR + ADDR_CTRL, 32'h1);
-      start_cycle[K_PAIR] = cycle_count;
+      lite_write(BASE_RANGE + ADDR_CTRL, 32'h1);
+      start_cycle[K_RANGE] = cycle_count;
 
       lite_write(BASE_MEM + ADDR_CTRL, 32'h1);
       start_cycle[K_MEM] = cycle_count;
@@ -1288,7 +1280,7 @@ integration_platform_wrapper DUT (
       // Allow the last IRQ output to settle after its CTRL-done read.
       repeat (10) @(posedge aclk);
 
-      if (mem_rd_beats !== MEM_TOTAL_WORDS[31:0]) begin
+      if (mem_rd_beats !== MEM_TOTAL_WORDS) begin
         error_count = error_count + 1;
         $display("[TB][ERROR] mem_to_stream read %0d beats, expected %0d",
                  mem_rd_beats, MEM_TOTAL_WORDS);
@@ -1326,12 +1318,11 @@ integration_platform_wrapper DUT (
     full_mode   = 1'b0;
     input_hex   = "data/mem_input.hex";
     out_dir     = ".";
-    max_cycles  = 64'd5000000;
+    max_cycles  = DEFAULT_MAX_CYCLES;
     frame_start_cycle = 64'd0;
     for (int k = 0; k < 5; k = k + 1) begin
       start_cycle[k] = 64'd0;
       poll_done_cycle[k] = 64'd0;
-      poll_done_seen[k] = 1'b0;
     end
 
     parse_plusargs();

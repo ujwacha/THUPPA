@@ -1,0 +1,811 @@
+
+Info: DEVICE FILE: /home/light/FPGA/2026.1/Vitis/aietools/data/aie_ml/devices/VC2802.json
+
+Info: AIE SOLUTION FILE: /home/light/MajorProject/TrapezoidAlgorithm/aie_component/build/hw/Work/arch/aieshim_solution.aiesol
+ AIE CLUSTER LIB PATH : /home/light/FPGA/2026.1/data/simmodels/xsim/2026.1/lnx64/9.3.0/systemc/protected/aie2_msm/libaie2_cluster_msm_v1_0_0.so
+[INFO]: Disable Unused Core Tiles
+xpe directory: /home/light/MajorProject/TrapezoidAlgorithm/aie_component/build/hw/Work
+Found xpe file /home/light/MajorProject/TrapezoidAlgorithm/aie_component/build/hw/Work/reports/graph.xpe
+[AIESIM_OPTIONS]: aiesim_options file path /home/light/MajorProject/TrapezoidAlgorithm/integration_project/cosim/src/aiesim.txt
+[INFO]: AIE Cycle-approximate Model
+Summary File: AIE_COMPILER_WORKDIR = /home/light/MajorProject/TrapezoidAlgorithm/aie_component/build/hw/Work
+INFO: Running AIE2 MTMODEL Simulation with 5 threads
+[INFO] Work directory  does not exist. Please pass a valid Work directory to view gmio throughput information.
+[INFO]: Disable Unused Memory Tiles 
+AIE2 ISS r1p9
+ISS disables unused tiles
+Iss used row and col 0 0
+Iss used row and col 0 1
+Iss used row and col 0 2
+Iss used row and col 0 3
+Iss used row and col 0 4
+Iss used row and col 0 5
+Iss used row and col 0 6
+Iss used row and col 0 7
+Iss used row and col 0 8
+Iss used row and col 0 9
+Iss used row and col 0 10
+Iss used row and col 0 11
+Iss used row and col 0 12
+Iss used row and col 0 13
+Iss used row and col 0 14
+Iss used row and col 0 15
+Iss used row and col 0 16
+Iss used row and col 0 17
+Iss used row and col 0 18
+Iss used row and col 0 19
+Iss used row and col 0 20
+Iss used row and col 0 21
+Iss used row and col 0 22
+Iss used row and col 0 23
+Iss used row and col 0 24
+Iss used row and col 0 25
+Iss used row and col 0 26
+Iss used row and col 0 27
+Iss used row and col 0 28
+Iss used row and col 1 10
+Iss used row and col 1 11
+Iss used row and col 1 12
+Iss used row and col 1 13
+Iss used row and col 1 14
+Iss used row and col 1 24
+Iss used row and col 1 26
+Iss used row and col 1 27
+Iss used row and col 1 28
+Iss used row and col 2 11
+Iss used row and col 2 12
+Iss used row and col 2 28
+Iss used row and col 3 11
+[INFO]: Array constructed 
+[INFO]: Shim row constructed 
+[INFO]: Mem row constructed 
+--------------------------------------------------------------------------------------------------
+SLAVE STREAM INFO:  | Port Name         | Port Width        | Stream Type       | Channel Index     
+                    | S00_AXIS          | 128               | PL STREAM         | 80, 81            
+                    | S01_AXIS          | 128               | PL STREAM         | 112, 113          
+                    | S02_AXIS          | 128               | PL STREAM         | 208, 209          
+                    | S03_AXIS          | 128               | PL STREAM         | 184, 185          
+                    | S04_AXIS          | 128               | PL STREAM         | 192, 193          
+                    | S05_AXIS          | 128               | PL STREAM         | 196, 197          
+                    | S06_AXIS          | 128               | PL STREAM         | 72, 73            
+                    | S07_AXIS          | 128               | PL STREAM         | 120, 121          
+                    | S08_AXIS          | 128               | PL STREAM         | 136, 137          
+                    | S09_AXIS          | 128               | PL STREAM         | 152, 153          
+                    | S10_AXIS          | 128               | PL STREAM         | 168, 169          
+--------------------------------------------------------------------------------------------------
+--------------------------------------------------------------------------------------------------
+MASTER STREAM INFO: | Port Name         | Port Width        | Stream Type       | Channel Index     
+                    | M00_AXIS          | 128               | PL STREAM         | 66, 67            
+                    | M01_AXIS          | 128               | PL STREAM         | 72, 73            
+                    | M02_AXIS          | 128               | PL STREAM         | 168, 169          
+                    | M03_AXIS          | 128               | PL STREAM         | 138, 139          
+                    | M04_AXIS          | 128               | PL STREAM         | 146, 147          
+                    | M05_AXIS          | 128               | PL STREAM         | 148, 149          
+                    | M06_AXIS          | 128               | PL STREAM         | 54, 55            
+                    | M07_AXIS          | 128               | PL STREAM         | 90, 91            
+                    | M08_AXIS          | 128               | PL STREAM         | 102, 103          
+                    | M09_AXIS          | 128               | PL STREAM         | 114, 115          
+                    | M10_AXIS          | 128               | PL STREAM         | 126, 127          
+--------------------------------------------------------------------------------------------------
+Initializing AIE driver...
+Initializing ADF API...
+XAIEFAL: INFO: Resource group Avail is created.
+XAIEFAL: INFO: Resource group Static is created.
+XAIEFAL: INFO: Resource group Generic is created.
+IP-INFO: [aie_ps] IP loaded.
+
+Info: (I804) /IEEE_Std_1666/deprecated: sc_object::get_parent() is deprecated, use get_parent_object() instead
+
+Info: (I804) /IEEE_Std_1666/deprecated: sc_sensitive_pos is deprecated use sc_sensitive << with pos() instead
+
+Warning: (W116) channel doesn't have a default event
+In file: sc_interface.cpp:64
+
+Warning: (W116) channel doesn't have a default event
+In file: sc_interface.cpp:64
+
+Warning: (W116) channel doesn't have a default event
+In file: sc_interface.cpp:64
+
+Warning: (W116) channel doesn't have a default event
+In file: sc_interface.cpp:64
+
+Warning: (W116) channel doesn't have a default event
+In file: sc_interface.cpp:64
+
+Warning: (W116) channel doesn't have a default event
+In file: sc_interface.cpp:64
+
+Warning: (W116) channel doesn't have a default event
+In file: sc_interface.cpp:64
+
+Warning: (W116) channel doesn't have a default event
+In file: sc_interface.cpp:64
+
+Warning: (W116) channel doesn't have a default event
+In file: sc_interface.cpp:64
+
+Warning: (W116) channel doesn't have a default event
+In file: sc_interface.cpp:64
+
+Warning: (W116) channel doesn't have a default event
+In file: sc_interface.cpp:64
+
+Warning: (W116) channel doesn't have a default event
+In file: sc_interface.cpp:64
+
+Warning: (W116) channel doesn't have a default event
+In file: sc_interface.cpp:64
+
+Warning: (W116) channel doesn't have a default event
+In file: sc_interface.cpp:64
+
+Warning: (W116) channel doesn't have a default event
+In file: sc_interface.cpp:64
+
+Warning: (W116) channel doesn't have a default event
+In file: sc_interface.cpp:64
+
+Warning: (W116) channel doesn't have a default event
+In file: sc_interface.cpp:64
+
+Warning: (W116) channel doesn't have a default event
+In file: sc_interface.cpp:64
+
+Warning: (W116) channel doesn't have a default event
+In file: sc_interface.cpp:64
+
+Warning: (W116) channel doesn't have a default event
+In file: sc_interface.cpp:64
+
+Warning: (W116) channel doesn't have a default event
+In file: sc_interface.cpp:64
+
+Warning: (W116) channel doesn't have a default event
+In file: sc_interface.cpp:64
+
+Warning: (W116) channel doesn't have a default event
+In file: sc_interface.cpp:64
+
+Warning: (W116) channel doesn't have a default event
+In file: sc_interface.cpp:64
+
+Warning: (W116) channel doesn't have a default event
+In file: sc_interface.cpp:64
+
+Warning: (W116) channel doesn't have a default event
+In file: sc_interface.cpp:64
+
+Warning: (W116) channel doesn't have a default event
+In file: sc_interface.cpp:64
+
+Warning: (W116) channel doesn't have a default event
+In file: sc_interface.cpp:64
+
+Warning: (W116) channel doesn't have a default event
+In file: sc_interface.cpp:64
+
+Warning: (W116) channel doesn't have a default event
+In file: sc_interface.cpp:64
+
+Warning: (W116) channel doesn't have a default event
+In file: sc_interface.cpp:64
+
+Warning: (W116) channel doesn't have a default event
+In file: sc_interface.cpp:64
+
+Warning: (W116) channel doesn't have a default event
+In file: sc_interface.cpp:64
+
+Warning: (W116) channel doesn't have a default event
+In file: sc_interface.cpp:64
+
+Warning: (W116) channel doesn't have a default event
+In file: sc_interface.cpp:64
+
+Warning: (W116) channel doesn't have a default event
+In file: sc_interface.cpp:64
+
+Warning: (W116) channel doesn't have a default event
+In file: sc_interface.cpp:64
+
+Warning: (W116) channel doesn't have a default event
+In file: sc_interface.cpp:64
+
+Warning: (W116) channel doesn't have a default event
+In file: sc_interface.cpp:64
+
+Warning: (W116) channel doesn't have a default event
+In file: sc_interface.cpp:64
+
+Warning: (W116) channel doesn't have a default event
+In file: sc_interface.cpp:64
+
+Warning: (W116) channel doesn't have a default event
+In file: sc_interface.cpp:64
+
+Warning: (W116) channel doesn't have a default event
+In file: sc_interface.cpp:64
+
+Warning: (W116) channel doesn't have a default event
+In file: sc_interface.cpp:64
+
+Warning: (W116) channel doesn't have a default event
+In file: sc_interface.cpp:64
+
+Warning: (W116) channel doesn't have a default event
+In file: sc_interface.cpp:64
+
+Warning: (W116) channel doesn't have a default event
+In file: sc_interface.cpp:64
+
+Warning: (W116) channel doesn't have a default event
+In file: sc_interface.cpp:64
+
+Warning: (W116) channel doesn't have a default event
+In file: sc_interface.cpp:64
+
+Warning: (W116) channel doesn't have a default event
+In file: sc_interface.cpp:64
+
+Warning: (W116) channel doesn't have a default event
+In file: sc_interface.cpp:64
+
+Warning: (W116) channel doesn't have a default event
+In file: sc_interface.cpp:64
+
+Warning: (W116) channel doesn't have a default event
+In file: sc_interface.cpp:64
+
+Warning: (W116) channel doesn't have a default event
+In file: sc_interface.cpp:64
+
+Warning: (W116) channel doesn't have a default event
+In file: sc_interface.cpp:64
+
+Warning: (W116) channel doesn't have a default event
+In file: sc_interface.cpp:64
+
+Warning: (W116) channel doesn't have a default event
+In file: sc_interface.cpp:64
+
+Warning: (W116) channel doesn't have a default event
+In file: sc_interface.cpp:64
+
+Warning: (W116) channel doesn't have a default event
+In file: sc_interface.cpp:64
+
+Warning: (W116) channel doesn't have a default event
+In file: sc_interface.cpp:64
+
+Warning: (W116) channel doesn't have a default event
+In file: sc_interface.cpp:64
+
+Warning: (W116) channel doesn't have a default event
+In file: sc_interface.cpp:64
+
+Warning: (W116) channel doesn't have a default event
+In file: sc_interface.cpp:64
+
+Warning: (W116) channel doesn't have a default event
+In file: sc_interface.cpp:64
+
+Warning: (W116) channel doesn't have a default event
+In file: sc_interface.cpp:64
+
+Warning: (W116) channel doesn't have a default event
+In file: sc_interface.cpp:64
+
+Warning: (W116) channel doesn't have a default event
+In file: sc_interface.cpp:64
+
+Warning: (W116) channel doesn't have a default event
+In file: sc_interface.cpp:64
+
+Warning: (W116) channel doesn't have a default event
+In file: sc_interface.cpp:64
+
+Warning: (W116) channel doesn't have a default event
+In file: sc_interface.cpp:64
+
+Warning: (W116) channel doesn't have a default event
+In file: sc_interface.cpp:64
+
+Warning: (W116) channel doesn't have a default event
+In file: sc_interface.cpp:64
+
+Warning: (W116) channel doesn't have a default event
+In file: sc_interface.cpp:64
+
+Warning: (W116) channel doesn't have a default event
+In file: sc_interface.cpp:64
+
+Warning: (W116) channel doesn't have a default event
+In file: sc_interface.cpp:64
+
+Warning: (W116) channel doesn't have a default event
+In file: sc_interface.cpp:64
+
+Warning: (W116) channel doesn't have a default event
+In file: sc_interface.cpp:64
+
+Warning: (W116) channel doesn't have a default event
+In file: sc_interface.cpp:64
+
+Warning: (W116) channel doesn't have a default event
+In file: sc_interface.cpp:64
+
+Warning: (W116) channel doesn't have a default event
+In file: sc_interface.cpp:64
+
+Warning: (W116) channel doesn't have a default event
+In file: sc_interface.cpp:64
+
+Warning: (W116) channel doesn't have a default event
+In file: sc_interface.cpp:64
+
+Warning: (W116) channel doesn't have a default event
+In file: sc_interface.cpp:64
+
+Warning: (W116) channel doesn't have a default event
+In file: sc_interface.cpp:64
+
+Warning: (W116) channel doesn't have a default event
+In file: sc_interface.cpp:64
+
+Warning: (W116) channel doesn't have a default event
+In file: sc_interface.cpp:64
+
+Warning: (W116) channel doesn't have a default event
+In file: sc_interface.cpp:64
+
+Warning: (W116) channel doesn't have a default event
+In file: sc_interface.cpp:64
+
+Warning: (W116) channel doesn't have a default event
+In file: sc_interface.cpp:64
+
+Warning: (W116) channel doesn't have a default event
+In file: sc_interface.cpp:64
+
+Warning: (W116) channel doesn't have a default event
+In file: sc_interface.cpp:64
+
+Warning: (W116) channel doesn't have a default event
+In file: sc_interface.cpp:64
+
+Warning: (W116) channel doesn't have a default event
+In file: sc_interface.cpp:64
+
+Warning: (W116) channel doesn't have a default event
+In file: sc_interface.cpp:64
+
+Warning: (W116) channel doesn't have a default event
+In file: sc_interface.cpp:64
+
+Warning: (W116) channel doesn't have a default event
+In file: sc_interface.cpp:64
+
+Warning: (W116) channel doesn't have a default event
+In file: sc_interface.cpp:64
+
+Warning: (W116) channel doesn't have a default event
+In file: sc_interface.cpp:64
+
+Warning: (W116) channel doesn't have a default event
+In file: sc_interface.cpp:64
+
+Warning: (W116) channel doesn't have a default event
+In file: sc_interface.cpp:64
+
+Warning: (W116) channel doesn't have a default event
+In file: sc_interface.cpp:64
+
+Warning: (W116) channel doesn't have a default event
+In file: sc_interface.cpp:64
+
+Warning: (W116) channel doesn't have a default event
+In file: sc_interface.cpp:64
+
+Warning: (W116) channel doesn't have a default event
+In file: sc_interface.cpp:64
+
+Warning: (W116) channel doesn't have a default event
+In file: sc_interface.cpp:64
+
+Warning: (W116) channel doesn't have a default event
+In file: sc_interface.cpp:64
+
+Warning: (W116) channel doesn't have a default event
+In file: sc_interface.cpp:64
+
+Warning: (W116) channel doesn't have a default event
+In file: sc_interface.cpp:64
+
+Warning: (W116) channel doesn't have a default event
+In file: sc_interface.cpp:64
+
+Warning: (W116) channel doesn't have a default event
+In file: sc_interface.cpp:64
+
+Warning: (W116) channel doesn't have a default event
+In file: sc_interface.cpp:64
+
+Warning: (W116) channel doesn't have a default event
+In file: sc_interface.cpp:64
+
+Warning: (W116) channel doesn't have a default event
+In file: sc_interface.cpp:64
+
+Warning: (W116) channel doesn't have a default event
+In file: sc_interface.cpp:64
+
+Warning: (W116) channel doesn't have a default event
+In file: sc_interface.cpp:64
+
+Warning: (W116) channel doesn't have a default event
+In file: sc_interface.cpp:64
+
+Warning: (W116) channel doesn't have a default event
+In file: sc_interface.cpp:64
+
+Warning: (W116) channel doesn't have a default event
+In file: sc_interface.cpp:64
+
+Warning: (W116) channel doesn't have a default event
+In file: sc_interface.cpp:64
+
+Warning: (W116) channel doesn't have a default event
+In file: sc_interface.cpp:64
+
+Warning: (W116) channel doesn't have a default event
+In file: sc_interface.cpp:64
+
+Warning: (W116) channel doesn't have a default event
+In file: sc_interface.cpp:64
+
+Warning: (W116) channel doesn't have a default event
+In file: sc_interface.cpp:64
+
+Warning: (W116) channel doesn't have a default event
+In file: sc_interface.cpp:64
+
+Warning: (W116) channel doesn't have a default event
+In file: sc_interface.cpp:64
+
+Warning: (W116) channel doesn't have a default event
+In file: sc_interface.cpp:64
+
+Warning: (W116) channel doesn't have a default event
+In file: sc_interface.cpp:64
+
+Warning: (W116) channel doesn't have a default event
+In file: sc_interface.cpp:64
+
+Warning: (W116) channel doesn't have a default event
+In file: sc_interface.cpp:64
+
+Warning: (W116) channel doesn't have a default event
+In file: sc_interface.cpp:64
+
+Warning: (W116) channel doesn't have a default event
+In file: sc_interface.cpp:64
+
+Warning: (W116) channel doesn't have a default event
+In file: sc_interface.cpp:64
+
+Warning: (W116) channel doesn't have a default event
+In file: sc_interface.cpp:64
+
+Warning: (W116) channel doesn't have a default event
+In file: sc_interface.cpp:64
+
+Warning: (W116) channel doesn't have a default event
+In file: sc_interface.cpp:64
+
+Warning: (W116) channel doesn't have a default event
+In file: sc_interface.cpp:64
+
+Warning: (W116) channel doesn't have a default event
+In file: sc_interface.cpp:64
+
+Warning: (W116) channel doesn't have a default event
+In file: sc_interface.cpp:64
+
+Warning: (W116) channel doesn't have a default event
+In file: sc_interface.cpp:64
+
+Warning: (W116) channel doesn't have a default event
+In file: sc_interface.cpp:64
+
+Warning: (W116) channel doesn't have a default event
+In file: sc_interface.cpp:64
+
+Warning: (W116) channel doesn't have a default event
+In file: sc_interface.cpp:64
+
+Warning: (W116) channel doesn't have a default event
+In file: sc_interface.cpp:64
+
+Warning: (W116) channel doesn't have a default event
+In file: sc_interface.cpp:64
+
+Warning: (W116) channel doesn't have a default event
+In file: sc_interface.cpp:64
+
+Warning: (W116) channel doesn't have a default event
+In file: sc_interface.cpp:64
+
+Warning: (W116) channel doesn't have a default event
+In file: sc_interface.cpp:64
+
+Warning: (W116) channel doesn't have a default event
+In file: sc_interface.cpp:64
+
+Warning: (W116) channel doesn't have a default event
+In file: sc_interface.cpp:64
+
+Warning: (W116) channel doesn't have a default event
+In file: sc_interface.cpp:64
+
+Warning: (W116) channel doesn't have a default event
+In file: sc_interface.cpp:64
+
+Warning: (W116) channel doesn't have a default event
+In file: sc_interface.cpp:64
+
+Warning: (W116) channel doesn't have a default event
+In file: sc_interface.cpp:64
+
+Warning: (W116) channel doesn't have a default event
+In file: sc_interface.cpp:64
+
+Warning: (W116) channel doesn't have a default event
+In file: sc_interface.cpp:64
+
+Warning: (W116) channel doesn't have a default event
+In file: sc_interface.cpp:64
+
+Warning: (W116) channel doesn't have a default event
+In file: sc_interface.cpp:64
+
+Warning: (W116) channel doesn't have a default event
+In file: sc_interface.cpp:64
+
+Warning: (W116) channel doesn't have a default event
+In file: sc_interface.cpp:64
+
+Warning: (W116) channel doesn't have a default event
+In file: sc_interface.cpp:64
+
+Warning: (W116) channel doesn't have a default event
+In file: sc_interface.cpp:64
+
+Warning: (W116) channel doesn't have a default event
+In file: sc_interface.cpp:64
+
+Warning: (W116) channel doesn't have a default event
+In file: sc_interface.cpp:64
+
+Warning: (W116) channel doesn't have a default event
+In file: sc_interface.cpp:64
+
+Warning: (W116) channel doesn't have a default event
+In file: sc_interface.cpp:64
+
+Warning: (W116) channel doesn't have a default event
+In file: sc_interface.cpp:64
+
+Warning: (W116) channel doesn't have a default event
+In file: sc_interface.cpp:64
+
+Warning: (W116) channel doesn't have a default event
+In file: sc_interface.cpp:64
+
+Warning: (W116) channel doesn't have a default event
+In file: sc_interface.cpp:64
+
+Warning: (W116) channel doesn't have a default event
+In file: sc_interface.cpp:64
+
+Warning: (W116) channel doesn't have a default event
+In file: sc_interface.cpp:64
+
+Warning: (W116) channel doesn't have a default event
+In file: sc_interface.cpp:64
+
+Warning: (W116) channel doesn't have a default event
+In file: sc_interface.cpp:64
+
+Warning: (W116) channel doesn't have a default event
+In file: sc_interface.cpp:64
+
+Warning: (W116) channel doesn't have a default event
+In file: sc_interface.cpp:64
+
+Warning: (W116) channel doesn't have a default event
+In file: sc_interface.cpp:64
+
+Warning: (W116) channel doesn't have a default event
+In file: sc_interface.cpp:64
+
+Warning: (W116) channel doesn't have a default event
+In file: sc_interface.cpp:64
+
+Warning: (W116) channel doesn't have a default event
+In file: sc_interface.cpp:64
+
+Warning: (W116) channel doesn't have a default event
+In file: sc_interface.cpp:64
+
+Warning: (W116) channel doesn't have a default event
+In file: sc_interface.cpp:64
+
+Warning: (W116) channel doesn't have a default event
+In file: sc_interface.cpp:64
+
+Warning: (W116) channel doesn't have a default event
+In file: sc_interface.cpp:64
+
+Warning: (W116) channel doesn't have a default event
+In file: sc_interface.cpp:64
+
+Warning: (W116) channel doesn't have a default event
+In file: sc_interface.cpp:64
+
+Warning: (W116) channel doesn't have a default event
+In file: sc_interface.cpp:64
+
+Warning: (W116) channel doesn't have a default event
+In file: sc_interface.cpp:64
+
+Warning: (W116) channel doesn't have a default event
+In file: sc_interface.cpp:64
+
+Warning: (W116) channel doesn't have a default event
+In file: sc_interface.cpp:64
+
+Warning: (W116) channel doesn't have a default event
+In file: sc_interface.cpp:64
+
+Warning: (W116) channel doesn't have a default event
+In file: sc_interface.cpp:64
+
+Warning: (W116) channel doesn't have a default event
+In file: sc_interface.cpp:64
+
+Warning: (W116) channel doesn't have a default event
+In file: sc_interface.cpp:64
+
+Warning: (W116) channel doesn't have a default event
+In file: sc_interface.cpp:64
+
+Warning: (W116) channel doesn't have a default event
+In file: sc_interface.cpp:64
+
+Warning: (W116) channel doesn't have a default event
+In file: sc_interface.cpp:64
+
+Warning: (W116) channel doesn't have a default event
+In file: sc_interface.cpp:64
+
+Warning: (W116) channel doesn't have a default event
+In file: sc_interface.cpp:64
+
+Warning: (W116) channel doesn't have a default event
+In file: sc_interface.cpp:64
+
+Warning: (W116) channel doesn't have a default event
+In file: sc_interface.cpp:64
+
+Warning: (W116) channel doesn't have a default event
+In file: sc_interface.cpp:64
+
+Warning: (W116) channel doesn't have a default event
+In file: sc_interface.cpp:64
+
+Warning: (W116) channel doesn't have a default event
+In file: sc_interface.cpp:64
+
+Warning: (W116) channel doesn't have a default event
+In file: sc_interface.cpp:64
+
+Warning: (W116) channel doesn't have a default event
+In file: sc_interface.cpp:64
+
+Warning: (W116) channel doesn't have a default event
+In file: sc_interface.cpp:64
+
+Warning: (W116) channel doesn't have a default event
+In file: sc_interface.cpp:64
+
+Warning: (W116) channel doesn't have a default event
+In file: sc_interface.cpp:64
+
+Warning: (W116) channel doesn't have a default event
+In file: sc_interface.cpp:64
+
+Warning: (W116) channel doesn't have a default event
+In file: sc_interface.cpp:64
+
+Warning: (W116) channel doesn't have a default event
+In file: sc_interface.cpp:64
+
+Warning: (W116) channel doesn't have a default event
+In file: sc_interface.cpp:64
+
+Warning: (W116) channel doesn't have a default event
+In file: sc_interface.cpp:64
+
+Warning: (W116) channel doesn't have a default event
+In file: sc_interface.cpp:64
+
+Warning: (W116) channel doesn't have a default event
+In file: sc_interface.cpp:64
+
+Warning: (W116) channel doesn't have a default event
+In file: sc_interface.cpp:64
+
+Warning: (W116) channel doesn't have a default event
+In file: sc_interface.cpp:64
+
+Warning: (W116) channel doesn't have a default event
+In file: sc_interface.cpp:64
+
+Warning: (W116) channel doesn't have a default event
+In file: sc_interface.cpp:64
+
+Warning: (W116) channel doesn't have a default event
+In file: sc_interface.cpp:64
+
+Warning: (W116) channel doesn't have a default event
+In file: sc_interface.cpp:64
+
+Warning: (W116) channel doesn't have a default event
+In file: sc_interface.cpp:64
+
+Warning: (W116) channel doesn't have a default event
+In file: sc_interface.cpp:64
+
+Warning: (W116) channel doesn't have a default event
+In file: sc_interface.cpp:64
+
+Warning: (W116) channel doesn't have a default event
+In file: sc_interface.cpp:64
+
+Warning: (W116) channel doesn't have a default event
+In file: sc_interface.cpp:64
+
+Warning: (W116) channel doesn't have a default event
+In file: sc_interface.cpp:64
+
+Warning: (W116) channel doesn't have a default event
+In file: sc_interface.cpp:64
+Time resolution is 1 ps
+IP-INFO: [aie_ps] IP started.
+[TB] Mode: FULL
+[TB] input_hex=/home/light/MajorProject/TrapezoidAlgorithm/integration_project/cosim/data/mem_input.hex
+[TB] out_dir=/home/light/MajorProject/TrapezoidAlgorithm/integration_project/cosim/out
+[TB] max_cycles=20000000
+0 s: Close summary file.
+Info: [XPM_MEMORY 20-3] XPM_MEMORY behaviorally models the port operation ordering of true dual port UltraRAM configurations by slightly delaying the common clock for port B operations only. Refer to UltraRAM documentation for details. tb_top.DUT.integration_platform_i.angle_fft_kernel_1.inst.buffer_up_re_U.angle_fft_kernel_buffer_up_re_RAM_AUTO_5R3W_ram_U.U_xpm_base.xpm_memory_tdpram_inst.xpm_memory_base_inst.config_drc
+Time: 1 ps  Iteration: 0  Process: /tb_top/DUT/integration_platform_i/angle_fft_kernel_1/inst/buffer_up_re_U/angle_fft_kernel_buffer_up_re_RAM_AUTO_5R3W_ram_U/U_xpm_base/xpm_memory_tdpram_inst/xpm_memory_base_inst/Initial310_53  Scope: tb_top.DUT.integration_platform_i.angle_fft_kernel_1.inst.buffer_up_re_U.angle_fft_kernel_buffer_up_re_RAM_AUTO_5R3W_ram_U.U_xpm_base.xpm_memory_tdpram_inst.xpm_memory_base_inst.config_drc  File: /home/light/FPGA/2026.1/Vivado/data/ip/xpm/xpm_memory/hdl/xpm_memory.sv Line: 538
+Info: [XPM_MEMORY 20-3] XPM_MEMORY behaviorally models the port operation ordering of true dual port UltraRAM configurations by slightly delaying the common clock for port B operations only. Refer to UltraRAM documentation for details. tb_top.DUT.integration_platform_i.angle_fft_kernel_1.inst.buffer_up_im_U.angle_fft_kernel_buffer_up_re_RAM_AUTO_5R3W_ram_U.U_xpm_base.xpm_memory_tdpram_inst.xpm_memory_base_inst.config_drc
+Time: 1 ps  Iteration: 0  Process: /tb_top/DUT/integration_platform_i/angle_fft_kernel_1/inst/buffer_up_im_U/angle_fft_kernel_buffer_up_re_RAM_AUTO_5R3W_ram_U/U_xpm_base/xpm_memory_tdpram_inst/xpm_memory_base_inst/Initial310_53  Scope: tb_top.DUT.integration_platform_i.angle_fft_kernel_1.inst.buffer_up_im_U.angle_fft_kernel_buffer_up_re_RAM_AUTO_5R3W_ram_U.U_xpm_base.xpm_memory_tdpram_inst.xpm_memory_base_inst.config_drc  File: /home/light/FPGA/2026.1/Vivado/data/ip/xpm/xpm_memory/hdl/xpm_memory.sv Line: 538
+Info: [XPM_MEMORY 20-3] XPM_MEMORY behaviorally models the port operation ordering of true dual port UltraRAM configurations by slightly delaying the common clock for port B operations only. Refer to UltraRAM documentation for details. tb_top.DUT.integration_platform_i.angle_fft_kernel_1.inst.buffer_down_re_U.angle_fft_kernel_buffer_up_re_RAM_AUTO_5R3W_ram_U.U_xpm_base.xpm_memory_tdpram_inst.xpm_memory_base_inst.config_drc
+Time: 1 ps  Iteration: 0  Process: /tb_top/DUT/integration_platform_i/angle_fft_kernel_1/inst/buffer_down_re_U/angle_fft_kernel_buffer_up_re_RAM_AUTO_5R3W_ram_U/U_xpm_base/xpm_memory_tdpram_inst/xpm_memory_base_inst/Initial310_53  Scope: tb_top.DUT.integration_platform_i.angle_fft_kernel_1.inst.buffer_down_re_U.angle_fft_kernel_buffer_up_re_RAM_AUTO_5R3W_ram_U.U_xpm_base.xpm_memory_tdpram_inst.xpm_memory_base_inst.config_drc  File: /home/light/FPGA/2026.1/Vivado/data/ip/xpm/xpm_memory/hdl/xpm_memory.sv Line: 538
+Info: [XPM_MEMORY 20-3] XPM_MEMORY behaviorally models the port operation ordering of true dual port UltraRAM configurations by slightly delaying the common clock for port B operations only. Refer to UltraRAM documentation for details. tb_top.DUT.integration_platform_i.angle_fft_kernel_1.inst.buffer_down_im_U.angle_fft_kernel_buffer_up_re_RAM_AUTO_5R3W_ram_U.U_xpm_base.xpm_memory_tdpram_inst.xpm_memory_base_inst.config_drc
+Time: 1 ps  Iteration: 0  Process: /tb_top/DUT/integration_platform_i/angle_fft_kernel_1/inst/buffer_down_im_U/angle_fft_kernel_buffer_up_re_RAM_AUTO_5R3W_ram_U/U_xpm_base/xpm_memory_tdpram_inst/xpm_memory_base_inst/Initial310_53  Scope: tb_top.DUT.integration_platform_i.angle_fft_kernel_1.inst.buffer_down_im_U.angle_fft_kernel_buffer_up_re_RAM_AUTO_5R3W_ram_U.U_xpm_base.xpm_memory_tdpram_inst.xpm_memory_base_inst.config_drc  File: /home/light/FPGA/2026.1/Vivado/data/ip/xpm/xpm_memory/hdl/xpm_memory.sv Line: 538
+Loading elfs of graph mygraph...
+Initializing graph mygraph...
+Resetting cores of graph mygraph...
+Configuring DMAs of graph mygraph...
+Configuring PL-Interface for graph mygraph...
+Set 1 iterations for the core(s) of graph mygraph
+Enabling core(s) of graph mygraph
+Waiting for core(s) of graph mygraph to finish execution ...
+[TB] Running AXI-Lite smoke checks...
+[TB] Smoke checks finished with 0 error(s)
+[TB][PASS] Smoke checks passed
+[TB] FULL mode: loading input hex /home/light/MajorProject/TrapezoidAlgorithm/integration_project/cosim/data/mem_input.hex
+[TB] Starting kernels consumer-first: sink, pair_processor, angle_fft, range_fft, mem_to_stream

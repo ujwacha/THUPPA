@@ -1,0 +1,25 @@
+#-----------------------------------------------------------
+# Vivado v2026.1 (64-bit)
+# SW Build 6511674 on Tue Jun 16 11:01:26 MDT 2026
+# IP Build 6504888 on Tue Jun 09 09:05:25 MDT 2026
+# SharedData Build 6501428 on Mon Jun 08 17:34:18 MDT 2026
+# Start of session at: Mon Dec 28 14:28:24 2026
+# Process ID         : 31459
+# Current directory  : /home/light/MajorProject/TrapezoidAlgorithm/integration_project/cosim
+# Command line       : vivado -mode batch -log /home/light/MajorProject/TrapezoidAlgorithm/integration_project/cosim/build/vivado.log -journal /home/light/MajorProject/TrapezoidAlgorithm/integration_project/cosim/build/vivado.jou -source /home/light/MajorProject/TrapezoidAlgorithm/integration_project/cosim/src/cosim_proj.tcl
+# Log file           : /home/light/MajorProject/TrapezoidAlgorithm/integration_project/cosim/build/vivado.log
+# Journal file       : /home/light/MajorProject/TrapezoidAlgorithm/integration_project/cosim/build/vivado.jou
+# Running On         : voidpc
+# Platform           : Ubuntu
+# Operating System   : Ubuntu 24.04.5 LTS
+# Processor Detail   : 11th Gen Intel(R) Core(TM) i5-1135G7 @ 2.40GHz
+# CPU Frequency      : 1694.187 MHz
+# CPU Physical cores : 4
+# CPU Logical cores  : 8
+# Host memory        : 16477 MB
+# Swap memory        : 34359 MB
+# Total Virtual      : 50837 MB
+# Available Virtual  : 39537 MB
+#-----------------------------------------------------------
+source /home/light/MajorProject/TrapezoidAlgorithm/integration_project/cosim/src/cosim_proj.tcl
+source tb_top.tcl

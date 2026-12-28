@@ -1,0 +1,2870 @@
+{
+  "design": {
+    "design_info": {
+      "boundary_crc": "0xC0981A7B11C215AA",
+      "design_src": "SBD",
+      "device": "xcve2802-vsvh1760-2MP-e-S",
+      "name": "bd_39e0",
+      "rev_ctrl_bd_flag": "RevCtrlBdOff",
+      "scoped": "true",
+      "synth_flow_mode": "None",
+      "tool_version": "2026.1",
+      "validated": "true",
+      "gen_directory": "."
+    },
+    "design_tree": {
+      "noc_ai_mm_0": "",
+      "ai_pl_ch_0": "",
+      "ai_pl_ch_1": "",
+      "ai_pl_ch_2": "",
+      "ai_pl_ch_3": "",
+      "ai_pl_ch_4": "",
+      "ai_pl_ch_5": "",
+      "ai_pl_ch_6": "",
+      "ai_pl_ch_7": "",
+      "ai_pl_ch_8": "",
+      "ai_pl_ch_9": "",
+      "ai_pl_ch_10": "",
+      "pl_ai_ch_0": "",
+      "pl_ai_ch_1": "",
+      "pl_ai_ch_2": "",
+      "pl_ai_ch_3": "",
+      "pl_ai_ch_4": "",
+      "pl_ai_ch_5": "",
+      "pl_ai_ch_6": "",
+      "pl_ai_ch_7": "",
+      "pl_ai_ch_8": "",
+      "pl_ai_ch_9": "",
+      "pl_ai_ch_10": ""
+    },
+    "interface_ports": {
+      "S00_AXI": {
+        "mode": "Slave",
+        "vlnv_bus_definition": "xilinx.com:interface:aximm:1.0",
+        "vlnv": "xilinx.com:interface:aximm_rtl:1.0",
+        "parameters": {
+          "ADDR_WIDTH": {
+            "value": "42"
+          },
+          "ARUSER_WIDTH": {
+            "value": "0",
+            "value_src": "default_prop"
+          },
+          "AWUSER_WIDTH": {
+            "value": "0",
+            "value_src": "default_prop"
+          },
+          "BUSER_WIDTH": {
+            "value": "0",
+            "value_src": "default_prop"
+          },
+          "CATEGORY": {
+            "value": "NOC"
+          },
+          "CLK_DOMAIN": {
+            "value": "bd_39e0_noc_ai_mm_0_0_s_axi_aclk",
+            "value_src": "default_prop"
+          },
+          "DATA_WIDTH": {
+            "value": "128",
+            "value_src": "auto"
+          },
+          "FREQ_HZ": {
+            "value": "1250000000"
+          },
+          "HAS_BRESP": {
+            "value": "1",
+            "value_src": "constant"
+          },
+          "HAS_BURST": {
+            "value": "1",
+            "value_src": "constant"
+          },
+          "HAS_CACHE": {
+            "value": "1",
+            "value_src": "constant"
+          },
+          "HAS_LOCK": {
+            "value": "1",
+            "value_src": "constant"
+          },
+          "HAS_PROT": {
+            "value": "1",
+            "value_src": "constant"
+          },
+          "HAS_QOS": {
+            "value": "1",
+            "value_src": "constant"
+          },
+          "HAS_REGION": {
+            "value": "1",
+            "value_src": "constant"
+          },
+          "HAS_RRESP": {
+            "value": "1",
+            "value_src": "constant"
+          },
+          "HAS_WSTRB": {
+            "value": "1",
+            "value_src": "constant"
+          },
+          "ID_WIDTH": {
+            "value": "16",
+            "value_src": "ip"
+          },
+          "INSERT_VIP": {
+            "value": "0",
+            "value_src": "default"
+          },
+          "MAX_BURST_LENGTH": {
+            "value": "256",
+            "value_src": "default"
+          },
+          "MY_CATEGORY": {
+            "value": "AIE",
+            "value_src": "constant"
+          },
+          "NUM_READ_OUTSTANDING": {
+            "value": "32",
+            "value_src": "default_prop"
+          },
+          "NUM_READ_THREADS": {
+            "value": "4",
+            "value_src": "default_prop"
+          },
+          "NUM_WRITE_OUTSTANDING": {
+            "value": "32",
+            "value_src": "default_prop"
+          },
+          "NUM_WRITE_THREADS": {
+            "value": "4",
+            "value_src": "default_prop"
+          },
+          "PHASE": {
+            "value": "0.0",
+            "value_src": "default"
+          },
+          "PHYSICAL_CHANNEL": {
+            "value": "NOC_NSU_TO_AIE",
+            "value_src": "constant"
+          },
+          "PROTOCOL": {
+            "value": "AXI4",
+            "value_src": "constant"
+          },
+          "READ_WRITE_MODE": {
+            "value": "READ_WRITE",
+            "value_src": "constant"
+          },
+          "RUSER_BITS_PER_BYTE": {
+            "value": "0",
+            "value_src": "default"
+          },
+          "RUSER_WIDTH": {
+            "value": "17",
+            "value_src": "default_prop"
+          },
+          "SUPPORTS_NARROW_BURST": {
+            "value": "1",
+            "value_src": "ip"
+          },
+          "WUSER_BITS_PER_BYTE": {
+            "value": "0",
+            "value_src": "default"
+          },
+          "WUSER_WIDTH": {
+            "value": "17",
+            "value_src": "default_prop"
+          }
+        },
+        "address_space_ref": "S00_AXI",
+        "base_address": {
+          "minimum": "0x00000000",
+          "maximum": "0x03FFFFFFFFFF",
+          "width": "42"
+        },
+        "bd_attributes": {
+          "TYPE": {
+            "value": "END_POINT",
+            "value_src": "auto"
+          }
+        },
+        "hdl_attributes": {
+          "LOCKED": {
+            "value": "FALSE",
+            "value_src": "default"
+          }
+        }
+      },
+      "M00_AXIS": {
+        "mode": "Master",
+        "vlnv_bus_definition": "xilinx.com:interface:axis:1.0",
+        "vlnv": "xilinx.com:interface:axis_rtl:1.0",
+        "parameters": {
+          "CATEGORY": {
+            "value": "PL"
+          },
+          "CLK_DOMAIN": {
+            "value": "vss_aclk",
+            "value_src": "default_prop"
+          },
+          "FREQ_HZ": {
+            "value": "300000000",
+            "value_src": "default_prop"
+          },
+          "HAS_TKEEP": {
+            "value": "1",
+            "value_src": "auto"
+          },
+          "HAS_TLAST": {
+            "value": "1"
+          },
+          "HAS_TREADY": {
+            "value": "1",
+            "value_src": "constant"
+          },
+          "HAS_TSTRB": {
+            "value": "0",
+            "value_src": "constant"
+          },
+          "INSERT_VIP": {
+            "value": "0",
+            "value_src": "default"
+          },
+          "IS_REGISTERED": {
+            "value": "true"
+          },
+          "LAYERED_METADATA": {
+            "value": "undef",
+            "value_src": "default"
+          },
+          "MY_CATEGORY": {
+            "value": "AIE",
+            "value_src": "constant"
+          },
+          "PHASE": {
+            "value": "0.0",
+            "value_src": "default"
+          },
+          "TDATA_NUM_BYTES": {
+            "value": "16"
+          },
+          "TDEST_WIDTH": {
+            "value": "0",
+            "value_src": "constant"
+          },
+          "TID_WIDTH": {
+            "value": "0",
+            "value_src": "constant"
+          },
+          "TUSER_WIDTH": {
+            "value": "0",
+            "value_src": "constant"
+          }
+        },
+        "hdl_attributes": {
+          "LOCKED": {
+            "value": "FALSE",
+            "value_src": "default"
+          }
+        }
+      },
+      "M01_AXIS": {
+        "mode": "Master",
+        "vlnv_bus_definition": "xilinx.com:interface:axis:1.0",
+        "vlnv": "xilinx.com:interface:axis_rtl:1.0",
+        "parameters": {
+          "CATEGORY": {
+            "value": "PL"
+          },
+          "CLK_DOMAIN": {
+            "value": "vss_aclk",
+            "value_src": "default_prop"
+          },
+          "FREQ_HZ": {
+            "value": "300000000",
+            "value_src": "default_prop"
+          },
+          "HAS_TKEEP": {
+            "value": "1",
+            "value_src": "auto"
+          },
+          "HAS_TLAST": {
+            "value": "1"
+          },
+          "HAS_TREADY": {
+            "value": "1",
+            "value_src": "constant"
+          },
+          "HAS_TSTRB": {
+            "value": "0",
+            "value_src": "constant"
+          },
+          "INSERT_VIP": {
+            "value": "0",
+            "value_src": "default"
+          },
+          "IS_REGISTERED": {
+            "value": "true"
+          },
+          "LAYERED_METADATA": {
+            "value": "undef",
+            "value_src": "default"
+          },
+          "MY_CATEGORY": {
+            "value": "AIE",
+            "value_src": "constant"
+          },
+          "PHASE": {
+            "value": "0.0",
+            "value_src": "default"
+          },
+          "TDATA_NUM_BYTES": {
+            "value": "16"
+          },
+          "TDEST_WIDTH": {
+            "value": "0",
+            "value_src": "constant"
+          },
+          "TID_WIDTH": {
+            "value": "0",
+            "value_src": "constant"
+          },
+          "TUSER_WIDTH": {
+            "value": "0",
+            "value_src": "constant"
+          }
+        },
+        "hdl_attributes": {
+          "LOCKED": {
+            "value": "FALSE",
+            "value_src": "default"
+          }
+        }
+      },
+      "M02_AXIS": {
+        "mode": "Master",
+        "vlnv_bus_definition": "xilinx.com:interface:axis:1.0",
+        "vlnv": "xilinx.com:interface:axis_rtl:1.0",
+        "parameters": {
+          "CATEGORY": {
+            "value": "PL"
+          },
+          "CLK_DOMAIN": {
+            "value": "vss_aclk",
+            "value_src": "default_prop"
+          },
+          "FREQ_HZ": {
+            "value": "300000000",
+            "value_src": "default_prop"
+          },
+          "HAS_TKEEP": {
+            "value": "1",
+            "value_src": "auto"
+          },
+          "HAS_TLAST": {
+            "value": "1"
+          },
+          "HAS_TREADY": {
+            "value": "1",
+            "value_src": "constant"
+          },
+          "HAS_TSTRB": {
+            "value": "0",
+            "value_src": "constant"
+          },
+          "INSERT_VIP": {
+            "value": "0",
+            "value_src": "default"
+          },
+          "IS_REGISTERED": {
+            "value": "true"
+          },
+          "LAYERED_METADATA": {
+            "value": "undef",
+            "value_src": "default"
+          },
+          "MY_CATEGORY": {
+            "value": "AIE",
+            "value_src": "constant"
+          },
+          "PHASE": {
+            "value": "0.0",
+            "value_src": "default"
+          },
+          "TDATA_NUM_BYTES": {
+            "value": "16"
+          },
+          "TDEST_WIDTH": {
+            "value": "0",
+            "value_src": "constant"
+          },
+          "TID_WIDTH": {
+            "value": "0",
+            "value_src": "constant"
+          },
+          "TUSER_WIDTH": {
+            "value": "0",
+            "value_src": "constant"
+          }
+        },
+        "hdl_attributes": {
+          "LOCKED": {
+            "value": "FALSE",
+            "value_src": "default"
+          }
+        }
+      },
+      "M03_AXIS": {
+        "mode": "Master",
+        "vlnv_bus_definition": "xilinx.com:interface:axis:1.0",
+        "vlnv": "xilinx.com:interface:axis_rtl:1.0",
+        "parameters": {
+          "CATEGORY": {
+            "value": "PL"
+          },
+          "CLK_DOMAIN": {
+            "value": "vss_aclk",
+            "value_src": "default_prop"
+          },
+          "FREQ_HZ": {
+            "value": "300000000",
+            "value_src": "default_prop"
+          },
+          "HAS_TKEEP": {
+            "value": "1",
+            "value_src": "auto"
+          },
+          "HAS_TLAST": {
+            "value": "1"
+          },
+          "HAS_TREADY": {
+            "value": "1",
+            "value_src": "constant"
+          },
+          "HAS_TSTRB": {
+            "value": "0",
+            "value_src": "constant"
+          },
+          "INSERT_VIP": {
+            "value": "0",
+            "value_src": "default"
+          },
+          "IS_REGISTERED": {
+            "value": "true"
+          },
+          "LAYERED_METADATA": {
+            "value": "undef",
+            "value_src": "default"
+          },
+          "MY_CATEGORY": {
+            "value": "AIE",
+            "value_src": "constant"
+          },
+          "PHASE": {
+            "value": "0.0",
+            "value_src": "default"
+          },
+          "TDATA_NUM_BYTES": {
+            "value": "16"
+          },
+          "TDEST_WIDTH": {
+            "value": "0",
+            "value_src": "constant"
+          },
+          "TID_WIDTH": {
+            "value": "0",
+            "value_src": "constant"
+          },
+          "TUSER_WIDTH": {
+            "value": "0",
+            "value_src": "constant"
+          }
+        },
+        "hdl_attributes": {
+          "LOCKED": {
+            "value": "FALSE",
+            "value_src": "default"
+          }
+        }
+      },
+      "M04_AXIS": {
+        "mode": "Master",
+        "vlnv_bus_definition": "xilinx.com:interface:axis:1.0",
+        "vlnv": "xilinx.com:interface:axis_rtl:1.0",
+        "parameters": {
+          "CATEGORY": {
+            "value": "PL"
+          },
+          "CLK_DOMAIN": {
+            "value": "vss_aclk",
+            "value_src": "default_prop"
+          },
+          "FREQ_HZ": {
+            "value": "300000000",
+            "value_src": "default_prop"
+          },
+          "HAS_TKEEP": {
+            "value": "1",
+            "value_src": "auto"
+          },
+          "HAS_TLAST": {
+            "value": "1"
+          },
+          "HAS_TREADY": {
+            "value": "1",
+            "value_src": "constant"
+          },
+          "HAS_TSTRB": {
+            "value": "0",
+            "value_src": "constant"
+          },
+          "INSERT_VIP": {
+            "value": "0",
+            "value_src": "default"
+          },
+          "IS_REGISTERED": {
+            "value": "true"
+          },
+          "LAYERED_METADATA": {
+            "value": "undef",
+            "value_src": "default"
+          },
+          "MY_CATEGORY": {
+            "value": "AIE",
+            "value_src": "constant"
+          },
+          "PHASE": {
+            "value": "0.0",
+            "value_src": "default"
+          },
+          "TDATA_NUM_BYTES": {
+            "value": "16"
+          },
+          "TDEST_WIDTH": {
+            "value": "0",
+            "value_src": "constant"
+          },
+          "TID_WIDTH": {
+            "value": "0",
+            "value_src": "constant"
+          },
+          "TUSER_WIDTH": {
+            "value": "0",
+            "value_src": "constant"
+          }
+        },
+        "hdl_attributes": {
+          "LOCKED": {
+            "value": "FALSE",
+            "value_src": "default"
+          }
+        }
+      },
+      "M05_AXIS": {
+        "mode": "Master",
+        "vlnv_bus_definition": "xilinx.com:interface:axis:1.0",
+        "vlnv": "xilinx.com:interface:axis_rtl:1.0",
+        "parameters": {
+          "CATEGORY": {
+            "value": "PL"
+          },
+          "CLK_DOMAIN": {
+            "value": "vss_aclk",
+            "value_src": "default_prop"
+          },
+          "FREQ_HZ": {
+            "value": "300000000",
+            "value_src": "default_prop"
+          },
+          "HAS_TKEEP": {
+            "value": "1",
+            "value_src": "auto"
+          },
+          "HAS_TLAST": {
+            "value": "1"
+          },
+          "HAS_TREADY": {
+            "value": "1",
+            "value_src": "constant"
+          },
+          "HAS_TSTRB": {
+            "value": "0",
+            "value_src": "constant"
+          },
+          "INSERT_VIP": {
+            "value": "0",
+            "value_src": "default"
+          },
+          "IS_REGISTERED": {
+            "value": "true"
+          },
+          "LAYERED_METADATA": {
+            "value": "undef",
+            "value_src": "default"
+          },
+          "MY_CATEGORY": {
+            "value": "AIE",
+            "value_src": "constant"
+          },
+          "PHASE": {
+            "value": "0.0",
+            "value_src": "default"
+          },
+          "TDATA_NUM_BYTES": {
+            "value": "16"
+          },
+          "TDEST_WIDTH": {
+            "value": "0",
+            "value_src": "constant"
+          },
+          "TID_WIDTH": {
+            "value": "0",
+            "value_src": "constant"
+          },
+          "TUSER_WIDTH": {
+            "value": "0",
+            "value_src": "constant"
+          }
+        },
+        "hdl_attributes": {
+          "LOCKED": {
+            "value": "FALSE",
+            "value_src": "default"
+          }
+        }
+      },
+      "M06_AXIS": {
+        "mode": "Master",
+        "vlnv_bus_definition": "xilinx.com:interface:axis:1.0",
+        "vlnv": "xilinx.com:interface:axis_rtl:1.0",
+        "parameters": {
+          "CATEGORY": {
+            "value": "PL"
+          },
+          "CLK_DOMAIN": {
+            "value": "vss_aclk",
+            "value_src": "default_prop"
+          },
+          "FREQ_HZ": {
+            "value": "300000000",
+            "value_src": "default_prop"
+          },
+          "HAS_TKEEP": {
+            "value": "1",
+            "value_src": "auto"
+          },
+          "HAS_TLAST": {
+            "value": "1"
+          },
+          "HAS_TREADY": {
+            "value": "1",
+            "value_src": "constant"
+          },
+          "HAS_TSTRB": {
+            "value": "0",
+            "value_src": "constant"
+          },
+          "INSERT_VIP": {
+            "value": "0",
+            "value_src": "default"
+          },
+          "IS_REGISTERED": {
+            "value": "true"
+          },
+          "LAYERED_METADATA": {
+            "value": "undef",
+            "value_src": "default"
+          },
+          "MY_CATEGORY": {
+            "value": "AIE",
+            "value_src": "constant"
+          },
+          "PHASE": {
+            "value": "0.0",
+            "value_src": "default"
+          },
+          "TDATA_NUM_BYTES": {
+            "value": "16"
+          },
+          "TDEST_WIDTH": {
+            "value": "0",
+            "value_src": "constant"
+          },
+          "TID_WIDTH": {
+            "value": "0",
+            "value_src": "constant"
+          },
+          "TUSER_WIDTH": {
+            "value": "0",
+            "value_src": "constant"
+          }
+        },
+        "hdl_attributes": {
+          "LOCKED": {
+            "value": "FALSE",
+            "value_src": "default"
+          }
+        }
+      },
+      "M07_AXIS": {
+        "mode": "Master",
+        "vlnv_bus_definition": "xilinx.com:interface:axis:1.0",
+        "vlnv": "xilinx.com:interface:axis_rtl:1.0",
+        "parameters": {
+          "CATEGORY": {
+            "value": "PL"
+          },
+          "CLK_DOMAIN": {
+            "value": "vss_aclk",
+            "value_src": "default_prop"
+          },
+          "FREQ_HZ": {
+            "value": "300000000",
+            "value_src": "default_prop"
+          },
+          "HAS_TKEEP": {
+            "value": "1",
+            "value_src": "auto"
+          },
+          "HAS_TLAST": {
+            "value": "1"
+          },
+          "HAS_TREADY": {
+            "value": "1",
+            "value_src": "constant"
+          },
+          "HAS_TSTRB": {
+            "value": "0",
+            "value_src": "constant"
+          },
+          "INSERT_VIP": {
+            "value": "0",
+            "value_src": "default"
+          },
+          "IS_REGISTERED": {
+            "value": "true"
+          },
+          "LAYERED_METADATA": {
+            "value": "undef",
+            "value_src": "default"
+          },
+          "MY_CATEGORY": {
+            "value": "AIE",
+            "value_src": "constant"
+          },
+          "PHASE": {
+            "value": "0.0",
+            "value_src": "default"
+          },
+          "TDATA_NUM_BYTES": {
+            "value": "16"
+          },
+          "TDEST_WIDTH": {
+            "value": "0",
+            "value_src": "constant"
+          },
+          "TID_WIDTH": {
+            "value": "0",
+            "value_src": "constant"
+          },
+          "TUSER_WIDTH": {
+            "value": "0",
+            "value_src": "constant"
+          }
+        },
+        "hdl_attributes": {
+          "LOCKED": {
+            "value": "FALSE",
+            "value_src": "default"
+          }
+        }
+      },
+      "M08_AXIS": {
+        "mode": "Master",
+        "vlnv_bus_definition": "xilinx.com:interface:axis:1.0",
+        "vlnv": "xilinx.com:interface:axis_rtl:1.0",
+        "parameters": {
+          "CATEGORY": {
+            "value": "PL"
+          },
+          "CLK_DOMAIN": {
+            "value": "vss_aclk",
+            "value_src": "default_prop"
+          },
+          "FREQ_HZ": {
+            "value": "300000000",
+            "value_src": "default_prop"
+          },
+          "HAS_TKEEP": {
+            "value": "1",
+            "value_src": "auto"
+          },
+          "HAS_TLAST": {
+            "value": "1"
+          },
+          "HAS_TREADY": {
+            "value": "1",
+            "value_src": "constant"
+          },
+          "HAS_TSTRB": {
+            "value": "0",
+            "value_src": "constant"
+          },
+          "INSERT_VIP": {
+            "value": "0",
+            "value_src": "default"
+          },
+          "IS_REGISTERED": {
+            "value": "true"
+          },
+          "LAYERED_METADATA": {
+            "value": "undef",
+            "value_src": "default"
+          },
+          "MY_CATEGORY": {
+            "value": "AIE",
+            "value_src": "constant"
+          },
+          "PHASE": {
+            "value": "0.0",
+            "value_src": "default"
+          },
+          "TDATA_NUM_BYTES": {
+            "value": "16"
+          },
+          "TDEST_WIDTH": {
+            "value": "0",
+            "value_src": "constant"
+          },
+          "TID_WIDTH": {
+            "value": "0",
+            "value_src": "constant"
+          },
+          "TUSER_WIDTH": {
+            "value": "0",
+            "value_src": "constant"
+          }
+        },
+        "hdl_attributes": {
+          "LOCKED": {
+            "value": "FALSE",
+            "value_src": "default"
+          }
+        }
+      },
+      "M09_AXIS": {
+        "mode": "Master",
+        "vlnv_bus_definition": "xilinx.com:interface:axis:1.0",
+        "vlnv": "xilinx.com:interface:axis_rtl:1.0",
+        "parameters": {
+          "CATEGORY": {
+            "value": "PL"
+          },
+          "CLK_DOMAIN": {
+            "value": "vss_aclk",
+            "value_src": "default_prop"
+          },
+          "FREQ_HZ": {
+            "value": "300000000",
+            "value_src": "default_prop"
+          },
+          "HAS_TKEEP": {
+            "value": "1",
+            "value_src": "auto"
+          },
+          "HAS_TLAST": {
+            "value": "1"
+          },
+          "HAS_TREADY": {
+            "value": "1",
+            "value_src": "constant"
+          },
+          "HAS_TSTRB": {
+            "value": "0",
+            "value_src": "constant"
+          },
+          "INSERT_VIP": {
+            "value": "0",
+            "value_src": "default"
+          },
+          "IS_REGISTERED": {
+            "value": "true"
+          },
+          "LAYERED_METADATA": {
+            "value": "undef",
+            "value_src": "default"
+          },
+          "MY_CATEGORY": {
+            "value": "AIE",
+            "value_src": "constant"
+          },
+          "PHASE": {
+            "value": "0.0",
+            "value_src": "default"
+          },
+          "TDATA_NUM_BYTES": {
+            "value": "16"
+          },
+          "TDEST_WIDTH": {
+            "value": "0",
+            "value_src": "constant"
+          },
+          "TID_WIDTH": {
+            "value": "0",
+            "value_src": "constant"
+          },
+          "TUSER_WIDTH": {
+            "value": "0",
+            "value_src": "constant"
+          }
+        },
+        "hdl_attributes": {
+          "LOCKED": {
+            "value": "FALSE",
+            "value_src": "default"
+          }
+        }
+      },
+      "M10_AXIS": {
+        "mode": "Master",
+        "vlnv_bus_definition": "xilinx.com:interface:axis:1.0",
+        "vlnv": "xilinx.com:interface:axis_rtl:1.0",
+        "parameters": {
+          "CATEGORY": {
+            "value": "PL"
+          },
+          "CLK_DOMAIN": {
+            "value": "vss_aclk",
+            "value_src": "default_prop"
+          },
+          "FREQ_HZ": {
+            "value": "300000000",
+            "value_src": "default_prop"
+          },
+          "HAS_TKEEP": {
+            "value": "1",
+            "value_src": "auto"
+          },
+          "HAS_TLAST": {
+            "value": "1"
+          },
+          "HAS_TREADY": {
+            "value": "1",
+            "value_src": "constant"
+          },
+          "HAS_TSTRB": {
+            "value": "0",
+            "value_src": "constant"
+          },
+          "INSERT_VIP": {
+            "value": "0",
+            "value_src": "default"
+          },
+          "IS_REGISTERED": {
+            "value": "true"
+          },
+          "LAYERED_METADATA": {
+            "value": "undef",
+            "value_src": "default"
+          },
+          "MY_CATEGORY": {
+            "value": "AIE",
+            "value_src": "constant"
+          },
+          "PHASE": {
+            "value": "0.0",
+            "value_src": "default"
+          },
+          "TDATA_NUM_BYTES": {
+            "value": "16"
+          },
+          "TDEST_WIDTH": {
+            "value": "0",
+            "value_src": "constant"
+          },
+          "TID_WIDTH": {
+            "value": "0",
+            "value_src": "constant"
+          },
+          "TUSER_WIDTH": {
+            "value": "0",
+            "value_src": "constant"
+          }
+        },
+        "hdl_attributes": {
+          "LOCKED": {
+            "value": "FALSE",
+            "value_src": "default"
+          }
+        }
+      },
+      "S00_AXIS": {
+        "mode": "Slave",
+        "vlnv_bus_definition": "xilinx.com:interface:axis:1.0",
+        "vlnv": "xilinx.com:interface:axis_rtl:1.0",
+        "parameters": {
+          "CATEGORY": {
+            "value": "PL"
+          },
+          "CLK_DOMAIN": {
+            "value": "vss_aclk",
+            "value_src": "default_prop"
+          },
+          "FREQ_HZ": {
+            "value": "300000000",
+            "value_src": "default_prop"
+          },
+          "HAS_TKEEP": {
+            "value": "0",
+            "value_src": "default"
+          },
+          "HAS_TLAST": {
+            "value": "1",
+            "value_src": "constant"
+          },
+          "HAS_TREADY": {
+            "value": "1",
+            "value_src": "constant"
+          },
+          "HAS_TSTRB": {
+            "value": "0",
+            "value_src": "constant"
+          },
+          "INSERT_VIP": {
+            "value": "0",
+            "value_src": "default"
+          },
+          "IS_REGISTERED": {
+            "value": "true"
+          },
+          "LAYERED_METADATA": {
+            "value": "undef",
+            "value_src": "default"
+          },
+          "MY_CATEGORY": {
+            "value": "AIE",
+            "value_src": "constant"
+          },
+          "PHASE": {
+            "value": "0.0",
+            "value_src": "default"
+          },
+          "TDATA_NUM_BYTES": {
+            "value": "16"
+          },
+          "TDEST_WIDTH": {
+            "value": "0",
+            "value_src": "constant"
+          },
+          "TID_WIDTH": {
+            "value": "0",
+            "value_src": "constant"
+          },
+          "TUSER_WIDTH": {
+            "value": "0",
+            "value_src": "constant"
+          }
+        },
+        "hdl_attributes": {
+          "LOCKED": {
+            "value": "FALSE",
+            "value_src": "default"
+          }
+        }
+      },
+      "S01_AXIS": {
+        "mode": "Slave",
+        "vlnv_bus_definition": "xilinx.com:interface:axis:1.0",
+        "vlnv": "xilinx.com:interface:axis_rtl:1.0",
+        "parameters": {
+          "CATEGORY": {
+            "value": "PL"
+          },
+          "CLK_DOMAIN": {
+            "value": "vss_aclk",
+            "value_src": "default_prop"
+          },
+          "FREQ_HZ": {
+            "value": "300000000",
+            "value_src": "default_prop"
+          },
+          "HAS_TKEEP": {
+            "value": "0",
+            "value_src": "default"
+          },
+          "HAS_TLAST": {
+            "value": "1",
+            "value_src": "constant"
+          },
+          "HAS_TREADY": {
+            "value": "1",
+            "value_src": "constant"
+          },
+          "HAS_TSTRB": {
+            "value": "0",
+            "value_src": "constant"
+          },
+          "INSERT_VIP": {
+            "value": "0",
+            "value_src": "default"
+          },
+          "IS_REGISTERED": {
+            "value": "true"
+          },
+          "LAYERED_METADATA": {
+            "value": "undef",
+            "value_src": "default"
+          },
+          "MY_CATEGORY": {
+            "value": "AIE",
+            "value_src": "constant"
+          },
+          "PHASE": {
+            "value": "0.0",
+            "value_src": "default"
+          },
+          "TDATA_NUM_BYTES": {
+            "value": "16"
+          },
+          "TDEST_WIDTH": {
+            "value": "0",
+            "value_src": "constant"
+          },
+          "TID_WIDTH": {
+            "value": "0",
+            "value_src": "constant"
+          },
+          "TUSER_WIDTH": {
+            "value": "0",
+            "value_src": "constant"
+          }
+        },
+        "hdl_attributes": {
+          "LOCKED": {
+            "value": "FALSE",
+            "value_src": "default"
+          }
+        }
+      },
+      "S02_AXIS": {
+        "mode": "Slave",
+        "vlnv_bus_definition": "xilinx.com:interface:axis:1.0",
+        "vlnv": "xilinx.com:interface:axis_rtl:1.0",
+        "parameters": {
+          "CATEGORY": {
+            "value": "PL"
+          },
+          "CLK_DOMAIN": {
+            "value": "vss_aclk",
+            "value_src": "default_prop"
+          },
+          "FREQ_HZ": {
+            "value": "300000000",
+            "value_src": "default_prop"
+          },
+          "HAS_TKEEP": {
+            "value": "0",
+            "value_src": "default"
+          },
+          "HAS_TLAST": {
+            "value": "1",
+            "value_src": "constant"
+          },
+          "HAS_TREADY": {
+            "value": "1",
+            "value_src": "constant"
+          },
+          "HAS_TSTRB": {
+            "value": "0",
+            "value_src": "constant"
+          },
+          "INSERT_VIP": {
+            "value": "0",
+            "value_src": "default"
+          },
+          "IS_REGISTERED": {
+            "value": "true"
+          },
+          "LAYERED_METADATA": {
+            "value": "undef",
+            "value_src": "default"
+          },
+          "MY_CATEGORY": {
+            "value": "AIE",
+            "value_src": "constant"
+          },
+          "PHASE": {
+            "value": "0.0",
+            "value_src": "default"
+          },
+          "TDATA_NUM_BYTES": {
+            "value": "16"
+          },
+          "TDEST_WIDTH": {
+            "value": "0",
+            "value_src": "constant"
+          },
+          "TID_WIDTH": {
+            "value": "0",
+            "value_src": "constant"
+          },
+          "TUSER_WIDTH": {
+            "value": "0",
+            "value_src": "constant"
+          }
+        },
+        "hdl_attributes": {
+          "LOCKED": {
+            "value": "FALSE",
+            "value_src": "default"
+          }
+        }
+      },
+      "S03_AXIS": {
+        "mode": "Slave",
+        "vlnv_bus_definition": "xilinx.com:interface:axis:1.0",
+        "vlnv": "xilinx.com:interface:axis_rtl:1.0",
+        "parameters": {
+          "CATEGORY": {
+            "value": "PL"
+          },
+          "CLK_DOMAIN": {
+            "value": "vss_aclk",
+            "value_src": "default_prop"
+          },
+          "FREQ_HZ": {
+            "value": "300000000",
+            "value_src": "default_prop"
+          },
+          "HAS_TKEEP": {
+            "value": "0",
+            "value_src": "default"
+          },
+          "HAS_TLAST": {
+            "value": "1",
+            "value_src": "constant"
+          },
+          "HAS_TREADY": {
+            "value": "1",
+            "value_src": "constant"
+          },
+          "HAS_TSTRB": {
+            "value": "0",
+            "value_src": "constant"
+          },
+          "INSERT_VIP": {
+            "value": "0",
+            "value_src": "default"
+          },
+          "IS_REGISTERED": {
+            "value": "true"
+          },
+          "LAYERED_METADATA": {
+            "value": "undef",
+            "value_src": "default"
+          },
+          "MY_CATEGORY": {
+            "value": "AIE",
+            "value_src": "constant"
+          },
+          "PHASE": {
+            "value": "0.0",
+            "value_src": "default"
+          },
+          "TDATA_NUM_BYTES": {
+            "value": "16"
+          },
+          "TDEST_WIDTH": {
+            "value": "0",
+            "value_src": "constant"
+          },
+          "TID_WIDTH": {
+            "value": "0",
+            "value_src": "constant"
+          },
+          "TUSER_WIDTH": {
+            "value": "0",
+            "value_src": "constant"
+          }
+        },
+        "hdl_attributes": {
+          "LOCKED": {
+            "value": "FALSE",
+            "value_src": "default"
+          }
+        }
+      },
+      "S04_AXIS": {
+        "mode": "Slave",
+        "vlnv_bus_definition": "xilinx.com:interface:axis:1.0",
+        "vlnv": "xilinx.com:interface:axis_rtl:1.0",
+        "parameters": {
+          "CATEGORY": {
+            "value": "PL"
+          },
+          "CLK_DOMAIN": {
+            "value": "vss_aclk",
+            "value_src": "default_prop"
+          },
+          "FREQ_HZ": {
+            "value": "300000000",
+            "value_src": "default_prop"
+          },
+          "HAS_TKEEP": {
+            "value": "0",
+            "value_src": "default"
+          },
+          "HAS_TLAST": {
+            "value": "1",
+            "value_src": "constant"
+          },
+          "HAS_TREADY": {
+            "value": "1",
+            "value_src": "constant"
+          },
+          "HAS_TSTRB": {
+            "value": "0",
+            "value_src": "constant"
+          },
+          "INSERT_VIP": {
+            "value": "0",
+            "value_src": "default"
+          },
+          "IS_REGISTERED": {
+            "value": "true"
+          },
+          "LAYERED_METADATA": {
+            "value": "undef",
+            "value_src": "default"
+          },
+          "MY_CATEGORY": {
+            "value": "AIE",
+            "value_src": "constant"
+          },
+          "PHASE": {
+            "value": "0.0",
+            "value_src": "default"
+          },
+          "TDATA_NUM_BYTES": {
+            "value": "16"
+          },
+          "TDEST_WIDTH": {
+            "value": "0",
+            "value_src": "constant"
+          },
+          "TID_WIDTH": {
+            "value": "0",
+            "value_src": "constant"
+          },
+          "TUSER_WIDTH": {
+            "value": "0",
+            "value_src": "constant"
+          }
+        },
+        "hdl_attributes": {
+          "LOCKED": {
+            "value": "FALSE",
+            "value_src": "default"
+          }
+        }
+      },
+      "S05_AXIS": {
+        "mode": "Slave",
+        "vlnv_bus_definition": "xilinx.com:interface:axis:1.0",
+        "vlnv": "xilinx.com:interface:axis_rtl:1.0",
+        "parameters": {
+          "CATEGORY": {
+            "value": "PL"
+          },
+          "CLK_DOMAIN": {
+            "value": "vss_aclk",
+            "value_src": "default_prop"
+          },
+          "FREQ_HZ": {
+            "value": "300000000",
+            "value_src": "default_prop"
+          },
+          "HAS_TKEEP": {
+            "value": "0",
+            "value_src": "default"
+          },
+          "HAS_TLAST": {
+            "value": "1",
+            "value_src": "constant"
+          },
+          "HAS_TREADY": {
+            "value": "1",
+            "value_src": "constant"
+          },
+          "HAS_TSTRB": {
+            "value": "0",
+            "value_src": "constant"
+          },
+          "INSERT_VIP": {
+            "value": "0",
+            "value_src": "default"
+          },
+          "IS_REGISTERED": {
+            "value": "true"
+          },
+          "LAYERED_METADATA": {
+            "value": "undef",
+            "value_src": "default"
+          },
+          "MY_CATEGORY": {
+            "value": "AIE",
+            "value_src": "constant"
+          },
+          "PHASE": {
+            "value": "0.0",
+            "value_src": "default"
+          },
+          "TDATA_NUM_BYTES": {
+            "value": "16"
+          },
+          "TDEST_WIDTH": {
+            "value": "0",
+            "value_src": "constant"
+          },
+          "TID_WIDTH": {
+            "value": "0",
+            "value_src": "constant"
+          },
+          "TUSER_WIDTH": {
+            "value": "0",
+            "value_src": "constant"
+          }
+        },
+        "hdl_attributes": {
+          "LOCKED": {
+            "value": "FALSE",
+            "value_src": "default"
+          }
+        }
+      },
+      "S06_AXIS": {
+        "mode": "Slave",
+        "vlnv_bus_definition": "xilinx.com:interface:axis:1.0",
+        "vlnv": "xilinx.com:interface:axis_rtl:1.0",
+        "parameters": {
+          "CATEGORY": {
+            "value": "PL"
+          },
+          "CLK_DOMAIN": {
+            "value": "vss_aclk",
+            "value_src": "default_prop"
+          },
+          "FREQ_HZ": {
+            "value": "300000000",
+            "value_src": "default_prop"
+          },
+          "HAS_TKEEP": {
+            "value": "0",
+            "value_src": "default"
+          },
+          "HAS_TLAST": {
+            "value": "1",
+            "value_src": "constant"
+          },
+          "HAS_TREADY": {
+            "value": "1",
+            "value_src": "constant"
+          },
+          "HAS_TSTRB": {
+            "value": "0",
+            "value_src": "constant"
+          },
+          "INSERT_VIP": {
+            "value": "0",
+            "value_src": "default"
+          },
+          "IS_REGISTERED": {
+            "value": "true"
+          },
+          "LAYERED_METADATA": {
+            "value": "undef",
+            "value_src": "default"
+          },
+          "MY_CATEGORY": {
+            "value": "AIE",
+            "value_src": "constant"
+          },
+          "PHASE": {
+            "value": "0.0",
+            "value_src": "default"
+          },
+          "TDATA_NUM_BYTES": {
+            "value": "16"
+          },
+          "TDEST_WIDTH": {
+            "value": "0",
+            "value_src": "constant"
+          },
+          "TID_WIDTH": {
+            "value": "0",
+            "value_src": "constant"
+          },
+          "TUSER_WIDTH": {
+            "value": "0",
+            "value_src": "constant"
+          }
+        },
+        "hdl_attributes": {
+          "LOCKED": {
+            "value": "FALSE",
+            "value_src": "default"
+          }
+        }
+      },
+      "S07_AXIS": {
+        "mode": "Slave",
+        "vlnv_bus_definition": "xilinx.com:interface:axis:1.0",
+        "vlnv": "xilinx.com:interface:axis_rtl:1.0",
+        "parameters": {
+          "CATEGORY": {
+            "value": "PL"
+          },
+          "CLK_DOMAIN": {
+            "value": "vss_aclk",
+            "value_src": "default_prop"
+          },
+          "FREQ_HZ": {
+            "value": "300000000",
+            "value_src": "default_prop"
+          },
+          "HAS_TKEEP": {
+            "value": "0",
+            "value_src": "default"
+          },
+          "HAS_TLAST": {
+            "value": "1",
+            "value_src": "constant"
+          },
+          "HAS_TREADY": {
+            "value": "1",
+            "value_src": "constant"
+          },
+          "HAS_TSTRB": {
+            "value": "0",
+            "value_src": "constant"
+          },
+          "INSERT_VIP": {
+            "value": "0",
+            "value_src": "default"
+          },
+          "IS_REGISTERED": {
+            "value": "true"
+          },
+          "LAYERED_METADATA": {
+            "value": "undef",
+            "value_src": "default"
+          },
+          "MY_CATEGORY": {
+            "value": "AIE",
+            "value_src": "constant"
+          },
+          "PHASE": {
+            "value": "0.0",
+            "value_src": "default"
+          },
+          "TDATA_NUM_BYTES": {
+            "value": "16"
+          },
+          "TDEST_WIDTH": {
+            "value": "0",
+            "value_src": "constant"
+          },
+          "TID_WIDTH": {
+            "value": "0",
+            "value_src": "constant"
+          },
+          "TUSER_WIDTH": {
+            "value": "0",
+            "value_src": "constant"
+          }
+        },
+        "hdl_attributes": {
+          "LOCKED": {
+            "value": "FALSE",
+            "value_src": "default"
+          }
+        }
+      },
+      "S08_AXIS": {
+        "mode": "Slave",
+        "vlnv_bus_definition": "xilinx.com:interface:axis:1.0",
+        "vlnv": "xilinx.com:interface:axis_rtl:1.0",
+        "parameters": {
+          "CATEGORY": {
+            "value": "PL"
+          },
+          "CLK_DOMAIN": {
+            "value": "vss_aclk",
+            "value_src": "default_prop"
+          },
+          "FREQ_HZ": {
+            "value": "300000000",
+            "value_src": "default_prop"
+          },
+          "HAS_TKEEP": {
+            "value": "0",
+            "value_src": "default"
+          },
+          "HAS_TLAST": {
+            "value": "1",
+            "value_src": "constant"
+          },
+          "HAS_TREADY": {
+            "value": "1",
+            "value_src": "constant"
+          },
+          "HAS_TSTRB": {
+            "value": "0",
+            "value_src": "constant"
+          },
+          "INSERT_VIP": {
+            "value": "0",
+            "value_src": "default"
+          },
+          "IS_REGISTERED": {
+            "value": "true"
+          },
+          "LAYERED_METADATA": {
+            "value": "undef",
+            "value_src": "default"
+          },
+          "MY_CATEGORY": {
+            "value": "AIE",
+            "value_src": "constant"
+          },
+          "PHASE": {
+            "value": "0.0",
+            "value_src": "default"
+          },
+          "TDATA_NUM_BYTES": {
+            "value": "16"
+          },
+          "TDEST_WIDTH": {
+            "value": "0",
+            "value_src": "constant"
+          },
+          "TID_WIDTH": {
+            "value": "0",
+            "value_src": "constant"
+          },
+          "TUSER_WIDTH": {
+            "value": "0",
+            "value_src": "constant"
+          }
+        },
+        "hdl_attributes": {
+          "LOCKED": {
+            "value": "FALSE",
+            "value_src": "default"
+          }
+        }
+      },
+      "S09_AXIS": {
+        "mode": "Slave",
+        "vlnv_bus_definition": "xilinx.com:interface:axis:1.0",
+        "vlnv": "xilinx.com:interface:axis_rtl:1.0",
+        "parameters": {
+          "CATEGORY": {
+            "value": "PL"
+          },
+          "CLK_DOMAIN": {
+            "value": "vss_aclk",
+            "value_src": "default_prop"
+          },
+          "FREQ_HZ": {
+            "value": "300000000",
+            "value_src": "default_prop"
+          },
+          "HAS_TKEEP": {
+            "value": "0",
+            "value_src": "default"
+          },
+          "HAS_TLAST": {
+            "value": "1",
+            "value_src": "constant"
+          },
+          "HAS_TREADY": {
+            "value": "1",
+            "value_src": "constant"
+          },
+          "HAS_TSTRB": {
+            "value": "0",
+            "value_src": "constant"
+          },
+          "INSERT_VIP": {
+            "value": "0",
+            "value_src": "default"
+          },
+          "IS_REGISTERED": {
+            "value": "true"
+          },
+          "LAYERED_METADATA": {
+            "value": "undef",
+            "value_src": "default"
+          },
+          "MY_CATEGORY": {
+            "value": "AIE",
+            "value_src": "constant"
+          },
+          "PHASE": {
+            "value": "0.0",
+            "value_src": "default"
+          },
+          "TDATA_NUM_BYTES": {
+            "value": "16"
+          },
+          "TDEST_WIDTH": {
+            "value": "0",
+            "value_src": "constant"
+          },
+          "TID_WIDTH": {
+            "value": "0",
+            "value_src": "constant"
+          },
+          "TUSER_WIDTH": {
+            "value": "0",
+            "value_src": "constant"
+          }
+        },
+        "hdl_attributes": {
+          "LOCKED": {
+            "value": "FALSE",
+            "value_src": "default"
+          }
+        }
+      },
+      "S10_AXIS": {
+        "mode": "Slave",
+        "vlnv_bus_definition": "xilinx.com:interface:axis:1.0",
+        "vlnv": "xilinx.com:interface:axis_rtl:1.0",
+        "parameters": {
+          "CATEGORY": {
+            "value": "PL"
+          },
+          "CLK_DOMAIN": {
+            "value": "vss_aclk",
+            "value_src": "default_prop"
+          },
+          "FREQ_HZ": {
+            "value": "300000000",
+            "value_src": "default_prop"
+          },
+          "HAS_TKEEP": {
+            "value": "0",
+            "value_src": "default"
+          },
+          "HAS_TLAST": {
+            "value": "1",
+            "value_src": "constant"
+          },
+          "HAS_TREADY": {
+            "value": "1",
+            "value_src": "constant"
+          },
+          "HAS_TSTRB": {
+            "value": "0",
+            "value_src": "constant"
+          },
+          "INSERT_VIP": {
+            "value": "0",
+            "value_src": "default"
+          },
+          "IS_REGISTERED": {
+            "value": "true"
+          },
+          "LAYERED_METADATA": {
+            "value": "undef",
+            "value_src": "default"
+          },
+          "MY_CATEGORY": {
+            "value": "AIE",
+            "value_src": "constant"
+          },
+          "PHASE": {
+            "value": "0.0",
+            "value_src": "default"
+          },
+          "TDATA_NUM_BYTES": {
+            "value": "16"
+          },
+          "TDEST_WIDTH": {
+            "value": "0",
+            "value_src": "constant"
+          },
+          "TID_WIDTH": {
+            "value": "0",
+            "value_src": "constant"
+          },
+          "TUSER_WIDTH": {
+            "value": "0",
+            "value_src": "constant"
+          }
+        },
+        "hdl_attributes": {
+          "LOCKED": {
+            "value": "FALSE",
+            "value_src": "default"
+          }
+        }
+      }
+    },
+    "ports": {
+      "s00_axi_aclk": {
+        "type": "clk",
+        "direction": "O",
+        "parameters": {
+          "ASSOCIATED_BUSIF": {
+            "value": "S00_AXI"
+          },
+          "CLK_DOMAIN": {
+            "value": "bd_39e0_noc_ai_mm_0_0_s_axi_aclk",
+            "value_src": "default_prop"
+          },
+          "FREQ_HZ": {
+            "value": "1250000000"
+          },
+          "FREQ_TOLERANCE_HZ": {
+            "value": "0",
+            "value_src": "default"
+          },
+          "INSERT_VIP": {
+            "value": "0",
+            "value_src": "default"
+          },
+          "PHASE": {
+            "value": "0.0",
+            "value_src": "default"
+          },
+          "PHYSICAL_CHANNEL": {
+            "value": "AIE_TO_NOC_NSU",
+            "value_src": "constant"
+          }
+        }
+      },
+      "aclk0": {
+        "type": "clk",
+        "direction": "I",
+        "parameters": {
+          "ASSOCIATED_BUSIF": {
+            "value": "M00_AXIS:M01_AXIS:M02_AXIS:M03_AXIS:M04_AXIS:M05_AXIS:M06_AXIS:M07_AXIS:M08_AXIS:M09_AXIS:M10_AXIS:S00_AXIS:S01_AXIS:S02_AXIS:S03_AXIS:S04_AXIS:S05_AXIS:S06_AXIS:S07_AXIS:S08_AXIS:S09_AXIS:S10_AXIS"
+          },
+          "ASSOCIATED_RESET": {
+            "value": "aresetn0"
+          },
+          "CLK_DOMAIN": {
+            "value": "vss_aclk",
+            "value_src": "default_prop"
+          },
+          "FREQ_HZ": {
+            "value": "300000000",
+            "value_src": "default_prop"
+          },
+          "FREQ_TOLERANCE_HZ": {
+            "value": "0",
+            "value_src": "default"
+          },
+          "INSERT_VIP": {
+            "value": "0",
+            "value_src": "default"
+          },
+          "PHASE": {
+            "value": "0.0",
+            "value_src": "default"
+          }
+        }
+      },
+      "aresetn0": {
+        "type": "rst",
+        "direction": "I",
+        "parameters": {
+          "INSERT_VIP": {
+            "value": "0",
+            "value_src": "default"
+          },
+          "POLARITY": {
+            "value": "ACTIVE_LOW",
+            "value_src": "default_prop"
+          }
+        }
+      }
+    },
+    "components": {
+      "noc_ai_mm_0": {
+        "vlnv": "xilinx.com:ip:ai_noc:1.0",
+        "ip_revision": "2",
+        "xci_name": "bd_39e0_noc_ai_mm_0_0",
+        "xci_path": "ip/ip_0/bd_39e0_noc_ai_mm_0_0.xci",
+        "inst_hier_path": "noc_ai_mm_0",
+        "has_run_ip_tcl": "true",
+        "parameters": {
+          "C_NOC_FREQMHZ": {
+            "value": "1250"
+          },
+          "C_NOC_INTF_MODE": {
+            "value": "SLAVE"
+          },
+          "C_NOC_INTF_TYPE": {
+            "value": "AXI4"
+          },
+          "C_S_AXI_ID_WIDTH": {
+            "value": "16"
+          }
+        }
+      },
+      "ai_pl_ch_0": {
+        "vlnv": "xilinx.com:ip:ai_pl:1.0",
+        "ip_revision": "14",
+        "xci_name": "bd_39e0_ai_pl_ch_0_0",
+        "xci_path": "ip/ip_1/bd_39e0_ai_pl_ch_0_0.xci",
+        "inst_hier_path": "ai_pl_ch_0",
+        "has_run_ip_tcl": "true",
+        "parameters": {
+          "C_BLI_BYPASS": {
+            "value": "0"
+          },
+          "C_EN_EXT_RST": {
+            "value": "1"
+          },
+          "C_M_AUTO_PIPELINE": {
+            "value": "0"
+          },
+          "C_M_AXIS_FIFO_TYPE": {
+            "value": "0"
+          },
+          "C_M_AXIS_TDATA_WIDTH": {
+            "value": "128"
+          },
+          "C_PL_INTF_MODE": {
+            "value": "MASTER"
+          },
+          "C_TEST_MODE": {
+            "value": "0"
+          }
+        }
+      },
+      "ai_pl_ch_1": {
+        "vlnv": "xilinx.com:ip:ai_pl:1.0",
+        "ip_revision": "14",
+        "xci_name": "bd_39e0_ai_pl_ch_1_0",
+        "xci_path": "ip/ip_2/bd_39e0_ai_pl_ch_1_0.xci",
+        "inst_hier_path": "ai_pl_ch_1",
+        "has_run_ip_tcl": "true",
+        "parameters": {
+          "C_BLI_BYPASS": {
+            "value": "0"
+          },
+          "C_EN_EXT_RST": {
+            "value": "1"
+          },
+          "C_M_AUTO_PIPELINE": {
+            "value": "0"
+          },
+          "C_M_AXIS_FIFO_TYPE": {
+            "value": "0"
+          },
+          "C_M_AXIS_TDATA_WIDTH": {
+            "value": "128"
+          },
+          "C_PL_INTF_MODE": {
+            "value": "MASTER"
+          },
+          "C_TEST_MODE": {
+            "value": "0"
+          }
+        }
+      },
+      "ai_pl_ch_2": {
+        "vlnv": "xilinx.com:ip:ai_pl:1.0",
+        "ip_revision": "14",
+        "xci_name": "bd_39e0_ai_pl_ch_2_0",
+        "xci_path": "ip/ip_3/bd_39e0_ai_pl_ch_2_0.xci",
+        "inst_hier_path": "ai_pl_ch_2",
+        "has_run_ip_tcl": "true",
+        "parameters": {
+          "C_BLI_BYPASS": {
+            "value": "0"
+          },
+          "C_EN_EXT_RST": {
+            "value": "1"
+          },
+          "C_M_AUTO_PIPELINE": {
+            "value": "0"
+          },
+          "C_M_AXIS_FIFO_TYPE": {
+            "value": "0"
+          },
+          "C_M_AXIS_TDATA_WIDTH": {
+            "value": "128"
+          },
+          "C_PL_INTF_MODE": {
+            "value": "MASTER"
+          },
+          "C_TEST_MODE": {
+            "value": "0"
+          }
+        }
+      },
+      "ai_pl_ch_3": {
+        "vlnv": "xilinx.com:ip:ai_pl:1.0",
+        "ip_revision": "14",
+        "xci_name": "bd_39e0_ai_pl_ch_3_0",
+        "xci_path": "ip/ip_4/bd_39e0_ai_pl_ch_3_0.xci",
+        "inst_hier_path": "ai_pl_ch_3",
+        "has_run_ip_tcl": "true",
+        "parameters": {
+          "C_BLI_BYPASS": {
+            "value": "0"
+          },
+          "C_EN_EXT_RST": {
+            "value": "1"
+          },
+          "C_M_AUTO_PIPELINE": {
+            "value": "0"
+          },
+          "C_M_AXIS_FIFO_TYPE": {
+            "value": "0"
+          },
+          "C_M_AXIS_TDATA_WIDTH": {
+            "value": "128"
+          },
+          "C_PL_INTF_MODE": {
+            "value": "MASTER"
+          },
+          "C_TEST_MODE": {
+            "value": "0"
+          }
+        }
+      },
+      "ai_pl_ch_4": {
+        "vlnv": "xilinx.com:ip:ai_pl:1.0",
+        "ip_revision": "14",
+        "xci_name": "bd_39e0_ai_pl_ch_4_0",
+        "xci_path": "ip/ip_5/bd_39e0_ai_pl_ch_4_0.xci",
+        "inst_hier_path": "ai_pl_ch_4",
+        "has_run_ip_tcl": "true",
+        "parameters": {
+          "C_BLI_BYPASS": {
+            "value": "0"
+          },
+          "C_EN_EXT_RST": {
+            "value": "1"
+          },
+          "C_M_AUTO_PIPELINE": {
+            "value": "0"
+          },
+          "C_M_AXIS_FIFO_TYPE": {
+            "value": "0"
+          },
+          "C_M_AXIS_TDATA_WIDTH": {
+            "value": "128"
+          },
+          "C_PL_INTF_MODE": {
+            "value": "MASTER"
+          },
+          "C_TEST_MODE": {
+            "value": "0"
+          }
+        }
+      },
+      "ai_pl_ch_5": {
+        "vlnv": "xilinx.com:ip:ai_pl:1.0",
+        "ip_revision": "14",
+        "xci_name": "bd_39e0_ai_pl_ch_5_0",
+        "xci_path": "ip/ip_6/bd_39e0_ai_pl_ch_5_0.xci",
+        "inst_hier_path": "ai_pl_ch_5",
+        "has_run_ip_tcl": "true",
+        "parameters": {
+          "C_BLI_BYPASS": {
+            "value": "0"
+          },
+          "C_EN_EXT_RST": {
+            "value": "1"
+          },
+          "C_M_AUTO_PIPELINE": {
+            "value": "0"
+          },
+          "C_M_AXIS_FIFO_TYPE": {
+            "value": "0"
+          },
+          "C_M_AXIS_TDATA_WIDTH": {
+            "value": "128"
+          },
+          "C_PL_INTF_MODE": {
+            "value": "MASTER"
+          },
+          "C_TEST_MODE": {
+            "value": "0"
+          }
+        }
+      },
+      "ai_pl_ch_6": {
+        "vlnv": "xilinx.com:ip:ai_pl:1.0",
+        "ip_revision": "14",
+        "xci_name": "bd_39e0_ai_pl_ch_6_0",
+        "xci_path": "ip/ip_7/bd_39e0_ai_pl_ch_6_0.xci",
+        "inst_hier_path": "ai_pl_ch_6",
+        "has_run_ip_tcl": "true",
+        "parameters": {
+          "C_BLI_BYPASS": {
+            "value": "0"
+          },
+          "C_EN_EXT_RST": {
+            "value": "1"
+          },
+          "C_M_AUTO_PIPELINE": {
+            "value": "0"
+          },
+          "C_M_AXIS_FIFO_TYPE": {
+            "value": "0"
+          },
+          "C_M_AXIS_TDATA_WIDTH": {
+            "value": "128"
+          },
+          "C_PL_INTF_MODE": {
+            "value": "MASTER"
+          },
+          "C_TEST_MODE": {
+            "value": "0"
+          }
+        }
+      },
+      "ai_pl_ch_7": {
+        "vlnv": "xilinx.com:ip:ai_pl:1.0",
+        "ip_revision": "14",
+        "xci_name": "bd_39e0_ai_pl_ch_7_0",
+        "xci_path": "ip/ip_8/bd_39e0_ai_pl_ch_7_0.xci",
+        "inst_hier_path": "ai_pl_ch_7",
+        "has_run_ip_tcl": "true",
+        "parameters": {
+          "C_BLI_BYPASS": {
+            "value": "0"
+          },
+          "C_EN_EXT_RST": {
+            "value": "1"
+          },
+          "C_M_AUTO_PIPELINE": {
+            "value": "0"
+          },
+          "C_M_AXIS_FIFO_TYPE": {
+            "value": "0"
+          },
+          "C_M_AXIS_TDATA_WIDTH": {
+            "value": "128"
+          },
+          "C_PL_INTF_MODE": {
+            "value": "MASTER"
+          },
+          "C_TEST_MODE": {
+            "value": "0"
+          }
+        }
+      },
+      "ai_pl_ch_8": {
+        "vlnv": "xilinx.com:ip:ai_pl:1.0",
+        "ip_revision": "14",
+        "xci_name": "bd_39e0_ai_pl_ch_8_0",
+        "xci_path": "ip/ip_9/bd_39e0_ai_pl_ch_8_0.xci",
+        "inst_hier_path": "ai_pl_ch_8",
+        "has_run_ip_tcl": "true",
+        "parameters": {
+          "C_BLI_BYPASS": {
+            "value": "0"
+          },
+          "C_EN_EXT_RST": {
+            "value": "1"
+          },
+          "C_M_AUTO_PIPELINE": {
+            "value": "0"
+          },
+          "C_M_AXIS_FIFO_TYPE": {
+            "value": "0"
+          },
+          "C_M_AXIS_TDATA_WIDTH": {
+            "value": "128"
+          },
+          "C_PL_INTF_MODE": {
+            "value": "MASTER"
+          },
+          "C_TEST_MODE": {
+            "value": "0"
+          }
+        }
+      },
+      "ai_pl_ch_9": {
+        "vlnv": "xilinx.com:ip:ai_pl:1.0",
+        "ip_revision": "14",
+        "xci_name": "bd_39e0_ai_pl_ch_9_0",
+        "xci_path": "ip/ip_10/bd_39e0_ai_pl_ch_9_0.xci",
+        "inst_hier_path": "ai_pl_ch_9",
+        "has_run_ip_tcl": "true",
+        "parameters": {
+          "C_BLI_BYPASS": {
+            "value": "0"
+          },
+          "C_EN_EXT_RST": {
+            "value": "1"
+          },
+          "C_M_AUTO_PIPELINE": {
+            "value": "0"
+          },
+          "C_M_AXIS_FIFO_TYPE": {
+            "value": "0"
+          },
+          "C_M_AXIS_TDATA_WIDTH": {
+            "value": "128"
+          },
+          "C_PL_INTF_MODE": {
+            "value": "MASTER"
+          },
+          "C_TEST_MODE": {
+            "value": "0"
+          }
+        }
+      },
+      "ai_pl_ch_10": {
+        "vlnv": "xilinx.com:ip:ai_pl:1.0",
+        "ip_revision": "14",
+        "xci_name": "bd_39e0_ai_pl_ch_10_0",
+        "xci_path": "ip/ip_11/bd_39e0_ai_pl_ch_10_0.xci",
+        "inst_hier_path": "ai_pl_ch_10",
+        "has_run_ip_tcl": "true",
+        "parameters": {
+          "C_BLI_BYPASS": {
+            "value": "0"
+          },
+          "C_EN_EXT_RST": {
+            "value": "1"
+          },
+          "C_M_AUTO_PIPELINE": {
+            "value": "0"
+          },
+          "C_M_AXIS_FIFO_TYPE": {
+            "value": "0"
+          },
+          "C_M_AXIS_TDATA_WIDTH": {
+            "value": "128"
+          },
+          "C_PL_INTF_MODE": {
+            "value": "MASTER"
+          },
+          "C_TEST_MODE": {
+            "value": "0"
+          }
+        }
+      },
+      "pl_ai_ch_0": {
+        "vlnv": "xilinx.com:ip:ai_pl:1.0",
+        "ip_revision": "14",
+        "xci_name": "bd_39e0_pl_ai_ch_0_0",
+        "xci_path": "ip/ip_12/bd_39e0_pl_ai_ch_0_0.xci",
+        "inst_hier_path": "pl_ai_ch_0",
+        "has_run_ip_tcl": "true",
+        "parameters": {
+          "C_BLI_BYPASS": {
+            "value": "0"
+          },
+          "C_EN_EXT_RST": {
+            "value": "1"
+          },
+          "C_HAS_S_AXIS_TKEEP": {
+            "value": "0"
+          },
+          "C_PL_INTF_MODE": {
+            "value": "SLAVE"
+          },
+          "C_S_AUTO_PIPELINE": {
+            "value": "0"
+          },
+          "C_S_AXIS_FIFO_TYPE": {
+            "value": "0"
+          },
+          "C_S_AXIS_TDATA_WIDTH": {
+            "value": "128"
+          },
+          "C_TEST_MODE": {
+            "value": "0"
+          }
+        }
+      },
+      "pl_ai_ch_1": {
+        "vlnv": "xilinx.com:ip:ai_pl:1.0",
+        "ip_revision": "14",
+        "xci_name": "bd_39e0_pl_ai_ch_1_0",
+        "xci_path": "ip/ip_13/bd_39e0_pl_ai_ch_1_0.xci",
+        "inst_hier_path": "pl_ai_ch_1",
+        "has_run_ip_tcl": "true",
+        "parameters": {
+          "C_BLI_BYPASS": {
+            "value": "0"
+          },
+          "C_EN_EXT_RST": {
+            "value": "1"
+          },
+          "C_HAS_S_AXIS_TKEEP": {
+            "value": "0"
+          },
+          "C_PL_INTF_MODE": {
+            "value": "SLAVE"
+          },
+          "C_S_AUTO_PIPELINE": {
+            "value": "0"
+          },
+          "C_S_AXIS_FIFO_TYPE": {
+            "value": "0"
+          },
+          "C_S_AXIS_TDATA_WIDTH": {
+            "value": "128"
+          },
+          "C_TEST_MODE": {
+            "value": "0"
+          }
+        }
+      },
+      "pl_ai_ch_2": {
+        "vlnv": "xilinx.com:ip:ai_pl:1.0",
+        "ip_revision": "14",
+        "xci_name": "bd_39e0_pl_ai_ch_2_0",
+        "xci_path": "ip/ip_14/bd_39e0_pl_ai_ch_2_0.xci",
+        "inst_hier_path": "pl_ai_ch_2",
+        "has_run_ip_tcl": "true",
+        "parameters": {
+          "C_BLI_BYPASS": {
+            "value": "0"
+          },
+          "C_EN_EXT_RST": {
+            "value": "1"
+          },
+          "C_HAS_S_AXIS_TKEEP": {
+            "value": "0"
+          },
+          "C_PL_INTF_MODE": {
+            "value": "SLAVE"
+          },
+          "C_S_AUTO_PIPELINE": {
+            "value": "0"
+          },
+          "C_S_AXIS_FIFO_TYPE": {
+            "value": "0"
+          },
+          "C_S_AXIS_TDATA_WIDTH": {
+            "value": "128"
+          },
+          "C_TEST_MODE": {
+            "value": "0"
+          }
+        }
+      },
+      "pl_ai_ch_3": {
+        "vlnv": "xilinx.com:ip:ai_pl:1.0",
+        "ip_revision": "14",
+        "xci_name": "bd_39e0_pl_ai_ch_3_0",
+        "xci_path": "ip/ip_15/bd_39e0_pl_ai_ch_3_0.xci",
+        "inst_hier_path": "pl_ai_ch_3",
+        "has_run_ip_tcl": "true",
+        "parameters": {
+          "C_BLI_BYPASS": {
+            "value": "0"
+          },
+          "C_EN_EXT_RST": {
+            "value": "1"
+          },
+          "C_HAS_S_AXIS_TKEEP": {
+            "value": "0"
+          },
+          "C_PL_INTF_MODE": {
+            "value": "SLAVE"
+          },
+          "C_S_AUTO_PIPELINE": {
+            "value": "0"
+          },
+          "C_S_AXIS_FIFO_TYPE": {
+            "value": "0"
+          },
+          "C_S_AXIS_TDATA_WIDTH": {
+            "value": "128"
+          },
+          "C_TEST_MODE": {
+            "value": "0"
+          }
+        }
+      },
+      "pl_ai_ch_4": {
+        "vlnv": "xilinx.com:ip:ai_pl:1.0",
+        "ip_revision": "14",
+        "xci_name": "bd_39e0_pl_ai_ch_4_0",
+        "xci_path": "ip/ip_16/bd_39e0_pl_ai_ch_4_0.xci",
+        "inst_hier_path": "pl_ai_ch_4",
+        "has_run_ip_tcl": "true",
+        "parameters": {
+          "C_BLI_BYPASS": {
+            "value": "0"
+          },
+          "C_EN_EXT_RST": {
+            "value": "1"
+          },
+          "C_HAS_S_AXIS_TKEEP": {
+            "value": "0"
+          },
+          "C_PL_INTF_MODE": {
+            "value": "SLAVE"
+          },
+          "C_S_AUTO_PIPELINE": {
+            "value": "0"
+          },
+          "C_S_AXIS_FIFO_TYPE": {
+            "value": "0"
+          },
+          "C_S_AXIS_TDATA_WIDTH": {
+            "value": "128"
+          },
+          "C_TEST_MODE": {
+            "value": "0"
+          }
+        }
+      },
+      "pl_ai_ch_5": {
+        "vlnv": "xilinx.com:ip:ai_pl:1.0",
+        "ip_revision": "14",
+        "xci_name": "bd_39e0_pl_ai_ch_5_0",
+        "xci_path": "ip/ip_17/bd_39e0_pl_ai_ch_5_0.xci",
+        "inst_hier_path": "pl_ai_ch_5",
+        "has_run_ip_tcl": "true",
+        "parameters": {
+          "C_BLI_BYPASS": {
+            "value": "0"
+          },
+          "C_EN_EXT_RST": {
+            "value": "1"
+          },
+          "C_HAS_S_AXIS_TKEEP": {
+            "value": "0"
+          },
+          "C_PL_INTF_MODE": {
+            "value": "SLAVE"
+          },
+          "C_S_AUTO_PIPELINE": {
+            "value": "0"
+          },
+          "C_S_AXIS_FIFO_TYPE": {
+            "value": "0"
+          },
+          "C_S_AXIS_TDATA_WIDTH": {
+            "value": "128"
+          },
+          "C_TEST_MODE": {
+            "value": "0"
+          }
+        }
+      },
+      "pl_ai_ch_6": {
+        "vlnv": "xilinx.com:ip:ai_pl:1.0",
+        "ip_revision": "14",
+        "xci_name": "bd_39e0_pl_ai_ch_6_0",
+        "xci_path": "ip/ip_18/bd_39e0_pl_ai_ch_6_0.xci",
+        "inst_hier_path": "pl_ai_ch_6",
+        "has_run_ip_tcl": "true",
+        "parameters": {
+          "C_BLI_BYPASS": {
+            "value": "0"
+          },
+          "C_EN_EXT_RST": {
+            "value": "1"
+          },
+          "C_HAS_S_AXIS_TKEEP": {
+            "value": "0"
+          },
+          "C_PL_INTF_MODE": {
+            "value": "SLAVE"
+          },
+          "C_S_AUTO_PIPELINE": {
+            "value": "0"
+          },
+          "C_S_AXIS_FIFO_TYPE": {
+            "value": "0"
+          },
+          "C_S_AXIS_TDATA_WIDTH": {
+            "value": "128"
+          },
+          "C_TEST_MODE": {
+            "value": "0"
+          }
+        }
+      },
+      "pl_ai_ch_7": {
+        "vlnv": "xilinx.com:ip:ai_pl:1.0",
+        "ip_revision": "14",
+        "xci_name": "bd_39e0_pl_ai_ch_7_0",
+        "xci_path": "ip/ip_19/bd_39e0_pl_ai_ch_7_0.xci",
+        "inst_hier_path": "pl_ai_ch_7",
+        "has_run_ip_tcl": "true",
+        "parameters": {
+          "C_BLI_BYPASS": {
+            "value": "0"
+          },
+          "C_EN_EXT_RST": {
+            "value": "1"
+          },
+          "C_HAS_S_AXIS_TKEEP": {
+            "value": "0"
+          },
+          "C_PL_INTF_MODE": {
+            "value": "SLAVE"
+          },
+          "C_S_AUTO_PIPELINE": {
+            "value": "0"
+          },
+          "C_S_AXIS_FIFO_TYPE": {
+            "value": "0"
+          },
+          "C_S_AXIS_TDATA_WIDTH": {
+            "value": "128"
+          },
+          "C_TEST_MODE": {
+            "value": "0"
+          }
+        }
+      },
+      "pl_ai_ch_8": {
+        "vlnv": "xilinx.com:ip:ai_pl:1.0",
+        "ip_revision": "14",
+        "xci_name": "bd_39e0_pl_ai_ch_8_0",
+        "xci_path": "ip/ip_20/bd_39e0_pl_ai_ch_8_0.xci",
+        "inst_hier_path": "pl_ai_ch_8",
+        "has_run_ip_tcl": "true",
+        "parameters": {
+          "C_BLI_BYPASS": {
+            "value": "0"
+          },
+          "C_EN_EXT_RST": {
+            "value": "1"
+          },
+          "C_HAS_S_AXIS_TKEEP": {
+            "value": "0"
+          },
+          "C_PL_INTF_MODE": {
+            "value": "SLAVE"
+          },
+          "C_S_AUTO_PIPELINE": {
+            "value": "0"
+          },
+          "C_S_AXIS_FIFO_TYPE": {
+            "value": "0"
+          },
+          "C_S_AXIS_TDATA_WIDTH": {
+            "value": "128"
+          },
+          "C_TEST_MODE": {
+            "value": "0"
+          }
+        }
+      },
+      "pl_ai_ch_9": {
+        "vlnv": "xilinx.com:ip:ai_pl:1.0",
+        "ip_revision": "14",
+        "xci_name": "bd_39e0_pl_ai_ch_9_0",
+        "xci_path": "ip/ip_21/bd_39e0_pl_ai_ch_9_0.xci",
+        "inst_hier_path": "pl_ai_ch_9",
+        "has_run_ip_tcl": "true",
+        "parameters": {
+          "C_BLI_BYPASS": {
+            "value": "0"
+          },
+          "C_EN_EXT_RST": {
+            "value": "1"
+          },
+          "C_HAS_S_AXIS_TKEEP": {
+            "value": "0"
+          },
+          "C_PL_INTF_MODE": {
+            "value": "SLAVE"
+          },
+          "C_S_AUTO_PIPELINE": {
+            "value": "0"
+          },
+          "C_S_AXIS_FIFO_TYPE": {
+            "value": "0"
+          },
+          "C_S_AXIS_TDATA_WIDTH": {
+            "value": "128"
+          },
+          "C_TEST_MODE": {
+            "value": "0"
+          }
+        }
+      },
+      "pl_ai_ch_10": {
+        "vlnv": "xilinx.com:ip:ai_pl:1.0",
+        "ip_revision": "14",
+        "xci_name": "bd_39e0_pl_ai_ch_10_0",
+        "xci_path": "ip/ip_22/bd_39e0_pl_ai_ch_10_0.xci",
+        "inst_hier_path": "pl_ai_ch_10",
+        "has_run_ip_tcl": "true",
+        "parameters": {
+          "C_BLI_BYPASS": {
+            "value": "0"
+          },
+          "C_EN_EXT_RST": {
+            "value": "1"
+          },
+          "C_HAS_S_AXIS_TKEEP": {
+            "value": "0"
+          },
+          "C_PL_INTF_MODE": {
+            "value": "SLAVE"
+          },
+          "C_S_AUTO_PIPELINE": {
+            "value": "0"
+          },
+          "C_S_AXIS_FIFO_TYPE": {
+            "value": "0"
+          },
+          "C_S_AXIS_TDATA_WIDTH": {
+            "value": "128"
+          },
+          "C_TEST_MODE": {
+            "value": "0"
+          }
+        }
+      }
+    },
+    "interface_nets": {
+      "S00_AXIS_1": {
+        "interface_ports": [
+          "pl_ai_ch_0/S_AXIS",
+          "S00_AXIS"
+        ]
+      },
+      "S00_AXI_1": {
+        "interface_ports": [
+          "noc_ai_mm_0/S_AXI",
+          "S00_AXI"
+        ]
+      },
+      "S01_AXIS_1": {
+        "interface_ports": [
+          "pl_ai_ch_1/S_AXIS",
+          "S01_AXIS"
+        ]
+      },
+      "S02_AXIS_1": {
+        "interface_ports": [
+          "pl_ai_ch_2/S_AXIS",
+          "S02_AXIS"
+        ]
+      },
+      "S03_AXIS_1": {
+        "interface_ports": [
+          "pl_ai_ch_3/S_AXIS",
+          "S03_AXIS"
+        ]
+      },
+      "S04_AXIS_1": {
+        "interface_ports": [
+          "pl_ai_ch_4/S_AXIS",
+          "S04_AXIS"
+        ]
+      },
+      "S05_AXIS_1": {
+        "interface_ports": [
+          "pl_ai_ch_5/S_AXIS",
+          "S05_AXIS"
+        ]
+      },
+      "S06_AXIS_1": {
+        "interface_ports": [
+          "pl_ai_ch_6/S_AXIS",
+          "S06_AXIS"
+        ]
+      },
+      "S07_AXIS_1": {
+        "interface_ports": [
+          "pl_ai_ch_7/S_AXIS",
+          "S07_AXIS"
+        ]
+      },
+      "S08_AXIS_1": {
+        "interface_ports": [
+          "pl_ai_ch_8/S_AXIS",
+          "S08_AXIS"
+        ]
+      },
+      "S09_AXIS_1": {
+        "interface_ports": [
+          "pl_ai_ch_9/S_AXIS",
+          "S09_AXIS"
+        ]
+      },
+      "S10_AXIS_1": {
+        "interface_ports": [
+          "pl_ai_ch_10/S_AXIS",
+          "S10_AXIS"
+        ]
+      },
+      "ai_pl_ch_0_M_AXIS": {
+        "interface_ports": [
+          "ai_pl_ch_0/M_AXIS",
+          "M00_AXIS"
+        ]
+      },
+      "ai_pl_ch_10_M_AXIS": {
+        "interface_ports": [
+          "ai_pl_ch_10/M_AXIS",
+          "M10_AXIS"
+        ]
+      },
+      "ai_pl_ch_1_M_AXIS": {
+        "interface_ports": [
+          "ai_pl_ch_1/M_AXIS",
+          "M01_AXIS"
+        ]
+      },
+      "ai_pl_ch_2_M_AXIS": {
+        "interface_ports": [
+          "ai_pl_ch_2/M_AXIS",
+          "M02_AXIS"
+        ]
+      },
+      "ai_pl_ch_3_M_AXIS": {
+        "interface_ports": [
+          "ai_pl_ch_3/M_AXIS",
+          "M03_AXIS"
+        ]
+      },
+      "ai_pl_ch_4_M_AXIS": {
+        "interface_ports": [
+          "ai_pl_ch_4/M_AXIS",
+          "M04_AXIS"
+        ]
+      },
+      "ai_pl_ch_5_M_AXIS": {
+        "interface_ports": [
+          "ai_pl_ch_5/M_AXIS",
+          "M05_AXIS"
+        ]
+      },
+      "ai_pl_ch_6_M_AXIS": {
+        "interface_ports": [
+          "ai_pl_ch_6/M_AXIS",
+          "M06_AXIS"
+        ]
+      },
+      "ai_pl_ch_7_M_AXIS": {
+        "interface_ports": [
+          "ai_pl_ch_7/M_AXIS",
+          "M07_AXIS"
+        ]
+      },
+      "ai_pl_ch_8_M_AXIS": {
+        "interface_ports": [
+          "ai_pl_ch_8/M_AXIS",
+          "M08_AXIS"
+        ]
+      },
+      "ai_pl_ch_9_M_AXIS": {
+        "interface_ports": [
+          "ai_pl_ch_9/M_AXIS",
+          "M09_AXIS"
+        ]
+      }
+    },
+    "nets": {
+      "aclk0_1": {
+        "ports": [
+          "aclk0",
+          "ai_pl_ch_0/m_axis_aclk",
+          "ai_pl_ch_1/m_axis_aclk",
+          "ai_pl_ch_2/m_axis_aclk",
+          "ai_pl_ch_3/m_axis_aclk",
+          "ai_pl_ch_4/m_axis_aclk",
+          "ai_pl_ch_5/m_axis_aclk",
+          "ai_pl_ch_6/m_axis_aclk",
+          "ai_pl_ch_7/m_axis_aclk",
+          "ai_pl_ch_8/m_axis_aclk",
+          "ai_pl_ch_9/m_axis_aclk",
+          "ai_pl_ch_10/m_axis_aclk",
+          "pl_ai_ch_0/s_axis_aclk",
+          "pl_ai_ch_1/s_axis_aclk",
+          "pl_ai_ch_2/s_axis_aclk",
+          "pl_ai_ch_3/s_axis_aclk",
+          "pl_ai_ch_4/s_axis_aclk",
+          "pl_ai_ch_5/s_axis_aclk",
+          "pl_ai_ch_6/s_axis_aclk",
+          "pl_ai_ch_7/s_axis_aclk",
+          "pl_ai_ch_8/s_axis_aclk",
+          "pl_ai_ch_9/s_axis_aclk",
+          "pl_ai_ch_10/s_axis_aclk"
+        ]
+      },
+      "aresetn0_1": {
+        "ports": [
+          "aresetn0",
+          "ai_pl_ch_0/m_axis_aresetn",
+          "ai_pl_ch_1/m_axis_aresetn",
+          "ai_pl_ch_2/m_axis_aresetn",
+          "ai_pl_ch_3/m_axis_aresetn",
+          "ai_pl_ch_4/m_axis_aresetn",
+          "ai_pl_ch_5/m_axis_aresetn",
+          "ai_pl_ch_6/m_axis_aresetn",
+          "ai_pl_ch_7/m_axis_aresetn",
+          "ai_pl_ch_8/m_axis_aresetn",
+          "ai_pl_ch_9/m_axis_aresetn",
+          "ai_pl_ch_10/m_axis_aresetn",
+          "pl_ai_ch_0/s_axis_aresetn",
+          "pl_ai_ch_1/s_axis_aresetn",
+          "pl_ai_ch_2/s_axis_aresetn",
+          "pl_ai_ch_3/s_axis_aresetn",
+          "pl_ai_ch_4/s_axis_aresetn",
+          "pl_ai_ch_5/s_axis_aresetn",
+          "pl_ai_ch_6/s_axis_aresetn",
+          "pl_ai_ch_7/s_axis_aresetn",
+          "pl_ai_ch_8/s_axis_aresetn",
+          "pl_ai_ch_9/s_axis_aresetn",
+          "pl_ai_ch_10/s_axis_aresetn"
+        ]
+      },
+      "noc_ai_mm_0_s_axi_aclk": {
+        "ports": [
+          "noc_ai_mm_0/s_axi_aclk",
+          "s00_axi_aclk"
+        ]
+      }
+    },
+    "addressing": {
+      "/": {
+        "address_spaces": {
+          "S00_AXI": {
+            "range": "4T",
+            "width": "42",
+            "local_memory_map": {
+              "name": "S00_AXI",
+              "description": "Address Space Segments",
+              "address_blocks": {
+                ":S00_AXI:AIE_ARRAY_0": {
+                  "name": ":S00_AXI:AIE_ARRAY_0",
+                  "display_name": "AIE_ARRAY_0",
+                  "base_address": "0x020000000000",
+                  "range": "4G",
+                  "width": "42",
+                  "usage": "memory"
+                }
+              }
+            },
+            "segments": {
+              "AIE_ARRAY_0": {
+                "address_block": "/noc_ai_mm_0/S_AXI/Reg",
+                "offset": "0x20000000000",
+                "range": "4G"
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

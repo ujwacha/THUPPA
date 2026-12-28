@@ -1,0 +1,110 @@
+<ENTRY>
+{
+ "thisFile": "/home/light/MajorProject/TrapezoidAlgorithm/integration_project/cosim/build/vivado/integration_platform.sim/sim_1/behav/xsim/default.aierun_summary",
+ "connectId": "",
+ "serverToken": "",
+ "timestamp": "0"
+}
+</ENTRY>
+<ENTRY>
+{
+ "type": "ET_Report",
+ "dateTimestamp": "Mon Dec 28 14:50:05 2026",
+ "timestampMillis": "1798448705904",
+ "report": {
+  "path": "/home/light/MajorProject/TrapezoidAlgorithm/aie_component/build/hw/Work",
+  "name": "",
+  "fileType": "DIR",
+  "reportType": "AIE_COMPILER_WORKDIR",
+  "cmdId": ""
+ }
+}
+</ENTRY>
+<ENTRY>
+{
+ "type": "ET_CmdStep",
+ "dateTimestamp": "Mon Dec 28 14:50:05 2026",
+ "timestampMillis": "1798448705904",
+ "buildStep": {
+  "cmdId": "eba58c52-7a88-48e3-afa6-794caa4c07e1",
+  "name": "aiesim",
+  "logFile": "/home/light/MajorProject/TrapezoidAlgorithm/integration_project/cosim/build/vivado/integration_platform.sim/sim_1/behav/xsim/AIESimulator.log",
+  "commandLine": "",
+  "args": [],
+  "iniFiles": [],
+  "cwd": "/home/light/MajorProject/TrapezoidAlgorithm/integration_project/cosim/build/vivado/integration_platform.sim/sim_1/behav/xsim"
+ }
+}
+</ENTRY>
+<ENTRY>
+{
+ "type": "ET_Status",
+ "dateTimestamp": "Mon Dec 28 14:50:05 2026",
+ "timestampMillis": "1798448705905",
+ "status": {
+  "cmdId": "eba58c52-7a88-48e3-afa6-794caa4c07e1",
+  "state": "CS_RUNNING"
+ }
+}
+</ENTRY>
+<ENTRY>
+{
+ "type": "ET_FlowMetaData",
+ "dateTimestamp": "Mon Dec 28 14:50:05 2026",
+ "timestampMillis": "1798448705908",
+ "buildSummary": {
+  "hardwarePlatform": "xcve2802-vsvh1760-2MP-e-S",
+  "hardwareDsa": "VC2802",
+  "platformDirectory": "",
+  "runtime": "",
+  "systemConfig": "",
+  "flow": "BF_COMPILE",
+  "target": "TT_AIESIM",
+  "kernels": [
+   {
+    "base": {
+     "type": "KERNEL",
+     "name": "",
+     "file": "/home/light/MajorProject/TrapezoidAlgorithm/aie_component/build/hw/Work/temp/graph.json",
+     "reports": [],
+     "uuid": ""
+    },
+    "sources": [
+     "/home/light/MajorProject/TrapezoidAlgorithm/aie_component/src/graph.cpp"
+    ],
+    "psSources": [],
+    "cuNames": [],
+    "type": "AIE",
+    "frequency": 1250,
+    "freqUnits": ""
+   }
+  ],
+  "toolVersion": "2026.1"
+ }
+}
+</ENTRY>
+<ENTRY>
+{
+ "type": "ET_Report",
+ "dateTimestamp": "Mon Dec 28 14:50:05 2026",
+ "timestampMillis": "1798448705908",
+ "report": {
+  "path": "/home/light/MajorProject/TrapezoidAlgorithm/integration_project/cosim/build/vivado/integration_platform.sim/sim_1/behav/xsim/throughput_info.json",
+  "name": "",
+  "fileType": "JSON",
+  "reportType": "AIE_THROUGHPUT",
+  "cmdId": ""
+ }
+}
+</ENTRY>
+<ENTRY>
+{
+ "type": "ET_Status",
+ "dateTimestamp": "Mon Dec 28 14:50:10 2026",
+ "timestampMillis": "1798448710197",
+ "status": {
+  "cmdId": "eba58c52-7a88-48e3-afa6-794caa4c07e1",
+  "state": "CS_PASSED"
+ }
+}
+</ENTRY>

@@ -1,4 +1,4 @@
-# Optional AIE simulator options. Add a line such as
-# AIE_DUMP_VCD=foo
-# to dump AIE VCD from the connected AIE simulator. Left empty by default
-# because full-frame co-simulation VCDs can become very large.
+# Optional AIE simulator options, one KEY=VALUE per line.
+# MTMODEL=true enables the AIE memory-tile model.
+# AIE_DUMP_VCD=foo requests an AIE VCD dump (may become very large for a full
+# frame, so it is disabled by default).

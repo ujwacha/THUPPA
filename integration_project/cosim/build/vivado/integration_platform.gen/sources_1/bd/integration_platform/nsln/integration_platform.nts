@@ -1,0 +1,19 @@
+{
+  "SystemProperties": {
+    "DeviceName": "xcve2802"
+  },
+  "LogicalInstances": [
+    {
+      "Name": "ai_engine_ctrl/inst/M00_AXI_nsu",
+      "DesignName": "/ai_engine_ctrl/M00_AXI",
+      "IsMaster": false,
+      "CompType": "AIE_NSU",
+      "Protocol": "AXI_MM",
+      "SysAddresses": [],
+      "SimMetaData": {
+        "IPName": "bd_42d6_M00_AXI_nsu_0"
+      }
+    }
+  ],
+  "Paths": []
+}

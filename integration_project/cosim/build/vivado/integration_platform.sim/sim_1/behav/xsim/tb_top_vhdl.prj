@@ -1,0 +1,46 @@
+# compile vhdl design source files
+vhdl xbip_utils_v3_0_16  \
+"../../../../integration_platform.gen/sources_1/bd/integration_platform/ip/integration_platform_pair_processor_kernel_1_0/hdl/ip/pair_processor_kernel_dadd_64ns_64ns_64_5_no_dsp_1_ip/hdl/xbip_utils_v3_0_rfs.vhd" \
+
+vhdl axi_utils_v2_0_12  \
+"../../../../integration_platform.gen/sources_1/bd/integration_platform/ip/integration_platform_pair_processor_kernel_1_0/hdl/ip/pair_processor_kernel_dadd_64ns_64ns_64_5_no_dsp_1_ip/hdl/axi_utils_v2_0_vh_rfs.vhd" \
+
+vhdl xbip_pipe_v3_0_12  \
+"../../../../integration_platform.gen/sources_1/bd/integration_platform/ip/integration_platform_pair_processor_kernel_1_0/hdl/ip/pair_processor_kernel_dadd_64ns_64ns_64_5_no_dsp_1_ip/hdl/xbip_pipe_v3_0_rfs.vhd" \
+
+vhdl xbip_dsp48_wrapper_v3_0_7  \
+"../../../../integration_platform.gen/sources_1/bd/integration_platform/ip/integration_platform_pair_processor_kernel_1_0/hdl/ip/pair_processor_kernel_dadd_64ns_64ns_64_5_no_dsp_1_ip/hdl/xbip_dsp48_wrapper_v3_0_vh_rfs.vhd" \
+
+vhdl mult_gen_v12_0_25  \
+"../../../../integration_platform.gen/sources_1/bd/integration_platform/ip/integration_platform_pair_processor_kernel_1_0/hdl/ip/pair_processor_kernel_dadd_64ns_64ns_64_5_no_dsp_1_ip/hdl/mult_gen_v12_0_rfs.vhd" \
+
+vhdl floating_point_v7_1_22  \
+"../../../../integration_platform.gen/sources_1/bd/integration_platform/ip/integration_platform_pair_processor_kernel_1_0/hdl/ip/pair_processor_kernel_dadd_64ns_64ns_64_5_no_dsp_1_ip/hdl/floating_point_v7_1_vh_rfs.vhd" \
+
+vhdl xil_defaultlib  \
+"../../../../integration_platform.ip_user_files/bd/integration_platform/ip/integration_platform_pair_processor_kernel_1_0/hdl/ip/pair_processor_kernel_dadd_64ns_64ns_64_5_no_dsp_1_ip/sim/pair_processor_kernel_dadd_64ns_64ns_64_5_no_dsp_1_ip.vhd" \
+"../../../../integration_platform.ip_user_files/bd/integration_platform/ip/integration_platform_pair_processor_kernel_1_0/hdl/ip/pair_processor_kernel_dmul_64ns_64ns_64_4_med_dsp_1_ip/sim/pair_processor_kernel_dmul_64ns_64ns_64_4_med_dsp_1_ip.vhd" \
+"../../../../integration_platform.ip_user_files/bd/integration_platform/ip/integration_platform_pair_processor_kernel_1_0/hdl/ip/pair_processor_kernel_fadd_32ns_32ns_32_1_primitive_dsp_1_ip/sim/pair_processor_kernel_fadd_32ns_32ns_32_1_primitive_dsp_1_ip.vhd" \
+"../../../../integration_platform.ip_user_files/bd/integration_platform/ip/integration_platform_pair_processor_kernel_1_0/hdl/ip/pair_processor_kernel_fcmp_32ns_32ns_1_1_no_dsp_1_ip/sim/pair_processor_kernel_fcmp_32ns_32ns_1_1_no_dsp_1_ip.vhd" \
+"../../../../integration_platform.ip_user_files/bd/integration_platform/ip/integration_platform_pair_processor_kernel_1_0/hdl/ip/pair_processor_kernel_fdiv_32ns_32ns_32_11_no_dsp_1_ip/sim/pair_processor_kernel_fdiv_32ns_32ns_32_11_no_dsp_1_ip.vhd" \
+"../../../../integration_platform.ip_user_files/bd/integration_platform/ip/integration_platform_pair_processor_kernel_1_0/hdl/ip/pair_processor_kernel_fmadd_32ns_32ns_32ns_32ns_32_2_primitive_dsp_1_ip/sim/pair_processor_kernel_fmadd_32ns_32ns_32ns_32ns_32_2_primitive_dsp_1_ip.vhd" \
+"../../../../integration_platform.ip_user_files/bd/integration_platform/ip/integration_platform_pair_processor_kernel_1_0/hdl/ip/pair_processor_kernel_fmul_32ns_32ns_32_1_primitive_dsp_1_ip/sim/pair_processor_kernel_fmul_32ns_32ns_32_1_primitive_dsp_1_ip.vhd" \
+"../../../../integration_platform.ip_user_files/bd/integration_platform/ip/integration_platform_pair_processor_kernel_1_0/hdl/ip/pair_processor_kernel_fpext_32ns_64_1_no_dsp_1_ip/sim/pair_processor_kernel_fpext_32ns_64_1_no_dsp_1_ip.vhd" \
+"../../../../integration_platform.ip_user_files/bd/integration_platform/ip/integration_platform_pair_processor_kernel_1_0/hdl/ip/pair_processor_kernel_fptrunc_64ns_32_1_no_dsp_1_ip/sim/pair_processor_kernel_fptrunc_64ns_32_1_no_dsp_1_ip.vhd" \
+"../../../../integration_platform.ip_user_files/bd/integration_platform/ip/integration_platform_pair_processor_kernel_1_0/hdl/ip/pair_processor_kernel_fsqrt_32ns_32ns_32_15_no_dsp_1_ip/sim/pair_processor_kernel_fsqrt_32ns_32ns_32_15_no_dsp_1_ip.vhd" \
+"../../../../integration_platform.ip_user_files/bd/integration_platform/ip/integration_platform_pair_processor_kernel_1_0/hdl/ip/pair_processor_kernel_fsub_32ns_32ns_32_1_primitive_dsp_1_ip/sim/pair_processor_kernel_fsub_32ns_32ns_32_1_primitive_dsp_1_ip.vhd" \
+
+vhdl floating_point_v7_0_27  \
+"../../../../integration_platform.gen/sources_1/bd/integration_platform/ip/integration_platform_pair_processor_kernel_1_0/hdl/ip/pair_processor_kernel_udiv_39ns_34ns_7_21_1_ip/hdl/floating_point_v7_0_vh_rfs.vhd" \
+
+vhdl div_gen_v5_1_26  \
+"../../../../integration_platform.gen/sources_1/bd/integration_platform/ip/integration_platform_pair_processor_kernel_1_0/hdl/ip/pair_processor_kernel_udiv_39ns_34ns_7_21_1_ip/hdl/div_gen_v5_1_vh_rfs.vhd" \
+
+vhdl xil_defaultlib  \
+"../../../../integration_platform.ip_user_files/bd/integration_platform/ip/integration_platform_pair_processor_kernel_1_0/hdl/ip/pair_processor_kernel_udiv_39ns_34ns_7_21_1_ip/sim/pair_processor_kernel_udiv_39ns_34ns_7_21_1_ip.vhd" \
+"../../../../integration_platform.ip_user_files/bd/integration_platform/ip/integration_platform_pair_processor_kernel_1_0/hdl/ip/pair_processor_kernel_uitofp_32ns_32_3_no_dsp_1_ip/sim/pair_processor_kernel_uitofp_32ns_32_3_no_dsp_1_ip.vhd" \
+"../../../../integration_platform.ip_user_files/bd/integration_platform/ip/integration_platform_pair_processor_kernel_1_0/hdl/ip/pair_processor_kernel_uitofp_32s_32_3_no_dsp_1_ip/sim/pair_processor_kernel_uitofp_32s_32_3_no_dsp_1_ip.vhd" \
+"../../../../integration_platform.ip_user_files/bd/integration_platform/ip/integration_platform_pair_processor_kernel_1_0/hdl/ip/pair_processor_kernel_urem_16ns_4ns_3_8_1_ip/sim/pair_processor_kernel_urem_16ns_4ns_3_8_1_ip.vhd" \
+
+# Do not sort compile order
+nosort

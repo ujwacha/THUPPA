@@ -1,0 +1,4 @@
+# compile SystemC design source files
+"../../../../integration_platform.ip_user_files/bd/integration_platform/ip/integration_platform_ai_engine_0_0/sim_tlm/ai_engine.cpp"
+"../../../../integration_platform.ip_user_files/bd/integration_platform/ip/integration_platform_ai_engine_0_0/sim/integration_platform_ai_engine_0_0_sc.cpp"
+"../../../../integration_platform.ip_user_files/bd/integration_platform/ip/integration_platform_ai_engine_0_0/sim/integration_platform_ai_engine_0_0.cpp"

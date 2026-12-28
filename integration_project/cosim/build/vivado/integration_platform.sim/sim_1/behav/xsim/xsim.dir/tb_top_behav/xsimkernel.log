@@ -1,0 +1,4 @@
+Running: xsim.dir/tb_top_behav/xsimk -simmode gui -testplusarg FULL -testplusarg COSIM_INPUT_HEX=/home/light/MajorProject/TrapezoidAlgorithm/integration_project/cosim/data/mem_input.hex -testplusarg COSIM_OUT_DIR=/home/light/MajorProject/TrapezoidAlgorithm/integration_project/cosim/out -testplusarg COSIM_MAX_CYCLES=20000000 -wdb tb_top_behav.wdb -simrunnum 0 -socket 41225
+Design successfully loaded
+Design Loading Memory Usage: 331536 KB (Peak: 331536 KB)
+Design Loading CPU Usage: 2130 ms

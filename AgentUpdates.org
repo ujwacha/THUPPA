@@ -1,0 +1,102 @@
+#+TITLE: Agent Updates
+
+* 2026-12-28 — Smoke co-simulation PASSED from Vivado GUI
+** Result
+- User opened =integration_project/cosim/build/vivado/integration_platform.xpr= in the Vivado GUI and ran =launch_simulation= + =run all=.
+- =nocattrs.dat= loaded successfully; the AIE graph initialized and executed; simulation ended normally at =2,090,418 ps= (=~2.09 us=, ~30 s wall including launch).
+- Console showed =[TB] Running AXI-Lite smoke checks...=, =[TB] Smoke checks finished with 0 error(s)=, =[TB][PASS] Smoke checks passed=, and =[TB] Smoke mode complete; run with +FULL for full-frame co-simulation=.
+- =XPM_MEMORY 20-3= messages are informational (UltraRAM dual-port behavioral clock-delay note), not errors. =BD 41-3287= during BD load is the known inherited VSS warning.
+** Status / next
+- Smoke flow verified end-to-end; =cosim/out/= remains empty as expected (smoke mode does not run the frame).
+- Next: enable full mode in the GUI by adding =-testplusarg FULL= to =xsim.simulate.xsim.more_options= (plus absolute input/output paths), then =launch_simulation= + =run all=; or close the GUI and run =make -C integration_project/cosim full=. Then run =make -C HexHandlers points= and verify =out/pair_out.hex=, =angle_out.hex=, =timings.txt= (786,432 read beats).
+
+* 2026-12-28 — Root-caused repeat nocattrs.dat failure; GUI route checked
+** What happened on the user's second co-sim run
+- Compile/elaborate again succeeded, but XSIM still stopped at =0 ps= with =Unable to read file nocattrs.dat=; =out/= still empty.
+- Root cause found in =build/vivado.log= line 164: =[Vivado 12-12490] The selected simulation model for 'pair_processor_kernel_dadd_64ns_64ns_64_5_no_dsp_1_ip' IP changed to 'rtl' from '', the simulation run directory will be deleted.=
+- That first-run IP simulation-model selection deleted and recreated =build/vivado/integration_platform.sim/sim_1/behav/xsim/=, wiping the =nocattrs.dat= copied by the previous =cosim_proj.tcl= *before* =launch_simulation=. =ssm.db= and the =.xpr= now record =rtl=, so this deletion should not recur in the same project.
+** GUI route / whether Vivado generates nocattrs.dat itself
+- Opening the imported project (=build/vivado/integration_platform.xpr=) in the Vivado GUI works for running simulation, but Vivado still does **not** generate =nocattrs.dat= itself: the VSS BD has no complete NoC path (=BD 41-2871= / =Vivado 12-13304= aborts logical switch network generation), so there is no NoC solution to produce the side file. The NSU sim model still needs =data/nocattrs.dat=.
+- =cosim_proj.tcl= now attaches =data/nocattrs.dat= to =sim_1= as a simulation data file (=UsedIn=simulation=) instead of copying it before launch. Vivado's =launch_simulation= exports =sim_1= data files into the XSIM run directory after any run-directory regeneration, so the file survives the =Vivado 12-12490= deletion (this is the same mechanism standard Vitis projects use for =nocattrs.dat=).
+- Patched the existing imported project's =.xpr= manually (sim_1 data-file entry, backup at =/tmp/opencode/integration_platform.xpr.bak=) and placed =nocattrs.dat= in the current XSIM run directory, so the existing project can also be run directly from the GUI now.
+- =cosim/Makefile= behavior unchanged; =NOCATTRS_FILE= still overrides the side file (staged as =build/nocattrs.dat= if the override basename is not =nocattrs.dat=).
+- Updated =cosim/README.md=: correct launch flow, new "Running from the Vivado GUI" section, manual-project instructions (add =nocattrs.dat= as a simulation Data File), and troubleshooting.
+- Static checks only (xpr XML parse, Tcl delimiter balance); no simulation run by the agent.
+** Next step for user
+- Either rerun =make -C integration_project/cosim cosim= or open =build/vivado/integration_platform.xpr= in the GUI, run =launch_simulation= then =run all=. Confirm =[TB][PASS] Smoke checks passed= in =build/vivado.log=, then run =make full= (or full-mode plusargs) and =make -C HexHandlers points=.
+
+* 2026-12-28 — co-sim Makefile auto-enters distrobox when run from host
+- =integration_project/cosim/Makefile= now detects whether =CONTAINER_ID= or =DISTROBOX_ENTER_PATH= is set (same check as =run_e2e.sh=).
+- If outside distrobox, =crts=, =cosim=, and =full= re-exec through =distrobox enter $(DISTROBOX_CONTAINER)= (default =myubuntu=), forwarding command-line overrides (e.g. =MAX_CYCLES=, =OUT_DIR=) and resolved settings; falls back to Vitis bundled make if the container has no =make=.
+- Inside distrobox behavior unchanged. =help=, =clean=, =distclean=, and =check-*= still run in place; =help= prints =DISTROBOX = myubuntu (inside=0/1)=.
+- =HexHandlers/Makefile= does not need distrobox: host g++ 13.3 builds and runs both converters directly.
+- Updated =integration_project/cosim/README.md= (prerequisite bullet + =DISTROBOX_CONTAINER= option).
+- Verified =make help= and =make -n= inside distrobox and with distrobox env vars unset (host dry-run shows reentry command and forwarded overrides); no simulation run.
+
+* 2026-12-28 — HexHandlers end-to-end text/hex bridge complete
+** Added =HexHandlers/=
+- =HexHandlers/text_to_hex.cpp= -> =bin/text_to_hex=
+  - reads =PairProcessorComponent/sim/data/range_input.csv= (=ch,bin,up_word,cw_word,down_word=, 262144 rows)
+  - validates header, ranges, hex words, duplicates/missing rows
+  - writes =mem_input.hex= in co-sim layout =((ch*2048)+bin)*3 + segment= (0=UP,1=CW,2=DOWN), 786432 lowercase =%08x= lines
+  - options: =-i/--input=, =-o/--output=; positional =[input_csv] [output_hex]=; defaults relative to project root
+- =HexHandlers/hex_to_points.cpp= -> =bin/hex_to_points=
+  - reads =pair_out.hex= (count line + 2n words: pair = up[15:0] | down[31:16], float32 cost) and =angle_out.hex= (540672-word AngleFFT writeback)
+  - replicates =PairProcessorComponent/sim/tb_e2e.cpp= post-processing exactly: cost-ascending sort (tie up/down), greedy bipartite matching, range/velocity reconstruction, mask-peak angle selection with 5-bin cosine correlation, strongest-bin fallback, parabolic interpolation + asin mapping
+  - writes =e2e_candidates.csv= and =e2e_output.csv= with identical headers/precision (fixed 6 decimals)
+  - options: =--pair=, =--angle=, =--params=, =-o/--out-dir=; positional =[pair] [angle] [params]=; default out-dir =HexHandlers/out= (non-destructive)
+  - validates word counts, pair count <= 2048, bin ranges, finite costs, required params, N_fft=2048/M=128
+- Added =HexHandlers/Makefile=: =all/tools=, =mem-hex=, =points=, =points-sim= (writes to =PairProcessorComponent/sim/out= for =plot_output.m=), =clean=, =help=; path vars overridable
+- Added =HexHandlers/README.md=: build, workflow, CLI, file formats, validation notes
+- Generated =integration_project/cosim/data/mem_input.hex= via =make -C HexHandlers mem-hex= (786432 lines, sha256 =b79b5c81f862edba5dc02035d099bc3a15e7f692484aa4f6e0a251270aca2f74=)
+- Validation only (no XSIM/Vivado/HLS simulation run):
+  - compiled both tools cleanly with =g++ 13.3 -O2 -std=c++17 -Wall -Wextra -Wpedantic=
+  - =text_to_hex= output compared word-for-word against =range_input.csv= reference (786432 words)
+  - =hex_to_points= tested on synthetic =pair_out.hex= + =angle_out.hex= (sort ties, greedy skip, bin-0/127 wrap, imag/re sign extension, correlation choice, fallback, zero pairs) and matched an independent Python reference byte-for-byte
+  - error cases checked: missing/duplicate CSV rows, wrong hex counts, pair-count mismatch; =make help= / =make -n= checked
+
+** Workflow
+1. =make -C HexHandlers mem-hex= -> =integration_project/cosim/data/mem_input.hex=
+2. user runs =make -C integration_project/cosim full=
+3. =make -C HexHandlers points= -> =HexHandlers/out/e2e_{candidates,output}.csv= (or =points-sim= to feed =plot_output.m=)
+- Co-sim has still not been run by the agent; user runs simulations.
+
+* 2026-12-28 — Notes from user's manual Vivado GUI setup / handoff report
+** Findings
+- User project =/home/light/MajorProject/VivadoProject/project_1= sets =board_part xilinx.com:vek280:part0:1.2=; VSS was linked with board unset, so =ai_engine_ctrl= was flagged "IP board change" and locked. User retargeted it via Report IP Status -> Upgrade Selected (=ip_upgrade.log= says SUCCESS); project_1.runs shows synth checkpoints for all six IPs (ai_engine_ctrl plus five HLS kernels), so output-product generation appears to have run.
+- =cosim_proj.tcl= intentionally does not set =board_part= (matches VSS board unset), so fresh cosim imports should not hit the IP lock. Do not set the cosim project board unless the VSS itself is re-linked/retargeted.
+- =WARNING: [BD 41-3287]= for =/ai_engine_0/S00_AXI= <-> =/ai_engine_ctrl/M00_AXI= is present in the original Vitis link logs (=integration_project/build/hw/hw_link/integration_platform/logs/integration_platform/v++.log= and =vivado.log=) and in the original VSS-generated BD; it is not caused by the IP upgrade. =ai_engine_ctrl= is AXI NoC 1.1 (NUM_SI=0, one M00_AXI category aie) with NSU listed in the VSS =.nts= for platform-level NoC connection. Treat as inherited warning; do not delete the connection in the cosim BD. AIE C_RTS model + TB do not use this path.
+- Manual GUI project has no wrapper in sources_1 and no simulation sources yet; README now documents manual TB setup and the board/warning caveats.
+
+* 2026-12-28 — Co-simulation scaffold complete (not yet run)
+** Completed
+- Finalized =integration_project/cosim/src/tb_top.sv=:
+  - smoke mode: AXI-Lite CTRL/GIER/IER checks and mm_1/mm_2 pointer readback/crosstalk checks on all five kernels, no kernel start
+  - full mode (+FULL): loads =mem_input.hex=, programs data MM base =0x0000_0800_0000_0000=, enables IRQs, starts consumer-first (sink, pair_processor, angle_fft, range_fft, mem_to_stream), polls done, checks 786432 read beats, dumps outputs, writes timings, pulses =ap_continue=
+  - default full-mode timeout 20,000,000 cycles, overridable via =MAX_CYCLES=/=COSIM_MAX_CYCLES=
+  - removed unused signals/plusarg fallbacks from the testbench
+- Added =integration_project/cosim/Makefile=:
+  - targets =cosim= (smoke), =full=, =crts=, =clean=, =distclean=, =help=
+  - sources Vitis 2026.1 settings; exports =AIE_WORK_DIR=, =AIESIM_OPTIONS=, =COSIM_*= variables
+  - checks VSS archive, AIE C_RTS Makefile, and input hex before running
+- Added =integration_project/cosim/src/cosim_proj.tcl=:
+  - imports the existing =integration_platform.vss= into =build/vivado/integration_platform.xpr= on first run, validates the BD, generates the wrapper, attaches =src/*.sv= to =sim_1= with top =tb_top=
+  - reuses the project on later runs so switching smoke/full does not re-import the VSS
+  - runs XSIM with absolute-level =COSIM_*= plusargs and =run all=
+- Added =integration_project/cosim/README.md=:
+  - prerequisites, quick start, modes, targets/options, project reuse, input/output formats, =timings.txt= fields, logs, troubleshooting
+- Updated =src/aiesim.txt= with comments (MTMODEL / AIE_DUMP_VCD disabled by default)
+- Static checks only: Makefile dry-runs (=make -n=), =make help=, balanced delimiters in Tcl/SV, no compile or simulation executed
+
+** Output formats
+- =out/pair_out.hex=: count n on line 1, then 2n lines: pair word (up low16, down high16) and IEEE-754 float cost bits
+- =out/angle_out.hex=: 540672 words in writeback order: buffer_up (262144), buffer_down (262144), mask_up (8192), mask_down (8192); flattened index = range_bin*128 + channel; cint16 real low16, imag high16
+- =out/timings.txt=: per-kernel start/done/elapsed cycles and us at nominal 300 MHz, plus frame totals and AXI-MM beat counts (mem rd 786432, angle wr 33792, pair wr 1+2n)
+
+** Open timing caveat
+- VSS block design declares 300 MHz (=pl_300mhz_aclk=, =FREQ_HZ=300000000=), testbench clock is nominal 300 MHz (1667 ps half-period / 3334 ps period), but HLS configs use =clock=4= (250 MHz target)
+- =timings.txt= is functional-simulation latency only, not static timing closure; resolve 250 vs 300 MHz mismatch before timing signoff
+
+** Next steps
+- User to supply =integration_project/cosim/data/mem_input.hex= (786432 32-bit words, word = =((rx*2048)+bin)*3+segment=, segment 0=UP/1=CW/2=DOWN, packed cint16 real low16/imag high16)
+- User to run =make cosim= then =make full= in =integration_project/cosim= (no simulation was run by the agent)
