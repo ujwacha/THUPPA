@@ -95,7 +95,7 @@ void angle_fft_kernel(hls::stream<ap_uint<32>> &in_u32_00,
 
   /* --- AXI-MM master for the 32-bit memory-mapped buffer ------------- */
 #pragma HLS INTERFACE m_axi port = mm offset = slave bundle = gmem depth = \
-    540672
+    540672 max_widen_bitwidth = 32
 #pragma HLS INTERFACE s_axilite port = mm bundle = control
 
   /* --- 32-bit AXIS input streams -------------------------------------- */

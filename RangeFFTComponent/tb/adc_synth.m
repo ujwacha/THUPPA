@@ -75,7 +75,7 @@ cfg.cost_w_amp = gcfg.cost_w_amp;
 cfg.cost_threshold = gcfg.cost_threshold;
 cfg.max_stored_pairs = gcfg.max_stored_pairs;
 cfg.N_targets = 200; cfg.Dc = 20;
-cfg.SNR_dB = 100; cfg.R_ref = 10; cfg.refl_std_dB = 4;
+cfg.SNR_dB = 30; cfg.R_ref = 10; cfg.refl_std_dB = 4;
 
 h  = 1.5;  D = 100;  Hw = 6.0;  Dc = cfg.Dc;  Hc = 1.45;
 V_road = 0;  V_car = 30;  V_wall = 0;
@@ -493,15 +493,24 @@ function mask = mask_linear(P, half_width, noise_factor, hist_bins, hist_span)
     end
     threshold = noise_factor * floor_p;
 
-    hw = double(half_width);
+    check_local_max = logical(half_width);
     for k = 1:N
         p = P(k);
         if p <= threshold
             continue;
         end
-        lo = max(1, k - hw);
-        hi_i = min(N, k + hw);
-        if p >= max(P(lo:hi_i))
+        if check_local_max
+            is_peak = true;
+            if k > 1 && p < P(k - 1)
+                is_peak = false;
+            end
+            if k < N && p < P(k + 1)
+                is_peak = false;
+            end
+        else
+            is_peak = true;
+        end
+        if is_peak
             mask(k) = true;
         end
     end

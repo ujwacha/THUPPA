@@ -864,9 +864,9 @@ int main(int argc, char **argv) {
   std::cout << "reconstructed points: " << got.size()
             << " (matches independent reference)\n";
 
-  if (!compare_golden_points(got, golden_points, golden_path))
-    return 1;
-
+  // Always run the standalone no-HW app CLI and refresh the point-cloud CSV
+  // before the golden comparison, so plotting tools never consume a stale
+  // CSV when the golden comparison reports a mismatch.
   if (!cli_app.empty()) {
     const std::string csv_path =
         (std::filesystem::path(out_dir) / "component_points_f1.csv").string();
@@ -885,6 +885,9 @@ int main(int argc, char **argv) {
     std::cout << "CLI verification    : " << got.size() << " points OK ("
               << csv_path << ")\n";
   }
+
+  if (!compare_golden_points(got, golden_points, golden_path))
+    return 1;
 
   std::cout << "OVERALL: PASS\n";
   return 0;

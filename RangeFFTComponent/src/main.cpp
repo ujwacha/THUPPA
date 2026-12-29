@@ -47,7 +47,7 @@ void tx(hls::stream<ap_uint<32>> &in_beat_00,
       ap_uint<32> y_1 = unit1 * w_1;
       ap_uint<32> y_2 = unit2 * w_2;
       ap_uint<32> y_3 = unit3 * w_3;
-    
+
       // AIE 128-bit PLIO packs the first cint16 sample in the LOWEST bits
       // (UG1076, "TXT File Format"): lane0=[31:0], lane1=[63:32],
       // lane2=[95:64], lane3=[127:96].  Each 32-bit lane is one cint16:
@@ -91,6 +91,28 @@ void rx(hls::stream<ap_uint<128>> &in_fft_00, hls::stream<ap_uint<32>> &out_00,
   }
 }
 
+void rx_single(hls::stream<ap_uint<128>> &in_fft_00,
+               hls::stream<ap_uint<32>> &out_00) {
+  for (int ii = 0; ii < kTotalRxElements; ii++) {
+    for (int jj = 0; jj < kBeatsPerSegment; jj++) {
+      ap_uint<128> beat = in_fft_00.read();
+      out_00.write(beat.range(31, 0));
+      out_00.write(beat.range(63, 32));
+      out_00.write(beat.range(95, 64));
+      out_00.write(beat.range(127, 96));
+    }
+  }
+}
+
+void singlefft_cw(hls::stream<ap_uint<32>> &in_beat_00,
+                  hls::stream<ap_uint<128>> &out_fft_00,
+                  hls::stream<ap_uint<128>> &in_fft_00,
+                  hls::stream<ap_uint<32>> &out_00) {
+#pragma HLS DATAFLOW
+  tx(in_beat_00, out_fft_00);
+  rx_single(in_fft_00, out_00);
+}
+
 void range_fft_kernel(
     hls::stream<ap_uint<32>> &in_beat_00, hls::stream<ap_uint<32>> &in_beat_01,
     hls::stream<ap_uint<32>> &in_beat_02, hls::stream<ap_uint<128>> &out_fft_00,
@@ -98,7 +120,7 @@ void range_fft_kernel(
     hls::stream<ap_uint<128>> &out_fft_02, hls::stream<ap_uint<128>> &in_fft_00,
     hls::stream<ap_uint<128>> &in_fft_01, hls::stream<ap_uint<128>> &in_fft_02,
     hls::stream<ap_uint<32>> &out_00, hls::stream<ap_uint<32>> &out_01,
-    hls::stream<ap_uint<32>> &out_02, hls::stream<ap_uint<32>> &out_03,
+    hls::stream<ap_uint<32>> &out_02, /* hls::stream<ap_uint<32>> &out_03, */
     hls::stream<ap_uint<32>> &out_04, hls::stream<ap_uint<32>> &out_05) {
 
   /* --- 32-bit beat inputs ----------------------------------------------- */
@@ -120,7 +142,7 @@ void range_fft_kernel(
 #pragma HLS INTERFACE axis port = out_00
 #pragma HLS INTERFACE axis port = out_01
 #pragma HLS INTERFACE axis port = out_02
-#pragma HLS INTERFACE axis port = out_03
+// #pragma HLS INTERFACE axis port = out_03
 #pragma HLS INTERFACE axis port = out_04
 #pragma HLS INTERFACE axis port = out_05
 
@@ -131,7 +153,7 @@ void range_fft_kernel(
   // up chirp
   singlefft(in_beat_00, out_fft_00, in_fft_00, out_00, out_01);
   // cw
-  singlefft(in_beat_01, out_fft_01, in_fft_01, out_02, out_03);
+  singlefft_cw(in_beat_01, out_fft_01, in_fft_01, out_02);
   // down chirp
   singlefft(in_beat_02, out_fft_02, in_fft_02, out_04, out_05);
 }

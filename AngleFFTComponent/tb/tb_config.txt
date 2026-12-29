@@ -25,6 +25,13 @@
 # then DOWN lanes 4..7) for use as AIE PLIO angle-FFT inputs.  Later time
 # frames append to the same files.  Override the directory with the
 # THUPPA_AIE_DATA_DIR environment variable.
+#
+# The corresponding AIE angle-FFT results are read from
+# aie_component/x86simulator_output/data/temp_output3.txt .. temp_output10.txt
+# (PLIO 3+lane) and fed back into the testbench's in_fft lanes instead of the
+# MATLAB golden FFT result.  Run AIE x86simulator on those exported inputs
+# before this testbench.  Override the output directory with
+# THUPPA_ANGLE_AIE_DIR.
 aie_channels=128
 frames=1
 up_aie_file=0

@@ -35,7 +35,9 @@ function angle_golden(input_dir, golden_dir, worklist_dir, ...
 %   3. communicator requests exercise mask/value reads and edge cases.
 %
 % The AIE 128-point FFT outputs are represented by angle_buf_{up,down};
-% test.cpp feeds those rows into the emulated AIE return streams in csim.
+% test.cpp feeds the actual AIE x86sim outputs temp_output3..10.txt into
+% in_fft in csim and compares the resulting buffers/masks against these
+% golden files.
 
   script_dir = fileparts(mfilename('fullpath'));
   if isempty(script_dir)
@@ -382,16 +384,24 @@ function words = angle_mask_row_words(a_row, alpha, half_width)
     end
     threshold = uint64(alpha) * floor_p;
 
-    hw = double(half_width);
+    check_local_max = logical(half_width);
     for i = 1:L
       pi = p(i);
       if pi <= threshold
         continue;
       end
-      lo = max(1, i - hw);
-      hi_i = min(L, i + hw);
-      local_max = max(p(lo:hi_i));
-      if pi >= local_max
+      if check_local_max
+        is_peak = true;
+        if i > 1 && pi < p(i - 1)
+          is_peak = false;
+        end
+        if i < L && pi < p(i + 1)
+          is_peak = false;
+        end
+      else
+        is_peak = true;
+      end
+      if is_peak
         mask(i) = true;
       end
     end

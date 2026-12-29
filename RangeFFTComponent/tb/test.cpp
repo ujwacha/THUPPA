@@ -12,7 +12,8 @@
 //          lane 3 -> bits [127:96]  (last sample of the beat)
 //
 //   2. rx() unpacks a 128-bit beat back into four 32-bit words in that same
-//      lane order and mirrors the sequence to both 32-bit output streams.
+//      lane order and mirrors the sequence to both output streams; CW uses
+//      rx_single() and produces only its single primary output (out_02).
 //
 //   3. range_fft_kernel() is invoked once for every configured time frame and
 //      drives all three independent segments (UP / CW / DOWN), checking every
@@ -534,7 +535,15 @@ bool test_kernel_all_frames() {
     hls::stream<ap_uint<32>> in_beat[kSegments];
     hls::stream<ap_uint<128>> out_fft[kSegments];
     hls::stream<ap_uint<128>> in_fft[kSegments];
-    hls::stream<ap_uint<32>> out[2 * kSegments];
+    // Indexed by top-level port number.  The CW duplicate port is absent:
+    // CW only exposes out_02 and no duplicate output stream.
+    hls::stream<ap_uint<32>> out[6];
+    const int out_port_count[kSegments] = {2, 1, 2};
+    const int out_port_index[kSegments][2] = {
+        {0, 1},   // UP: out_00, out_01
+        {2, -1},  // CW: out_02 only
+        {4, 5}    // DOWN: out_04, out_05
+    };
 
     for (int s = 0; s < kSegments; ++s) {
       for (int i = 0; i < kWordsPerFrameSegment; ++i)
@@ -546,7 +555,7 @@ bool test_kernel_all_frames() {
     range_fft_kernel(in_beat[0], in_beat[1], in_beat[2],
            out_fft[0], out_fft[1], out_fft[2],
            in_fft[0], in_fft[1], in_fft[2],
-           out[0], out[1], out[2], out[3], out[4], out[5]);
+           out[0], out[1], out[2], out[4], out[5]);
 
     for (int s = 0; s < kSegments; ++s) {
       if (!in_beat[s].empty()) {
@@ -580,8 +589,8 @@ bool test_kernel_all_frames() {
         mismatches++;
       }
 
-      for (int port = 0; port < 2; ++port) {
-        const int out_index = 2 * s + port;
+      for (int port = 0; port < out_port_count[s]; ++port) {
+        const int out_index = out_port_index[s][port];
         for (int i = 0; i < kWordsPerFrameSegment; ++i) {
           ap_uint<32> expected = fft_word(s, i);
           if (out[out_index].empty()) {
@@ -608,8 +617,9 @@ bool test_kernel_all_frames() {
         }
       }
       std::printf("    frame %d segment %d checked: %d out_fft beats, "
-                  "2 x %d output words\n",
-                  frame, s, beats_seen, kWordsPerFrameSegment);
+                  "%d output stream(s) x %d words\n",
+                  frame, s, beats_seen, out_port_count[s],
+                  kWordsPerFrameSegment);
     }
   }
 

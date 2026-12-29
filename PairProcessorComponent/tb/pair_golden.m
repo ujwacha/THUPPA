@@ -433,16 +433,24 @@ function mask = mask_generator_golden(powers, alpha, half_width)
   end
   threshold = alpha * floor_p;
 
-  hw = double(half_width);
+  check_local_max = logical(half_width);
   for k = 1:N
     p = P(k);
     if p <= threshold
       continue;
     end
-    lo = max(1, k - hw);
-    hi_i = min(N, k + hw);
-    local_max = max(P(lo:hi_i));
-    if p >= local_max
+    if check_local_max
+      is_peak = true;
+      if k > 1 && p < P(k - 1)
+        is_peak = false;
+      end
+      if k < N && p < P(k + 1)
+        is_peak = false;
+      end
+    else
+      is_peak = true;
+    end
+    if is_peak
       mask(k) = true;
     end
   end
@@ -567,16 +575,24 @@ function mask = angle_mask_row_golden(a_row, alpha, half_width)
   end
   threshold = uint64(alpha) * floor_p;
 
-  hw = double(half_width);
+  check_local_max = logical(half_width);
   for i = 1:L
     pi = p(i);
     if pi <= threshold
       continue;
     end
-    lo = max(1, i - hw);
-    hi_i = min(L, i + hw);
-    local_max = max(p(lo:hi_i));
-    if pi >= local_max
+    if check_local_max
+      is_peak = true;
+      if i > 1 && pi < p(i - 1)
+        is_peak = false;
+      end
+      if i < L && pi < p(i + 1)
+        is_peak = false;
+      end
+    else
+      is_peak = true;
+    end
+    if is_peak
       mask(i) = true;
     end
   end

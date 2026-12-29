@@ -163,7 +163,7 @@ function output_dir = choose_output_dir(script_dir)
   output_dir = aie_dir;
   for attempt = 1:5
     prompt = sprintf('Choose output data [1/2/3] (Enter = %s): ', default_choice);
-    choice = strtrim(input(prompt, 's'));
+    choice = '2';
     if isempty(choice)
       choice = default_choice;
     end

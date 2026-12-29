@@ -10,6 +10,10 @@
 //     the 128 angle channels expected by collector().
 //   - PairProcessorComponent angle-FFT work lists, copied into
 //     tb/golden/valid_in_f<f>.txt by angle_golden.m.
+//   - AIE x86simulator angle-FFT output files temp_output3..10.txt in
+//     aie_component/x86simulator_output/data (PLIO 3+lane for lanes 0..7):
+//     each file contains the 32-line (128-sample) output frames produced
+//     from the Hamming-windowed inputs exported to temp_input3..10.txt.
 //
 // Size and stream mapping are configured in tb/tb_config.txt (read by both
 // this testbench and tb/angle_golden.m):
@@ -28,10 +32,12 @@
 //   - communicator mask and five-value responses, including boundary and
 //     out-of-range requests
 //
-// The 8 AIE angle FFTs are emulated by stream delegates on out_fft_00..07:
-// each completed 32-beat Hamming-windowed frame is captured for comparison
-// and answered on the matching in_fft lane with that row's golden angle-FFT
-// result.  No RTL or AIE co-simulation is used.
+// The 8 AIE angle FFTs are connected through stream delegates on out_fft_00..07:
+// each completed 32-beat Hamming-windowed frame is captured for comparison,
+// and the matching frame from the AIE output temp_output3..10.txt is fed
+// into the in_fft lane (no RTL or AIE co-simulation is used).  The resulting
+// buffers and masks are compared against the MATLAB golden files from
+// angle_golden.m.
 //
 // As a side effect, the captured Hamming-windowed frames are also exported
 // as AIE PLIO input files in aie_component/data:
@@ -233,10 +239,15 @@ std::string frame_suffix(int frame_1based) {
 // ---------------------------------------------------------------------------
 struct PlioFrames {
   int n_frames;
-  std::vector<std::vector<uint32_t>> frames; // [frame][bin]
+  std::vector<std::vector<uint32_t>> frames; // [frame][beat*4+lane]
 };
 
-bool read_plio_frames(const std::string& path, PlioFrames& out) {
+// Decode a 128-bit PLIO text file into frames of lines_per_frame lines
+// (each line holds four packed cint16 words).  Range FFT files use
+// kLinesPerFrame=512 lines (2048 bins); angle FFT files use
+// kBeatsPerAngle=32 lines (128 angle channels).
+bool read_plio_frames_impl(const std::string& path, int lines_per_frame,
+                           PlioFrames& out) {
   std::ifstream f(path.c_str());
   if (!f) {
     std::printf("ERROR: cannot open %s\n", path.c_str());
@@ -273,24 +284,33 @@ bool read_plio_frames(const std::string& path, PlioFrames& out) {
     }
     line_count++;
   }
-  if (line_count == 0 || line_count % kLinesPerFrame != 0) {
+  if (line_count == 0 || line_count % lines_per_frame != 0) {
     std::printf("ERROR: %s has %d lines, expected multiple of %d\n",
-                path.c_str(), line_count, kLinesPerFrame);
+                path.c_str(), line_count, lines_per_frame);
     return false;
   }
 
-  out.n_frames = line_count / kLinesPerFrame;
+  const int words_per_frame = lines_per_frame * kCint16PerBeat;
+  out.n_frames = line_count / lines_per_frame;
   out.frames.assign(out.n_frames,
-                    std::vector<uint32_t>(kRangeBins, 0));
+                    std::vector<uint32_t>(words_per_frame, 0));
   for (int ln = 0; ln < line_count; ++ln) {
-    const int frame = ln / kLinesPerFrame;
-    const int beat = ln % kLinesPerFrame;
+    const int frame = ln / lines_per_frame;
+    const int beat = ln % lines_per_frame;
     for (int j = 0; j < kCint16PerBeat; ++j) {
       out.frames[frame][beat * kCint16PerBeat + j] =
           all_words[ln * kCint16PerBeat + j];
     }
   }
   return true;
+}
+
+bool read_plio_frames(const std::string& path, PlioFrames& out) {
+  return read_plio_frames_impl(path, kLinesPerFrame, out);
+}
+
+bool read_angle_plio_frames(const std::string& path, PlioFrames& out) {
+  return read_plio_frames_impl(path, kBeatsPerAngle, out);
 }
 
 // Build one AngleFFT frame input: 128 angle channels x 2048 range bins in
@@ -536,16 +556,17 @@ void run_hls_worker(Fn fn) {
 // Synchronous AIE angle-FFT emulation attached to one out_fft lane.
 // Each 128-bit beat written by fft_tx is captured as actual Hamming-windowed
 // input; once all 32 beats of a 128-sample frame have arrived, the 32 beats
-// of the golden angle-FFT result for that work row are written into the
-// matching in_fft lane.  This emulates the external AIE FFT streams without
-// requiring RTL/co-simulation, and runs concurrently with fft_rx.
+// of the corresponding AIE x86simulator angle-FFT output frame
+// (temp_output{3+lane}.txt) are written into the matching in_fft lane.
+// This feeds the actual AIE angle FFT results into fft_rx without RTL or
+// co-simulation, and runs concurrently with fft_rx.
 class AieLoopback : public hls::stream_delegate<sizeof(ap_uint<128>)> {
  public:
   AieLoopback(int lane, const std::vector<uint16_t>& items,
-              const std::vector<uint32_t>& golden_result,
+              const std::vector<std::vector<uint32_t>>& aie_result,
               std::vector<uint32_t>& actual_input,
               hls::stream<ap_uint<128>>& in_fft)
-      : lane_(lane), items_(items), golden_(golden_result),
+      : lane_(lane), items_(items), aie_(aie_result),
         actual_(actual_input), in_fft_(in_fft) {}
 
   bool read(void* elem) override {
@@ -575,13 +596,18 @@ class AieLoopback : public hls::stream_delegate<sizeof(ap_uint<128>)> {
     }
     ++beat_index_;
     if (beat_index_ == kBeatsPerAngle) {
-      for (int b = 0; b < kBeatsPerAngle; ++b) {
-        uint32_t words[4];
-        const size_t base =
-            static_cast<size_t>(row) * kAngleFftLen + b * kCint16PerBeat;
-        for (int j = 0; j < 4; ++j)
-          words[j] = golden_[base + j];
-        in_fft_.write(pack_beat(words));
+      if (frame_index_ >= aie_.size() ||
+          aie_[frame_index_].size() < kAngleFftLen) {
+        overflow_ = true;
+      } else {
+        const std::vector<uint32_t>& result = aie_[frame_index_];
+        for (int b = 0; b < kBeatsPerAngle; ++b) {
+          uint32_t words[4];
+          const size_t base = b * kCint16PerBeat;
+          for (int j = 0; j < 4; ++j)
+            words[j] = result[base + j];
+          in_fft_.write(pack_beat(words));
+        }
       }
       beat_index_ = 0;
       ++frame_index_;
@@ -596,7 +622,7 @@ class AieLoopback : public hls::stream_delegate<sizeof(ap_uint<128>)> {
  private:
   int lane_;
   const std::vector<uint16_t>& items_;
-  const std::vector<uint32_t>& golden_;
+  const std::vector<std::vector<uint32_t>>& aie_;
   std::vector<uint32_t>& actual_;
   hls::stream<ap_uint<128>>& in_fft_;
   size_t frame_index_ = 0;
@@ -767,6 +793,91 @@ int run_single_frame(int frame_no) {
   }
 
   // ---------------------------------------------------------------------
+  // 2b. Load the actual AIE angle-FFT outputs for all eight lanes.
+  //
+  // temp_input3..10.txt are consumed by the eight angle FFTs in the AIE
+  // graph, whose outputs are temp_output3..10.txt (PLIO 3+lane).  Frames
+  // are appended per time frame and in each lane's work-item order, so the
+  // current time frame is sliced at the accumulated offset of earlier
+  // frames.  With frames=1 the whole file is this frame's data.
+  // ---------------------------------------------------------------------
+  std::vector<std::vector<std::vector<uint32_t>>> aie_angle_frames(8);
+  for (int lane = 0; lane < 8; ++lane) {
+    const bool is_down = (lane >= 4);
+    const int direction_lane = is_down ? (lane - 4) : lane;
+    const std::vector<uint16_t>& lane_items =
+        is_down ? dn_lane_items[direction_lane]
+                : up_lane_items[direction_lane];
+
+    size_t frame_offset = 0;
+    size_t total_lane_frames = 0;
+    for (int k = 1; k <= cfg.frames; ++k) {
+      std::vector<uint32_t> fv;
+      if (k == frame_no) {
+        fv = valid;
+      } else if (!read_counted_dec(
+                     join_path(golden_dir,
+                               "valid_in_f" + std::to_string(k) + ".txt"),
+                     fv)) {
+        std::printf("ERROR: cannot read valid_in_f%d.txt\n", k);
+        return 1;
+      }
+      size_t direction_count = 0;
+      for (size_t i = 0; i + 1 < fv.size(); ++i) {
+        const uint16_t item = static_cast<uint16_t>(fv[i]);
+        if (item == 0xFFFFu)
+          continue;
+        if (((item & 0x8000u) != 0) == is_down)
+          ++direction_count;
+      }
+      const size_t count =
+          direction_count > static_cast<size_t>(direction_lane)
+              ? (direction_count - direction_lane + 3) / 4
+              : 0;
+      if (k < frame_no)
+        frame_offset += count;
+      total_lane_frames += count;
+    }
+
+    if (total_lane_frames == 0) {
+      std::printf("AIE lane %d: no work items; output file not required\n",
+                  lane);
+      continue;
+    }
+
+    const int plio_index = 3 + lane;
+    const std::string path = join_path(
+        aie_dir, "temp_output" + std::to_string(plio_index) + ".txt");
+    PlioFrames angle_out;
+    if (!read_angle_plio_frames(path, angle_out)) {
+      std::printf("ERROR: cannot read AIE angle FFT output %s\n",
+                  path.c_str());
+      std::printf("       Export inputs with this test or run: "
+                  "(cd aie_component && x86simulator --pkg-dir=./Work)\n");
+      return 1;
+    }
+    if (static_cast<size_t>(angle_out.n_frames) != total_lane_frames) {
+      std::printf("ERROR: %s has %d frame(s), expected %zu for %d time "
+                  "frame(s)\n",
+                  path.c_str(), angle_out.n_frames, total_lane_frames,
+                  cfg.frames);
+      return 1;
+    }
+    if (frame_offset + lane_items.size() > angle_out.frames.size()) {
+      std::printf("ERROR: %s too short for frame %d (offset=%zu count=%zu)\n",
+                  path.c_str(), frame_no, frame_offset, lane_items.size());
+      return 1;
+    }
+    aie_angle_frames[lane].assign(
+        angle_out.frames.begin() + frame_offset,
+        angle_out.frames.begin() + frame_offset + lane_items.size());
+    std::printf("AIE angle out: temp_output%d.txt (%zu frame(s), offset %zu, "
+                "lane %d %s)\n",
+                plio_index, lane_items.size(), frame_offset, lane,
+                is_down ? "DOWN" : "UP");
+  }
+
+  // ---------------------------------------------------------------------
   // 3. Run the actual AngleFFT dataflow stages.
   //
   // In synthesis angle_fft_kernel() runs collector(), fft_manager() and
@@ -775,7 +886,8 @@ int run_single_frame(int frame_no) {
   // bidirectional DATAFLOW tasks (two fft_controllers, and fft_tx + fft_rx
   // for each of the eight lanes) are launched as threads here using the
   // exact source functions and stream wiring of fft_manager().  The AIE
-  // loopback delegates emulate the eight external angle-FFT accelerators.
+  // loopback delegates feed the actual AIE x86sim angle-FFT outputs
+  // (temp_output3..10.txt) back on in_fft lanes 0..7.
   // ---------------------------------------------------------------------
   std::vector<cint16> buffer_up(kAngleBufferLen);
   std::vector<cint16> buffer_down(kAngleBufferLen);
@@ -818,12 +930,12 @@ int run_single_frame(int frame_no) {
   std::unique_ptr<AieLoopback> loopback[8];
   for (int lane = 0; lane < 4; ++lane) {
     loopback[lane].reset(new AieLoopback(
-        lane, up_lane_items[lane], golden_buf_up, actual_fft_up,
+        lane, up_lane_items[lane], aie_angle_frames[lane], actual_fft_up,
         in_fft[lane]));
     out_fft[lane].set_delegate(loopback[lane].get());
     loopback[4 + lane].reset(new AieLoopback(
-        4 + lane, dn_lane_items[lane], golden_buf_dn, actual_fft_dn,
-        in_fft[4 + lane]));
+        4 + lane, dn_lane_items[lane], aie_angle_frames[4 + lane],
+        actual_fft_dn, in_fft[4 + lane]));
     out_fft[4 + lane].set_delegate(loopback[4 + lane].get());
   }
 

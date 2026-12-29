@@ -7,6 +7,7 @@
 
 #include "doppler_diagonals.h"
 #include "../../common/thuppa_config.h"
+#include "../../common/thuppa_protocol.h"
 
 /* -------------------------------------------------------------------------
  * PairProcessorComponent -- top-level HLS kernel.
@@ -14,7 +15,7 @@
  * Port groups:
  *   3 x hls::stream<ap_uint<32>>   in_u32_00..02   32-bit input streams
  *   1 x hls::stream<ap_uint<16>>   out_u16         16-bit output stream
- *   1 x hls::stream<RequestIn>     request_out     angle-FFT request stream
+ *   1 x hls::stream<ap_uint<32>>   request_out     packed angle-FFT request stream
  *   1 x hls::stream<ap_uint<32>>   response_in     angle-FFT response stream
  *   1 x ap_uint<32> *mm                            AXI-MM base pointer
  *
@@ -43,7 +44,7 @@ constexpr int kPowerShift = thuppa_cfg::kPowerShift;
 // mask_generator parameters (linear-power branch of processing.m).
 constexpr int kHistBins     = thuppa_cfg::kRangeHistBins; // histogram bins
 constexpr int kHistSpan     = thuppa_cfg::kRangeHistSpan; // histogram spans 0 .. span*mean
-constexpr int kMaskHalfWidth = thuppa_cfg::kRangeMaskHalfWidth; // local-max half width
+constexpr bool kMaskHalfWidth = thuppa_cfg::kRangeMaskHalfWidth; // 0/1 local-max enable
 constexpr unsigned kNoiseFactor = thuppa_cfg::kRangeNoiseFactor; // peak > factor*floor
 
 // Cost combination is done in float using the shared coefficients from
@@ -60,17 +61,10 @@ constexpr unsigned kPairEnd = 0xFFFF;
 // Maximum number of accepted pairs written to memory by storeback().
 constexpr int kMaxStoredPairs = thuppa_cfg::kMaxStoredPairs;
 
-// Request message shared with AngleFFTComponent.  The pair processor sends
-// these to request either a whole angle mask or a five-value angle window.
-typedef struct {
-  ap_uint<1> down; // represents if it wants up chirp or down chirp
-  ap_uint<1> end; // if this comes high, stop
-  ap_uint<1> mask_or_values; // represents if it wants mask or values
-  ap_uint<16> index; // represents which index value, if mask is 1, send the whole mask
-  // if the mask is not 1, send 5 values, the centre being the index value
-  // if the window exceeds the buffer, 0 pad the output
-  ap_uint<7> position; // from 0 to 127
-} RequestIn;
+// Angle-FFT requests are sent as packed 32-bit words matching
+// AngleFFTComponent::communicator() and common/thuppa_protocol.h:
+//   bit 0: down, bit 1: end, bit 2: mask_or_values,
+//   bits [18:3]: index, bits [25:19]: position.
 
 // Candidate UP/DOWN range-bin pair.  Range bins are 11 bits, so up == 0xFFFF
 // marks the end of a Pair stream.
@@ -86,7 +80,7 @@ typedef struct {
 } PairCost;
 
 // this has to communicate with AngleFFTComponent to get what it wants
-void angle_cost_processor(hls::stream<RequestIn> &request_out,
+void angle_cost_processor(hls::stream<ap_uint<32>> &request_out,
 			  hls::stream<ap_uint<32>> &response_in,
 			  hls::stream<Pair> &pair,
 			  hls::stream<PairCost> &cost_angle);
@@ -144,10 +138,9 @@ void accumulate_power(hls::stream<ap_uint<32>> &in,
 //   1. mean = sum(powers) / 2048
 //   2. histogram 200 bins over [0, 100*mean]; floor = centre of the mode bin
 //   3. threshold = noise_factor * floor
-//   4. keep k when powers[k] > threshold and powers[k] >= every power within
-//      +/- half_width bins (window truncated at the array edges).
+//   4. keep k when powers[k] > threshold and, when kMaskHalfWidth is true,
+//      powers[k] >= powers[k-1] and powers[k] >= powers[k+1] (edges skipped).
 ap_uint<2048> mask_generator(ap_uint<32>* powers,
-			     ap_uint<8> half_width,
 			     ap_uint<32> noise_factor);
 
 
@@ -195,7 +188,7 @@ void pair_processor_kernel(hls::stream<ap_uint<32>> &in_u32_00,
             hls::stream<ap_uint<32>> &in_u32_01,
             hls::stream<ap_uint<32>> &in_u32_02,
             hls::stream<ap_uint<16>> &out_u16,
-            hls::stream<RequestIn> &request_out,
+            hls::stream<ap_uint<32>> &request_out,
             hls::stream<ap_uint<32>> &response_in,
             ap_uint<32> *mm);
 

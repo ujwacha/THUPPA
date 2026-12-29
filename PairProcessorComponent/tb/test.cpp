@@ -440,7 +440,7 @@ struct AngleFrameBuffers {
   const std::vector<uint32_t>* mask_down;
 };
 
-class AngleResponder : public hls::stream_delegate<sizeof(RequestIn)> {
+class AngleResponder : public hls::stream_delegate<sizeof(ap_uint<32>)> {
  public:
   AngleResponder(hls::stream<ap_uint<32>>& response,
                  const std::vector<uint32_t>& buf_up,
@@ -467,21 +467,23 @@ class AngleResponder : public hls::stream_delegate<sizeof(RequestIn)> {
 
   bool read(void* elem) override {
     if (elem)
-      std::memset(elem, 0, sizeof(RequestIn));
+      std::memset(elem, 0, sizeof(ap_uint<32>));
     return false;
   }
   bool read_nb(void* elem) override {
     if (elem)
-      std::memset(elem, 0, sizeof(RequestIn));
+      std::memset(elem, 0, sizeof(ap_uint<32>));
     return false;
   }
   size_t size() override { return 0; }
 
   void write(const void* elem) override {
-    RequestIn req;
-    std::memcpy(&req, elem, sizeof(RequestIn));
+    uint32_t word = 0;
+    std::memcpy(&word, elem, sizeof(uint32_t));
     n_requests++;
-    if (req.end != 0) {
+    const bool req_end =
+        ((word >> thuppa::kReqEndBit) & 1u) != 0u;
+    if (req_end) {
       saw_end = true;
       ends_seen++;
       if (frame_index_ + 1 < frames_.size())
@@ -493,11 +495,14 @@ class AngleResponder : public hls::stream_delegate<sizeof(RequestIn)> {
 
     const size_t fi = frame_index_;
     const AngleFrameBuffers& frame = frames_[fi];
-    const bool is_down = req.down != 0;
-    const unsigned row = req.index.to_uint();
-    const int centre = static_cast<int>(req.position.to_uint());
+    const bool is_down =
+        ((word >> thuppa::kReqDownBit) & 1u) != 0u;
+    const unsigned row =
+        (word >> thuppa::kReqIndexShift) & thuppa::kReqIndexMask;
+    const int centre = static_cast<int>(
+        (word >> thuppa::kReqPositionShift) & thuppa::kReqPositionMask);
 
-    if (req.mask_or_values != 0) {
+    if (((word >> thuppa::kReqMaskOrValBit) & 1u) != 0u) {
       n_mask++;
       mask_by_frame_[fi]++;
       const std::vector<uint32_t>& mask =
@@ -609,8 +614,7 @@ bool run_linear_unit_tests() {
   {
     std::vector<ap_uint<32>> p(kRangeBins, 100u);
     p[500] = 100000u;
-    ap_uint<2048> m = mask_generator(p.data(), kMaskHalfWidth,
-                                     kNoiseFactor);
+    ap_uint<2048> m = mask_generator(p.data(), kNoiseFactor);
     bool ok = (m.to_string().find('1') != std::string::npos);
     // Check exact bit: only bin 500 must be set.
     for (int k = 0; k < kRangeBins; ++k) {
@@ -618,8 +622,7 @@ bool run_linear_unit_tests() {
       if (bit != (k == 500)) ok = false;
     }
     std::vector<ap_uint<32>> z(kRangeBins, 0u);
-    ap_uint<2048> mz = mask_generator(z.data(), kMaskHalfWidth,
-                                      kNoiseFactor);
+    ap_uint<2048> mz = mask_generator(z.data(), kNoiseFactor);
     if (mz != 0) ok = false;
     if (!ok) {
       std::printf("FAIL: mask_generator unit test\n");
@@ -704,9 +707,19 @@ bool run_linear_unit_tests() {
       m.p = a.p; m.cost = amp;
       sa.write(a); sc.write(c); sm.write(m);
     };
-    push(10, 20, 0.10f, 0.90f, 0.80f);
-    push(11, 21, 0.39f, 0.90f, 0.80f);
-    push(12, 22, 0.50f, 0.00f, 0.00f);
+    // Scale test costs from the configured threshold and weights so the
+    // boundary test stays valid when thuppa_config.cfg is retuned.
+    const float weight_sum =
+        std::fabs(kCostWAngle) + std::fabs(kCostWCorr) + std::fabs(kCostWAmp);
+    const float scale = (weight_sum > 0.0f)
+                            ? kCostThreshold / weight_sum
+                            : 0.0f;
+    const float a0 = 0.25f * scale;
+    const float a1 = 0.75f * scale;
+    const float a2 = 1.50f * scale;
+    push(10, 20, a0, a0, a0);
+    push(11, 21, a1, a1, a1);
+    push(12, 22, a2, a2, a2);
     PairCost end; end.p.up = kPairEnd; end.p.down = kPairEnd; end.cost = 0;
     sa.write(end); sc.write(end); sm.write(end);
 
@@ -717,10 +730,10 @@ bool run_linear_unit_tests() {
     uint32_t b0 = mm[2].to_uint(), b1 = mm[4].to_uint();
     std::memcpy(&c0, &b0, sizeof(c0));
     std::memcpy(&c1, &b1, sizeof(c1));
-    const float e0 = kCostWAngle * 0.10f + kCostWCorr * 0.90f +
-                     kCostWAmp * 0.80f;
-    const float e1 = kCostWAngle * 0.39f + kCostWCorr * 0.90f +
-                     kCostWAmp * 0.80f;
+    const float e0 = kCostWAngle * a0 + kCostWCorr * a0 +
+                     kCostWAmp * a0;
+    const float e1 = kCostWAngle * a1 + kCostWCorr * a1 +
+                     kCostWAmp * a1;
     const uint32_t w0 = (uint32_t(20) << 16) | 10u;
     const uint32_t w1 = (uint32_t(21) << 16) | 11u;
     bool ok = (n == 2) && (mm[1].to_uint() == w0) &&
@@ -911,7 +924,7 @@ int main() {
                         power_name.c_str(), errors);
 
       actual_masks[s] =
-          mask_generator(actual_powers[s].data(), kMaskHalfWidth, kNoiseFactor);
+          mask_generator(actual_powers[s].data(), kNoiseFactor);
       std::vector<uint32_t> mask_words = mask_to_words(actual_masks[s]);
       const std::string mask_name =
           std::string("masks_") + seg_names[s] + suffix;
@@ -1047,7 +1060,7 @@ int main() {
     {
       hls::stream<Pair> ps;
       hls::stream<PairCost> cs;
-      hls::stream<RequestIn> req;
+      hls::stream<ap_uint<32>> req;
       hls::stream<ap_uint<32>> resp;
       AngleResponder responder(resp, angle_buf_up, angle_buf_dn,
                                angle_mask_up, angle_mask_dn);
@@ -1176,7 +1189,7 @@ int main() {
     {
       hls::stream<Pair> ps;
       hls::stream<PairCost> cs;
-      hls::stream<RequestIn> req;
+      hls::stream<ap_uint<32>> req;
       hls::stream<ap_uint<32>> resp;
       AngleResponder responder(resp, angle_buf_up, angle_buf_dn,
                                angle_mask_up, angle_mask_dn);
@@ -1363,7 +1376,7 @@ int main() {
       mm[i] = 0;
 
     hls::stream<ap_uint<16>> out_u16;
-    hls::stream<RequestIn> request_out;
+    hls::stream<ap_uint<32>> request_out;
     hls::stream<ap_uint<32>> response_in;
 
     std::vector<AngleFrameBuffers> batch_angle;

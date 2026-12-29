@@ -56,10 +56,10 @@ set(_binary_container_1_OPTIONS
 # Below variables will be auto-updated based on kernels added/removed from the
 # binary container.
 set(_binary_container_1_KERNEL_XO_PATHS
-AngleFFTComponent/AngleFFTComponent/angle_fft_kernel.xo
-RangeFFTComponent/RangeFFTComponent/range_fft_kernel.xo
-thuppa_sink/thuppa_sink/thuppa_sink.xo
-thuppa_source/thuppa_source/thuppa_source.xo
+AngleFFTComponent/angle_fft_kernel.xo
+RangeFFTComponent/range_fft_kernel.xo
+thuppa_source/thuppa_source.xo
+PairProcessorComponent/pair_processor_kernel.xo
 )
 set(_binary_container_1_USER_KERNEL_PATHS
 ""

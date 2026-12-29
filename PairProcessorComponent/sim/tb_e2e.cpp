@@ -176,36 +176,38 @@ static double angle_from_wb_bin(const std::vector<ap_uint<32>>& wb,
 
 // Synchronous AngleFFT communicator model backed by the AngleFFTComponent
 // writeback memory image.  Attached to PairProcessor's request_out stream.
-class AngleResponder : public hls::stream_delegate<sizeof(RequestIn)> {
+class AngleResponder : public hls::stream_delegate<sizeof(ap_uint<32>)> {
  public:
   AngleResponder(hls::stream<ap_uint<32>>& resp,
                  const std::vector<ap_uint<32>>& wb)
       : resp_(resp), wb_(wb) {}
 
   bool read(void* elem) override {
-    if (elem) std::memset(elem, 0, sizeof(RequestIn));
+    if (elem) std::memset(elem, 0, sizeof(ap_uint<32>));
     return false;
   }
   bool read_nb(void* elem) override {
-    if (elem) std::memset(elem, 0, sizeof(RequestIn));
+    if (elem) std::memset(elem, 0, sizeof(ap_uint<32>));
     return false;
   }
   size_t size() override { return 0; }
 
   void write(const void* elem) override {
-    RequestIn req;
-    std::memcpy(&req, elem, sizeof(RequestIn));
+    uint32_t word = 0;
+    std::memcpy(&word, elem, sizeof(uint32_t));
     n_requests++;
-    if (req.end != 0) {
+    if (((word >> thuppa::kReqEndBit) & 1u) != 0u) {
       saw_end = true;
       return;
     }
 
-    bool is_down = (req.down != 0);
-    unsigned row = (unsigned)req.index.to_uint();
-    unsigned pos = (unsigned)req.position.to_uint();
+    bool is_down = ((word >> thuppa::kReqDownBit) & 1u) != 0u;
+    unsigned row =
+        (unsigned)((word >> thuppa::kReqIndexShift) & thuppa::kReqIndexMask);
+    unsigned pos = (unsigned)(
+        (word >> thuppa::kReqPositionShift) & thuppa::kReqPositionMask);
 
-    if (req.mask_or_values != 0) {
+    if (((word >> thuppa::kReqMaskOrValBit) & 1u) != 0u) {
       n_mask++;
       long off = is_down ? kMaskDownOff : kMaskUpOff;
       for (int w = 0; w < 4; ++w) {
@@ -523,11 +525,11 @@ int main() {
   }
 
   ap_uint<2048> prefix_up_mask =
-      mask_generator(up_powers, kMaskHalfWidth, kNoiseFactor);
+      mask_generator(up_powers, kNoiseFactor);
   ap_uint<2048> prefix_cw_mask =
-      mask_generator(cw_powers, kMaskHalfWidth, kNoiseFactor);
+      mask_generator(cw_powers, kNoiseFactor);
   ap_uint<2048> prefix_down_mask =
-      mask_generator(down_powers, kMaskHalfWidth, kNoiseFactor);
+      mask_generator(down_powers, kNoiseFactor);
   std::printf("Range masks: UP=%d CW=%d DOWN=%d peaks\n",
               bit_count_mask(prefix_up_mask),
               bit_count_mask(prefix_cw_mask),
@@ -695,7 +697,7 @@ int main() {
     s_down.write(ap_uint<32>(down_words[i]));
   }
   hls::stream<ap_uint<16>> out_u16;
-  hls::stream<RequestIn> request_out;
+  hls::stream<ap_uint<32>> request_out;
   hls::stream<ap_uint<32>> response_in;
 
   AngleResponder responder(response_in, mm_angle);

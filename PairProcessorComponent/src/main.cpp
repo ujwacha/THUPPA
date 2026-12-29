@@ -6,7 +6,7 @@
  * Interface summary:
  *   3 x 32-bit AXIS inputs          in_u32_00 .. in_u32_02  (UP / CW / DOWN)
  *   1 x 16-bit AXIS output          out_u16                 (angle-FFT work)
- *   1 x RequestIn AXIS output       request_out             (angle-FFT query)
+ *   1 x 32-bit AXIS output          request_out             (packed angle-FFT query)
  *   1 x 32-bit AXIS input           response_in             (angle-FFT reply)
  *   1 x AXI-MM master (32-bit)      mm
  *   1 x AXI-Lite control interface  control bundle
@@ -24,7 +24,7 @@ pair_pipeline(ap_uint<2048> up_mask_pair, ap_uint<2048> down_mask_pair,
               ap_uint<2048> down_mask_angle, ap_uint<32> *up_powers_corr,
               ap_uint<32> *down_powers_corr, ap_uint<32> *up_powers_amp,
               ap_uint<32> *down_powers_amp, hls::stream<ap_uint<16>> &out_u16,
-              hls::stream<RequestIn> &request_out,
+              hls::stream<ap_uint<32>> &request_out,
               hls::stream<ap_uint<32>> &response_in, ap_uint<32> *mm) {
 #pragma HLS DATAFLOW
 
@@ -61,11 +61,12 @@ void pair_processor_kernel(hls::stream<ap_uint<32>> &in_u32_00,
             hls::stream<ap_uint<32>> &in_u32_01,
             hls::stream<ap_uint<32>> &in_u32_02,
             hls::stream<ap_uint<16>> &out_u16,
-            hls::stream<RequestIn> &request_out,
+            hls::stream<ap_uint<32>> &request_out,
             hls::stream<ap_uint<32>> &response_in, ap_uint<32> *mm) {
 
   /* --- AXI-MM master for the 32-bit memory-mapped buffer ------------- */
-#pragma HLS INTERFACE m_axi port = mm offset = slave bundle = gmem depth = 32
+#pragma HLS INTERFACE m_axi port = mm offset = slave bundle = gmem depth = \
+    thuppa::kPairsBufSize
 #pragma HLS INTERFACE s_axilite port = mm bundle = control
 
   /* --- 32-bit AXIS input streams -------------------------------------- */
@@ -117,11 +118,11 @@ void pair_processor_kernel(hls::stream<ap_uint<32>> &in_u32_00,
 
   // ---- 2. Peak masks ---------------------------------------------------
   ap_uint<2048> up_mask =
-      mask_generator(up_powers, kMaskHalfWidth, kNoiseFactor);
+      mask_generator(up_powers, kNoiseFactor);
   ap_uint<2048> cw_mask =
-      mask_generator(cw_powers, kMaskHalfWidth, kNoiseFactor);
+      mask_generator(cw_powers, kNoiseFactor);
   ap_uint<2048> down_mask =
-      mask_generator(down_powers, kMaskHalfWidth, kNoiseFactor);
+      mask_generator(down_powers, kNoiseFactor);
 
   // Private mask copies for the two DATAFLOW processes so pair_picker and
   // anglefft_chooser read independent values and can run in parallel.

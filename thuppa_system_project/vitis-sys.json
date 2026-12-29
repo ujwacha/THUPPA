@@ -5,9 +5,9 @@
   "externalComponentRefs": [
     "AngleFFTComponent",
     "RangeFFTComponent",
-    "thuppa_sink",
     "thuppa_source",
-    "aie_component"
+    "aie_component",
+    "PairProcessorComponent"
   ],
   "components": [
     {
@@ -39,8 +39,8 @@
             "kernels": {
               "angle_fft_kernel": "AngleFFTComponent",
               "range_fft_kernel": "RangeFFTComponent",
-              "thuppa_sink": "thuppa_sink",
-              "thuppa_source": "thuppa_source"
+              "thuppa_source": "thuppa_source",
+              "pair_processor_kernel": "PairProcessorComponent"
             },
             "userXoKernels": {},
             "aieComponents": [

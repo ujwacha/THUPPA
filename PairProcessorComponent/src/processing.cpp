@@ -37,11 +37,11 @@ void accumulate_power(hls::stream<ap_uint<32>> &in,
  *   - 100-bin histogram spanning [0, 4*mean],
  *   - floor = centre of the most-populated bin,
  *   - threshold = 2 * floor,
- *   - keep a bin when it is strictly above the threshold and is the local
- *     maximum over +/- half_width bins (edges truncated).
+ *   - keep a bin when it is strictly above the threshold and, when the
+ *     boolean kMaskHalfWidth is true, is at least its immediate neighbours
+ *     powers[k-1] and powers[k+1] (edges truncated).
  */
 ap_uint<2048> mask_generator(ap_uint<32> *powers,
-                             ap_uint<8> half_width,
                              ap_uint<32> noise_factor) {
   ap_uint<2048> mask = 0;
 
@@ -53,10 +53,9 @@ ap_uint<2048> mask_generator(ap_uint<32> *powers,
   }
   ap_uint<64> mean = sum >> 11; // / 2048
   ap_uint<64> hi = mean * (ap_uint<64>)kHistSpan;
-
-  // All-zero spectrum: no bin can be above a positive threshold.
-  if (hi == 0)
-    return mask;
+  // An all-zero spectrum has hi == 0.  Keep a single exit path (no wide
+  // early-return mux) and suppress all peaks below instead.
+  bool zero_spectrum = (hi == 0);
 
   // ---- 2. histogram over [0, hi] --------------------------------------
   ap_uint<16> counts[kHistBins];
@@ -67,7 +66,7 @@ ap_uint<2048> mask_generator(ap_uint<32> *powers,
 
   for (int i = 0; i < kRangeBins; ++i) {
     ap_uint<64> p = (ap_uint<64>)powers[i];
-    if (p <= hi) {
+    if (!zero_spectrum && p <= hi) {
       // Values equal to the last edge belong to the last bin.
       ap_uint<64> bin = (p * (ap_uint<64>)kHistBins) / hi;
       if (bin >= (ap_uint<64>)kHistBins)
@@ -95,25 +94,47 @@ ap_uint<2048> mask_generator(ap_uint<32> *powers,
 
   // ---- 4. threshold + local maximum -----------------------------------
   ap_uint<128> threshold = (ap_uint<128>)noise_factor * (ap_uint<128>)floor_p;
-  int hw = (int)half_width;
+
+  // Build the mask in 32-bit words.  Each new decision is shifted into a
+  // small 32-bit shift register and stored once per word, avoiding a
+  // runtime-indexed write into a 2048-bit register and keeping the wide
+  // mask value out of the pipelined loop-carried path.
+  constexpr int kMaskWords = kRangeBins / 32;
+  ap_uint<32> mask_words[kMaskWords];
+  ap_uint<32> cur_word = 0;
 
   for (int k = 0; k < kRangeBins; ++k) {
+#pragma HLS PIPELINE II = 1
     ap_uint<64> p = (ap_uint<64>)powers[k];
-    if ((ap_uint<128>)p <= threshold)
-      continue;
 
-    int lo = (k - hw < 0) ? 0 : k - hw;
-    int hi_i = (k + hw >= kRangeBins) ? kRangeBins - 1 : k + hw;
-
-    ap_uint<64> local_max = 0;
-    for (int j = lo; j <= hi_i; ++j) {
-      ap_uint<64> q = (ap_uint<64>)powers[j];
-      if (q > local_max)
-        local_max = q;
+    ap_uint<64> local_max = p;
+    if (kMaskHalfWidth) {
+      if (k > 0) {
+        ap_uint<64> q = (ap_uint<64>)powers[k - 1];
+        if (q > local_max)
+          local_max = q;
+      }
+      if (k + 1 < kRangeBins) {
+        ap_uint<64> q = (ap_uint<64>)powers[k + 1];
+        if (q > local_max)
+          local_max = q;
+      }
     }
 
-    if (p >= local_max)
-      mask[k] = 1;
+    bool keep = !zero_spectrum && ((ap_uint<128>)p > threshold) &&
+                (p >= local_max);
+
+    cur_word >>= 1;
+    cur_word[31] = keep;
+    if ((k & 31) == 31)
+      mask_words[k >> 5] = cur_word;
+  }
+
+  // Assemble the word array into the 2048-bit return value with constant
+  // slices (pure wiring after unrolling).
+  for (int w = 0; w < kMaskWords; ++w) {
+#pragma HLS UNROLL
+    mask.range(w * 32 + 31, w * 32) = mask_words[w];
   }
 
   return mask;

@@ -31,8 +31,7 @@ static inline ap_uint<32> float_to_bits(float x) {
 
 void storeback(hls::stream<PairCost> &cost_angle,
                hls::stream<PairCost> &cost_corr,
-               hls::stream<PairCost> &cost_amp,
-               ap_uint<32> *mm) {
+               hls::stream<PairCost> &cost_amp, ap_uint<32> *mm) {
   int n = 0;
 
   while (true) {
@@ -43,9 +42,8 @@ void storeback(hls::stream<PairCost> &cost_angle,
     if (a.p.up == kPairEnd)
       break;
 
-
-    float total = kCostWAngle * a.cost + kCostWCorr * c.cost +
-                  kCostWAmp * m.cost;
+    float total =
+        kCostWAngle * a.cost + kCostWCorr * c.cost + kCostWAmp * m.cost;
 
     if (total <= kCostThreshold && n < kMaxStoredPairs) {
       mm[1 + 2 * n] = ((ap_uint<32>)a.p.down << 16) | (ap_uint<32>)a.p.up;
@@ -75,29 +73,19 @@ void storeback(hls::stream<PairCost> &cost_angle,
  * the AngleFFT communicator.
  * ---------------------------------------------------------------------- */
 
-static inline RequestIn angle_mask_request(bool down, int index) {
-  RequestIn req;
-  req.down = down ? 1 : 0;
-  req.end = 0;
-  req.mask_or_values = 1;
-  req.index = (ap_uint<16>)index;
-  req.position = 0;
-  return req;
+static inline ap_uint<32> angle_mask_request(bool down, int index) {
+  return ap_uint<32>(
+      thuppa::pack_request(down, false, true, (uint32_t)index, 0u));
 }
 
-static inline RequestIn angle_values_request(bool down, int index,
-                                              int position) {
-  RequestIn req;
-  req.down = down ? 1 : 0;
-  req.end = 0;
-  req.mask_or_values = 0;
-  req.index = (ap_uint<16>)index;
-  req.position = (ap_uint<7>)position;
-  return req;
+static inline ap_uint<32> angle_values_request(bool down, int index,
+                                               int position) {
+  return ap_uint<32>(thuppa::pack_request(down, false, false, (uint32_t)index,
+                                          (uint32_t)position));
 }
 
-static inline ap_uint<128> read_angle_mask_response(
-    hls::stream<ap_uint<32>> &response_in) {
+static inline ap_uint<128>
+read_angle_mask_response(hls::stream<ap_uint<32>> &response_in) {
   ap_uint<32> w0 = response_in.read();
   ap_uint<32> w1 = response_in.read();
   ap_uint<32> w2 = response_in.read();
@@ -122,7 +110,7 @@ static inline ap_uint<32> angle_sample_power(ap_uint<32> word) {
   return re2 + im2;
 }
 
-void angle_cost_processor(hls::stream<RequestIn> &request_out,
+void angle_cost_processor(hls::stream<ap_uint<32>> &request_out,
                           hls::stream<ap_uint<32>> &response_in,
                           hls::stream<Pair> &pair,
                           hls::stream<PairCost> &cost_angle) {
@@ -154,23 +142,26 @@ void angle_cost_processor(hls::stream<RequestIn> &request_out,
         continue;
 
       int down_lo = (up_pos > 0) ? up_pos - 1 : 0;
-      int down_hi = (up_pos + 1 < kAngleFftLen) ? up_pos + 1
-                                                : kAngleFftLen - 1;
-
-      for (int down_pos = down_lo; down_pos <= down_hi; ++down_pos) {
-        if (!down_mask[down_pos])
-          continue;
-
+      int down_hi = (up_pos + 1 < kAngleFftLen) ? up_pos + 1 : kAngleFftLen - 1;
+      int down_pos = up_pos;
+      
+      int to_corr = down_mask[down_lo] | down_mask[down_pos] | down_mask[down_hi];
+      
+      if (to_corr) {
         // Request the 5 angle samples centred on each peak.
         request_out.write(angle_values_request(false, up_index, up_pos));
         ap_uint<32> up_window[5];
-        for (int k = 0; k < 5; ++k)
+        for (int k = 0; k < 5; ++k) {
+#pragma HLS PIPELINE II = 1
           up_window[k] = angle_sample_power(response_in.read());
+        }
 
         request_out.write(angle_values_request(true, down_index, down_pos));
         ap_uint<32> down_window[5];
-        for (int k = 0; k < 5; ++k)
-          down_window[k] = angle_sample_power(response_in.read());
+        for (int k = 0; k < 5; ++k) {
+#pragma HLS PIPELINE II = 1
+        down_window[k] = angle_sample_power(response_in.read());
+        }
 
         float cor = correlation_zero(up_window, down_window);
         if (cor > max_cor)
@@ -183,28 +174,21 @@ void angle_cost_processor(hls::stream<RequestIn> &request_out,
   }
 
   // Stop the AngleFFT communicator (it sends no reply for an end request).
-  RequestIn stop;
-  stop.down = 0;
-  stop.end = 1;
-  stop.mask_or_values = 0;
-  stop.index = 0;
-  stop.position = 0;
-  request_out.write(stop);
+  request_out.write(
+      ap_uint<32>(thuppa::pack_request(false, true, false, 0u, 0u)));
 }
 
-inline bool ind_legal(int val) {
-  return (val >= 0) && (val < kRangeBins);
-};
+inline bool ind_legal(int val) { return (val >= 0) && (val < kRangeBins); };
 
 void correlation_cost_processor(ap_uint<32> *up_powers,
                                 ap_uint<32> *down_powers,
                                 hls::stream<Pair> &pair,
                                 hls::stream<PairCost> &cost_corr) {
   while (true) {
-#pragma HLS PIPELINE II=1
+#pragma HLS PIPELINE II = 1
     ap_uint<32> up_corr[5];
-    ap_uint<32> down_corr[5];  
-      
+    ap_uint<32> down_corr[5];
+
     Pair p = pair.read();
 
     PairCost pc;
@@ -217,7 +201,7 @@ void correlation_cost_processor(ap_uint<32> *up_powers,
     }
 
     for (int i = -2; i <= 2; i++) {
-#pragma HLS UNROLL      
+#pragma HLS UNROLL
       int ind_up = (int)p.up + i;
       int ind_down = (int)p.down + i;
 
@@ -231,13 +215,12 @@ void correlation_cost_processor(ap_uint<32> *up_powers,
   }
 }
 
-void amplitude_cost_processor(ap_uint<32> *up_powers,
-                              ap_uint<32> *down_powers,
+void amplitude_cost_processor(ap_uint<32> *up_powers, ap_uint<32> *down_powers,
                               hls::stream<Pair> &pair,
                               hls::stream<PairCost> &cost_amp) {
 
   while (true) {
-#pragma HLS PIPELINE II=1
+#pragma HLS PIPELINE II = 1
     Pair p = pair.read();
 
     PairCost pc;
@@ -252,7 +235,8 @@ void amplitude_cost_processor(ap_uint<32> *up_powers,
     int ind_down = (int)p.down;
 
     ap_uint<32> up = ind_legal(ind_up) ? up_powers[ind_up] : (ap_uint<32>)0;
-    ap_uint<32> down = ind_legal(ind_down) ? down_powers[ind_down] : (ap_uint<32>)0;
+    ap_uint<32> down =
+        ind_legal(ind_down) ? down_powers[ind_down] : (ap_uint<32>)0;
 
     // amp_cost = min(1, |pu - pd| / (scale*(pu + pd) + eps)), scale = 1.0.
     float pu = (float)up;

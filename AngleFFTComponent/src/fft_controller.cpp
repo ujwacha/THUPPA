@@ -37,6 +37,7 @@ void fft_tx(hls::stream<ap_uint<32>> &request_in,
             hls::stream<ap_uint<128>> &out_fft_00,
             hls::stream<ap_uint<1>> &frame_cmd) {
   for (;;) {
+#pragma HLS PIPELINE off
     ap_uint<32> hdr = request_in.read();
     if (hdr != ap_uint<32>(kFftCmdFrame)) {
       frame_cmd.write(ap_uint<1>(0));
@@ -44,32 +45,22 @@ void fft_tx(hls::stream<ap_uint<32>> &request_in,
     }
     frame_cmd.write(ap_uint<1>(1));
 
-    for (int jj = 0; jj < kBeatsPerAngle; jj++) {
-      ap_uint<32> unit0 = request_in.read();
-      ap_uint<32> unit1 = request_in.read();
-      ap_uint<32> unit2 = request_in.read();
-      ap_uint<32> unit3 = request_in.read();
+    // Stream one cint16 word per cycle.  The beat register shifts in four
+    // windowed samples and emits one 128-bit PLIO beat every four words.
+    // Keeping this loop rolled (and the outer loop unpipelined) avoids HLS
+    // completely unrolling 32 beats and replicating the Hamming multipliers
+    // 32x; a single complex multiplier pair is reused for all 128 samples.
+    ap_uint<128> beat = 0;
+    for (int i = 0; i < kAngleFftLen; i++) {
+#pragma HLS PIPELINE II = 1
+      ap_uint<32> unit = request_in.read();
+      const int16_t coef = angle_hamming::hamming_window_128[i].real;
+      const ap_uint<32> win = hamming_word(unit, coef);
 
-      // Q15 Hamming window before the 128-point angle FFT.
-      unit0 = hamming_word(
-          unit0, angle_hamming::hamming_window_128[jj * 4 + 0].real);
-      unit1 = hamming_word(
-          unit1, angle_hamming::hamming_window_128[jj * 4 + 1].real);
-      unit2 = hamming_word(
-          unit2, angle_hamming::hamming_window_128[jj * 4 + 2].real);
-      unit3 = hamming_word(
-          unit3, angle_hamming::hamming_window_128[jj * 4 + 3].real);
-
-      // AIE 128-bit PLIO packs the first cint16 sample in the LOWEST bits:
-      // lane0=[31:0], lane1=[63:32], lane2=[95:64], lane3=[127:96].
-      // Each 32-bit lane is one cint16: real in [15:0], imag in [31:16].
-      ap_uint<128> tosend = 0;
-      tosend |= ap_uint<128>(unit0);
-      tosend |= ap_uint<128>(unit1) << 32;
-      tosend |= ap_uint<128>(unit2) << 64;
-      tosend |= ap_uint<128>(unit3) << 96;
-
-      out_fft_00.write(tosend);
+      // AIE PLIO packs lane0 in the lowest bits and lane3 in the highest.
+      beat = (beat >> 32) | (ap_uint<128>(win) << 96);
+      if ((i & (kCint16PerBeat - 1)) == (kCint16PerBeat - 1))
+        out_fft_00.write(beat);
     }
   }
 }
@@ -105,14 +96,11 @@ void fft_rx(hls::stream<ap_uint<32>> &out,
   // shared angle histogram parameters change.
   constexpr uint32_t kBinScale = (uint32_t)((thuppa_cfg::kAngleHistBins + thuppa_cfg::kAngleHistSpan - 1) / thuppa_cfg::kAngleHistSpan);
   constexpr uint32_t kNoiseFactor = thuppa_cfg::kAngleNoiseFactor;
-  constexpr int kMaskHalfWidth = thuppa_cfg::kAngleMaskHalfWidth;
-  constexpr int kMaskWords = kAngleFftLen / 32; // 4
+  constexpr bool kMaskHalfWidth = thuppa_cfg::kAngleMaskHalfWidth;
 
   cint16 in_data[kAngleFftLen];
   int32_t in_data_mag[kAngleFftLen];
   uint32_t histogram[kHistBins];
-  ap_uint<32> mask[kMaskWords];
-#pragma HLS ARRAY_PARTITION variable = mask complete
 
   for (;;) {
     ap_uint<1> cmd = frame_cmd.read();
@@ -158,14 +146,18 @@ void fft_rx(hls::stream<ap_uint<32>> &out,
       mean_acc += (uint64_t)(uint32_t)power;
     }
 
-    for (int w = 0; w < kMaskWords; w++) {
-#pragma HLS PIPELINE II = 1
-      mask[w] = 0;
-    }
-
     const uint64_t mean = mean_acc >> 7; // /128
     const uint64_t hi = mean * (uint64_t)kHistSpan;
-    if (hi != 0) {
+    const bool zero_spectrum = (hi == 0);
+
+    // Clear the histogram unconditionally so the mode search has a single
+    // unconditional path and an all-zero spectrum suppresses every peak.
+    for (int i = 0; i < kHistBins; i++) {
+#pragma HLS PIPELINE II = 1
+      histogram[i] = 0;
+    }
+
+    if (!zero_spectrum) {
       const uint32_t mean_u = (uint32_t)mean;
 
       // scale_q24 = (25 << 24) / mean_u (restoring division, 29 bits).
@@ -183,62 +175,68 @@ void fft_rx(hls::stream<ap_uint<32>> &out,
         }
       }
 
-      for (int i = 0; i < kHistBins; i++) {
-#pragma HLS PIPELINE II = 1
-        histogram[i] = 0;
-      }
       for (int i = 0; i < kAngleFftLen; i++) {
 #pragma HLS PIPELINE II = 2
-        uint64_t p = (uint64_t)(uint32_t)in_data_mag[i];
+        const uint64_t p = (uint64_t)(uint32_t)in_data_mag[i];
         if (p <= hi) {
-          uint64_t bin64 = (p * (uint64_t)scale_q24) >> 24;
-          uint32_t bin = (bin64 >= (uint64_t)kHistBins)
-                             ? (uint32_t)(kHistBins - 1)
-                             : (uint32_t)bin64;
+          // For p <= hi = kHistSpan * mean,
+          // p * floor((kBinScale << 24) / mean) <= kHistSpan * kBinScale
+          // << 24 = 100 << 24 < 2^31, so the 32-bit product is exact.
+          const uint32_t prod =
+              (uint32_t)p * scale_q24;
+          uint32_t bin = prod >> 24;
+          if (bin >= (uint32_t)kHistBins)
+            bin = (uint32_t)(kHistBins - 1);
           histogram[bin] += 1;
         }
       }
-
-      // Most-populated bin -> noise floor = centre of that bin.
-      uint32_t best_count = 0;
-      int best_bin = 0;
-      for (int k = 0; k < kHistBins; k++) {
-#pragma HLS PIPELINE II = 1
-        if (histogram[k] > best_count) {
-          best_count = histogram[k];
-          best_bin = k;
-        }
-      }
-      uint64_t floor_p =
-          ((uint64_t)(2 * best_bin + 1) * hi) / (uint64_t)(2 * kHistBins);
-      if (best_count == 0)
-        floor_p = hi;
-
-      // threshold = 3 * floor; keep local maxima strictly above it.
-      const uint64_t threshold = (uint64_t)kNoiseFactor * floor_p;
-      const int hw = kMaskHalfWidth;
-      for (int i = 0; i < kAngleFftLen; i++) {
-        uint64_t p = (uint64_t)(uint32_t)in_data_mag[i];
-        if (p <= threshold)
-          continue;
-
-        int lo = (i - hw < 0) ? 0 : i - hw;
-        int hi_i = (i + hw >= kAngleFftLen) ? kAngleFftLen - 1 : i + hw;
-        uint64_t local_max = 0;
-        for (int j = lo; j <= hi_i; ++j) {
-          uint64_t q = (uint64_t)(uint32_t)in_data_mag[j];
-          if (q > local_max)
-            local_max = q;
-        }
-
-        if (p >= local_max)
-          mask[i >> 5] |= ap_uint<32>(1) << (i & 31);
-      }
     }
 
-    for (int w = 0; w < kMaskWords; w++) {
+    // Most-populated bin -> noise floor = centre of that bin.
+    uint32_t best_count = 0;
+    int best_bin = 0;
+    for (int k = 0; k < kHistBins; k++) {
 #pragma HLS PIPELINE II = 1
-      out.write(mask[w]);
+      if (histogram[k] > best_count) {
+        best_count = histogram[k];
+        best_bin = k;
+      }
+    }
+    uint64_t floor_p =
+        ((uint64_t)(2 * best_bin + 1) * hi) / (uint64_t)(2 * kHistBins);
+    if (best_count == 0)
+      floor_p = hi;
+
+    // threshold = noise_factor * floor; keep peaks strictly above it.
+    // When kMaskHalfWidth is true, a peak must also be >= its immediate
+    // neighbours (edges skipped).  Build the mask in 32-bit words with a
+    // right-shifting register and emit each word as it completes (the 128
+    // angle samples were already sent above).  This mirrors PairProcessor's
+    // mask_generator and avoids a runtime-indexed wide mask array update.
+    const uint64_t threshold = (uint64_t)kNoiseFactor * floor_p;
+    ap_uint<32> cur_word = 0;
+    for (int i = 0; i < kAngleFftLen; i++) {
+#pragma HLS PIPELINE II = 1
+      const uint64_t p = (uint64_t)(uint32_t)in_data_mag[i];
+
+      bool keep = false;
+      if (!zero_spectrum && p > threshold) {
+        bool is_peak = true;
+        if (kMaskHalfWidth) {
+          if (i > 0 &&
+              p < (uint64_t)(uint32_t)in_data_mag[i - 1])
+            is_peak = false;
+          if (i + 1 < kAngleFftLen &&
+              p < (uint64_t)(uint32_t)in_data_mag[i + 1])
+            is_peak = false;
+        }
+        keep = is_peak;
+      }
+
+      cur_word >>= 1;
+      cur_word[31] = keep;
+      if ((i & 31) == 31)
+        out.write(cur_word);
     }
   }
 }

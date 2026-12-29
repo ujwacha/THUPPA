@@ -24,19 +24,19 @@ constexpr double kTcw          = 5.428e-6;
 constexpr int kPowerShift        = 8;
 constexpr int kRangeHistBins     = 100;
 constexpr int kRangeHistSpan     = 4;
-constexpr int kRangeMaskHalfWidth = 0;
+constexpr bool kRangeMaskHalfWidth = false; // bool: enable +/-1 local-max check
 constexpr unsigned kRangeNoiseFactor = 10;
 
 constexpr int kAngleFftLen       = 128;
 constexpr int kAngleHistBins     = 100;
 constexpr int kAngleHistSpan     = 4;
-constexpr int kAngleMaskHalfWidth = 1;
+constexpr bool kAngleMaskHalfWidth = true; // bool: enable +/-1 local-max check
 constexpr unsigned kAngleNoiseFactor = 25;
 
 constexpr float kCostWAngle     = 1.0f;
 constexpr float kCostWCorr      = 0.0f;
 constexpr float kCostWAmp       = 0.0f;
-constexpr float kCostThreshold  = 0.4f;
+constexpr float kCostThreshold  = 0.01f;
 constexpr int kMaxStoredPairs   = 2048;
 
 } // namespace thuppa_cfg
