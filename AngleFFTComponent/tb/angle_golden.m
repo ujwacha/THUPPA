@@ -382,6 +382,9 @@ function words = angle_mask_row_words(a_row, alpha, half_width)
     if best_count == 0
       floor_p = hi;
     end
+    if floor_p == 0
+      floor_p = uint64(1);
+    end
     threshold = uint64(alpha) * floor_p;
 
     check_local_max = logical(half_width);

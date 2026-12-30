@@ -60,17 +60,35 @@ ap_uint<2048> mask_generator(ap_uint<32> *powers,
   // ---- 2. histogram over [0, hi] --------------------------------------
   ap_uint<16> counts[kHistBins];
   for (int k = 0; k < kHistBins; ++k) {
-#pragma HLS UNROLL
+#pragma HLS PIPELINE II = 1
     counts[k] = 0;
   }
 
   for (int i = 0; i < kRangeBins; ++i) {
-    ap_uint<64> p = (ap_uint<64>)powers[i];
+#pragma HLS PIPELINE off
+    const ap_uint<32> p32 = powers[i];
+    const ap_uint<64> p = (ap_uint<64>)p32;
     if (!zero_spectrum && p <= hi) {
-      // Values equal to the last edge belong to the last bin.
-      ap_uint<64> bin = (p * (ap_uint<64>)kHistBins) / hi;
-      if (bin >= (ap_uint<64>)kHistBins)
-        bin = kHistBins - 1;
+      // bin = floor(p * kHistBins / hi), clamped to kHistBins-1.
+      // Because p <= hi, the quotient is at most kHistBins (100), so it
+      // fits in 7 bits.  Compute it with seven restoring-division steps
+      // using a 41-bit datapath instead of a wide variable divider; this
+      // removes the divider from the mask_generator timing path.
+      ap_uint<39> rem =
+          (ap_uint<39>)p32 * (ap_uint<7>)(ap_uint<7>)kHistBins;
+      ap_uint<41> trial = ((ap_uint<41>)hi) << 6;
+      ap_uint<7> bin = 0;
+      for (int b = 6; b >= 0; --b) {
+#pragma HLS PIPELINE off
+        bin = (ap_uint<7>)(bin << 1);
+        if (rem >= trial) {
+          rem = (ap_uint<39>)(rem - (ap_uint<39>)trial);
+          bin = (ap_uint<7>)(bin | 1u);
+        }
+        trial = (ap_uint<41>)(trial >> 1);
+      }
+      if (bin >= (ap_uint<7>)kHistBins)
+        bin = (ap_uint<7>)(kHistBins - 1);
       counts[(int)bin] = counts[(int)bin] + 1;
     }
   }
@@ -86,23 +104,43 @@ ap_uint<2048> mask_generator(ap_uint<32> *powers,
     }
   }
 
-  // Centre of the mode bin = (best_bin + 0.5) * hi / kHistBins.
-  ap_uint<64> floor_p =
-      ((ap_uint<64>)(2 * best_bin + 1) * hi) / (2 * kHistBins);
+  // Centre of the mode bin = ((best_bin + 0.5) * hi) / kHistBins.
+  // hi < 2^34 and (2*best_bin+1) < 2^8, so the product fits in 42 bits.
+  // Divide by constant 200 with a narrow restoring divider (9-bit remainder)
+  // instead of a 64-bit multiply coupled to a wide divider.
+  const ap_uint<34> hi34 = (ap_uint<34>)hi;
+  const ap_uint<8> factor = (ap_uint<8>)(2 * best_bin + 1);
+  ap_uint<42> dividend = factor * hi34;
+  ap_uint<9> div_rem = 0;
+  ap_uint<42> quotient = 0;
+  for (int i = 0; i < 42; ++i) {
+#pragma HLS PIPELINE II = 1
+    div_rem = (ap_uint<9>)((div_rem << 1) | ap_uint<9>(dividend[41]));
+    dividend = (ap_uint<42>)(dividend << 1);
+    quotient = (ap_uint<42>)(quotient << 1);
+    if (div_rem >= (ap_uint<9>)(2 * kHistBins)) {
+      div_rem = (ap_uint<9>)(div_rem - (ap_uint<9>)(2 * kHistBins));
+      quotient[0] = 1;
+    }
+  }
+  ap_uint<64> floor_p = (ap_uint<64>)quotient;
   if (best_count == 0)
     floor_p = hi; // MATLAB fallback when the histogram is empty
+  // Keep the noise floor at least 1 LSB so a mode bin 0 center truncating to
+  // zero cannot turn the threshold into zero.
+  if (floor_p == 0)
+    floor_p = 1;
 
   // ---- 4. threshold + local maximum -----------------------------------
-  ap_uint<128> threshold = (ap_uint<128>)noise_factor * (ap_uint<128>)floor_p;
+  // Keep the threshold multiplier at the actual operand widths (32 x 34)
+  // rather than widening both sides to 128 bits.
+  const ap_uint<34> floor34 = (ap_uint<34>)floor_p;
+  const ap_uint<66> threshold = noise_factor * floor34;
 
-  // Build the mask in 32-bit words.  Each new decision is shifted into a
-  // small 32-bit shift register and stored once per word, avoiding a
-  // runtime-indexed write into a 2048-bit register and keeping the wide
-  // mask value out of the pipelined loop-carried path.
-  constexpr int kMaskWords = kRangeBins / 32;
-  ap_uint<32> mask_words[kMaskWords];
-  ap_uint<32> cur_word = 0;
-
+  // Build the mask as a 2048-bit right-shifting register.  Bit 2047 is
+  // filled with each new decision and everything shifts down, so after
+  // k=0..2047 bit k holds keep(k).  This avoids the wide RAM read/address
+  // mux on the mask_words array (which was the mask_generator critical path).
   for (int k = 0; k < kRangeBins; ++k) {
 #pragma HLS PIPELINE II = 1
     ap_uint<64> p = (ap_uint<64>)powers[k];
@@ -121,20 +159,11 @@ ap_uint<2048> mask_generator(ap_uint<32> *powers,
       }
     }
 
-    bool keep = !zero_spectrum && ((ap_uint<128>)p > threshold) &&
+    bool keep = !zero_spectrum && ((ap_uint<66>)p > threshold) &&
                 (p >= local_max);
 
-    cur_word >>= 1;
-    cur_word[31] = keep;
-    if ((k & 31) == 31)
-      mask_words[k >> 5] = cur_word;
-  }
-
-  // Assemble the word array into the 2048-bit return value with constant
-  // slices (pure wiring after unrolling).
-  for (int w = 0; w < kMaskWords; ++w) {
-#pragma HLS UNROLL
-    mask.range(w * 32 + 31, w * 32) = mask_words[w];
+    mask = (ap_uint<2048>)(mask >> 1);
+    mask[2047] = keep;
   }
 
   return mask;

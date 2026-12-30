@@ -96,39 +96,31 @@ step() {
 
 build_hls_component() {
   local component="$1"
-  local work_dir="$2"
-  local output_name="${3:-}"
-  local -a output_args=()
-
-  if [[ -n "$output_name" ]]; then
-    output_args=(-o "$work_dir/$output_name.xo")
-  fi
 
   step "HLS component: $component"
   # v++ is invoked synchronously; the next component starts only after this
-  # compile completes. Source/top/package settings come from hls_config.cfg.
+  # compile completes. Source/top/package settings come from hls_config.cfg;
+  # package.output.file names the .xo in the component directory, and --work_dir
+  # is command-line-only in HLS mode.
   (cd "$ROOT_DIR/$component" && \
     v++ --compile --mode hls \
-      --target "$HLS_TARGET" \
-      --platform "$PLATFORM" \
       --config hls_config.cfg \
-      --work_dir "$work_dir" \
-      "${output_args[@]}")
+      --work_dir .)
 }
 
 # Build PL components one by one. PairProcessor is built as its own HLS
 # component using its configured IP-catalog package format; the active
 # thuppa_system_project link config links the four XO kernels listed below.
-build_hls_component thuppa_source thuppa_source thuppa_source
-build_hls_component RangeFFTComponent RangeFFTComponent range_fft_kernel
-build_hls_component PairProcessorComponent PairProcessorComponent pair_processor_kernel
-build_hls_component AngleFFTComponent AngleFFTComponent angle_fft_kernel
+build_hls_component thuppa_source
+build_hls_component RangeFFTComponent
+build_hls_component PairProcessorComponent
+build_hls_component AngleFFTComponent
 
 for xo in \
-  "$ROOT_DIR/RangeFFTComponent/RangeFFTComponent/range_fft_kernel.xo" \
-  "$ROOT_DIR/AngleFFTComponent/AngleFFTComponent/angle_fft_kernel.xo" \
-  "$ROOT_DIR/PairProcessorComponent/PairProcessorComponent/pair_processor_kernel.xo" \
-  "$ROOT_DIR/thuppa_source/thuppa_source/thuppa_source.xo"; do
+  "$ROOT_DIR/RangeFFTComponent/range_fft_kernel.xo" \
+  "$ROOT_DIR/AngleFFTComponent/angle_fft_kernel.xo" \
+  "$ROOT_DIR/PairProcessorComponent/pair_processor_kernel.xo" \
+  "$ROOT_DIR/thuppa_source/thuppa_source.xo"; do
   [[ -s "$xo" ]] || {
     echo "ERROR: expected HLS output was not produced: $xo" >&2
     exit 1
@@ -165,19 +157,21 @@ else
   mkdir -p "$LINK_BUILD"
   (
     cd "$LINK_BUILD"
+    # Vitis 2026.1 embedded/PetaLinux flow links the PL kernels and AIE archive
+    # into an extensible XSA; v++ rejects .xclbin as the link output here.
     v++ --link \
       --platform "$PLATFORM" \
       --target "$TARGET" \
       --config "$ROOT_DIR/thuppa_system_project/hw_link/binary_container_1-link.cfg" \
-      "$ROOT_DIR/RangeFFTComponent/RangeFFTComponent/range_fft_kernel.xo" \
-      "$ROOT_DIR/AngleFFTComponent/AngleFFTComponent/angle_fft_kernel.xo" \
-      "$ROOT_DIR/PairProcessorComponent/PairProcessorComponent/pair_processor_kernel.xo" \
-      "$ROOT_DIR/thuppa_source/thuppa_source/thuppa_source.xo" \
+      "$ROOT_DIR/RangeFFTComponent/range_fft_kernel.xo" \
+      "$ROOT_DIR/AngleFFTComponent/angle_fft_kernel.xo" \
+      "$ROOT_DIR/PairProcessorComponent/pair_processor_kernel.xo" \
+      "$ROOT_DIR/thuppa_source/thuppa_source.xo" \
       "$ROOT_DIR/aie_component/build/$AIE_TARGET/libadf.a" \
-      -o "$LINK_BUILD/binary_container_1.xclbin"
+      -o "$LINK_BUILD/binary_container_1.xsa"
   )
-  [[ -s "$LINK_BUILD/binary_container_1.xclbin" ]] || {
-    echo "ERROR: linker did not produce $LINK_BUILD/binary_container_1.xclbin" >&2
+  [[ -s "$LINK_BUILD/binary_container_1.xsa" ]] || {
+    echo "ERROR: linker did not produce $LINK_BUILD/binary_container_1.xsa" >&2
     exit 1
   }
 fi
@@ -197,12 +191,47 @@ mkdir -p "$APP_BUILD"
   -lxrt_coreutil -lpthread -lrt -lstdc++ \
   -o "$APP_BUILD/app"
 
+# Package the linked XSA and AIE archive into a bootable SD-card image.
+# The host executable and input frame are copied onto the card so the app can
+# be launched directly on the VEK280 once it boots from the image.
+if [[ -n "$LINK_BUILD" ]]; then
+  step "Package SD card image: $TARGET"
+  PKG_CFG="$ROOT_DIR/thuppa_system_project/package/package.cfg"
+  PKG_RUN_CFG="$LINK_BUILD/package_run.cfg"
+  # Vitis IDE-only metadata is not accepted by the v++ package config parser.
+  sed '/^enable_aie_debug=/d' "$PKG_CFG" > "$PKG_RUN_CFG"
+  printf '\n' >> "$PKG_RUN_CFG"
+  (
+    cd "$LINK_BUILD"
+    v++ --platform "$PLATFORM" \
+      --target "$TARGET" \
+      --package \
+      --config "$PKG_RUN_CFG" \
+      --package.generate_sdcard \
+      --package.sd_file "$APP_BUILD/app" \
+      --package.sd_file "$ROOT_DIR/RangeFFTComponent/tb/input.bin" \
+      "$LINK_BUILD/binary_container_1.xsa" \
+      "$ROOT_DIR/aie_component/build/$AIE_TARGET/libadf.a" \
+      -o "$LINK_BUILD/binary_container_1.xclbin"
+  )
+  [[ -s "$LINK_BUILD/binary_container_1.xclbin" ]] || {
+    echo "ERROR: packager did not produce $LINK_BUILD/binary_container_1.xclbin" >&2
+    exit 1
+  }
+  [[ -s "$LINK_BUILD/package/sd_card.img" || -s "$LINK_BUILD/sd_card.img" ]] || {
+    echo "ERROR: packager did not produce an SD card image under $LINK_BUILD" >&2
+    exit 1
+  }
+fi
+
 cat <<EOF
 
 Build complete ($TARGET).
   AIE archive: $AIE_BUILD/libadf.a
 EOF
 if [[ -n "$LINK_BUILD" ]]; then
-  echo "  Accelerator: $LINK_BUILD/binary_container_1.xclbin"
+  echo "  Accelerator: $LINK_BUILD/binary_container_1.xsa"
+  echo "  XCLBIN:      $LINK_BUILD/binary_container_1.xclbin"
+  echo "  SD card:     $LINK_BUILD/package/sd_card.img"
 fi
 echo "  Host app:    $APP_BUILD/app"

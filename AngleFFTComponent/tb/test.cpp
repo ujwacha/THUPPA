@@ -28,16 +28,19 @@
 //
 // The test checks, for every configured time frame:
 //   - out_fft_00..07 Hamming-windowed input beats from collector + fft_tx
-//   - mm writeback image: buffer_up, buffer_down, mask_up, mask_down
-//   - communicator mask and five-value responses, including boundary and
-//     out-of-range requests
+//   - mm writeback image: buffer_up/buffer_down within a small fixed-point
+//     FFT tolerance of the MATLAB golden, and mask_up/mask_down against the
+//     detector reference evaluated on the actual AIE FFT outputs
+//   - communicator mask and five-value responses against the actual written
+//     buffers/masks, including boundary and out-of-range requests
 //
 // The 8 AIE angle FFTs are connected through stream delegates on out_fft_00..07:
 // each completed 32-beat Hamming-windowed frame is captured for comparison,
 // and the matching frame from the AIE output temp_output3..10.txt is fed
-// into the in_fft lane (no RTL or AIE co-simulation is used).  The resulting
-// buffers and masks are compared against the MATLAB golden files from
-// angle_golden.m.
+// into the in_fft lane (no RTL or AIE co-simulation is used).  The AIE FFT
+// uses cint16 twiddles and can differ from the double-precision MATLAB FFT
+// by a few LSBs, so buffer checks allow a per-component tolerance while the
+// detector and communicator are checked bit-exactly on the actual AIE data.
 //
 // As a side effect, the captured Hamming-windowed frames are also exported
 // as AIE PLIO input files in aie_component/data:
@@ -81,6 +84,9 @@ const int kLinesPerFrame = kRangeBins / kCint16PerBeat; // 512
 const int kMaskWordsPerDir = kRangeBins * 4;
 const int kWritebackWords =
     2 * kAngleBufferLen + 2 * kMaskWordsPerDir;
+// AIE 128-point FFT uses cint16 twiddles and truncating fixed-point shifts;
+// MATLAB golden uses double-precision fft()/2^7 rounded to cint16.
+const int kFftSampleTolLsb = 2;
 
 struct TestConfig {
   int aie_channels;
@@ -524,6 +530,190 @@ bool u32_vectors_equal(const std::vector<uint32_t>& a,
   return true;
 }
 
+// Compare two packed cint16 vectors allowing up to max_lsb difference in
+// each 16-bit real/imag component.
+bool u32_cint16_vectors_close(const std::vector<uint32_t>& a,
+                              const std::vector<uint32_t>& b,
+                              const char* label, int max_lsb,
+                              int& errors) {
+  if (a.size() != b.size()) {
+    std::printf("FAIL: %s size mismatch (actual %zu, golden %zu)\n",
+                label, a.size(), b.size());
+    errors++;
+    return false;
+  }
+  size_t bad_words = 0;
+  size_t first_bad = a.size();
+  int worst_lsb = 0;
+  for (size_t i = 0; i < a.size(); ++i) {
+    const int ar = (int16_t)(uint16_t)(a[i] & 0xFFFFu);
+    const int ai = (int16_t)(uint16_t)((a[i] >> 16) & 0xFFFFu);
+    const int br = (int16_t)(uint16_t)(b[i] & 0xFFFFu);
+    const int bi = (int16_t)(uint16_t)((b[i] >> 16) & 0xFFFFu);
+    const int dr = ar > br ? ar - br : br - ar;
+    const int di = ai > bi ? ai - bi : bi - ai;
+    const int d = dr > di ? dr : di;
+    if (d > worst_lsb)
+      worst_lsb = d;
+    if (d > max_lsb) {
+      if (bad_words == 0)
+        first_bad = i;
+      bad_words++;
+    }
+  }
+  if (bad_words != 0) {
+    std::printf("FAIL: %s[%zu] actual=%08x golden=%08x exceeds tolerance "
+                "(+/-%d LSB); %zu word(s) fail, worst=%d LSB\n",
+                label, first_bad, a[first_bad], b[first_bad], max_lsb,
+                bad_words, worst_lsb);
+    errors++;
+    return false;
+  }
+  std::printf("  %s: %zu words within +/-%d LSB (worst delta %d LSB)\n",
+              label, a.size(), max_lsb, worst_lsb);
+  return true;
+}
+
+// Reference copy of the linear-power histogram detector evaluated on the
+// actual AIE angle-FFT output row.  This is independent of the AIE-vs-MATLAB
+// FFT LSB differences and checks the HLS detector bit-exactly.
+std::vector<uint32_t> reference_angle_masks(
+    const std::vector<uint32_t>& buffer,
+    const std::vector<uint8_t>& active_rows) {
+  const int kHistBins = thuppa_cfg::kAngleHistBins;
+  const int kHistSpan = thuppa_cfg::kAngleHistSpan;
+  const int kFftLen = thuppa_cfg::kAngleFftLen;
+  const uint32_t kBinScale =
+      (uint32_t)((kHistBins + kHistSpan - 1) / kHistSpan);
+  std::vector<uint32_t> masks(kMaskWordsPerDir, 0);
+  if (buffer.size() != (size_t)kAngleBufferLen ||
+      active_rows.size() != (size_t)kRangeBins)
+    return masks;
+
+  for (int row = 0; row < kRangeBins; ++row) {
+    // Only work-list rows are sent through angle FFT; unrequested rows keep
+    // their raw range-FFT buffer contents but must retain a zero mask.
+    if (!active_rows[(size_t)row])
+      continue;
+    uint32_t power[kAngleFftLen];
+    uint64_t mean_acc = 0;
+    for (int i = 0; i < kFftLen; ++i) {
+      const uint32_t word =
+          buffer[(size_t)row * kFftLen + (size_t)i];
+      const int32_t re = (int32_t)(int16_t)(uint16_t)(word & 0xFFFFu);
+      const int32_t im =
+          (int32_t)(int16_t)(uint16_t)((word >> 16) & 0xFFFFu);
+      const int64_t p64 = (int64_t)re * re + (int64_t)im * im;
+      const uint32_t p =
+          (p64 > 2147483647LL) ? 2147483647u : (uint32_t)p64;
+      power[i] = p;
+      mean_acc += (uint64_t)p;
+    }
+
+    const uint64_t mean = mean_acc >> 7;
+    const uint64_t hi = mean * (uint64_t)kHistSpan;
+    if (hi == 0)
+      continue;
+
+    const uint64_t scale_q24 =
+        ((uint64_t)kBinScale << 24) / mean;
+    uint32_t hist[thuppa_cfg::kAngleHistBins] = {0};
+    for (int i = 0; i < kFftLen; ++i) {
+      const uint64_t p = (uint64_t)power[i];
+      if (p <= hi) {
+        uint64_t bin = (p * scale_q24) >> 24;
+        if (bin >= (uint64_t)kHistBins)
+          bin = (uint64_t)(kHistBins - 1);
+        hist[bin]++;
+      }
+    }
+
+    uint32_t best_count = 0;
+    int best_bin = 0;
+    for (int k = 0; k < kHistBins; ++k) {
+      if (hist[k] > best_count) {
+        best_count = hist[k];
+        best_bin = k;
+      }
+    }
+
+    uint64_t floor_p =
+        ((uint64_t)(2 * best_bin + 1) * hi) / (uint64_t)(2 * kHistBins);
+    if (best_count == 0)
+      floor_p = hi;
+    if (floor_p == 0)
+      floor_p = 1;
+    const uint64_t threshold =
+        (uint64_t)thuppa_cfg::kAngleNoiseFactor * floor_p;
+
+    uint32_t words[4] = {0, 0, 0, 0};
+    for (int i = 0; i < kFftLen; ++i) {
+      const uint64_t p = (uint64_t)power[i];
+      bool keep = false;
+      if (p > threshold) {
+        bool is_peak = true;
+        if (thuppa_cfg::kAngleMaskHalfWidth) {
+          if (i > 0 && p < (uint64_t)power[i - 1])
+            is_peak = false;
+          if (i + 1 < kFftLen && p < (uint64_t)power[i + 1])
+            is_peak = false;
+        }
+        keep = is_peak;
+      }
+      if (keep)
+        words[i / 32] |= (uint32_t(1) << (i % 32));
+    }
+    for (int w = 0; w < 4; ++w)
+      masks[(size_t)row * 4 + (size_t)w] = words[w];
+  }
+  return masks;
+}
+
+// Reference communicator responses built from the actual buffers and masks
+// produced by the HLS run.
+std::vector<uint32_t> reference_communicator_responses(
+    const std::vector<uint32_t>& requests,
+    const std::vector<uint32_t>& buf_up,
+    const std::vector<uint32_t>& buf_dn,
+    const std::vector<uint32_t>& mask_up,
+    const std::vector<uint32_t>& mask_dn) {
+  std::vector<uint32_t> resp;
+  for (size_t i = 0; i < requests.size(); ++i) {
+    const uint32_t w = requests[i];
+    const bool is_down = (w & 1u) != 0;
+    const bool is_end = (w & 2u) != 0;
+    const bool mask_or_values = (w & 4u) != 0;
+    const unsigned index = (w >> 3) & 0xFFFFu;
+    const int center = (int)((w >> 19) & 0x7Fu);
+    if (is_end)
+      break;
+
+    if (mask_or_values) {
+      if (index < (unsigned)kRangeBins) {
+        const std::vector<uint32_t>& masks =
+            is_down ? mask_dn : mask_up;
+        for (int k = 0; k < 4; ++k)
+          resp.push_back(masks[(size_t)index * 4 + (size_t)k]);
+      } else {
+        for (int k = 0; k < 4; ++k)
+          resp.push_back(0);
+      }
+    } else {
+      const std::vector<uint32_t>& buf = is_down ? buf_dn : buf_up;
+      for (int k = -2; k <= 2; ++k) {
+        const int pos = center + k;
+        if (index < (unsigned)kRangeBins && pos >= 0 &&
+            pos < kAngleFftLen)
+          resp.push_back(buf[(size_t)index * kAngleFftLen +
+                             (size_t)pos]);
+        else
+          resp.push_back(0);
+      }
+    }
+  }
+  return resp;
+}
+
 uint32_t beat_lane(const ap_uint<128>& beat, int lane) {
   switch (lane) {
     case 0: return ap_uint<32>(beat.range(31, 0)).to_uint();
@@ -685,8 +875,6 @@ int run_single_frame(int frame_no) {
   // ---------------------------------------------------------------------
   std::vector<uint32_t> golden_fft_up, golden_fft_dn;
   std::vector<uint32_t> golden_buf_up, golden_buf_dn;
-  std::vector<uint32_t> golden_mask_up, golden_mask_dn;
-  std::vector<uint32_t> golden_responses;
   if (!read_binary_u32_exact(
           join_path(golden_dir, "fft_in_up" + suffix + ".bin"),
           kAngleBufferLen, golden_fft_up) ||
@@ -698,17 +886,7 @@ int run_single_frame(int frame_no) {
           kAngleBufferLen, golden_buf_up) ||
       !read_binary_u32_exact(
           join_path(golden_dir, "angle_buf_down" + suffix + ".bin"),
-          kAngleBufferLen, golden_buf_dn) ||
-      !read_binary_u32_exact(
-          join_path(golden_dir, "angle_mask_up" + suffix + ".bin"),
-          kMaskWordsPerDir, golden_mask_up) ||
-      !read_binary_u32_exact(
-          join_path(golden_dir, "angle_mask_down" + suffix + ".bin"),
-          kMaskWordsPerDir, golden_mask_dn) ||
-      !read_binary_u32_any(
-          join_path(golden_dir, "responses_f" +
-                    std::to_string(frame_no) + ".bin"),
-          golden_responses)) {
+          kAngleBufferLen, golden_buf_dn)) {
     std::printf("ERROR: cannot read golden files%s\n", suffix.c_str());
     return 1;
   }
@@ -772,14 +950,19 @@ int run_single_frame(int frame_no) {
   // 2. Split work list by direction and build per-lane work sequences.
   // ---------------------------------------------------------------------
   std::vector<uint16_t> up_items, dn_items;
+  std::vector<uint8_t> up_active_rows(kRangeBins, 0);
+  std::vector<uint8_t> dn_active_rows(kRangeBins, 0);
   for (size_t i = 0; i + 1 < valid.size(); ++i) {
     const uint16_t item = static_cast<uint16_t>(valid[i]);
     if (item == 0xFFFFu)
       continue;
-    if ((item & 0x8000u) != 0)
+    if ((item & 0x8000u) != 0) {
       dn_items.push_back(item);
-    else
+      dn_active_rows[item & 0x7FFu] = 1;
+    } else {
       up_items.push_back(item);
+      up_active_rows[item & 0x7FFu] = 1;
+    }
   }
   std::printf("work list    : %zu item(s) (UP=%zu, DOWN=%zu) + 0xFFFF\n",
               valid.size() - 1, up_items.size(), dn_items.size());
@@ -1105,12 +1288,20 @@ int run_single_frame(int frame_no) {
     std::printf("ERROR: cannot write actual writeback outputs\n");
     errors++;
   }
-  u32_vectors_equal(actual_buf_up, golden_buf_up, "buffer_up", errors);
-  u32_vectors_equal(actual_buf_dn, golden_buf_dn, "buffer_down", errors);
-  u32_vectors_equal(actual_mask_up, golden_mask_up, "mask_up", errors);
-  u32_vectors_equal(actual_mask_dn, golden_mask_dn, "mask_down", errors);
-  std::printf("mm writeback checked: buffer_up/down + mask_up/down (%d words).\n",
-              kWritebackWords);
+  u32_cint16_vectors_close(actual_buf_up, golden_buf_up, "buffer_up",
+                           kFftSampleTolLsb, errors);
+  u32_cint16_vectors_close(actual_buf_dn, golden_buf_dn, "buffer_down",
+                           kFftSampleTolLsb, errors);
+
+  const std::vector<uint32_t> expected_mask_up =
+      reference_angle_masks(actual_buf_up, up_active_rows);
+  const std::vector<uint32_t> expected_mask_dn =
+      reference_angle_masks(actual_buf_dn, dn_active_rows);
+  u32_vectors_equal(actual_mask_up, expected_mask_up, "mask_up", errors);
+  u32_vectors_equal(actual_mask_dn, expected_mask_dn, "mask_down", errors);
+  std::printf("mm writeback checked: buffers vs golden FFT (+/-%d LSB), "
+              "masks vs detector reference on actual AIE output (%d words).\n",
+              kFftSampleTolLsb, kWritebackWords);
 
   // ---------------------------------------------------------------------
   // 6. Drain and check communicator responses.
@@ -1130,7 +1321,11 @@ int run_single_frame(int frame_no) {
     std::printf("ERROR: cannot write actual communicator responses\n");
     errors++;
   }
-  u32_vectors_equal(actual_responses, golden_responses,
+  const std::vector<uint32_t> expected_responses =
+      reference_communicator_responses(requests, actual_buf_up,
+                                       actual_buf_dn, actual_mask_up,
+                                       actual_mask_dn);
+  u32_vectors_equal(actual_responses, expected_responses,
                     "communicator responses", errors);
   std::printf("communicator checked: %zu request word(s) -> %zu response "
               "word(s).\n", requests.size(), actual_responses.size());

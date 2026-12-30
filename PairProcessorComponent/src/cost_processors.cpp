@@ -143,24 +143,35 @@ void angle_cost_processor(hls::stream<ap_uint<32>> &request_out,
 
       int down_lo = (up_pos > 0) ? up_pos - 1 : 0;
       int down_hi = (up_pos + 1 < kAngleFftLen) ? up_pos + 1 : kAngleFftLen - 1;
-      int down_pos = up_pos;
-      
-      int to_corr = down_mask[down_lo] | down_mask[down_pos] | down_mask[down_hi];
-      
-      if (to_corr) {
-        // Request the 5 angle samples centred on each peak.
-        request_out.write(angle_values_request(false, up_index, up_pos));
-        ap_uint<32> up_window[5];
-        for (int k = 0; k < 5; ++k) {
+
+      bool to_corr = false;
+      for (int down_pos = down_lo; down_pos <= down_hi; ++down_pos) {
+#pragma HLS UNROLL
+        if (down_mask[down_pos])
+          to_corr = true;
+      }
+      if (!to_corr)
+        continue;
+
+      // Request the 5 angle samples centred on the UP peak once.
+      request_out.write(angle_values_request(false, up_index, up_pos));
+      ap_uint<32> up_window[5];
+      for (int k = 0; k < 5; ++k) {
 #pragma HLS PIPELINE II = 1
-          up_window[k] = angle_sample_power(response_in.read());
-        }
+        up_window[k] = angle_sample_power(response_in.read());
+      }
+
+      // Correlate against every matching DOWN neighbour in {up-1, up, up+1}.
+      for (int down_pos = down_lo; down_pos <= down_hi; ++down_pos) {
+#pragma HLS UNROLL
+        if (!down_mask[down_pos])
+          continue;
 
         request_out.write(angle_values_request(true, down_index, down_pos));
         ap_uint<32> down_window[5];
         for (int k = 0; k < 5; ++k) {
 #pragma HLS PIPELINE II = 1
-        down_window[k] = angle_sample_power(response_in.read());
+          down_window[k] = angle_sample_power(response_in.read());
         }
 
         float cor = correlation_zero(up_window, down_window);

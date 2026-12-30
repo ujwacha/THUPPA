@@ -7,10 +7,15 @@ namespace angle_hamming {
 }
 
 static inline ap_uint<32> hamming_word(ap_uint<32> word, int16_t coef) {
-  int32_t re = (int32_t)(int16_t)(short)word.range(15, 0);
-  int32_t im = (int32_t)(int16_t)(short)word.range(31, 16);
-  int16_t re_w = (int16_t)((re * (int32_t)coef) >> 15);
-  int16_t im_w = (int16_t)((im * (int32_t)coef) >> 15);
+  // Keep both multiply operands narrow (16x16 signed) so HLS maps each
+  // window product to a single DSP slice instead of a 32x32 multiplier.
+  ap_int<16> re = (ap_int<16>)word.range(15, 0);
+  ap_int<16> im = (ap_int<16>)word.range(31, 16);
+  ap_int<16> c = (ap_int<16>)coef;
+  int32_t re_prod = (int32_t)(re * c);
+  int32_t im_prod = (int32_t)(im * c);
+  int16_t re_w = (int16_t)(re_prod >> 15);
+  int16_t im_w = (int16_t)(im_prod >> 15);
   return (ap_uint<32>((uint16_t)im_w) << 16) | ap_uint<32>((uint16_t)re_w);
 }
 
@@ -100,7 +105,10 @@ void fft_rx(hls::stream<ap_uint<32>> &out,
 
   cint16 in_data[kAngleFftLen];
   int32_t in_data_mag[kAngleFftLen];
-  uint32_t histogram[kHistBins];
+  // Each sample maps to 0..99, or 127 when it is outside [0, hi] and must
+  // not contribute to any histogram bin.  7 bits also makes the histogram
+  // counting pass small and completely avoids read-modify-write RAM timing.
+  ap_uint<7> bin_of[kAngleFftLen];
 
   for (;;) {
     ap_uint<1> cmd = frame_cmd.read();
@@ -150,12 +158,8 @@ void fft_rx(hls::stream<ap_uint<32>> &out,
     const uint64_t hi = mean * (uint64_t)kHistSpan;
     const bool zero_spectrum = (hi == 0);
 
-    // Clear the histogram unconditionally so the mode search has a single
-    // unconditional path and an all-zero spectrum suppresses every peak.
-    for (int i = 0; i < kHistBins; i++) {
-#pragma HLS PIPELINE II = 1
-      histogram[i] = 0;
-    }
+    uint32_t best_count = 0;
+    int best_bin = 0;
 
     if (!zero_spectrum) {
       const uint32_t mean_u = (uint32_t)mean;
@@ -175,37 +179,70 @@ void fft_rx(hls::stream<ap_uint<32>> &out,
         }
       }
 
+      // Map every sample to its histogram bin once (no scatter/update).
       for (int i = 0; i < kAngleFftLen; i++) {
 #pragma HLS PIPELINE II = 2
         const uint64_t p = (uint64_t)(uint32_t)in_data_mag[i];
+        uint32_t bin = 127u;
         if (p <= hi) {
           // For p <= hi = kHistSpan * mean,
           // p * floor((kBinScale << 24) / mean) <= kHistSpan * kBinScale
           // << 24 = 100 << 24 < 2^31, so the 32-bit product is exact.
-          const uint32_t prod =
-              (uint32_t)p * scale_q24;
-          uint32_t bin = prod >> 24;
+          const uint32_t prod = (uint32_t)p * scale_q24;
+          bin = prod >> 24;
           if (bin >= (uint32_t)kHistBins)
             bin = (uint32_t)(kHistBins - 1);
-          histogram[bin] += 1;
+        }
+        bin_of[i] = (ap_uint<7>)bin;
+      }
+
+      // Gather counts by comparing against each bin.  This replaces the
+      // RAM read-modify-write loop (histogram[bin] += 1) whose load -> add
+      // -> store path was the critical timing path of fft_rx.
+      for (int k = 0; k < kHistBins; k++) {
+#pragma HLS PIPELINE off
+        uint32_t cnt = 0;
+        for (int i = 0; i < kAngleFftLen; i++) {
+#pragma HLS PIPELINE II = 1
+          if ((int)bin_of[i] == k)
+            cnt++;
+        }
+        if (cnt > best_count) {
+          best_count = cnt;
+          best_bin = k;
         }
       }
     }
 
-    // Most-populated bin -> noise floor = centre of that bin.
-    uint32_t best_count = 0;
-    int best_bin = 0;
-    for (int k = 0; k < kHistBins; k++) {
+    // Centre of the mode bin: floor(((2*best_bin+1) * hi) / (2*kHistBins)).
+    // hi < 2^33 and (2*best_bin+1) < 2^8, so the product fits in 41 bits.
+    // Divide by the constant 200 with a narrow restoring divider whose
+    // remainder is 9 bits instead of synthesizing a 64x66-bit multiply and
+    // wide divider on this path.
+    const ap_uint<33> hi33 = (ap_uint<33>)hi;
+    const ap_uint<8> factor = (ap_uint<8>)(2 * best_bin + 1);
+    ap_uint<41> dividend = factor * hi33;
+    ap_uint<9> div_rem9 = 0;
+    ap_uint<41> quotient = 0;
+    for (int i = 0; i < 41; i++) {
 #pragma HLS PIPELINE II = 1
-      if (histogram[k] > best_count) {
-        best_count = histogram[k];
-        best_bin = k;
+      div_rem9 = (ap_uint<9>)((div_rem9 << 1) | ap_uint<9>(dividend[40]));
+      dividend = (ap_uint<41>)(dividend << 1);
+      quotient = (ap_uint<41>)(quotient << 1);
+      if (div_rem9 >= (ap_uint<9>)(2 * kHistBins)) {
+        div_rem9 = (ap_uint<9>)(div_rem9 - (ap_uint<9>)(2 * kHistBins));
+        quotient[0] = 1;
       }
     }
-    uint64_t floor_p =
-        ((uint64_t)(2 * best_bin + 1) * hi) / (uint64_t)(2 * kHistBins);
+    uint64_t floor_p = (uint64_t)quotient;
     if (best_count == 0)
       floor_p = hi;
+    // A non-empty mode bin at bin 0 can have a centre below 1 LSB after the
+    // integer division.  Clamping to 1 keeps threshold >= noise_factor and
+    // prevents fixed-point FFT noise (+/-1..2 LSB) from becoming peaks when
+    // floor_p would otherwise truncate to zero.
+    if (floor_p == 0)
+      floor_p = 1;
 
     // threshold = noise_factor * floor; keep peaks strictly above it.
     // When kMaskHalfWidth is true, a peak must also be >= its immediate

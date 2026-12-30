@@ -431,6 +431,9 @@ function mask = mask_generator_golden(powers, alpha, half_width)
   if best_count == 0
     floor_p = hi;
   end
+  if floor_p == 0
+    floor_p = 1;
+  end
   threshold = alpha * floor_p;
 
   check_local_max = logical(half_width);
@@ -572,6 +575,9 @@ function mask = angle_mask_row_golden(a_row, alpha, half_width)
                     uint64(200), 'floor');
   if best_count == 0
     floor_p = hi;
+  end
+  if floor_p == 0
+    floor_p = uint64(1);
   end
   threshold = uint64(alpha) * floor_p;
 

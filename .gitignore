@@ -39,7 +39,11 @@ _ide/
 compile_commands.json
 *~
 */build/
+*/Work/
 /export/
+*.xo
+*.vcd
+*libadf.a
 
 # Ignore Vitis HLS work directories
 RangeFFTComponent/RangeFFTComponent/

@@ -1,9 +1,11 @@
 #include <sys/types.h>
 #ifndef THUPPA_APP_NO_HW
-#include <xrt/detail/ert.h>
 #include <xrt/xrt_bo.h>
 #include <xrt/xrt_device.h>
+#include <xrt/xrt_graph.h>
+#include <xrt/xrt_hw_context.h>
 #include <xrt/xrt_kernel.h>
+#include <xrt/experimental/xrt_xclbin.h>
 #endif
 
 #include "thuppa_protocol.h"
@@ -341,74 +343,86 @@ int main(int argc, char **argv) {
   }
 #else
   char *xclbinFile = argv[1];
-  auto device = xrt::device(0);
-  if (device == nullptr)
-    throw std::runtime_error(
-        "No valid device handle found. Make sure using right xclOpen index.");
-  auto uuid = device.load_xclbin(xclbinFile);
+  try {
+    auto device = xrt::device(0);
+    xrt::xclbin xclbin_obj{std::string{xclbinFile}};
+    auto uuid = device.register_xclbin(xclbin_obj);
+    xrt::hw_context hw_ctx(device, uuid);
 
-  const std::string input_path = argv[2];
-  std::ifstream f(input_path, std::ios::binary | std::ios::ate);
-  if (!f)
-    throw std::runtime_error("cannot open input.bin");
+    const std::string input_path = argv[2];
+    std::ifstream f(input_path, std::ios::binary | std::ios::ate);
+    if (!f)
+      throw std::runtime_error("cannot open input.bin");
 
-  const size_t bytes = static_cast<size_t>(f.tellg());
-  const size_t expected_words = thuppa::kSrcBufSize;
-  const size_t expected_bytes = expected_words * sizeof(uint32_t);
+    const size_t bytes = static_cast<size_t>(f.tellg());
+    const size_t expected_words = thuppa::kSrcBufSize;
+    const size_t expected_bytes = expected_words * sizeof(uint32_t);
 
-  if (bytes != expected_bytes)
-    throw std::runtime_error("input.bin size mismatch");
+    if (bytes != expected_bytes)
+      throw std::runtime_error("input.bin size mismatch");
 
-  f.seekg(0, std::ios::beg);
+    f.seekg(0, std::ios::beg);
 
-  std::vector<uint32_t> source_words(expected_words);
-  f.read(reinterpret_cast<char *>(source_words.data()), expected_bytes);
-  if (!f)
-    throw std::runtime_error("failed reading input.bin");
+    std::vector<uint32_t> source_words(expected_words);
+    f.read(reinterpret_cast<char *>(source_words.data()), expected_bytes);
+    if (!f)
+      throw std::runtime_error("failed reading input.bin");
 
-  xrt::kernel source_k(device, uuid, "thuppa_source");
-  xrt::kernel range_k(device, uuid, "range_fft_kernel");
-  xrt::kernel angle_k(device, uuid, "angle_fft_kernel");
-  xrt::kernel pair_k(device, uuid, "pair_processor_kernel");
+    xrt::kernel source_k(hw_ctx, "thuppa_source");
+    xrt::kernel range_k(hw_ctx, "range_fft_kernel");
+    xrt::kernel angle_k(hw_ctx, "angle_fft_kernel");
+    xrt::kernel pair_k(hw_ctx, "pair_processor_kernel");
 
-  xrt::bo source_bo(device, thuppa::kSrcBufSize * sizeof(uint32_t),
-                    xrt::bo::flags::normal, source_k.group_id(0));
+    xrt::bo source_bo(hw_ctx, thuppa::kSrcBufSize * sizeof(uint32_t),
+                      xrt::bo::flags::normal, source_k.group_id(0));
 
-  auto source_map = source_bo.map<uint32_t *>();
-  std::memcpy(source_map, source_words.data(),
-              source_words.size() * sizeof(uint32_t));
-  source_bo.sync(XCL_BO_SYNC_BO_TO_DEVICE);
+    auto source_map = source_bo.map<uint32_t *>();
+    std::memcpy(source_map, source_words.data(),
+                source_words.size() * sizeof(uint32_t));
+    source_bo.sync(XCL_BO_SYNC_BO_TO_DEVICE);
 
-  xrt::bo angle_bo(device, thuppa::kAngleWritebackWords * sizeof(uint32_t),
-                   xrt::bo::flags::normal, angle_k.group_id(0));
-  auto angle_bo_mapped = angle_bo.map<uint32_t *>();
+    xrt::bo angle_bo(hw_ctx, thuppa::kAngleWritebackWords * sizeof(uint32_t),
+                     xrt::bo::flags::normal, angle_k.group_id(0));
+    auto angle_bo_mapped = angle_bo.map<uint32_t *>();
 
-  xrt::bo pair_bo(device, thuppa::kPairsBufSize * sizeof(uint32_t),
-                  xrt::bo::flags::normal, pair_k.group_id(0));
-  auto pair_bo_mapped = pair_bo.map<uint32_t *>();
+    xrt::bo pair_bo(hw_ctx, thuppa::kPairsBufSize * sizeof(uint32_t),
+                    xrt::bo::flags::normal, pair_k.group_id(0));
+    auto pair_bo_mapped = pair_bo.map<uint32_t *>();
 
-  auto run_angle = angle_k(angle_bo);
-  auto run_pair = pair_k(pair_bo);
-  xrt::run run_range(range_k);
-  run_range.start();
-  auto run_source = source_k(source_bo);
+    // The AIE graph runs all 3 range FFTs for 128 RX channels (128 windows
+    // per channel).  The 8 angle FFT lanes consume whatever batches the
+    // AngleFFT controller sends through their PLIO streams; extra graph
+    // iterations simply stay blocked on empty input until reset below.
+    xrt::graph graph(hw_ctx, "mygraph");
+    graph.run(128);
 
-  run_source.wait();
-  run_pair.wait();
-  run_angle.wait();
-  run_range.wait();
+    auto run_angle = angle_k(angle_bo);
+    auto run_pair = pair_k(pair_bo);
+    xrt::run run_range(range_k);
+    run_range.start();
+    auto run_source = source_k(source_bo);
 
-  pair_bo.sync(XCL_BO_SYNC_BO_FROM_DEVICE);
-  angle_bo.sync(XCL_BO_SYNC_BO_FROM_DEVICE);
+    run_source.wait();
+    run_pair.wait();
+    run_angle.wait();
+    run_range.wait();
+    graph.reset();
 
-  const std::vector<Point> points =
-      reconstruct_point_cloud(pair_bo_mapped, angle_bo_mapped);
+    pair_bo.sync(XCL_BO_SYNC_BO_FROM_DEVICE);
+    angle_bo.sync(XCL_BO_SYNC_BO_FROM_DEVICE);
 
-  std::cout << "point_cloud: " << points.size() << " points\n";
-  if (!csv_path.empty()) {
-    write_point_cloud_csv(csv_path, points);
-    std::cout << "wrote " << csv_path << "\n";
+    const std::vector<Point> points =
+        reconstruct_point_cloud(pair_bo_mapped, angle_bo_mapped);
+
+    std::cout << "point_cloud: " << points.size() << " points\n";
+    if (!csv_path.empty()) {
+      write_point_cloud_csv(csv_path, points);
+      std::cout << "wrote " << csv_path << "\n";
+    }
+    return 0;
+  } catch (const std::exception &e) {
+    std::cerr << "error: " << e.what() << "\n";
+    return 1;
   }
-  return 0;
 #endif
 }

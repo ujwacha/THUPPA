@@ -491,6 +491,9 @@ function mask = mask_linear(P, half_width, noise_factor, hist_bins, hist_span)
     if best_count == 0
         floor_p = hi;
     end
+    if floor_p == 0
+        floor_p = 1;
+    end
     threshold = noise_factor * floor_p;
 
     check_local_max = logical(half_width);
