@@ -1,11 +1,11 @@
 #include <sys/types.h>
 #ifndef THUPPA_APP_NO_HW
+#include <xrt/experimental/xrt_xclbin.h>
 #include <xrt/xrt_bo.h>
 #include <xrt/xrt_device.h>
 #include <xrt/xrt_graph.h>
 #include <xrt/xrt_hw_context.h>
 #include <xrt/xrt_kernel.h>
-#include <xrt/experimental/xrt_xclbin.h>
 #endif
 
 #include "thuppa_protocol.h"
@@ -21,6 +21,7 @@
 #include <iostream>
 #include <stdexcept>
 #include <string>
+#include <thread>
 #include <vector>
 
 constexpr int kNfft = 2048;
@@ -214,8 +215,7 @@ std::vector<Point> reconstruct_point_cloud(const uint32_t *pair_bo,
     std::vector<int> dn_angle_peaks;
 
     for (int bin = 0; bin < kAngleBins; ++bin) {
-      if (angle_mask_bit(angle_bo, thuppa::kAngleWbMaskUpOffset, up_row,
-                         bin)) {
+      if (angle_mask_bit(angle_bo, thuppa::kAngleWbMaskUpOffset, up_row, bin)) {
         up_angle_peaks.push_back(bin);
       }
 
@@ -276,9 +276,8 @@ void write_point_cloud_csv(const std::string &path,
   for (size_t i = 0; i < points.size(); ++i) {
     const Point &p = points[i];
     out << (i + 1) << "," << p.up_raw_bin << "," << p.down_raw_bin << ","
-        << p.angle_bin_up << "," << p.angle_bin_down << "," << p.range_m
-        << "," << p.velocity_mps << "," << p.angle_deg << "," << p.cost
-        << "\n";
+        << p.angle_bin_up << "," << p.angle_bin_down << "," << p.range_m << ","
+        << p.velocity_mps << "," << p.angle_deg << "," << p.cost << "\n";
   }
   if (!out)
     throw std::runtime_error("failed writing output CSV: " + path);
@@ -382,30 +381,82 @@ int main(int argc, char **argv) {
     source_bo.sync(XCL_BO_SYNC_BO_TO_DEVICE);
 
     xrt::bo angle_bo(hw_ctx, thuppa::kAngleWritebackWords * sizeof(uint32_t),
-                     xrt::bo::flags::normal, angle_k.group_id(0));
+                     xrt::bo::flags::normal, angle_k.group_id(2));
     auto angle_bo_mapped = angle_bo.map<uint32_t *>();
 
     xrt::bo pair_bo(hw_ctx, thuppa::kPairsBufSize * sizeof(uint32_t),
-                    xrt::bo::flags::normal, pair_k.group_id(0));
+                    xrt::bo::flags::normal, pair_k.group_id(6));
     auto pair_bo_mapped = pair_bo.map<uint32_t *>();
 
     // The AIE graph runs all 3 range FFTs for 128 RX channels (128 windows
     // per channel).  The 8 angle FFT lanes consume whatever batches the
     // AngleFFT controller sends through their PLIO streams; extra graph
     // iterations simply stay blocked on empty input until reset below.
+    // Set only the AXI-MM arguments explicitly. The kernels expose AXIS
+    // stream ports as additional arguments, so calling kernel(bo) would
+    // assign the BO to argument 0 (a stream port) instead of mm at argument
+    // index 2 (angle) / 6 (pair). XRT then validates connectivity at the
+    // wrong index and clones the BO into bank 65535, while mm stays 0.
+    xrt::run run_source(source_k);
+    run_source.set_arg(0, source_bo);
+    xrt::run run_angle(angle_k);
+    run_angle.set_arg(2, angle_bo);
+    xrt::run run_pair(pair_k);
+    run_pair.set_arg(6, pair_bo);
+    xrt::run run_range(range_k);
+
     xrt::graph graph(hw_ctx, "mygraph");
     graph.run(128);
 
-    auto run_angle = angle_k(angle_bo);
-    auto run_pair = pair_k(pair_bo);
-    xrt::run run_range(range_k);
+    std::cout << "running graph\n";
+
+    // Start consumers before the producer so all PLIO/AXIS streams are
+    // ready before thuppa_source emits the frame.
+    run_angle.start();
+    std::cout << "running angle\n";
+    run_pair.start();
+    std::cout << "running pair\n";
     run_range.start();
-    auto run_source = source_k(source_bo);
+    std::cout << "running range\n";
+    run_source.start();
+    std::cout << "running source\n";
 
     run_source.wait();
     run_pair.wait();
     run_angle.wait();
     run_range.wait();
+
+    // auto name = [](ert_cmd_state s) -> const char * {
+    //   switch (s) {
+    //   case ERT_CMD_STATE_NEW:
+    //     return "NEW";
+    //   case ERT_CMD_STATE_QUEUED:
+    //     return "QUEUED";
+    //   case ERT_CMD_STATE_RUNNING:
+    //     return "RUNNING";
+    //   case ERT_CMD_STATE_COMPLETED:
+    //     return "COMPLETED";
+    //   case ERT_CMD_STATE_ERROR:
+    //     return "ERROR";
+    //   case ERT_CMD_STATE_ABORT:
+    //     return "ABORT";
+    //   case ERT_CMD_STATE_SUBMITTED:
+    //     return "SUBMITTED";
+    //   case ERT_CMD_STATE_TIMEOUT:
+    //     return "TIMEOUT";
+    //   default:
+    //     return "OTHER";
+    //   }
+    // };
+
+    // for (int i = 0; i < 60; ++i) {
+    //   std::this_thread::sleep_for(std::chrono::seconds(1));
+    //   std::cout << "t=" << (i + 1) << " source=" << name(run_source.state())
+    //             << " range=" << name(run_range.state())
+    //             << " angle=" << name(run_angle.state())
+    //             << " pair=" << name(run_pair.state()) << std::endl;
+    // }
+
     graph.reset();
 
     pair_bo.sync(XCL_BO_SYNC_BO_FROM_DEVICE);

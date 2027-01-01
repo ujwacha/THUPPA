@@ -208,8 +208,6 @@ if [[ -n "$LINK_BUILD" ]]; then
       --package \
       --config "$PKG_RUN_CFG" \
       --package.generate_sdcard \
-      --package.sd_file "$APP_BUILD/app" \
-      --package.sd_file "$ROOT_DIR/RangeFFTComponent/tb/input.bin" \
       "$LINK_BUILD/binary_container_1.xsa" \
       "$ROOT_DIR/aie_component/build/$AIE_TARGET/libadf.a" \
       -o "$LINK_BUILD/binary_container_1.xclbin"

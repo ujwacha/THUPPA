@@ -14,5 +14,3 @@ $VITIS/gnu/aarch64/lin/aarch64-linux/bin/aarch64-linux-gnu-g++ \
   -Wl,-rpath-link,$SYSROOT/usr/lib \
   -lxrt_coreutil -lpthread -lrt -lstdc++ \
   -o app_component/build/app
-
-cd -
