@@ -3,6 +3,7 @@
 % Outputs (written next to this script):
 %   input.bin   packed cint16 ADC samples
 %   golden.bin  reference detection points per time frame
+%   truth.bin   true scene target points per time frame
 %   truth.mat   scene truth and synthesis metadata
 %
 % Shared waveform/detector/angle/cost parameters are read from
@@ -244,6 +245,27 @@ truth.frame_sep_s = frame_sep;
 truth_path = fullfile(script_dir, 'truth.mat');
 save(truth_path, 'truth');
 fprintf('truth.mat saved\n');
+
+% Also write the true scene targets as a text point cloud (same per frame,
+% with an explicit frame column) so truth, golden and app output can be
+% compared directly.  The steering model above uses exp(+j*pi*m*sin(theta)),
+% while the angle-FFT bearing convention has the opposite sign, so store
+% truth theta in the pipeline bearing convention (-theta).
+truth_bin_path = fullfile(script_dir, 'truth.bin');
+fid = fopen(truth_bin_path, 'w');
+if fid < 0
+    error('adc_synth: cannot open %s for writing', truth_bin_path);
+end
+fprintf(fid, '# frame R[m] v[m/s] theta[deg] surf_id\n');
+for fr = 1:N_frames
+    for p = 1:Nt
+        fprintf(fid, '%d %.4f %.4f %.4f %d\n', ...
+                fr, r_true(p), v_rad(p), -theta(p), surf_id(p));
+    end
+end
+fclose(fid);
+fprintf('truth.bin: %d points (%d targets x %d frame(s))\n', ...
+        Nt * N_frames, Nt, N_frames);
 
 %% ==================== LOCAL FUNCTIONS ====================
 

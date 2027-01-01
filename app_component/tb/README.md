@@ -11,6 +11,9 @@ hardware, using the real outputs from the component testbenches:
     `mask_down` (`540,672` 32-bit words).
 - **RangeFFTComponent golden**: `RangeFFTComponent/tb/golden.bin`
   - End-to-end golden point cloud for frame 1 (`R`, `v`, `theta`).
+- **RangeFFTComponent truth**: `RangeFFTComponent/tb/truth.bin`
+  - True scene targets (`frame`, `R`, `v`, `theta`, `surf_id`);
+    `plot_golden_vs_app.m` plots and compares truth, golden and app output.
 
 ## How it works
 
