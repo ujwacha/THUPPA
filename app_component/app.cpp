@@ -24,8 +24,8 @@
 #include <thread>
 #include <vector>
 
-constexpr int kNfft = 2048;
-constexpr int kAngleBins = 128;
+constexpr int kNfft = thuppa_cfg::kNfft;
+constexpr int kAngleBins = thuppa_cfg::kAngleFftLen;
 
 // Physical parameters matching PairProcessorComponent/sim/data/sim_params.csv
 // and main.m. Update these if the hardware configuration changes.
@@ -63,7 +63,7 @@ int signed16(uint32_t u) {
   return (u & 0x8000u) ? static_cast<int>(u) - 65536 : static_cast<int>(u);
 }
 
-// Shifted 0-based position used by MATLAB fftshift on a 128-bin row.
+// Shifted 0-based position used by MATLAB fftshift on an angle-FFT row.
 int shifted_pos(int raw_bin) { return (raw_bin + kAngleBins / 2) % kAngleBins; }
 
 // Linear power of one packed cint16 angle-FFT word:
@@ -86,7 +86,8 @@ double angle_word_power(const uint32_t *angle, size_t buf_off, int row,
 // Hardware AngleFFT mask bit for (row, raw angle bin).
 bool angle_mask_bit(const uint32_t *angle, size_t mask_off, int row,
                     int raw_bin) {
-  const size_t idx = mask_off + static_cast<size_t>(row) * 4u +
+  const size_t idx = mask_off +
+                     static_cast<size_t>(row) * thuppa::kMaskWordsPerRow +
                      static_cast<size_t>(raw_bin >> 5);
 
   const uint32_t word = angle[idx];
@@ -388,10 +389,11 @@ int main(int argc, char **argv) {
                     xrt::bo::flags::normal, pair_k.group_id(6));
     auto pair_bo_mapped = pair_bo.map<uint32_t *>();
 
-    // The AIE graph runs all 3 range FFTs for 128 RX channels (128 windows
-    // per channel).  The 8 angle FFT lanes consume whatever batches the
-    // AngleFFT controller sends through their PLIO streams; extra graph
-    // iterations simply stay blocked on empty input until reset below.
+    // The AIE graph runs all 3 range FFTs for kRxChannels RX channels
+    // (32 channels = 32 windows per channel for the 32/32 configuration).
+    // The 8 angle FFT lanes consume whatever batches the AngleFFT controller
+    // sends through their PLIO streams; extra graph iterations simply stay
+    // blocked on empty input until reset below.
     // Set only the AXI-MM arguments explicitly. The kernels expose AXIS
     // stream ports as additional arguments, so calling kernel(bo) would
     // assign the BO to argument 0 (a stream port) instead of mm at argument
@@ -406,7 +408,7 @@ int main(int argc, char **argv) {
     xrt::run run_range(range_k);
 
     xrt::graph graph(hw_ctx, "mygraph");
-    graph.run(128);
+    graph.run(thuppa::kRxChannels);
 
     std::cout << "running graph\n";
 
@@ -421,41 +423,41 @@ int main(int argc, char **argv) {
     run_source.start();
     std::cout << "running source\n";
 
-    run_source.wait();
-    run_pair.wait();
-    run_angle.wait();
-    run_range.wait();
+    // run_source.wait();
+    // run_pair.wait();
+    // run_angle.wait();
+    // run_range.wait();
 
-    // auto name = [](ert_cmd_state s) -> const char * {
-    //   switch (s) {
-    //   case ERT_CMD_STATE_NEW:
-    //     return "NEW";
-    //   case ERT_CMD_STATE_QUEUED:
-    //     return "QUEUED";
-    //   case ERT_CMD_STATE_RUNNING:
-    //     return "RUNNING";
-    //   case ERT_CMD_STATE_COMPLETED:
-    //     return "COMPLETED";
-    //   case ERT_CMD_STATE_ERROR:
-    //     return "ERROR";
-    //   case ERT_CMD_STATE_ABORT:
-    //     return "ABORT";
-    //   case ERT_CMD_STATE_SUBMITTED:
-    //     return "SUBMITTED";
-    //   case ERT_CMD_STATE_TIMEOUT:
-    //     return "TIMEOUT";
-    //   default:
-    //     return "OTHER";
-    //   }
-    // };
+    auto name = [](ert_cmd_state s) -> const char * {
+      switch (s) {
+      case ERT_CMD_STATE_NEW:
+        return "NEW";
+      case ERT_CMD_STATE_QUEUED:
+        return "QUEUED";
+      case ERT_CMD_STATE_RUNNING:
+        return "RUNNING";
+      case ERT_CMD_STATE_COMPLETED:
+        return "COMPLETED";
+      case ERT_CMD_STATE_ERROR:
+        return "ERROR";
+      case ERT_CMD_STATE_ABORT:
+        return "ABORT";
+      case ERT_CMD_STATE_SUBMITTED:
+        return "SUBMITTED";
+      case ERT_CMD_STATE_TIMEOUT:
+        return "TIMEOUT";
+      default:
+        return "OTHER";
+      }
+    };
 
-    // for (int i = 0; i < 60; ++i) {
-    //   std::this_thread::sleep_for(std::chrono::seconds(1));
-    //   std::cout << "t=" << (i + 1) << " source=" << name(run_source.state())
-    //             << " range=" << name(run_range.state())
-    //             << " angle=" << name(run_angle.state())
-    //             << " pair=" << name(run_pair.state()) << std::endl;
-    // }
+    for (int i = 0; i < 60; ++i) {
+      std::this_thread::sleep_for(std::chrono::seconds(1));
+      std::cout << "t=" << (i + 1) << " source=" << name(run_source.state())
+                << " range=" << name(run_range.state())
+                << " angle=" << name(run_angle.state())
+                << " pair=" << name(run_pair.state()) << std::endl;
+    }
 
     graph.reset();
 

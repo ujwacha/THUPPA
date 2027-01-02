@@ -1,7 +1,7 @@
 #ifndef COMPLEX_MATH_H
 #define COMPLEX_MATH_H
 
-#include <ap_axi_sdata.h>
+#include <ap_int.h>
 
 /* AI Engine cint16 (adf/window/complexint.h, PL-kernel flavour):
  * two 16-bit halves, 4 bytes, no padding. */

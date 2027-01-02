@@ -30,11 +30,11 @@ static inline ap_uint<32> wb_mask_word(ap_uint<128> m, int w) {
   return ap_uint<32>(m.range(127, 96));
 }
 
-/* Write the working buffers out to mm in order:
+/* Write the working buffers out to mm in order (sizes from thuppa_protocol.h):
  *   buffer_up   : kAngleBufferLen words (real low16, imag high16)
  *   buffer_down : kAngleBufferLen words
- *   mask_up     : kRangeBins x 4 words (low word first)
- *   mask_down   : kRangeBins x 4 words (low word first)
+ *   mask_up     : kMaskWordsPerDir words (4 words per range row, low first)
+ *   mask_down   : kMaskWordsPerDir words (4 words per range row, low first)
  */
 void writeback(ap_uint<32>* mm,
                cint16* buffer_up,
@@ -55,7 +55,7 @@ void writeback(ap_uint<32>* mm,
   }
   offset += kAngleBufferLen;
 
-  constexpr int kMaskWords = kRangeBins * 4;
+  constexpr int kMaskWords = kRangeBins * thuppa::kMaskWordsPerRow;
   for (int i = 0; i < kMaskWords; i++) {
 #pragma HLS PIPELINE II = 1
     ap_uint<128> m = mask_up[i >> 2];
@@ -95,7 +95,7 @@ void angle_fft_kernel(hls::stream<ap_uint<32>> &in_u32_00,
 
   /* --- AXI-MM master for the 32-bit memory-mapped buffer ------------- */
 #pragma HLS INTERFACE m_axi port = mm offset = slave bundle = gmem depth = \
-    540672 max_widen_bitwidth = 32
+    thuppa::kAngleWritebackWords max_widen_bitwidth = 32
 #pragma HLS INTERFACE s_axilite port = mm bundle = control
 
   /* --- 32-bit AXIS input streams -------------------------------------- */
@@ -133,10 +133,10 @@ void angle_fft_kernel(hls::stream<ap_uint<32>> &in_u32_00,
 #pragma HLS INTERFACE s_axilite port = return bundle = control
 
   /* --- Working storage owned by kernel --------------------------------- */
-  // One 128-sample angle-FFT row per range bin, for UP and DOWN separately.
+  // One kAngleFftLen-sample angle-FFT row per range bin, for UP and DOWN.
   static cint16 buffer_up[kAngleBufferLen];
   static cint16 buffer_down[kAngleBufferLen];
-  // One 128-bit keep mask per range bin.
+  // One keep mask per range bin (4 x 32-bit words).
   static ap_uint<128> mask_up[kRangeBins];
   static ap_uint<128> mask_down[kRangeBins];
 

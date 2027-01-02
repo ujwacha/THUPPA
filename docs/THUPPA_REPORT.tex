@@ -1,0 +1,347 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{array}
+\usepackage{xcolor}
+\usepackage{caption}
+\usepackage{float}
+\usepackage{amsmath}
+\usepackage{hyperref}
+
+\graphicspath{{images/}}
+\hypersetup{
+  colorlinks=true,
+  linkcolor=blue!45!black,
+  urlcolor=blue!45!black,
+  citecolor=blue!45!black,
+  pdftitle={THUPPA Pipeline and Test Summary},
+  pdfauthor={THUPPA}
+}
+\captionsetup{font=small,labelfont=bf}
+\setlength{\emergencystretch}{1em}
+
+\title{\textbf{THUPPA Pipeline and Test Summary}}
+\author{}
+\date{\today}
+
+\begin{document}
+\maketitle
+
+\section{Pipeline Overview}
+
+THUPPA is a trapezoidal-FMCW LiDAR processing pipeline built around one
+waveform cycle per frame: an \textbf{UP chirp}, a \textbf{CW plateau}, and a
+\textbf{DOWN chirp}. Each receive frame contains 128 RX channel samples.
+
+The pipeline avoids building a full range--Doppler cube:
+
+\begin{enumerate}
+  \item UP, CW and DOWN 2048-point range FFTs are computed for every RX
+        channel in the AI Engine (AIE) array.
+  \item Programmable logic accumulates channel power, applies histogram-based
+        peak masks, and uses CW Doppler information to gate plausible UP/DOWN
+        range pairs.
+  \item Candidate pairs are scored and stored back to DDR; selected range/angle
+        queries are sent to the angle subsystem.
+  \item The AngleFFT component dispatches 128-sample range rows through eight
+        AIE angle FFT lanes and builds per-range-bin angle masks.
+  \item The host app matches the stored pairs, reconstructs
+        $(\text{range},\text{velocity},\text{angle})$ points using the angle
+        buffers/masks, and writes the point-cloud CSV.
+\end{enumerate}
+
+Shared waveform, detector, angle and cost parameters are centralized in
+\texttt{thuppa\_config.cfg} and mirrored in \texttt{common/thuppa\_config.h}.
+
+\begin{figure}[tbp]
+  \centering
+  \includegraphics[width=\textwidth,trim=46 46 46 46,clip]{pipeline.pdf}
+  \caption{THUPPA pipeline architecture. Solid arrows show the runtime data
+  path; the dashed arrow shows the synthetic input loaded by
+  \texttt{thuppa\_source}.}
+  \label{fig:pipeline}
+\end{figure}
+
+\section{Kernels and Host Application}
+
+\begin{table}[tbp]
+  \centering
+  \footnotesize
+  \setlength{\tabcolsep}{4pt}
+  \renewcommand{\arraystretch}{1.18}
+  \begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{4.2cm}
+                                  >{\raggedright\arraybackslash}X
+                                  >{\raggedright\arraybackslash}p{4.3cm}@{}}
+    \toprule
+    \textbf{Component} & \textbf{Main function} & \textbf{Inputs / outputs} \\
+    \midrule
+    \textbf{thuppa\_source} &
+    Replays raw UP/CW/DOWN ADC data from DDR to PL in lockstep. &
+    AXI-MM DDR buffer $\rightarrow$ 3 $\times$ 32-bit AXIS raw-beat streams. \\
+    \addlinespace
+    \textbf{RangeFFTComponent} &
+    Applies Q15 Hamming window, packs four \texttt{cint16} samples into each
+    128-bit beat, sends streams to AIE range FFTs, and unpacks results. &
+    3 raw streams $\rightarrow$ 3 AIE PLIO pairs $\rightarrow$ UP/CW/DOWN
+    range-FFT word streams. CW has one result stream; UP/DOWN are duplicated
+    for PairProcessor and AngleFFT collection. \\
+    \addlinespace
+    \textbf{AIE graph} &
+    Three 2048-point range FFTs and eight 128-point angle FFT. &
+    128-bit PLIO streams; range FFTs use the window API and angle FFTs use the
+    streaming API. \\
+    \addlinespace
+    \textbf{PairProcessorComponent} &
+    Accumulates linear power over RX channels, generates UP/CW/DOWN histogram
+    masks, selects CW-gated UP/DOWN pairs, scores pairs with
+    angle/correlation/amplitude cost processors, and stores accepted pairs. &
+    Range-FFT streams and AngleFFT request/response stream $\rightarrow$
+    \texttt{pair\_bo} in DDR plus angle work units. \\
+    \addlinespace
+    \textbf{AngleFFTComponent} &
+    Collects UP/DOWN rows, schedules angle-FFT batches across lanes, applies
+    Q15 Hamming-128 windowing, computes linear-power angle masks, serves
+    mask/value queries, and writes angle buffers and masks. &
+    Range-FFT duplicates + PairProcessor work/requests $\leftrightarrow$
+    8 AIE angle FFT pairs $\rightarrow$ \texttt{angle\_bo} in DDR
+    (\texttt{buffer\_up}, \texttt{buffer\_down}, \texttt{mask\_up},
+    \texttt{mask\_down}). \\
+    \addlinespace
+    \textbf{Host app} \newline (\texttt{app\_component/app.cpp}) &
+    Sorts accepted pairs by cost, greedily matches unique UP/DOWN bins,
+    computes range and velocity, matches UP/DOWN angle peaks, interpolates
+    angle by parabolic fit, and writes CSV. &
+    Hardware mode: \texttt{app <xclbin> <input.bin> [output.csv]}. No-HW mode:
+    \texttt{app <pair\_bo.bin> <angle\_bo.bin> [output.csv]}. \\
+    \bottomrule
+  \end{tabularx}
+  \caption{THUPPA kernels, AIE graph, and host application.}
+  \label{tab:components}
+\end{table}
+
+Key DDR layouts are defined in \texttt{common/thuppa\_protocol.h}:
+
+\begin{itemize}
+  \item \texttt{input.bin} / source buffer: 786,432 words
+        (UP, CW, DOWN $\times$ 128 channels $\times$ 2048 samples).
+  \item \texttt{pair\_bo}: accepted-pair count followed by 2048
+        \texttt{pair\_word, cost} entries.
+  \item \texttt{angle\_bo}: 540,672 words --- two 262,144-word buffers and two
+        8,192-word mask arrays.
+\end{itemize}
+
+The host file always reconstructs from the hardware pair/angle images. The
+no-hardware build (\texttt{-DTHUPPA\_APP\_NO\_HW}) exercises the exact same
+reconstruction path using component-test outputs.
+
+\section{Verification and Unit Test Plan}
+
+Run the complete verification flow with:
+
+\begin{verbatim}
+./unit_test.sh
+\end{verbatim}
+
+\begin{figure}[tbp]
+  \centering
+  \includegraphics[width=0.58\textwidth,trim=46 46 46 46,clip]{test_flow.pdf}
+  \caption{End-to-end verification and unit-test flow. Steps 1--4 regenerate
+  inputs and golden references; steps 5--8 validate the components and host
+  reconstruction.}
+  \label{fig:testflow}
+\end{figure}
+
+\begin{table}[tbp]
+  \centering
+  \footnotesize
+  \setlength{\tabcolsep}{3.5pt}
+  \renewcommand{\arraystretch}{1.14}
+  \begin{tabularx}{\textwidth}{@{}c
+                                  >{\raggedright\arraybackslash}p{3.7cm}
+                                  >{\raggedright\arraybackslash}X
+                                  >{\raggedright\arraybackslash}p{4.2cm}@{}}
+    \toprule
+    \textbf{Step} & \textbf{Test / script} & \textbf{What is verified} &
+    \textbf{Expected output} \\
+    \midrule
+    1 & \texttt{RangeFFTComponent/}\newline\texttt{tb/adc\_synth.m} &
+    Deterministic synthetic scene, ADC synthesis, quantized input, golden and
+    true point clouds. &
+    \texttt{input.bin}, \texttt{golden.bin}, \texttt{truth.bin},
+    \texttt{truth.mat}; frame 1 has 360 truth targets and $\sim$358 golden
+    points. \\
+    \addlinespace
+    2 & RangeFFT HLS csim &
+    2048-point Q15 Hamming, little-endian lane packing/unpacking, all three
+    segments, and multi-frame framing. &
+    \texttt{OVERALL: PASS}; exports AIE inputs \texttt{temp\_input0..2.txt}. \\
+    \addlinespace
+    3 & AIE x86simulator &
+    Three 2048-point range FFTs on the exported frames. &
+    \texttt{temp\_output0..2.txt} refreshed; spectral verification plots
+    generated. \\
+    \addlinespace
+    4 & \texttt{pair\_golden.m} +\newline\texttt{angle\_golden.m} &
+    Golden powers, masks, candidate pairs, costs, angle buffers/masks,
+    requests and communicator responses. &
+    Golden files under each component \texttt{tb/golden/}. \\
+    \addlinespace
+    5 & PairProcessor HLS csim &
+    \texttt{accumulate\_power}, \texttt{mask\_generator},
+    \texttt{pair\_picker}, \texttt{anglefft\_chooser}, all cost processors,
+    storeback, and supplemental edge cases. &
+    \texttt{OVERALL: PASS};\newline\texttt{tb/out/mm\_f1.txt} and debug outputs
+    written. \\
+    \addlinespace
+    6 & AngleFFT HLS csim &
+    Collector, 8-lane dispatch, Hamming/FFT inputs, writeback buffers
+    ($\pm$2 LSB tolerance), bit-exact detector masks on actual AIE outputs,
+    and communicator responses. &
+    \texttt{OVERALL: PASS};\newline\texttt{tb/out/writeback\_f1.bin} written. \\
+    \addlinespace
+    7 & \texttt{app\_component/}\newline\texttt{tb/run\_tb.sh} &
+    No-HW integration: pair/angle images $\rightarrow$ point cloud;
+    independent reconstruction check; unit tests for signed bins, angle
+    interpolation, malformed counts; golden point-cloud comparison within
+    bin-scale tolerances. &
+    \texttt{OVERALL: PASS};\newline\texttt{component\_points\_f1.csv}. \\
+    \addlinespace
+    8 & \texttt{app\_component/}\newline\texttt{tb/}\newline\texttt{plot\_golden\_vs\_app.m} &
+    Three-panel truth / golden / app comparison with matched counts and
+    nearest-neighbour errors. &
+    \texttt{golden\_vs\_app\_f1.png}. \\
+    \bottomrule
+  \end{tabularx}
+  \caption{Component-level and integration verification steps.}
+  \label{tab:tests}
+\end{table}
+
+\subsection*{Example verification outputs}
+
+The AIE range-FFT sanity check confirms the expected spectral peaks before
+downstream processing (Figure~\ref{fig:rangefig}).
+
+
+
+The final point-cloud comparison shows range/angle clusters and velocity
+colors aligned between truth, golden and app output (Figure~\ref{fig:points}).
+For the bundled frame-1 scene, expect roughly \textbf{360 truth points, 358
+golden points and $\sim$354 app points}; small count differences are expected
+at threshold and matching boundaries.
+
+\begin{figure}[tbp]
+  \centering
+  \includegraphics[width=0.82\textwidth]{golden_vs_app_report.png}
+  \caption{Frame-1 comparison of truth, golden, and app point clouds. Marker
+  color encodes radial velocity; axes are range and bearing angle.}
+  \label{fig:points}
+\end{figure}
+
+Consolidated results are written to \texttt{unit\_test\_out/}
+(\texttt{golden.bin}, \texttt{golden\_points.csv},
+\texttt{app\_points\_f1.csv}, \texttt{golden\_vs\_app\_f1.png},
+\texttt{truth.mat}).
+
+\section{Hardware Build and Run}
+
+\subsection*{Build}
+
+\begin{verbatim}
+
+./build.sh           # x86sim default: HLS + AIE x86sim + host app, no link
+\end{verbatim}
+
+The \texttt{hw} flow runs serially:
+
+\begin{enumerate}
+  \item Builds all four PL HLS kernels into \texttt{.xo} files.
+  \item Builds the hardware AIE graph (\texttt{aie\_component/build/hw/libadf.a}).
+  \item Links the four kernels and AIE archive into\newline
+        \texttt{thuppa\_system\_project/build/}\newline
+        \texttt{hw/binary\_container\_1.xsa}.
+  \item Packages \texttt{binary\_container\_1.xclbin} and
+        \texttt{package/sd\_card.img}, including the host app,
+        \texttt{input.bin}, \texttt{golden.bin} and \texttt{xrt.ini}.
+  \item Cross-compiles the AArch64 host app to
+        \texttt{app\_component/build/app}.
+\end{enumerate}
+
+A successful hardware link must meet timing; the current reference build
+closes timing (WNS $\approx +0.23$~ns, WHS $\approx +0.004$~ns).
+
+
+\section{Hardware Build and Run}
+
+\subsection*{Build}
+
+\begin{verbatim}
+./build.sh hw        # hardware AIE + HLS + link + package + host app
+./build.sh           # x86sim default: HLS + AIE x86sim + host app, no link
+\end{verbatim}
+
+The \texttt{hw} flow runs serially:
+
+\begin{enumerate}
+  \item Builds all four PL HLS kernels into \texttt{.xo} files.
+  \item Builds the hardware AIE graph (\texttt{aie\_component/build/hw/libadf.a}).
+  \item Links the four kernels and AIE archive into\newline
+        \texttt{thuppa\_system\_project/build/}\newline
+        \texttt{hw/binary\_container\_1.xsa}.
+  \item Packages \texttt{binary\_container\_1.xclbin} and
+        \texttt{package/sd\_card.img}, including the host app,
+        \texttt{input.bin}, \texttt{golden.bin} and \texttt{xrt.ini}.
+  \item Cross-compiles the AArch64 host app to
+        \texttt{app\_component/build/app}.
+\end{enumerate}
+
+A successful hardware link must meet timing; the current reference build
+closes timing (WNS $\approx +0.23$~ns, WHS $\approx +0.004$~ns).
+
+\subsection*{Running on the VEK280}
+
+Boot the VEK280 from the generated SD-card image, then from the directory
+containing the packaged files run:
+
+\begin{verbatim}
+./app binary_container_1.xclbin input.bin point_cloud_f1.csv
+\end{verbatim}
+
+The host app:
+
+\begin{enumerate}
+  \item Registers \texttt{binary\_container\_1.xclbin} and creates a hardware
+        context.
+  \item Allocates \texttt{source\_bo}, \texttt{angle\_bo} and
+        \texttt{pair\_bo}; copies \texttt{input.bin} into \texttt{source\_bo}.
+  \item Starts the AIE graph (\texttt{graph.run(128)}) before starting the PL
+        kernels.
+  \item Starts the consumer kernels first:
+        \texttt{angle\_fft\_kernel}, \texttt{pair\_processor\_kernel},\newline
+        \texttt{range\_fft\_kernel}; then starts \texttt{thuppa\_source}.
+  \item Waits for kernel completion, resets the graph
+        (\texttt{graph.reset()} avoids blocking on unused angle-FFT
+        iterations), and syncs the DDR buffers.
+  \item Runs host reconstruction and writes the CSV.
+\end{enumerate}
+
+Copy the hardware CSV back to the host and compare it with the golden/truth
+point clouds:
+
+\begin{verbatim}
+plot_golden_vs_app( ...
+  'RangeFFTComponent/tb/golden.bin', ...
+  'point_cloud_f1.csv', 1, ...
+  'RangeFFTComponent/tb/truth.bin');
+\end{verbatim}
+
+Hardware output should show the same target clusters as golden and truth,
+with only a few boundary points differing due to fixed-point detector and
+matching thresholds. Host-only changes require rebuilding the app and
+replacing it on the SD card; kernel or AIE changes require a full \texttt{hw}
+rebuild and relink.
+
+\end{document}

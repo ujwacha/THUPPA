@@ -38,13 +38,13 @@ using cint16 = hls::x_complex<ap_int<16>>;
  *   bits [127:96] = sample 3
  * ---------------------------------------------------------------------- */
 
-constexpr int kAngleFftLen     = 128;
-constexpr int kRangeBins       = 2048; // 11-bit range index from valid_in
+constexpr int kAngleFftLen     = thuppa_cfg::kAngleFftLen;
+constexpr int kRangeBins       = thuppa_cfg::kNfft; // range-bin index from valid_in
 constexpr int kNumAngleFfts    = 8;
 constexpr int kCint16PerBeat   = 4;
 constexpr int kPlioBits        = 128;
-constexpr int kBeatsPerAngle   = kAngleFftLen / kCint16PerBeat; // 32
-constexpr int kAngleBufferLen  = kRangeBins * kAngleFftLen;     // 2048 x 128 cint16 = 1MB
+constexpr int kBeatsPerAngle   = kAngleFftLen / kCint16PerBeat; // 8
+constexpr int kAngleBufferLen  = kRangeBins * kAngleFftLen;     // 32 x 32 = 1024 cint16
 
 // Request-stream control header written by fft_controller before every
 // 128-sample frame, and once per lane to shut the persistent fft workers down.

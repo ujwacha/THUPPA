@@ -7,14 +7,14 @@
 /* DDR -> AXIS producer used by the VEK280 system link.
  *
  * mm layout (32-bit words, see common/thuppa_protocol.h):
- *   [0 .. 3*kWordsPerSegment)  raw UP, CW, DOWN cint16 words
- *   [kSrcValidOffset ..)       valid_in work words (low 16 bits)
- *   [kSrcRequestOffset ..)     packed RequestIn words
+ *   [0 .. kWordsPerSegment)              raw UP cint16 words
+ *   [kSrcRawCwOffset .. +kWordsPerSegment)   raw CW cint16 words
+ *   [kSrcRawDownOffset .. +kWordsPerSegment) raw DOWN cint16 words
  *
- * The three raw beat streams are written in lockstep so the three independent
- * RangeFFT dataflows advance together.  After the raw frame has been accepted
- * by RangeFFT, the kernel emits the valid_in list followed by 0xFFFF and then
- * emits the request words (including the final end request).
+ * For the 32x32 configuration kWordsPerSegment is 1024 words and the source
+ * BO spans kSrcBufSize = 3072 words (12288 bytes).  The three raw beat
+ * streams are written in lockstep so the three independent RangeFFT
+ * dataflows advance together.
  */
 void thuppa_source(ap_uint<32> *mm, hls::stream<ap_uint<32>> &out_beat_00,
                    hls::stream<ap_uint<32>> &out_beat_01,

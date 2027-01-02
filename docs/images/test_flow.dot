@@ -1,0 +1,16 @@
+digraph TESTFLOW {
+  graph [rankdir=TB, fontname="Helvetica", fontsize=11, nodesep=0.35, ranksep=0.38, bgcolor="white", pad=0.14];
+  node [shape=box, style="rounded,filled", fontname="Helvetica", fontsize=10.5, color="#4a5568", penwidth=1.1, fillcolor="#edf2f7", margin="0.12,0.06", width=2.65];
+  edge [fontname="Helvetica", fontsize=8, fontcolor="#2d3748", color="#4a5568", arrowsize=0.75];
+
+  n1 [label="1. adc_synth.m\ninput.bin, golden.bin, truth.bin, truth.mat", fillcolor="#fefcbf"];
+  n2 [label="2. RangeFFT csim\nHamming, lane order, 3 segments → PASS", fillcolor="#ebf8ff"];
+  n3 [label="3. AIE x86sim range\n3 × 2048-pt FFT, spectral plots", fillcolor="#f3e8ff"];
+  n4 [label="4. pair_golden.m + angle_golden.m\ngolden tensors / masks", fillcolor="#fefcbf"];
+  n5 [label="5. PairProcessor csim\npower, masks, pairing, costs, storeback → PASS", fillcolor="#ebf8ff"];
+  n6 [label="6. AngleFFT csim\n8 lanes, masks, comms, writeback → PASS", fillcolor="#ebf8ff"];
+  n7 [label="7. app no-HW test\npair_bo + angle_bo → points vs golden → PASS", fillcolor="#c6f6d5"];
+  n8 [label="8. plot_golden_vs_app.m\ntruth vs golden vs app, counts + errors + PNG", fillcolor="#c6f6d5"];
+
+  n1 -> n2 -> n3 -> n4 -> n5 -> n6 -> n7 -> n8;
+}

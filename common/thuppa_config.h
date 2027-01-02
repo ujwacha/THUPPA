@@ -14,8 +14,8 @@ constexpr double kLambda       = 1.55e-6;
 constexpr double kFsAdcUp      = 1000000000.0;
 constexpr double kFsAdcCw      = 500000000.0;
 constexpr double kFsAdcDn      = 1000000000.0;
-constexpr int    kNfft         = 2048;
-constexpr int    kM            = 128;
+constexpr int    kNfft         = 32;
+constexpr int    kM            = 32;
 constexpr double kBandwidth    = 2477050781.25;
 constexpr double kTup          = 3.382e-6;
 constexpr double kTdown        = 3.382e-6;
@@ -27,7 +27,7 @@ constexpr int kRangeHistSpan     = 4;
 constexpr bool kRangeMaskHalfWidth = false; // bool: enable +/-1 local-max check
 constexpr unsigned kRangeNoiseFactor = 10;
 
-constexpr int kAngleFftLen       = 128;
+constexpr int kAngleFftLen       = 32;
 constexpr int kAngleHistBins     = 100;
 constexpr int kAngleHistSpan     = 4;
 constexpr bool kAngleMaskHalfWidth = true; // bool: enable +/-1 local-max check
@@ -37,7 +37,7 @@ constexpr float kCostWAngle     = 1.0f;
 constexpr float kCostWCorr      = 0.0f;
 constexpr float kCostWAmp       = 0.0f;
 constexpr float kCostThreshold  = 0.01f;
-constexpr int kMaxStoredPairs   = 2048;
+constexpr int kMaxStoredPairs   = 32;
 
 } // namespace thuppa_cfg
 

@@ -11,7 +11,7 @@
 //   RangeFFTComponent/tb/golden.bin
 //       end-to-end golden point cloud (frame R v theta level)
 //
-// The PairProcessor text output is converted into the exact 4097-word
+// The PairProcessor text output is converted into the exact kPairsBufSize-word
 // pair_bo DDR image expected by app.cpp's no-hardware CLI.  The test checks
 // app.cpp's reconstruction against an independent reference derived from the
 // component outputs, validates range/velocity/angle/mask metadata, compares
@@ -86,7 +86,8 @@ int ref_shifted_pos(int raw_bin) {
 
 bool ref_mask_bit(const std::vector<uint32_t> &angle, size_t mask_off,
                   int row, int raw_bin) {
-  const size_t idx = mask_off + static_cast<size_t>(row) * 4u +
+  const size_t idx = mask_off +
+                     static_cast<size_t>(row) * thuppa::kMaskWordsPerRow +
                      static_cast<size_t>(raw_bin >> 5);
   return ((angle[idx] >> (raw_bin & 31)) & 1u) != 0u;
 }
@@ -526,7 +527,7 @@ bool compare_golden_points(const std::vector<Point> &got,
                            const std::vector<GoldenPoint> &golden,
                            const std::string &golden_path) {
   // One range bin ~= c/(2B) = 0.0605 m; one UP/DOWN Doppler bin ~= 0.189 m/s;
-  // angle tolerance covers one 128-point FFT bin (~1.8 deg) with margin.
+  // angle tolerance covers the 32-point angle-FFT interpolation error with margin.
   const double kRangeTolM = 0.0605;
   const double kVelTolMps = 0.25;
   const double kAngleTolDeg = 1.5;
@@ -610,52 +611,56 @@ bool compare_golden_points(const std::vector<Point> &got,
 bool test_linear_units() {
   bool ok = true;
 
-  if (signed_bin(0, 2048) != 0 || signed_bin(1023, 2048) != 1023 ||
-      signed_bin(1024, 2048) != -1024 || signed_bin(2047, 2048) != -1) {
-    std::cerr << "FAIL: app signed_bin unit test\n";
-    ok = false;
+  {
+    const int n = static_cast<int>(thuppa::kRangeFftLen);
+    if (signed_bin(0, n) != 0 || signed_bin(n / 2 - 1, n) != n / 2 - 1 ||
+        signed_bin(n / 2, n) != -n / 2 || signed_bin(n - 1, n) != -1) {
+      std::cerr << "FAIL: app signed_bin unit test\n";
+      ok = false;
+    }
   }
-  if (shifted_pos(0) != 64 || shifted_pos(64) != 0 ||
-      shifted_pos(127) != 63 || shifted_pos(65) != 1) {
-    std::cerr << "FAIL: app shifted_pos unit test\n";
-    ok = false;
+  {
+    const int n = kAngleBins;
+    if (shifted_pos(0) != n / 2 || shifted_pos(n / 2) != 0 ||
+        shifted_pos(n - 1) != n / 2 - 1 || shifted_pos(n / 2 + 1) != 1) {
+      std::cerr << "FAIL: app shifted_pos unit test\n";
+      ok = false;
+    }
   }
 
-  // Angle conversion: peak at raw bin 32 (signed +32) -> -30 deg.
+  // Angle conversion: with N=32, raw bin 8 (signed +8) -> -30 deg.
   {
+    const int peak_bin = kAngleBins / 4;
     std::vector<uint32_t> angle(thuppa::kAngleWritebackWords, 0);
     auto set_power = [&](int raw, int re) {
       uint32_t w = static_cast<uint32_t>(static_cast<uint16_t>(
           static_cast<int16_t>(re)));
       angle[thuppa::kAngleWbBufferUpOffset + raw] = w;
     };
-    set_power(31, 0);
-    set_power(32, 100);
-    set_power(33, 0);
+    set_power(peak_bin - 1, 0);
+    set_power(peak_bin, 100);
+    set_power(peak_bin + 1, 0);
     const double a0 = angle_from_raw_bin(
-        angle.data(), thuppa::kAngleWbBufferUpOffset, 0, 32);
+        angle.data(), thuppa::kAngleWbBufferUpOffset, 0, peak_bin);
     if (std::fabs(a0 + 30.0) > 1e-9) {
       std::cerr << "FAIL: app angle_from_raw_bin unit test (got " << a0
                 << ")\n";
       ok = false;
     }
-    // Parabolic interpolation with y1=50, y2=100, y3=25 -> delta=-0.1.
-    set_power(31, 0); // re=0 gives power 0; use im/other values instead
+    // Parabolic interpolation with power values 64,100,36
+    // (8^2,10^2,6^2): den=64-200+36=-100, delta=0.5*(64-36)/-100=-0.14.
     auto set_re = [&](int raw, int16_t re) {
       angle[thuppa::kAngleWbBufferUpOffset + raw] =
           static_cast<uint32_t>(static_cast<uint16_t>(re));
     };
-    set_re(31, 0);
-    // power values: 50,100,25 cannot be exact integer squares; use 64,100,36
-    // (8^2,10^2,6^2): den=64-200+36=-100, delta=0.5*(64-36)/-100=-0.14.
-    set_re(31, 8);
-    set_re(32, 10);
-    set_re(33, 6);
+    set_re(peak_bin - 1, 8);
+    set_re(peak_bin, 10);
+    set_re(peak_bin + 1, 6);
     const double a1 = angle_from_raw_bin(
-        angle.data(), thuppa::kAngleWbBufferUpOffset, 0, 32);
-    const double kc = 32.0 - 0.14;
+        angle.data(), thuppa::kAngleWbBufferUpOffset, 0, peak_bin);
+    const double kc = static_cast<double>(peak_bin) - 0.14;
     const double exp1 =
-        -std::asin(2.0 * kc / 128.0) * 180.0 /
+        -std::asin(2.0 * kc / static_cast<double>(kAngleBins)) * 180.0 /
         3.14159265358979323846;
     if (std::fabs(a1 - exp1) > 1e-9) {
       std::cerr << "FAIL: app angle parabolic unit test (got " << a1

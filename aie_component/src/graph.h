@@ -1,7 +1,9 @@
 #include "adf/new_frontend/adf.h"
+#include "adf/new_frontend/adf_api_impl.h"
 #include "adf/new_frontend/types.h"
 #include "adf/window/complexint.h"
 #include "fft_ifft_dit_1ch_graph.hpp"
+#include "../../common/thuppa_config.h"
 #include <adf.h>
 
 using namespace adf;
@@ -16,6 +18,8 @@ namespace dsp = xf::dsp::aie::fft::dit_1ch;
 #define THUPPA_ENABLE_ANGLE_FFT 1
 #endif
 
+constexpr int kRangeFftLen = thuppa_cfg::kNfft;
+constexpr int kAngleFftLen = thuppa_cfg::kAngleFftLen;
 
 class my_graph : public graph {
 public:
@@ -104,12 +108,12 @@ public:
     //    FFT still exposes a single in[0] / out[0] port per direction.
     dsp::fft_ifft_dit_1ch_graph<cint16, // TT_DATA
                                 cint16, // TT_TWIDDLE
-                                2048,   // TP_POINT_SIZE
+                                kRangeFftLen,   // TP_POINT_SIZE
                                 1,      // TP_FFT_NIFFT
                                 11,     // TP_SHIFT
-                                4,      // TP_CASC_LEN
+                                1,      // TP_CASC_LEN
                                 0,      // TP_DYN_PT_SIZE
-                                2048,   // TP_WINDOW_VSIZE
+                                kRangeFftLen,   // TP_WINDOW_VSIZE
                                 0,      // TP_API: 0 = window (ping-pong buffer)
                                 0       // TP_PARALLEL_POWER: 0 = single FFT
                                 >
@@ -117,12 +121,12 @@ public:
 
     dsp::fft_ifft_dit_1ch_graph<cint16, // TT_DATA
                                 cint16, // TT_TWIDDLE
-                                2048,   // TP_POINT_SIZE
+                                kRangeFftLen,   // TP_POINT_SIZE
                                 1,      // TP_FFT_NIFFT
                                 11,     // TP_SHIFT
-                                4,      // TP_CASC_LEN
+                                1,      // TP_CASC_LEN
                                 0,      // TP_DYN_PT_SIZE
-                                2048,   // TP_WINDOW_VSIZE
+                                kRangeFftLen,   // TP_WINDOW_VSIZE
                                 0,      // TP_API: 0 = window (ping-pong buffer)
                                 0       // TP_PARALLEL_POWER: 0 = single FFT
                                 >
@@ -130,12 +134,12 @@ public:
 
     dsp::fft_ifft_dit_1ch_graph<cint16, // TT_DATA
                                 cint16, // TT_TWIDDLE
-                                2048,   // TP_POINT_SIZE
+                                kRangeFftLen,   // TP_POINT_SIZE
                                 1,      // TP_FFT_NIFFT
                                 11,     // TP_SHIFT
-                                4,      // TP_CASC_LEN
+                                1,      // TP_CASC_LEN
                                 0,      // TP_DYN_PT_SIZE
-                                2048,   // TP_WINDOW_VSIZE
+                                kRangeFftLen,   // TP_WINDOW_VSIZE
                                 0,      // TP_API: 0 = window (ping-pong buffer)
                                 0       // TP_PARALLEL_POWER: 0 = single FFT
                                 >
@@ -146,12 +150,12 @@ public:
 #if THUPPA_ENABLE_ANGLE_FFT
     dsp::fft_ifft_dit_1ch_graph<cint16,
                                 cint16,
-                                128,    // TP_POINT_SIZE
+                                kAngleFftLen,    // TP_POINT_SIZE
                                 1,      // TP_FFT_NIFFT
                                 7,      // TP_SHIFT
                                 1,      // TP_CASC_LEN
                                 0,      // TP_DYN_PT_SIZE
-                                128,    // TP_WINDOW_VSIZE
+                                kAngleFftLen,    // TP_WINDOW_VSIZE
                                 1,      // TP_API: 1 = streaming (single-buffered)
                                 0       // TP_PARALLEL_POWER: 0 = single FFT
                                 >
@@ -159,12 +163,12 @@ public:
 
     dsp::fft_ifft_dit_1ch_graph<cint16,
                                 cint16,
-                                128,    // TP_POINT_SIZE
+                                kAngleFftLen,    // TP_POINT_SIZE
                                 1,      // TP_FFT_NIFFT
                                 7,      // TP_SHIFT
                                 1,      // TP_CASC_LEN
                                 0,      // TP_DYN_PT_SIZE
-                                128,    // TP_WINDOW_VSIZE
+                                kAngleFftLen,    // TP_WINDOW_VSIZE
                                 1,      // TP_API: 1 = streaming (single-buffered)
                                 0       // TP_PARALLEL_POWER: 0 = single FFT
                                 >
@@ -172,12 +176,12 @@ public:
 
     dsp::fft_ifft_dit_1ch_graph<cint16,
                                 cint16,
-                                128,    // TP_POINT_SIZE
+                                kAngleFftLen,    // TP_POINT_SIZE
                                 1,      // TP_FFT_NIFFT
                                 7,      // TP_SHIFT
                                 1,      // TP_CASC_LEN
                                 0,      // TP_DYN_PT_SIZE
-                                128,    // TP_WINDOW_VSIZE
+                                kAngleFftLen,    // TP_WINDOW_VSIZE
                                 1,      // TP_API: 1 = streaming (single-buffered)
                                 0       // TP_PARALLEL_POWER: 0 = single FFT
                                 >
@@ -185,12 +189,12 @@ public:
 
     dsp::fft_ifft_dit_1ch_graph<cint16,
                                 cint16,
-                                128,    // TP_POINT_SIZE
+                                kAngleFftLen,    // TP_POINT_SIZE
                                 1,      // TP_FFT_NIFFT
                                 7,      // TP_SHIFT
                                 1,      // TP_CASC_LEN
                                 0,      // TP_DYN_PT_SIZE
-                                128,    // TP_WINDOW_VSIZE
+                                kAngleFftLen,    // TP_WINDOW_VSIZE
                                 1,      // TP_API: 1 = streaming (single-buffered)
                                 0       // TP_PARALLEL_POWER: 0 = single FFT
                                 >
@@ -198,12 +202,12 @@ public:
 
     dsp::fft_ifft_dit_1ch_graph<cint16,
                                 cint16,
-                                128,    // TP_POINT_SIZE
+                                kAngleFftLen,    // TP_POINT_SIZE
                                 1,      // TP_FFT_NIFFT
                                 7,      // TP_SHIFT
                                 1,      // TP_CASC_LEN
                                 0,      // TP_DYN_PT_SIZE
-                                128,    // TP_WINDOW_VSIZE
+                                kAngleFftLen,    // TP_WINDOW_VSIZE
                                 1,      // TP_API: 1 = streaming (single-buffered)
                                 0       // TP_PARALLEL_POWER: 0 = single FFT
                                 >
@@ -211,12 +215,12 @@ public:
 
     dsp::fft_ifft_dit_1ch_graph<cint16,
                                 cint16,
-                                128,    // TP_POINT_SIZE
+                                kAngleFftLen,    // TP_POINT_SIZE
                                 1,      // TP_FFT_NIFFT
                                 7,      // TP_SHIFT
                                 1,      // TP_CASC_LEN
                                 0,      // TP_DYN_PT_SIZE
-                                128,    // TP_WINDOW_VSIZE
+                                kAngleFftLen,    // TP_WINDOW_VSIZE
                                 1,      // TP_API: 1 = streaming (single-buffered)
                                 0       // TP_PARALLEL_POWER: 0 = single FFT
                                 >
@@ -224,12 +228,12 @@ public:
 
     dsp::fft_ifft_dit_1ch_graph<cint16,
                                 cint16,
-                                128,    // TP_POINT_SIZE
+                                kAngleFftLen,    // TP_POINT_SIZE
                                 1,      // TP_FFT_NIFFT
                                 7,      // TP_SHIFT
                                 1,      // TP_CASC_LEN
                                 0,      // TP_DYN_PT_SIZE
-                                128,    // TP_WINDOW_VSIZE
+                                kAngleFftLen,    // TP_WINDOW_VSIZE
                                 1,      // TP_API: 1 = streaming (single-buffered)
                                 0       // TP_PARALLEL_POWER: 0 = single FFT
                                 >
@@ -237,12 +241,12 @@ public:
 
     dsp::fft_ifft_dit_1ch_graph<cint16,
                                 cint16,
-                                128,    // TP_POINT_SIZE
+                                kAngleFftLen,    // TP_POINT_SIZE
                                 1,      // TP_FFT_NIFFT
                                 7,      // TP_SHIFT
                                 1,      // TP_CASC_LEN
                                 0,      // TP_DYN_PT_SIZE
-                                128,    // TP_WINDOW_VSIZE
+                                kAngleFftLen,    // TP_WINDOW_VSIZE
                                 1,      // TP_API: 1 = streaming (single-buffered)
                                 0       // TP_PARALLEL_POWER: 0 = single FFT
                                 >

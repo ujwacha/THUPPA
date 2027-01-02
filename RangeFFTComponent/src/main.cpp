@@ -37,10 +37,10 @@ void tx(hls::stream<ap_uint<32>> &in_beat_00,
       cint16 unit3 = in_beat_00.read();
 
       // Window coefficients
-      cint16 w_0 = hamming_window_2048[jj * 4];
-      cint16 w_1 = hamming_window_2048[jj * 4 + 1];
-      cint16 w_2 = hamming_window_2048[jj * 4 + 2];
-      cint16 w_3 = hamming_window_2048[jj * 4 + 3];
+      cint16 w_0 = hamming_window_32[jj * 4];
+      cint16 w_1 = hamming_window_32[jj * 4 + 1];
+      cint16 w_2 = hamming_window_32[jj * 4 + 2];
+      cint16 w_3 = hamming_window_32[jj * 4 + 3];
 
       // Complex multiply (operator * overloaded)
       ap_uint<32> y_0 = unit0 * w_0;

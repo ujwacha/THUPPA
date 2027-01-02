@@ -41,9 +41,9 @@ void accumulate_power(hls::stream<ap_uint<32>> &in,
  *     boolean kMaskHalfWidth is true, is at least its immediate neighbours
  *     powers[k-1] and powers[k+1] (edges truncated).
  */
-ap_uint<2048> mask_generator(ap_uint<32> *powers,
+ap_uint<kRangeBins> mask_generator(ap_uint<32> *powers,
                              ap_uint<32> noise_factor) {
-  ap_uint<2048> mask = 0;
+  ap_uint<kRangeBins> mask = 0;
 
   // ---- 1. mean and histogram upper edge -------------------------------
   ap_uint<64> sum = 0;
@@ -162,7 +162,7 @@ ap_uint<2048> mask_generator(ap_uint<32> *powers,
     bool keep = !zero_spectrum && ((ap_uint<66>)p > threshold) &&
                 (p >= local_max);
 
-    mask = (ap_uint<2048>)(mask >> 1);
+    mask = (ap_uint<kRangeBins>)(mask >> 1);
     mask[2047] = keep;
   }
 
@@ -174,8 +174,8 @@ ap_uint<2048> mask_generator(ap_uint<32> *powers,
  * Walks the bins in ascending order and, at each bin that is set, emits the
  * UP item first and then the DOWN item.  DOWN work carries bit 15; 0xFFFF
  * terminates the stream. */
-void anglefft_chooser(ap_uint<2048> up_mask,
-                      ap_uint<2048> down_mask,
+void anglefft_chooser(ap_uint<kRangeBins> up_mask,
+                      ap_uint<kRangeBins> down_mask,
                       hls::stream<ap_uint<16>> &out_u16) {
   for (int k = 0; k < kRangeBins; ++k) {
 #pragma HLS PIPELINE II = 1
@@ -207,9 +207,9 @@ void anglefft_chooser(ap_uint<2048> up_mask,
  * the Nyquist bin (i == 1024 or j == 1024).  Each valid pair is sent to all
  * three cost paths in the same order, followed by the end sentinel.
  */
-void pair_picker(ap_uint<2048> up_mask,
-                 ap_uint<2048> down_mask,
-                 ap_uint<2048> cw_mask,
+void pair_picker(ap_uint<kRangeBins> up_mask,
+                 ap_uint<kRangeBins> down_mask,
+                 ap_uint<kRangeBins> cw_mask,
                  hls::stream<Pair> &pair_out0,
                  hls::stream<Pair> &pair_out1,
                  hls::stream<Pair> &pair_out2) {

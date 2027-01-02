@@ -9,18 +9,20 @@
 % Shared waveform/detector/angle/cost parameters are read from
 %   THUPPA/thuppa_config.cfg
 % (with built-in defaults matching the hardware constants in
-% common/thuppa_config.h).  Testbench size is configured in tb_config.txt:
-%   aie_channels : RX elements/channel frames per time frame per segment.
-%                  Must match kTotalRxElements in ../src/main.h.
+% common/thuppa_config.h).  Range/angle sizes come from thuppa_config.cfg:
+%   N_fft        : samples (range bins) per beat.
+%   M            : RX elements/ULA channels; must equal angle_fft_len.
+% Testbench frame count is configured in tb_config.txt:
 %   frames       : number of time frames.
+%   aie_channels : kept for testbench compatibility; must match M.
 %
 % Data layout in input.bin (all cint16, little-endian, interleaved re/im),
 % outermost to innermost:
 %   [time frame][segment][RX element][sample]
 %   time frame : frames from tb_config.txt
 %   segment    : 3  (1=UP, 2=CW, 3=DOWN)
-%   element    : aie_channels from tb_config.txt
-%   sample     : N_fft samples (2048; varies fastest)
+%   element    : M from thuppa_config.cfg (32 for 32 angle bins)
+%   sample     : N_fft samples from thuppa_config.cfg (32; varies fastest)
 %
 % UP and DOWN are sampled at fs_adc_up / fs_adc_dn (1 GHz).  CW is sampled at
 % fs_adc_cw (0.5 GHz), matching PairProcessorComponent/sim/data/sim_params.csv
@@ -50,11 +52,20 @@ Tup    = gcfg.T_up;
 Tdown  = gcfg.T_dn;
 N      = gcfg.N_fft;              % samples per beat (all three beats)
 Tcw    = N / fs_cw;              % gated CW duration
-M      = tb_cfg.aie_channels; % ULA elements = RX elements per time frame
+M      = gcfg.M;                 % ULA elements / angle-FFT channels
 d      = lambda/2;
 N_frames = tb_cfg.frames;   % time frames
 N_beats  = 3;
 frame_sep = N/fs_up + N/fs_cw + N/fs_dn;
+
+if M ~= gcfg.angle_fft_len
+    error('adc_synth: M=%d must equal angle_fft_len=%d in thuppa_config.cfg', ...
+          M, gcfg.angle_fft_len);
+end
+if tb_cfg.aie_channels ~= M
+    warning('adc_synth: tb_config.txt aie_channels=%d differs from M=%d; using M from thuppa_config.cfg', ...
+            tb_cfg.aie_channels, M);
+end
 
 %% ==================== SCENE ====================
 cfg.B = B; cfg.fs = fs_up; cfg.fs_up = fs_up; cfg.fs_cw = fs_cw;
@@ -270,7 +281,7 @@ fprintf('truth.bin: %d points (%d targets x %d frame(s))\n', ...
 %% ==================== LOCAL FUNCTIONS ====================
 
 function cfg = read_tb_config(path)
-    cfg = struct('aie_channels', 2, 'frames', 1);
+    cfg = struct('aie_channels', 32, 'frames', 1);
     fid = fopen(path, 'r');
     if fid < 0
         error('adc_synth: cannot open %s', path);
@@ -314,16 +325,16 @@ function cfg = read_key_value_config(path)
     cfg = struct( ...
         'c', 300000000, 'lambda', 1.55e-6, ...
         'fs_adc_up', 1.0e9, 'fs_adc_cw', 0.5e9, 'fs_adc_dn', 1.0e9, ...
-        'N_fft', 2048, 'M', 128, 'B', 2477050781.25, ...
+        'N_fft', 32, 'M', 32, 'B', 2477050781.25, ...
         'T_up', 3.382e-6, 'T_dn', 3.382e-6, 'T_cw', 5.428e-6, ...
         'power_shift', 8, ...
         'range_hist_bins', 100, 'range_hist_span', 4, ...
         'range_mask_half_width', 0, 'range_noise_factor', 10, ...
-        'angle_fft_len', 128, 'angle_hist_bins', 100, ...
+        'angle_fft_len', 32, 'angle_hist_bins', 100, ...
         'angle_hist_span', 4, 'angle_mask_half_width', 1, ...
         'angle_noise_factor', 25, ...
         'cost_w_angle', 1.0, 'cost_w_corr', 0.0, 'cost_w_amp', 0.0, ...
-        'cost_threshold', 0.4, 'max_stored_pairs', 2048);
+        'cost_threshold', 0.4, 'max_stored_pairs', 32);
     if ~isfile(path)
         fprintf('WARNING: %s not found; using built-in defaults\n', path);
         return;
@@ -364,8 +375,8 @@ end
 function [R_hat, v_hat, th_hat, lev_hat] = run_golden_pipeline(S_up, S_cw, S_dn, cfg)
     N = size(S_up,1);  M = size(S_up,2);  c = cfg.c;
 
-    % Range FFTs (Hamming-N).  CW has its own 0.5 GHz sample clock, so the
-    % same 2048-point FFT spans a different physical frequency range.
+    % Range FFTs (Hamming-N, N = cfg.N_fft).  CW has its own 0.5 GHz sample
+    % clock, so the same N-point FFT spans a different frequency range.
     w_range = 0.54 - 0.46*cos(2*pi*(0:N-1)'/(N-1));
     Sf_up = fft(S_up .* w_range, [], 1);
     Sf_dn = fft(S_dn .* w_range, [], 1);
@@ -582,16 +593,16 @@ function rows = angle_rows_golden(Sf, raw_rows, cfg)
         error('adc_synth: angle channels M=%d must equal angle_fft_len=%d', ...
               M, L);
     end
-    % Q15 Hamming-128 followed by arithmetic >>15 (floor for negatives),
-    % matching AngleFFTComponent fft_tx()/fft_rx().
-    w128 = round(32767 * (0.54 - 0.46 * cos(2 * pi * (0:M-1)' / (M-1))));
+    % Q15 Hamming-L (L = angle_fft_len, 32 here) followed by arithmetic >>15
+    % (floor for negatives), matching AngleFFTComponent fft_tx()/fft_rx().
+    w_angle = round(32767 * (0.54 - 0.46 * cos(2 * pi * (0:L-1)' / (L-1))));
     rows = repmat(struct('power', zeros(1,L), 'mask', false(1,L)), ...
                   N, 1);
     for ir = 1:numel(raw_rows)
         bin = raw_rows(ir);             % 0-based raw range bin
         x = Sf(bin + 1, :).';
-        xw = complex(floor(real(x) .* w128 / 32768), ...
-                     floor(imag(x) .* w128 / 32768));
+        xw = complex(floor(real(x) .* w_angle / 32768), ...
+                     floor(imag(x) .* w_angle / 32768));
         X = fft(xw, L, 1) / (2^7);
         qre = min(32767, max(-32768, round(real(X))));
         qim = min(32767, max(-32768, round(imag(X))));

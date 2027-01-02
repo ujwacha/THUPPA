@@ -8,7 +8,8 @@ hardware, using the real outputs from the component testbenches:
     `pair_word_hex cost_bits_hex` entries.
 - **AngleFFTComponent**: `AngleFFTComponent/tb/out/writeback_f1.bin`
   - Exact `angle_bo` DDR image: `buffer_up`, `buffer_down`, `mask_up`,
-    `mask_down` (`540,672` 32-bit words).
+    `mask_down` (`thuppa::kAngleWritebackWords` 32-bit words; 2,304 for the
+    32/32 configuration).
 - **RangeFFTComponent golden**: `RangeFFTComponent/tb/golden.bin`
   - End-to-end golden point cloud for frame 1 (`R`, `v`, `theta`).
 - **RangeFFTComponent truth**: `RangeFFTComponent/tb/truth.bin`

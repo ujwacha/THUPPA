@@ -19,9 +19,9 @@
  * ---------------------------------------------------------------------- */
 
 static void
-pair_pipeline(ap_uint<2048> up_mask_pair, ap_uint<2048> down_mask_pair,
-              ap_uint<2048> cw_mask_pair, ap_uint<2048> up_mask_angle,
-              ap_uint<2048> down_mask_angle, ap_uint<32> *up_powers_corr,
+pair_pipeline(ap_uint<32> up_mask_pair, ap_uint<32> down_mask_pair,
+              ap_uint<32> cw_mask_pair, ap_uint<32> up_mask_angle,
+              ap_uint<32> down_mask_angle, ap_uint<32> *up_powers_corr,
               ap_uint<32> *down_powers_corr, ap_uint<32> *up_powers_amp,
               ap_uint<32> *down_powers_amp, hls::stream<ap_uint<16>> &out_u16,
               hls::stream<ap_uint<32>> &request_out,
@@ -117,20 +117,20 @@ void pair_processor_kernel(hls::stream<ap_uint<32>> &in_u32_00,
   }
 
   // ---- 2. Peak masks ---------------------------------------------------
-  ap_uint<2048> up_mask =
+  ap_uint<32> up_mask =
       mask_generator(up_powers, kNoiseFactor);
-  ap_uint<2048> cw_mask =
+  ap_uint<32> cw_mask =
       mask_generator(cw_powers, kNoiseFactor);
-  ap_uint<2048> down_mask =
+  ap_uint<32> down_mask =
       mask_generator(down_powers, kNoiseFactor);
 
   // Private mask copies for the two DATAFLOW processes so pair_picker and
   // anglefft_chooser read independent values and can run in parallel.
-  ap_uint<2048> up_mask_pair = up_mask;
-  ap_uint<2048> down_mask_pair = down_mask;
-  ap_uint<2048> cw_mask_pair = cw_mask;
-  ap_uint<2048> up_mask_angle = up_mask;
-  ap_uint<2048> down_mask_angle = down_mask;
+  ap_uint<32> up_mask_pair = up_mask;
+  ap_uint<32> down_mask_pair = down_mask;
+  ap_uint<32> cw_mask_pair = cw_mask;
+  ap_uint<32> up_mask_angle = up_mask;
+  ap_uint<32> down_mask_angle = down_mask;
 
   // ---- 3. Pair pipeline ------------------------------------------------
   pair_pipeline(up_mask_pair, down_mask_pair, cw_mask_pair, up_mask_angle,

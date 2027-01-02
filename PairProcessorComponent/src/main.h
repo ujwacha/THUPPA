@@ -5,7 +5,7 @@
 #include <hls_stream.h>
 #include <hls_math.h>
 
-#include "doppler_diagonals.h"
+#include "doppler_diagonals_64.h"
 #include "../../common/thuppa_config.h"
 #include "../../common/thuppa_protocol.h"
 
@@ -33,9 +33,9 @@
 // ---------------------------------------------------------------------------
 // Shared constants.
 // ---------------------------------------------------------------------------
-constexpr int kRangeBins  = 2048; // range bins per spectrum / mask bits
-constexpr int kChannels   = 128;  // RX channels per spectrum
-constexpr int kAngleFftLen = 128; // angle-FFT bins per range bin
+constexpr int kRangeBins  = thuppa_cfg::kNfft; // range bins per spectrum / mask bits
+constexpr int kChannels   = thuppa_cfg::kAngleFftLen;  // RX channels per spectrum
+constexpr int kAngleFftLen = thuppa_cfg::kAngleFftLen; // angle-FFT bins per range bin
 
 // Channel sums of |cint16|^2 need 38 bits (128 * 2^31).  Shift right by 8 so
 // the 32-bit powers saturate below 2^30 instead of overflowing.
@@ -114,16 +114,16 @@ void storeback(hls::stream<PairCost> &cost_angle,
 //
 // Each work item is 0x8000 | index for DOWN and index for UP, with index in
 // bits [10:0].  0xFFFF terminates the stream.
-void anglefft_chooser(ap_uint<2048> up_mask,
-		      ap_uint<2048> down_mask,
+void anglefft_chooser(ap_uint<kRangeBins> up_mask,
+		      ap_uint<kRangeBins> down_mask,
 		      hls::stream<ap_uint<16>> &out_u16);
 
 
 // this generates mask, this is probably the hardest function to
 // write so we'll do it at the end
-void pair_picker(ap_uint<2048> up_mask,
-		 ap_uint<2048> down_mask,
-		 ap_uint<2048> cw_mask,
+void pair_picker(ap_uint<kRangeBins> up_mask,
+		 ap_uint<kRangeBins> down_mask,
+		 ap_uint<kRangeBins> cw_mask,
 		 hls::stream<Pair> &pair_out0,
 		 hls::stream<Pair> &pair_out1,
 		 hls::stream<Pair> &pair_out2);
@@ -140,7 +140,7 @@ void accumulate_power(hls::stream<ap_uint<32>> &in,
 //   3. threshold = noise_factor * floor
 //   4. keep k when powers[k] > threshold and, when kMaskHalfWidth is true,
 //      powers[k] >= powers[k-1] and powers[k] >= powers[k+1] (edges skipped).
-ap_uint<2048> mask_generator(ap_uint<32>* powers,
+ap_uint<kRangeBins> mask_generator(ap_uint<32>* powers,
 			     ap_uint<32> noise_factor);
 
 

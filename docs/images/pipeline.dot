@@ -1,0 +1,35 @@
+digraph THUPPA {
+  graph [rankdir=TB, fontname="Helvetica", fontsize=12, nodesep=0.50, ranksep=0.55, bgcolor="white", pad=0.15, splines=spline, newrank=true];
+  node [shape=box, style="rounded,filled", fontname="Helvetica", fontsize=11, color="#4a5568", penwidth=1.2, fillcolor="#edf2f7", margin="0.12,0.07"];
+  edge [fontname="Helvetica", fontsize=9.5, fontcolor="#2d3748", color="#4a5568", arrowsize=0.75];
+
+  adc   [label="adc_synth.m\nscene + ADC synthesis\ninput.bin\ngolden.bin / truth.bin", fillcolor="#fefcbf"];
+  src   [label="thuppa_source\nDDR → 3×\nAXIS streams", fillcolor="#e6fffa"];
+  range [label="RangeFFTComponent\nQ15 Hamming\nPLIO pack / unpack", fillcolor="#ebf8ff"];
+  aie_r [label="AIE range FFTs\n3 × 2048-point", fillcolor="#f3e8ff"];
+  pair  [label="PairProcessorComponent\npower / masks\nCW-gated pairs\ncosts → storeback", fillcolor="#ebf8ff"];
+  ang   [label="AngleFFTComponent\ncollector / dispatch\nmasks / communicator", fillcolor="#ebf8ff"];
+  aie_a [label="AIE angle FFTs\n8 lanes × 128-point", fillcolor="#f3e8ff"];
+  ddr   [shape=cylinder, label="DDR outputs\npair_bo\npairs + costs\nangle_bo\nbuffers + masks", fillcolor="#f7fafc"];
+  host  [label="Host app (app.cpp)\nmatch pairs / angles\nreconstruct point cloud\n→ CSV", fillcolor="#c6f6d5"];
+  out   [label="Output\npoint_cloud.csv\nvs golden / truth", fillcolor="#c6f6d5"];
+
+  { rank=same; adc; src; }
+  { rank=same; range; aie_r; }
+  { rank=same; pair; ang; }
+  { rank=same; ddr; }
+  { rank=same; host; }
+  { rank=same; out; }
+
+  adc   -> src   [style=dashed, label="input.bin"];
+  src   -> range [label="UP / CW / DOWN\nraw beats"];
+  range -> aie_r [dir=both, label="windowed beats /\nFFT words"];
+  range -> pair  [label="UP / CW / DOWN\nspectra"];
+  range -> ang   [label="UP / DOWN\nspectra"];
+  pair  -> ang   [dir=both, label="work / requests\nmasks / values"];
+  ang   -> aie_a [dir=both, label="angle rows /\nFFT words"];
+  pair  -> ddr   [label="storeback"];
+  ang   -> ddr   [label="writeback"];
+  ddr   -> host  [label="XRT BO sync"];
+  host  -> out;
+}

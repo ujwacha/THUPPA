@@ -9,7 +9,7 @@ my_graph mygraph;
 
 int main(void) {
   mygraph.init();
-  mygraph.run(128);
+  mygraph.run(thuppa_cfg::kM);
   mygraph.end();
   return 0;
 }

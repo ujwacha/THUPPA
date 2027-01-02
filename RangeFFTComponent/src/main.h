@@ -1,6 +1,7 @@
 #ifndef RANGE_FFT_COMPONENT_MAIN_H
 #define RANGE_FFT_COMPONENT_MAIN_H
 
+#include "../../common/thuppa_config.h"
 #include "../../common/complex-math.h"
 #include "../../common/hamming.h"
 #include <ap_int.h>
@@ -27,10 +28,10 @@
  *   bits [95:64]  = sample 2
  *   bits [127:96] = sample 3
  */
-constexpr int kRangeFftLen = 2048;
+constexpr int kRangeFftLen = thuppa_cfg::kNfft;
 constexpr int kCint16PerBeat = 4;
-constexpr int kBeatsPerSegment = kRangeFftLen / kCint16PerBeat; // 512
-constexpr int kTotalRxElements = 128;
+constexpr int kBeatsPerSegment = kRangeFftLen / kCint16PerBeat; // 8
+constexpr int kTotalRxElements = thuppa_cfg::kAngleFftLen;
 
 void singlefft(hls::stream<ap_uint<32>> &in_beat_00,
                hls::stream<ap_uint<128>> &out_fft_00,

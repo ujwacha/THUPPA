@@ -3,7 +3,7 @@
 // hamming.h defines a POD struct cint16; keep it in its own namespace so it
 // does not collide with the hls::x_complex cint16 alias above.
 namespace angle_hamming {
-#include "hamming.h"
+#include "../../common/hamming.h"
 }
 
 static inline ap_uint<32> hamming_word(ap_uint<32> word, int16_t coef) {
@@ -59,7 +59,7 @@ void fft_tx(hls::stream<ap_uint<32>> &request_in,
     for (int i = 0; i < kAngleFftLen; i++) {
 #pragma HLS PIPELINE II = 1
       ap_uint<32> unit = request_in.read();
-      const int16_t coef = angle_hamming::hamming_window_128[i].real;
+      const int16_t coef = angle_hamming::hamming_window_32[i].real;
       const ap_uint<32> win = hamming_word(unit, coef);
 
       // AIE PLIO packs lane0 in the lowest bits and lane3 in the highest.
